@@ -1,0 +1,36 @@
+[package]
+name = "preview"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+bench = ["gallery/bench"]
+
+[dependencies]
+gallery = { git = "https://github.com/dsoyet/gallery", rev = "a97dfa26da721800f5f9fbb8b4a87663b84b8c08", default-features = false }
+wgpu = { version = "26", default-features = false, features = ["std","dx12","wgsl"] }
+winit = "0.30"
+glyphon = { git = "https://github.com/grovesNL/glyphon", rev = "724ab57edbd6c59ba219cd99cf89925d056392db" }
+pollster = "0.4"
+anyhow = "1"
+bytemuck = {version="1", features=["derive"]}
+glam = {version="0.30", features=["bytemuck"]}
+image = { version="0.25", default-features=false, features=["jpeg","png","gif","webp","bmp","tiff","ico"] }
+png = "0.18"
+resvg = "0.45"
+chardetng = "0.1"
+encoding_rs = "0.8"
+syntect = {version="5", default-features=false, features=["default-fancy"]}
+pulldown-cmark = "0.13"
+zip = {version="4",default-features=false,features=["deflate"]}
+roxmltree = "0.21"
+quick-xml = "0.38"
+csv = "1"
+tempfile = "3"
+libloading = "0.8"
+gltf = "1.4"
+tobj = "4"
+base64 = "0.22"
+percent-encoding = "2"
+[build-dependencies]
+cc = "1"

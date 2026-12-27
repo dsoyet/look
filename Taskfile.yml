@@ -1,0 +1,84 @@
+version: '3'
+env:
+  FFMPEG_DIR: '{{.ROOT_DIR}}/target/ffmpeg-9.1-full_build-shared'
+tasks:
+  ffmpeg:
+    internal: true
+    status:
+      - test -f "$FFMPEG_DIR/lib/avformat.lib"
+      - test -f "$FFMPEG_DIR/bin/avcodec-63.dll"
+    cmds:
+      - mkdir -p target
+      - curl.exe -fLSs --retry 2 https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-full_build-shared.7z -o target/ff.7z
+      - pwsh -NoProfile -Command "if ((Get-FileHash target/ff.7z).Hash -ne '6BC6F09CD4379ED914489728044C1E0115861A9D47F7A1C07D71B8BEC02708D7') { exit 1 }"
+      - tar.exe -xf target/ff.7z -C target
+  pdfium:
+    internal: true
+    status:
+      - test -f target/pdfium/bin/pdfium.dll
+    cmds:
+      - mkdir -p target/pdfium
+      - curl.exe -fLSs --retry 2 https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8230/pdfium-win-x64.tgz -o target/pdfium.tgz
+      - pwsh -NoProfile -Command "if ((Get-FileHash target/pdfium.tgz).Hash -ne '87e9e231c61305fb571cd18e2fa19f9d95a2f3604bd2214a82153da9bfaebdfa') { exit 1 }"
+      - tar.exe -xf target/pdfium.tgz -C target/pdfium
+  archive:
+    internal: true
+    status:
+      - test -f target/archive/runtimes/win-x64/native/archive.dll
+      - test -f target/archive/THIRD-PARTY-NOTICES.txt
+    cmds:
+      - mkdir -p target/archive
+      - curl.exe -fLSs --retry 2 https://api.nuget.org/v3-flatcontainer/libarchive.net/0.3.2/libarchive.net.0.3.2.nupkg -o target/libarchive.zip
+      - pwsh -NoProfile -Command "if ((Get-FileHash target/libarchive.zip).Hash -ne '69B99471245553DBDDF6922A770DCFF9F986B86281EBB0937299F8489E533ED2') { exit 1 }"
+      - tar.exe -xf target/libarchive.zip -C target/archive runtimes/win-x64/native/archive.dll THIRD-PARTY-NOTICES.txt
+  deps:
+    deps: [ffmpeg, pdfium, archive]
+    cmds:
+      - cargo fetch --locked --target x86_64-pc-windows-msvc
+  runtime:
+    internal: true
+    cmds:
+      - mkdir -p "{{.OUT}}"
+      - cp target/pdfium/bin/pdfium.dll target/archive/runtimes/win-x64/native/archive.dll target/archive/THIRD-PARTY-NOTICES.txt "{{.OUT}}/"
+      - for lib in avcodec-63 avformat-63 avutil-61 swscale-10 swresample-7; do cp "$FFMPEG_DIR/bin/$lib.dll" "{{.OUT}}/"; done
+  build:
+    deps: [deps]
+    cmds:
+      - cargo build --locked --release
+      - task: runtime
+        vars: {OUT: dist}
+      - cp target/release/preview.exe dist/
+      - cp "$FFMPEG_DIR/LICENSE" dist/FFmpeg-LICENSE.txt
+      - cp target/pdfium/LICENSE dist/PDFium-LICENSE.txt
+      - cp -R target/pdfium/licenses dist/
+  run:
+    deps: [build]
+    cmds:
+      - dist/preview.exe {{.CLI_ARGS}}
+  test:
+    deps: [deps]
+    cmds:
+      - cargo fmt --check
+      - cargo clippy --locked --all-features --all-targets -- -D warnings
+      - task: runtime
+        vars: {OUT: target/release/deps}
+      - cargo test --release --locked
+  fixtures:
+    deps: [ffmpeg]
+    cmds:
+      - 'uv run --no-project fixtures.py {{if eq .LARGE "1"}}--large{{end}}'
+  bench-build:
+    deps: [deps]
+    cmds:
+      - cargo build --release --locked --features bench
+      - task: runtime
+        vars: {OUT: target/bench}
+      - cp target/release/preview.exe target/bench/
+  bench:
+    deps: [bench-build]
+    cmds:
+      - uv run --no-project bench.py {{.CLI_ARGS}}
+  stress:
+    deps: [fixtures, bench-build]
+    cmds:
+      - uv run --no-project bench.py target/fixtures/mixed/0.jpg --mode switch --count 104 {{.CLI_ARGS}}

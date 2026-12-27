@@ -1,0 +1,50 @@
+# Preview
+
+Preview is a read-only, borderless Windows x64 file viewer. It uses DX12 and one wgpu device. Gallery owns presentation exclusively during video playback.
+
+## Build and run
+
+Install Rust stable for x86_64-pc-windows-msvc, MSVC C++ tools, a Windows SDK with `fxc.exe`, Task, PowerShell 7, curl.exe and Windows tar.
+
+```powershell
+task deps
+task build
+task run -- "C:\Files\example.pdf"
+dist\preview.exe "C:\Files\example.mp4" --fullscreen
+```
+
+`task deps` verifies downloaded FFmpeg 9.1, PDFium chromium/8230 and libarchive (LibArchive.Net 0.3.2) packages by SHA-256 and prepares them under `target/`. For direct Cargo commands set `$env:FFMPEG_DIR = (Resolve-Path target/ffmpeg-9.1-full_build-shared).Path`.
+
+Deploy the whole `dist/` directory, including the five FFmpeg DLLs, `pdfium.dll`, `archive.dll` and license files. Install the x64 MSVC runtime on the target machine. Review the bundled licenses before redistribution.
+
+## Controls
+
+| View | Input |
+| --- | --- |
+| All | Q or Esc closes, F toggles fullscreen, R resets the view, Alt+Left/Right opens the previous or next file in name order |
+| Images | Wheel zooms, drag pans, 1 selects original pixels |
+| Documents and tables | Wheel scrolls, Shift+wheel scrolls horizontally, Ctrl+wheel zooms, Page Up/Down and Home/End navigate |
+| Sheets and slides | Tab or Shift+Tab and Ctrl+Page Up/Down change sheets, Left/Right changes slides |
+| Archives | Click or use Up/Down to select, Enter previews a member, Backspace returns to the outer archive |
+| Audio and video | Space pauses or resumes, Left/Right seeks, hold to skip video keyframes |
+| VR180 | Drag to look around, wheel changes field of view |
+| Models | Left drag orbits, right drag pans, wheel zooms |
+
+Office rendering covers basic layouts. RAW preview prefers embedded JPEGs. Archive members open in memory with a 64 MiB limit per member and up to four levels of nesting. Encrypted members cannot be opened.
+
+## Verify and benchmark
+
+Run on an interactive Windows desktop. Benchmarks require uv. Use `task fixtures LARGE=1` to also generate a 500-page PDF, a 100,000-row XLSX, a 100,000-entry ZIP and 100 MiB and 1 GiB logs. Generated inputs and the instrumented Release build stay under `target/`.
+
+```powershell
+task test
+task fixtures
+task bench -- target/fixtures/1000000.csv --mode scroll --seconds 10
+task bench -- target/fixtures/16000.jpg --mode drag --seconds 10
+task bench -- target/fixtures/mixed/1.mp4 --mode play --frames 120 --fullscreen
+task stress
+```
+
+`task stress` drives 104 file changes through eight viewers. Playback sampling stops at end of stream, the frame limit or the requested duration. Use `--mode idle` to check redraws, `--software` to force software video decoding, and `--raw` for the event trace and resource samples. The last line is JSON. Run again with the same files to measure warm launches. The runner restricts PATH to Windows system directories and leaves the OS file cache intact.
+
+`loader_ms`, `visible_ms` and `launch_to_content_ms` start at process launch. Internal milestones start at Rust entry. First content uses the first nonempty Present return or Gallery's first frame signal. Percentile arrays report P50, P95 and P99. Update timings start when Preview handles an input update. Present intervals measure application calls and cannot determine physical display cadence. GPU timestamps cover up to 2,048 host render passes. Texture write times measure CPU work. Gallery reports video transfers and drops separately. CPU usage is normalized across logical processors. Samples contain working set and dedicated GPU memory in MiB, threads and handles.
