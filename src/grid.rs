@@ -133,7 +133,7 @@ impl Job {
             audio: Default::default(),
             id: 0,
             proxy,
-            stop: AtomicBool::new(false),
+            stop: Default::default(),
             view: Mutex::new(View::new(w, h)),
             out: Mutex::default(),
             open: Mutex::default(),
@@ -227,6 +227,7 @@ struct Cached {
     tile: Tile,
     video: bool,
     failed: bool,
+    retry: Option<Instant>,
     // A bit per completed batch start, including missing timestamps.
     done: u16,
     size: [u32; 2],
@@ -234,6 +235,7 @@ struct Cached {
 enum Data {
     Video(thumbnails::Picture),
     Content(Output, bool),
+    Mosaic(PathBuf, Vec<Data>),
     Miss,
 }
 struct Batch {
@@ -242,23 +244,164 @@ struct Batch {
     size: [u32; 2],
     items: VecDeque<Data>,
 }
+
+fn subcell(size: [u32; 2], count: usize, i: usize) -> ([u32; 2], [u32; 2]) {
+    if count == 1 {
+        return ([0, 0], size);
+    }
+    let (pos, mut extent) = cell_rect(size, 2, i);
+    if count == 2 {
+        extent[1] = size[1]
+    }
+    (pos, extent)
+}
+
+fn mosaic(
+    g: &mut gpu::Gpu,
+    r: &mut Renderer,
+    path: &Path,
+    size: [u32; 2],
+    parts: Vec<Data>,
+) -> Tile {
+    let target = g.thumbnail_target(size);
+    let count = parts.len();
+    for (i, part) in parts.into_iter().enumerate() {
+        let ([x, y], extent) = subcell(size, count, i);
+        let tile = match part {
+            Data::Video(p) => r.upload(&p),
+            Data::Content(o, false) => r.tile(&g.thumbnail(o, extent), extent),
+            _ => unreachable!(),
+        };
+        // Gallery reuses one vertex buffer. Submit each viewport before rewriting it.
+        let mut enc = g.device.create_command_encoder(&Default::default());
+        let mut color = gpu::attachment(&target);
+        if i != 0 {
+            color.ops.load = wgpu::LoadOp::Load
+        }
+        {
+            let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
+                color_attachments: &[Some(color)],
+                ..Default::default()
+            });
+            pass.set_viewport(x as _, y as _, extent[0] as _, extent[1] as _, 0., 1.);
+            r.draw(&mut pass, extent, 1, 0., std::iter::once((0, &tile)));
+        }
+        g.queue.submit([enc.finish()]);
+    }
+    let v = View::new(size[0], size[1]);
+    let font = (v.w / 24.).clamp(12., 32.).min(v.h / 6.);
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let labels = [
+        (-1., 0., 0),
+        (1., 0., 0),
+        (0., -1., 0),
+        (0., 1., 0),
+        (0., 0., 0xffffff),
+    ]
+    .map(|(x, y, color)| Label {
+        rect: [
+            font * 0.6 + x,
+            v.h - font * 1.9 + y,
+            (v.w - font * 1.2).max(1.),
+            font * 1.5,
+        ],
+        size: font,
+        spans: vec![Span {
+            bold: true,
+            ..Span::new(name.as_ref(), color)
+        }],
+        wrap: false,
+    });
+    g.overlay(&target, v, &labels);
+    r.tile(&target, size)
+}
+
 impl Batch {
+    fn folder(&self, path: &Path) -> Option<Data> {
+        let paths: Vec<_> = fs::read_dir(path)
+            .ok()?
+            .take(64)
+            .take_while(|_| !self.job.stopped())
+            .flatten()
+            .filter(|e| {
+                e.file_type()
+                    .is_ok_and(|t| t.is_file() || (t.is_symlink() && e.path().is_file()))
+            })
+            .take(16)
+            .map(|e| e.path())
+            .collect();
+        let sample = |p: &Path, size| {
+            let mut job = Job::thumbnail(self.job.proxy.clone(), size);
+            job.stop = self.job.stop.clone();
+            let mut child = Batch {
+                job: Arc::new(job),
+                key: (0, 0),
+                size,
+                items: VecDeque::new(),
+            };
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| child.file(p, 1))).ok()?;
+            child.items.pop_front()
+        };
+        let mut valid = Vec::new();
+        for p in &paths {
+            if self.job.stopped() {
+                return None;
+            }
+            let size = subcell(self.size, paths.len(), valid.len()).1;
+            if let Some(data) = sample(p, size) {
+                valid.push((p, size, data));
+                if valid.len() == 4 {
+                    break;
+                }
+            }
+        }
+        let count = valid.len();
+        if count == 0 {
+            return None;
+        }
+        let mut parts = Vec::new();
+        for (i, (p, old, data)) in valid.into_iter().enumerate() {
+            if self.job.stopped() {
+                return None;
+            }
+            let size = subcell(self.size, count, i).1;
+            parts.push(if old == size {
+                data
+            } else {
+                sample(p, size).unwrap_or(data)
+            });
+        }
+        Some(Data::Mosaic(path.to_owned(), parts))
+    }
     fn provide(&mut self, path: &Path, dir: bool, frames: usize) {
-        let j = &self.job;
-        if j.stopped() {
+        if self.job.stopped() {
             return;
         }
+        if dir {
+            if let Some(data) = self.folder(path) {
+                self.items.push_back(data)
+            }
+        } else {
+            self.file(path, frames)
+        }
+        if self.items.is_empty() && !self.job.stopped() && self.key.1 == 0 {
+            let [w, h] = self.size;
+            self.items
+                .push_back(Data::Content(fallback(path, dir, View::new(w, h)), true))
+        }
+    }
+    fn file(&mut self, path: &Path, frames: usize) {
+        let j = &self.job;
         let e = ext(path);
         let known = thumbnails::video_extension(&e) && e != "ogg";
         if self.key.1 == 0
-            && !dir
             && !known
             && let Ok(o) = j.content(path)
         {
             self.items.push_back(Data::Content(o, false));
             return;
         }
-        if !dir && (known || thumbnails::video_header(path)) {
+        if !j.stopped() && (known || thumbnails::video_header(path)) {
             for p in thumbnails::sample(path, self.key.1, frames, self.size, Some(&j.stop)) {
                 self.items.push_back(p.map_or(Data::Miss, Data::Video))
             }
@@ -266,17 +409,12 @@ impl Batch {
                 return;
             }
             self.items.clear();
-            if matches!(e.as_str(), "ts" | "mts")
+            if !j.stopped()
+                && matches!(e.as_str(), "ts" | "mts")
                 && let Ok(o) = j.content(path)
             {
                 self.items.push_back(Data::Content(o, false));
-                return;
             }
-        }
-        if !j.stopped() {
-            let [w, h] = self.size;
-            self.items
-                .push_back(Data::Content(fallback(path, dir, View::new(w, h)), true))
         }
     }
 }
@@ -508,11 +646,14 @@ impl Grid {
             }
             let size = self.size(i);
             if self.active.contains_key(&key)
-                || self
-                    .folder
-                    .cache
-                    .get(&(i, 0))
-                    .is_some_and(|c| c.size == size && (f == 0 || c.done & (1 << f) != 0))
+                || self.folder.cache.get(&(i, 0)).is_some_and(|c| {
+                    c.size == size
+                        && (if f == 0 {
+                            c.retry.is_none_or(|t| t > Instant::now())
+                        } else {
+                            c.done & (1 << f) != 0
+                        })
+                })
             {
                 continue;
             }
@@ -526,7 +667,19 @@ impl Grid {
                 continue;
             }
             let e = &self.folder.files[i];
-            let (job, work) = request(e, key, size, self.options.frames, &self.proxy);
+            // Retry a failed cover once using Gallery's alternate static seek point.
+            let frames = if f == 0
+                && self
+                    .folder
+                    .cache
+                    .get(&key)
+                    .is_some_and(|c| c.retry.is_some() && c.size == size)
+            {
+                1
+            } else {
+                self.options.frames
+            };
+            let (job, work) = request(e, key, size, frames, &self.proxy);
             if self.tx.try_send(work).is_err() {
                 break;
             }
@@ -661,6 +814,10 @@ impl Grid {
                 break;
             };
             let (i, f) = b.key;
+            if b.job.stopped() || b.size != self.size(i) || !self.wanted.contains(&b.key) {
+                self.active.remove(&b.key);
+                continue;
+            }
             let index = if f == 0 { 0 } else { f + BATCH - b.items.len() };
             let renderer = self.renderer.as_mut().unwrap();
             let size = b.size;
@@ -674,6 +831,7 @@ impl Grid {
                     .map(|p| p.len() as u64)
                     .sum(),
                 Data::Content(Output::Model(_), _) => 16 << 20,
+                Data::Mosaic(..) => 16 << 20,
                 Data::Miss => 0,
             };
             let c = match item {
@@ -681,13 +839,35 @@ impl Grid {
                     tile: renderer.upload(&p),
                     video: true,
                     failed: false,
+                    retry: None,
                     done: 0,
                     size,
                 }),
                 Data::Content(o, failed) => Some(Cached {
                     tile: renderer.tile(&g.thumbnail(o, size), size),
                     failed,
+                    retry: if failed
+                        && !self.folder.files[i].dir
+                        && thumbnails::video_extension(&ext(&self.folder.files[i].path))
+                        && !self
+                            .folder
+                            .cache
+                            .get(&(i, 0))
+                            .is_some_and(|c| c.failed && c.size == size)
+                    {
+                        Some(Instant::now() + Duration::from_secs(1))
+                    } else {
+                        None
+                    },
                     video: false,
+                    done: 0,
+                    size,
+                }),
+                Data::Mosaic(path, parts) => Some(Cached {
+                    tile: mosaic(g, renderer, &path, size, parts),
+                    video: false,
+                    failed: false,
+                    retry: None,
                     done: 0,
                     size,
                 }),
@@ -795,6 +975,7 @@ impl Grid {
             return None;
         }
         if now >= self.check && !self.checking {
+            self.pump();
             self.check = now + Duration::from_secs(2);
             let files: Vec<_> = self
                 .range()

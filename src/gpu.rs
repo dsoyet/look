@@ -439,18 +439,8 @@ impl Gpu {
             c.tiles.clear()
         }
     }
-    pub fn thumbnail(&mut self, o: Output, [width, height]: [u32; 2]) -> TextureView {
-        // An opaque raster already at cell size needs no intermediate render pass.
-        if let Output::Scene(Kind::Picture, s) = &o
-            && let [(_, Some(p), _)] = s.quads.as_slice()
-            && p.dimensions() == (width, height)
-            && p.pixels().all(|c| c[3] == 255)
-        {
-            return texture(self, p, 0, 0, width, height);
-        }
-        let v = View::new(width, height);
-        let target = self
-            .device
+    pub fn thumbnail_target(&self, [width, height]: [u32; 2]) -> TextureView {
+        self.device
             .create_texture(&TextureDescriptor {
                 label: None,
                 size: Extent3d {
@@ -465,7 +455,38 @@ impl Gpu {
                 usage: TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT,
                 view_formats: &[],
             })
-            .create_view(&Default::default());
+            .create_view(&Default::default())
+    }
+    pub fn overlay(&mut self, target: &TextureView, v: View, labels: &[crate::Label]) {
+        let mut canvas = self.canvas.take().unwrap_or_else(|| Canvas::new(self));
+        let text = canvas.text.get_or_insert_with(|| Text::new(self));
+        if text.prepare(self, v, labels) {
+            let mut enc = self.device.create_command_encoder(&Default::default());
+            let mut color = attachment(target);
+            color.ops.load = LoadOp::Load;
+            {
+                let mut pass = enc.begin_render_pass(&RenderPassDescriptor {
+                    color_attachments: &[Some(color)],
+                    ..Default::default()
+                });
+                let _ = text.renderer.render(&text.atlas, &text.viewport, &mut pass);
+            }
+            text.atlas.trim();
+            self.queue.submit([enc.finish()]);
+        }
+        self.canvas = Some(canvas);
+    }
+    pub fn thumbnail(&mut self, o: Output, [width, height]: [u32; 2]) -> TextureView {
+        // An opaque raster already at cell size needs no intermediate render pass.
+        if let Output::Scene(Kind::Picture, s) = &o
+            && let [(_, Some(p), _)] = s.quads.as_slice()
+            && p.dimensions() == (width, height)
+            && p.pixels().all(|c| c[3] == 255)
+        {
+            return texture(self, p, 0, 0, width, height);
+        }
+        let v = View::new(width, height);
+        let target = self.thumbnail_target([width, height]);
         let mut enc = self.device.create_command_encoder(&Default::default());
         match o {
             Output::Scene(_, s) => {
