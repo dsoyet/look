@@ -393,7 +393,7 @@ impl Batch {
     fn file(&mut self, path: &Path, frames: usize) {
         let j = &self.job;
         let e = ext(path);
-        let known = thumbnails::video_extension(&e) && e != "ogg";
+        let known = video(path);
         if self.key.1 == 0
             && !known
             && let Ok(o) = j.content(path)

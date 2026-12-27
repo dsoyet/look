@@ -23,8 +23,7 @@ Deploy the whole `dist/` directory, including the five FFmpeg DLLs, `pdfium.dll`
 ## Directory grid
 
 A directory opens fullscreen with four cells. Use `--grid 3x3` for nine. Every direct
-entry has a cell, sorted by path. Folders and unavailable previews show an icon and
-name. Drag vertically, use the wheel, arrows or Page Up/Down, then click a folder
+entry has a cell, sorted by path. Folders combine up to four previews with the folder name. Unavailable previews show an icon and name. Drag vertically, use the wheel, arrows or Page Up/Down, then click a folder
 or a loaded file. Q or Esc returns one level and exits at the root. F toggles
 fullscreen. A file argument still opens the single-file viewer.
 
@@ -34,12 +33,19 @@ video starts at the displayed frame. Grid audio thumbnails are silent.
 The viewer keeps a directory snapshot and checks visible files for changes in
 size and modification time. Reopen the directory to refresh membership.
 
+PDF and CBZ/CBR covers fill their cells with a top-centered crop, including
+inside folder previews. Comics open as continuous pages in natural path order.
+ZIP and RAR open as file lists. SRT, ASS, SSA, VTT, LRC, NFO and configuration
+files use the text viewer. Unknown and extensionless files are checked for text
+using a short header sample.
+
 ## Controls
 
 | View | Input |
 | --- | --- |
 | Single file | Q or Esc closes, F toggles fullscreen, R resets the view, Alt+Left/Right opens the previous or next file in name order |
 | Images | Wheel zooms, drag pans, 1 selects original pixels |
+| PDF and CBZ/CBR | H fits height (default), W fits width, drag pans, Ctrl+wheel zooms. W or H restores fit on the current page |
 | Documents and tables | Wheel scrolls, Shift+wheel scrolls horizontally, Ctrl+wheel zooms, Page Up/Down and Home/End navigate |
 | Sheets and slides | Tab or Shift+Tab and Ctrl+Page Up/Down change sheets, Left/Right changes slides |
 | Archives | Click or use Up/Down to select, Enter previews a member, Backspace returns to the outer archive |

@@ -63,6 +63,87 @@ fn ext(p: &Path) -> String {
         .to_string_lossy()
         .to_ascii_lowercase()
 }
+
+fn video(path: &Path) -> bool {
+    let e = ext(path);
+    gallery::thumbnails::video_extension(&e) && !matches!(e.as_str(), "ogg" | "ts" | "mts")
+}
+
+fn identify(path: &Path, data: Option<&[u8]>) -> Result<Option<String>> {
+    let e = ext(path);
+    if picture::supported(&e)
+        || archive::supported(&e)
+        || matches!(
+            e.as_str(),
+            "cbz"
+                | "cbr"
+                | "pdf"
+                | "docx"
+                | "odt"
+                | "xlsx"
+                | "ods"
+                | "pptx"
+                | "odp"
+                | "mp3"
+                | "flac"
+                | "wav"
+                | "aac"
+                | "m4a"
+                | "ogg"
+                | "opus"
+                | "wma"
+                | "glb"
+        )
+    {
+        return Ok(Some(e));
+    }
+    let mut buf = Vec::new();
+    let b = if let Some(bytes) = data {
+        &bytes[..bytes.len().min(8192)]
+    } else {
+        File::open(path)?.take(8192).read_to_end(&mut buf)?;
+        &buf[..]
+    };
+    let kind = if b.starts_with(b"%PDF-") {
+        "pdf"
+    } else if b.starts_with(b"PK\x03\x04") || b.starts_with(b"PK\x05\x06") {
+        "zip"
+    } else if b.starts_with(b"Rar!\x1a\x07") {
+        "rar"
+    } else if b.starts_with(b"7z\xbc\xaf\x27\x1c") {
+        "7z"
+    } else if b.starts_with(b"\x1f\x8b") {
+        "gz"
+    } else if b.get(257..262) == Some(b"ustar") {
+        "tar"
+    } else if b.starts_with(b"fLaC") {
+        "flac"
+    } else if b.starts_with(b"OggS") {
+        "ogg"
+    } else if b.starts_with(b"ID3") {
+        "mp3"
+    } else if b.starts_with(b"RIFF") && b.get(8..12) == Some(b"WAVE") {
+        "wav"
+    } else if let Ok(fmt) = image::guess_format(b)
+        && let Some(&suffix) = fmt.extensions_str().first()
+        && picture::supported(suffix)
+    {
+        suffix
+    } else if data.is_none() && gallery::thumbnails::video_header(path) {
+        "video"
+    } else if matches!(
+        e.as_str(),
+        "md" | "markdown" | "mdown" | "obj" | "gltf" | "csv"
+    ) || text::supported(&e)
+    {
+        return Ok(Some(e));
+    } else if text::plausible(b) {
+        "txt"
+    } else {
+        return Ok(None);
+    };
+    Ok(Some(kind.to_owned()))
+}
 fn local(root: &Path, uri: &str) -> Result<PathBuf> {
     let s = percent_encoding::percent_decode_str(uri).decode_utf8()?;
     ensure!(
@@ -107,6 +188,7 @@ struct View {
     x: f32,
     y: f64,
     z: f32,
+    width_fit: bool,
     actual: bool,
     page: usize,
     selected: usize,
@@ -125,6 +207,7 @@ impl View {
             self.y,
             self.z,
             self.page,
+            self.width_fit,
             self.actual,
         ) == (
             other.w,
@@ -133,6 +216,7 @@ impl View {
             other.y,
             other.z,
             other.page,
+            other.width_fit,
             other.actual,
         )
     }
@@ -143,6 +227,7 @@ impl View {
             x: 0.,
             y: 0.,
             z: 1.,
+            width_fit: false,
             actual: false,
             page: 0,
             selected: 0,
@@ -204,6 +289,7 @@ struct Label {
 }
 #[derive(Default)]
 struct Scene {
+    layout: Option<pdf::Layout>,
     quads: Vec<(Rect, Option<Pic>, u32)>,
     labels: Vec<Label>,
     #[cfg(feature = "bench")]
@@ -240,6 +326,7 @@ impl Scene {
     }
 }
 enum Event {
+    DetectedVideo(u64),
     Grid(Box<grid::Message>),
     Video(gallery::State),
     Ready,
@@ -354,63 +441,73 @@ impl Job {
         data: Option<Vec<u8>>,
         rx: std::sync::mpsc::Receiver<()>,
     ) -> Result<()> {
-        let e = ext(path);
-        let mut render: Box<dyn FnMut(View) -> Result<(Kind, Scene)> + '_> = if e == "pdf" {
-            let mut pdf = pdf::Pdf::new(path, data, self)?;
-            Box::new(move |v| Ok((Kind::Document, pdf.scene(v, self)?)))
-        } else if let Some(bytes) = data {
-            if picture::supported(&e) {
-                let pic = picture::decode(&bytes, &e)?;
-                Box::new(move |v| Ok((Kind::Picture, picture::single(v, pic.clone()))))
-            } else if matches!(e.as_str(), "md" | "markdown" | "mdown") {
-                let mut d = document::Document::default();
-                d.markdown(&text::decode(&bytes)?, None, self);
-                Box::new(move |v| d.scene(v))
-            } else if archive::supported(&e) {
-                let mut a = archive::Archive::new(None, Some(bytes), self)?;
-                Box::new(move |v| Ok((Kind::Archive, a.scene(v, self)?)))
-            } else {
-                let mut t = text::Source::new(Cursor::new(bytes), &e)?;
-                Box::new(move |v| Ok((Kind::Document, t.scene(v, self)?)))
-            }
-        } else if picture::supported(&e) {
-            let mut p = picture::Picture::new(path, &e, self)?;
-            Box::new(move |v| Ok((Kind::Picture, p.scene(v, self)?)))
-        } else if archive::supported(&e) {
-            let mut a = archive::Archive::new(Some(path), None, self)?;
-            Box::new(move |v| Ok((Kind::Archive, a.scene(v, self)?)))
-        } else {
-            match e.as_str() {
-                "mp3" | "flac" | "wav" | "aac" | "m4a" | "ogg" | "opus" | "wma" => {
-                    return audio::play(path, self, rx);
-                }
-                "obj" | "gltf" | "glb" => {
-                    self.publish(Output::Model(model::load(path)?));
-                    return Ok(());
-                }
-                "csv" | "xlsx" | "ods" => {
-                    let mut t = table::Table::new(path, self)?;
-                    Box::new(move |v| Ok((Kind::Table, t.scene(v, self)?)))
-                }
-                "md" | "markdown" | "mdown" | "docx" | "odt" | "pptx" | "odp" => {
-                    let mut d = document::Document::new(path, self)?;
+        let Some(e) = identify(path, data.as_deref())? else {
+            ensure!(!self.thumbnail, "Unknown type");
+            let v = *self.view.lock().unwrap();
+            self.show(Kind::Document, grid::unavailable(path, v));
+            return Ok(());
+        };
+        if e == "video" {
+            ensure!(!self.thumbnail, "Video");
+            let _ = self.proxy.send_event(Event::DetectedVideo(self.id));
+            return Ok(());
+        }
+        let mut render: Box<dyn FnMut(View) -> Result<(Kind, Scene)> + '_> =
+            if matches!(e.as_str(), "pdf" | "cbz" | "cbr") {
+                let mut pdf = pdf::Pages::new(path, data, self, e != "pdf")?;
+                Box::new(move |v| Ok((Kind::Document, pdf.scene(v, self)?)))
+            } else if let Some(bytes) = data {
+                if picture::supported(&e) {
+                    let pic = picture::decode(&bytes, &e)?;
+                    Box::new(move |v| Ok((Kind::Picture, picture::single(v, pic.clone()))))
+                } else if matches!(e.as_str(), "md" | "markdown" | "mdown") {
+                    let mut d = document::Document::default();
+                    d.markdown(&text::decode(&bytes)?, None, self);
                     Box::new(move |v| d.scene(v))
-                }
-                _ => {
-                    if self.thumbnail {
-                        ensure!(text::supported(&e), "Unknown type");
-                        let mut bytes = vec![];
-                        File::open(path)?.take(256 << 10).read_to_end(&mut bytes)?;
-                        let mut t = text::Source::new(Cursor::new(bytes), &e)?;
-                        let v = *self.view.lock().unwrap();
-                        self.show(Kind::Document, t.scene(v, self)?);
-                        return Ok(());
-                    }
-                    let mut t = text::Source::new(File::open(path)?, &e)?;
+                } else if archive::supported(&e) {
+                    let mut a = archive::Archive::new(None, Some(bytes), self)?;
+                    Box::new(move |v| Ok((Kind::Archive, a.scene(v, self)?)))
+                } else {
+                    let mut t = text::Source::new(Cursor::new(bytes), &e)?;
                     Box::new(move |v| Ok((Kind::Document, t.scene(v, self)?)))
                 }
-            }
-        };
+            } else if picture::supported(&e) {
+                let mut p = picture::Picture::new(path, &e, self)?;
+                Box::new(move |v| Ok((Kind::Picture, p.scene(v, self)?)))
+            } else if archive::supported(&e) {
+                let mut a = archive::Archive::new(Some(path), None, self)?;
+                Box::new(move |v| Ok((Kind::Archive, a.scene(v, self)?)))
+            } else {
+                match e.as_str() {
+                    "mp3" | "flac" | "wav" | "aac" | "m4a" | "ogg" | "opus" | "wma" => {
+                        return audio::play(path, self, rx);
+                    }
+                    "obj" | "gltf" | "glb" => {
+                        self.publish(Output::Model(model::load(path)?));
+                        return Ok(());
+                    }
+                    "csv" | "xlsx" | "ods" => {
+                        let mut t = table::Table::new(path, self)?;
+                        Box::new(move |v| Ok((Kind::Table, t.scene(v, self)?)))
+                    }
+                    "md" | "markdown" | "mdown" | "docx" | "odt" | "pptx" | "odp" => {
+                        let mut d = document::Document::new(path, self)?;
+                        Box::new(move |v| d.scene(v))
+                    }
+                    _ => {
+                        if self.thumbnail {
+                            let mut bytes = vec![];
+                            File::open(path)?.take(256 << 10).read_to_end(&mut bytes)?;
+                            let mut t = text::Source::new(Cursor::new(bytes), &e)?;
+                            let v = *self.view.lock().unwrap();
+                            self.show(Kind::Document, t.scene(v, self)?);
+                            return Ok(());
+                        }
+                        let mut t = text::Source::new(File::open(path)?, &e)?;
+                        Box::new(move |v| Ok((Kind::Document, t.scene(v, self)?)))
+                    }
+                }
+            };
         let mut refine = false;
         while !self.stopped() {
             let mut v = *self.view.lock().unwrap();
@@ -422,7 +519,9 @@ impl Job {
                 ..s
             };
             let again = s.refine;
-            if !self.stopped() && (!refine || self.view.lock().unwrap().same_view(v)) {
+            if !self.stopped()
+                && ((!refine && s.layout.is_none()) || self.view.lock().unwrap().same_view(v))
+            {
                 self.show(k, s);
             }
             if self.thumbnail {
@@ -443,6 +542,22 @@ impl Job {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn semantic_and_header_priority() -> Result<()> {
+        for (path, bytes, expected) in [
+            ("book.cbz", &b"PK\x03\x04"[..], Some("cbz")),
+            ("book.cbr", b"Rar!\x1a\x07", Some("cbr")),
+            ("book.txt", b"%PDF-1.6", Some("pdf")),
+            ("book.dat", b"PK\x03\x04", Some("zip")),
+            ("notes.dat", b"hello", Some("txt")),
+            ("notes", b"hello", Some("txt")),
+            ("binary.dat", b"\x00\x01", None),
+        ] {
+            assert_eq!(identify(Path::new(path), Some(bytes))?.as_deref(), expected);
+        }
+        Ok(())
+    }
 
     #[test]
     fn local_assets_stay_inside_document_directory() -> Result<()> {

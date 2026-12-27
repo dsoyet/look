@@ -7,19 +7,7 @@ const LIMIT: u64 = 64 << 20;
 pub fn supported(e: &str) -> bool {
     matches!(
         e,
-        "zip"
-            | "7z"
-            | "rar"
-            | "tar"
-            | "gz"
-            | "tgz"
-            | "xz"
-            | "txz"
-            | "zst"
-            | "tzst"
-            | "bz2"
-            | "cbz"
-            | "cbr"
+        "zip" | "7z" | "rar" | "tar" | "gz" | "tgz" | "xz" | "txz" | "zst" | "tzst" | "bz2"
     )
 }
 struct Reader {
@@ -61,10 +49,10 @@ impl Archive {
             data,
             items: vec![],
         };
-        a.read(None, j)?;
+        a.read(None, j, false)?;
         Ok(a)
     }
-    fn read(&mut self, want: Option<usize>, j: &Job) -> Result<()> {
+    fn read(&mut self, want: Option<usize>, j: &Job, comic: bool) -> Result<Option<Vec<u8>>> {
         let lib = unsafe { Library::new(std::env::current_exe()?.with_file_name("archive.dll"))? };
         let p = call!(lib,archive_read_new() as ()->Ptr);
         ensure!(!p.is_null(), "Cannot open archive");
@@ -89,7 +77,11 @@ impl Archive {
         ensure!(rc == 0, "Archive open failed");
         let mut total = 0u64;
         let mut names = 0usize;
-        for i in 0..if j.thumbnail { j.rows() } else { 500000 } {
+        for i in 0..if j.thumbnail && !comic {
+            j.rows()
+        } else {
+            500000
+        } {
             if j.stopped() {
                 break;
             }
@@ -137,15 +129,12 @@ impl Archive {
                     );
                     bytes.extend_from_slice(&buf[..n as usize]);
                 }
-                if !j.stopped() {
-                    let _ = j.proxy.send_event(Event::Member(j.id, path, bytes));
-                }
-                break;
+                return Ok(Some(bytes));
             }
             names += len;
             total = total.saturating_add(size);
             if want.is_none() {
-                if i == 128 {
+                if !comic && i == 128 {
                     let v = *j.view.lock().unwrap();
                     j.show(Kind::Archive, self.list(v));
                 }
@@ -159,7 +148,30 @@ impl Archive {
                 break;
             }
         }
-        Ok(())
+        Ok(None)
+    }
+    pub fn comic(path: &Path, data: Option<Vec<u8>>, j: &Job) -> Result<(Self, Vec<usize>)> {
+        let mut a = Self {
+            path: data.is_none().then(|| path.to_owned()),
+            data,
+            items: vec![],
+        };
+        a.read(None, j, true)?;
+        let mut pages: Vec<_> = a
+            .items
+            .iter()
+            .enumerate()
+            .filter(|(_, item)| {
+                item.regular && item.size <= LIMIT && picture::supported(&ext(&item.path))
+            })
+            .map(|(i, _)| i)
+            .collect();
+        pages.sort_by_cached_key(|&i| natural_key(&a.items[i].path));
+        Ok((a, pages))
+    }
+    pub fn image(&mut self, i: usize, j: &Job) -> Result<Pic> {
+        let bytes = self.read(Some(i), j, true)?.context("Missing page")?;
+        picture::decode(&bytes, &ext(&self.items[i].path))
     }
     pub fn scene(&mut self, v: View, j: &Job) -> Result<Scene> {
         let open = j.open.lock().unwrap().take();
@@ -168,8 +180,12 @@ impl Archive {
                 .items
                 .get(i)
                 .is_some_and(|e| e.regular && e.size <= LIMIT)
+            && let Ok(Some(bytes)) = self.read(Some(i), j, false)
+            && !j.stopped()
         {
-            let _ = self.read(Some(i), j);
+            let _ = j
+                .proxy
+                .send_event(Event::Member(j.id, self.items[i].path.clone(), bytes));
         }
         Ok(self.list(v))
     }
@@ -212,5 +228,46 @@ impl Archive {
             )
         }
         s
+    }
+}
+
+// Prefix each digit run with its significant length, without parsing bounded integers.
+fn natural_key(path: &Path) -> Vec<u32> {
+    let name = path.to_string_lossy().to_lowercase();
+    let mut key = Vec::new();
+    let mut chars = name.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c.is_ascii_digit() {
+            let start = key.len();
+            key.extend(['0' as u32, 0]);
+            let mut d = c;
+            loop {
+                if d != '0' || key.len() > start + 2 {
+                    key.push(d as u32);
+                }
+                let Some(next) = chars.next_if(char::is_ascii_digit) else {
+                    break;
+                };
+                d = next;
+            }
+            key[start + 1] = (key.len() - start - 2) as u32;
+        } else {
+            key.push(c as u32);
+        }
+    }
+    key
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn numeric_paths() {
+        let mut files = ["章10/1.jpg", "章2/10.jpg", "章2/2.jpg", "章2/1.jpg"];
+        files.sort_by_cached_key(|s| natural_key(Path::new(s)));
+        assert_eq!(
+            files,
+            ["章2/1.jpg", "章2/2.jpg", "章2/10.jpg", "章10/1.jpg"]
+        );
     }
 }

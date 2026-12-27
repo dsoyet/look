@@ -35,7 +35,7 @@ struct StateView {
     grid: Option<grid::Grid>,
     start: Option<gallery::Start>,
     restore_window: bool,
-    grid_video: bool,
+    is_video: bool,
     window: Arc<Window>,
     gpu: gpu::Gpu,
     view: View,
@@ -105,7 +105,7 @@ impl ApplicationHandler<Event> for App {
             grid,
             start: None,
             restore_window: false,
-            grid_video: false,
+            is_video: false,
             window,
             gpu,
             view,
@@ -146,6 +146,12 @@ impl ApplicationHandler<Event> for App {
     fn user_event(&mut self, el: &ActiveEventLoop, event: Event) {
         let Some(s) = self.state.as_mut() else { return };
         match event {
+            Event::DetectedVideo(id) => {
+                if id == s.id && s.job.is_some() {
+                    s.is_video = true;
+                    s.begin(Duration::ZERO, None);
+                }
+            }
             Event::Grid(m) => {
                 if let Some(grid) = &mut s.grid {
                     grid.message(*m, &s.window)
@@ -203,10 +209,19 @@ impl ApplicationHandler<Event> for App {
                         s.next = scene
                             .delay
                             .map(|d| s.next.unwrap_or_else(|| Instant::now() + d));
+                        let mut relocated = false;
+                        if let (Some(old), Some(new)) = (&s.scene.layout, &scene.layout) {
+                            let y = new.relocate(old, s.view);
+                            relocated = (y - s.view.y).abs() > 0.01;
+                            s.view.y = y;
+                        }
                         s.scene = scene;
                         s.prefetch();
                         if s.scrollable() && s.scene.height > 0. && s.view.y > s.bottom() {
                             s.view.y = s.bottom();
+                            relocated = true;
+                        }
+                        if relocated {
                             s.update();
                         }
                     }
@@ -266,8 +281,10 @@ impl ApplicationHandler<Event> for App {
                     }
                 } else {
                     s.gpu.resize(sz.width, sz.height);
+                    let old = s.view;
                     s.view.w = sz.width as _;
                     s.view.h = sz.height as _;
+                    s.reflow(old);
                     if let Some(g) = &mut s.grid
                         && g.visible
                     {
@@ -416,6 +433,14 @@ impl ApplicationHandler<Event> for App {
                                 j.signal()
                             }
                         }
+                        KeyW | KeyH if s.scene.layout.is_some() => {
+                            let old = s.view;
+                            s.view.width_fit = k == KeyW;
+                            s.view.z = 1.;
+                            s.view.x = 0.;
+                            s.reflow(old);
+                            s.update()
+                        }
                         Digit1 | Numpad1 if s.kind == Kind::Picture => {
                             s.reset();
                             s.view.actual = true;
@@ -449,7 +474,15 @@ impl ApplicationHandler<Event> for App {
                             s.page(if s.mods.shift_key() { -1 } else { 1 })
                         }
                         PageUp | PageDown if s.scrollable() => {
-                            s.scroll(0., dir as f32 * s.view.h * 0.9)
+                            let step = if s.scene.layout.is_some()
+                                && !s.view.width_fit
+                                && s.view.z == 1.
+                            {
+                                s.view.h + 12.
+                            } else {
+                                s.view.h * 0.9
+                            };
+                            s.scroll(0., dir as f32 * step)
                         }
                         ArrowLeft | ArrowRight if s.scrollable() => s.scroll(dir as f32 * 90., 0.),
                         ArrowUp | ArrowDown if s.scrollable() => s.scroll(0., dir as f32 * 32.),
@@ -487,7 +520,7 @@ impl ApplicationHandler<Event> for App {
                         if s.restore_window {
                             s.window.set_fullscreen(Some(Fullscreen::Borderless(None)))
                         }
-                        s.grid_video = open.start.is_some();
+                        s.is_video = open.start.is_some();
                         s.start = open.start;
                         if open.failed {
                             s.path = open.path;
@@ -554,6 +587,7 @@ impl ApplicationHandler<Event> for App {
                 } else if s.mods.control_key()
                     || matches!(s.kind, Kind::Picture | Kind::Model | Kind::Audio)
                 {
+                    let before = s.view;
                     let v = &mut s.view;
                     let old = v.z;
                     v.z = (v.z * 1.14f32.powf(y))
@@ -574,6 +608,10 @@ impl ApplicationHandler<Event> for App {
                     };
                     v.x = v.x * k + (s.mouse.0 - cx) * (k - 1.);
                     v.y = v.y * k as f64 + ((s.mouse.1 - cy) * (k - 1.)) as f64;
+                    if s.scene.layout.is_some() {
+                        s.reflow(before);
+                        s.view.y += (s.mouse.1 * (k - 1.)) as f64;
+                    }
                     if s.scrollable() {
                         s.view.y = s.view.y.max(0.)
                     }
@@ -640,6 +678,12 @@ impl StateView {
         let v = self.view;
         self.view = View::new(v.w as _, v.h as _);
         self.view.page = v.page;
+    }
+    fn reflow(&mut self, old: View) {
+        if let Some(layout) = &self.scene.layout {
+            layout.reflow(old, &mut self.view);
+            self.scene.height = layout.height(self.view);
+        }
     }
     fn scrollable(&self) -> bool {
         matches!(self.kind, Kind::Document | Kind::Table | Kind::Archive)
@@ -730,6 +774,9 @@ impl StateView {
     }
     fn switch(&mut self, path: PathBuf) {
         trace!("switch");
+        if self.grid.is_none() {
+            self.is_video = false;
+        }
         self.path = path;
         self.depth = 0;
         self.paused = false;
@@ -768,7 +815,7 @@ impl StateView {
             && self
                 .grid
                 .as_ref()
-                .map_or_else(|| video(&self.path), |_| self.grid_video)
+                .map_or_else(|| self.is_video || video(&self.path), |_| self.is_video)
         {
             self.kind = Kind::Video;
             if self.grid.is_none() && self.id > 1 {
@@ -810,29 +857,4 @@ impl StateView {
             self.window.request_redraw()
         }
     }
-}
-
-fn video(path: &Path) -> bool {
-    matches!(
-        ext(path).as_str(),
-        "mp4"
-            | "webm"
-            | "mkv"
-            | "mov"
-            | "avi"
-            | "flv"
-            | "wmv"
-            | "m4v"
-            | "ts"
-            | "m2ts"
-            | "mpg"
-            | "mpeg"
-            | "3gp"
-            | "vob"
-            | "hevc"
-            | "h264"
-            | "av1"
-            | "ogv"
-            | "mts"
-    )
 }

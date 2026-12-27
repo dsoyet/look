@@ -29,7 +29,9 @@ impl Large {
         if !matches!(e, "jpg" | "jpeg" | "png") {
             return Ok(None);
         }
-        let mut d = image::ImageReader::open(path)?.into_decoder()?;
+        let mut d = image::ImageReader::open(path)?
+            .with_guessed_format()?
+            .into_decoder()?;
         let (w, h) = d.dimensions();
         if (!j.thumbnail && u64::from(w) * u64::from(h) < 6_000_000)
             || d.orientation()

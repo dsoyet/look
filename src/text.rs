@@ -7,7 +7,16 @@ static THEMES: LazyLock<ThemeSet> = LazyLock::new(ThemeSet::load_defaults);
 pub fn supported(e: &str) -> bool {
     matches!(
         e,
-        "" | "txt"
+        "txt"
+            | "srt"
+            | "ass"
+            | "ssa"
+            | "vtt"
+            | "lrc"
+            | "nfo"
+            | "config"
+            | "properties"
+            | "cnf"
             | "log"
             | "jsonl"
             | "yaml"
@@ -315,5 +324,39 @@ mod tests {
         assert_eq!(decode(&[0xff, 0xfe, 0x2d, 0x4e])?, "中");
         assert_eq!(decode(&[0xfe, 0xff, 0x4e, 0x2d])?, "中");
         Ok(())
+    }
+}
+
+pub fn plausible(sample: &[u8]) -> bool {
+    let Ok(enc) = encoding(sample) else {
+        return false;
+    };
+    let (decoded, _, errors) = enc.decode(sample);
+    let text = if errors && sample.len() == 8192 {
+        decoded.trim_end_matches('\u{fffd}')
+    } else {
+        &decoded
+    };
+    !text.is_empty()
+        && !text.chars().any(|c| {
+            (c.is_control() && !matches!(c, '\t' | '\n' | '\r' | '\x0c')) || c == '\u{fffd}'
+        })
+}
+
+#[cfg(test)]
+mod probe_tests {
+    use super::*;
+    #[test]
+    fn headers() {
+        for e in ["srt", "ass", "ssa", "vtt", "lrc", "nfo"] {
+            assert!(supported(e));
+        }
+        assert!(plausible("字幕\n".as_bytes()));
+        assert!(plausible(b"\xff\xfeA\0\n\0"));
+        assert!(plausible(
+            &encoding_rs::GB18030.encode("中文测试文本内容\n").0
+        ));
+        assert!(!plausible(b"\0\x01\x02"));
+        assert!(!plausible(b"\x01\x02\x03"));
     }
 }
