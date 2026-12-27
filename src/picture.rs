@@ -62,13 +62,19 @@ pub fn decode(bytes: &[u8], e: &str) -> Result<Pic> {
     if e != "svg" {
         return raster(Cursor::new(bytes));
     }
+    svg(bytes, None)
+}
+fn svg(bytes: &[u8], target: Option<View>) -> Result<Pic> {
     use resvg::{tiny_skia, usvg};
     let mut opt = usvg::Options::default();
     opt.image_href_resolver.resolve_string = Box::new(|_, _| None);
     opt.fontdb_mut().load_system_fonts();
     let tree = usvg::Tree::from_data(bytes, &opt)?;
     let size = tree.size();
-    let k = 4096. / size.width().max(size.height());
+    let max = 4096. / size.width().max(size.height());
+    let k = target.map_or(max, |v| {
+        (v.w / size.width()).max(v.h / size.height()).min(max)
+    });
     let mut pix = tiny_skia::Pixmap::new(
         (size.width() * k).ceil() as _,
         (size.height() * k).ceil() as _,
@@ -239,7 +245,11 @@ pub struct Picture {
 }
 impl Picture {
     pub fn new(path: &Path, e: &str, j: &Job) -> Result<Self> {
-        let next = NEXT.lock().unwrap().take();
+        let next = if j.thumbnail {
+            None
+        } else {
+            NEXT.lock().unwrap().take()
+        };
         if let Some(c) = next
             && path == c.path
             && stamp(path) == Some(c.stamp)
@@ -268,7 +278,10 @@ impl Picture {
             // Some encoders embed RGB PNGs that the strict ICO decoder rejects.
             raster(BufReader::new(File::open(path)?)).or_else(|_| native(path))?
         } else if e == "svg" {
-            decode(&limited(File::open(path)?, 32 << 20)?, e)?
+            svg(
+                &limited(File::open(path)?, 32 << 20)?,
+                j.thumbnail.then_some(v),
+            )?
         } else if matches!(e, "heic" | "heif" | "avif") {
             native(path)?
         } else {

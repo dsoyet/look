@@ -31,7 +31,7 @@ impl Large {
         }
         let mut d = image::ImageReader::open(path)?.into_decoder()?;
         let (w, h) = d.dimensions();
-        if u64::from(w) * u64::from(h) < 6_000_000
+        if (!j.thumbnail && u64::from(w) * u64::from(h) < 6_000_000)
             || d.orientation()
                 .is_ok_and(|o| o != image::metadata::Orientation::NoTransforms)
         {
@@ -42,6 +42,57 @@ impl Large {
             "Image too large"
         );
         let overview = Self::step(w as f32 / v.w, h as f32 / v.h);
+        if j.thumbnail {
+            let scale = (v.w / w as f32).max(v.h / h as f32).min(1.);
+            let (width, height) = (
+                (w as f32 * scale).ceil() as u32,
+                (h as f32 * scale).ceil() as u32,
+            );
+            let (tw, th) = (width.min(v.w as u32), height.min(v.h as u32));
+            let mut large = Self {
+                path: path.into(),
+                png: e == "png",
+                w,
+                h,
+                overview: 1,
+                detail: None,
+            };
+            let pic = if large.png {
+                let step = Self::step(1. / scale, 1.);
+                let (sw, sh) = (w.div_ceil(step), h.div_ceil(step));
+                let (cw, ch) = (
+                    (tw as f32 / (scale * step as f32)).ceil() as u32,
+                    (th as f32 / (scale * step as f32)).ceil() as u32,
+                );
+                large.decode(
+                    step,
+                    Region {
+                        x: sw.saturating_sub(cw) / 2,
+                        y: sh.saturating_sub(ch) / 2,
+                        w: cw.min(sw),
+                        h: ch.min(sh),
+                    },
+                    j,
+                )?
+            } else {
+                let name: Vec<_> = path.as_os_str().encode_wide().chain([0]).collect();
+                let rect = Region {
+                    x: (width - tw) / 2,
+                    y: (height - th) / 2,
+                    w: tw,
+                    h: th,
+                };
+                let mut out = RgbaImage::new(tw, th);
+                ensure!(
+                    unsafe { read_jpeg(name.as_ptr(), width, height, rect, out.as_mut_ptr()) },
+                    "JPEG crop failed"
+                );
+                Arc::new(out)
+            };
+            large.w = pic.width();
+            large.h = pic.height();
+            return Ok(Some((large, pic)));
+        }
         if overview == 1 && w as u64 * h as u64 <= 16_000_000 {
             return Ok(None);
         }

@@ -62,7 +62,7 @@ tasks:
       - cargo clippy --locked --all-features --all-targets -- -D warnings
       - task: runtime
         vars: {OUT: target/release/deps}
-      - cargo test --release --locked
+      - pwsh -NoProfile -Command '$env:PATH = "$PWD/target/release/deps;$env:PATH"; cargo test --release --locked; exit $LASTEXITCODE'
   fixtures:
     deps: [ffmpeg]
     cmds:
@@ -82,3 +82,9 @@ tasks:
     deps: [fixtures, bench-build]
     cmds:
       - uv run --no-project bench.py target/fixtures/mixed/0.jpg --mode switch --count 104 {{.CLI_ARGS}}
+  grid-bench:
+    deps: [bench-build]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    cmds:
+      - uv run --no-project gridbench.py {{.CLI_ARGS}}

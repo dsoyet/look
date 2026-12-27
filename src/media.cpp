@@ -104,17 +104,18 @@ struct Audio : Stream {
         }
         swr_free(&swr);
     }
-    bool init(const char *path){
+    bool init(const char *path,bool silent){
         if(!open(path,AVMEDIA_TYPE_AUDIO)) return false;
         AVChannelLayout stereo=AV_CHANNEL_LAYOUT_STEREO;
         if(swr_alloc_set_opts2(&swr,&stereo,AV_SAMPLE_FMT_S16,48000,&dec->ch_layout,dec->sample_fmt,dec->sample_rate,0,nullptr)<0 || swr_init(swr)<0) return false;
+        if(silent)return true;
         WAVEFORMATEX f={WAVE_FORMAT_PCM,2,48000,192000,4,16,0};
         return waveOutOpen(&wave,WAVE_MAPPER,&f,0,0,CALLBACK_NULL)==MMSYSERR_NOERROR;
     }
 };
-extern "C" Audio *audio_open(const char *path,const unsigned char **cover,int *len){
+extern "C" Audio *audio_open(const char *path,const unsigned char **cover,int *len,bool silent){
     auto a=new Audio;
-    if (!a->init(path)) {delete a;return nullptr;}
+    if (!a->init(path,silent)) {delete a;return nullptr;}
     for(unsigned i=0;i<a->fmt->nb_streams;i++){
         auto &pic=a->fmt->streams[i]->attached_pic;
         if(pic.size>0 && pic.size<32000000){*cover=pic.data;*len=pic.size;break;}
@@ -152,6 +153,7 @@ extern "C" int audio_step(Audio *a,float *levels){
         int k=i*96/n;
         levels[k]=std::max(levels[k],std::abs((int)b[i*2])/32768.f);
     }
+    if(!a->wave)return 1;
     a->pos+=n/48000.;
     h={};h.lpData=(char*)dst;h.dwBufferLength=n*4;
     if(waveOutPrepareHeader(a->wave,&h,sizeof h)||waveOutWrite(a->wave,&h,sizeof h))return -2;
@@ -161,3 +163,69 @@ extern "C" int audio_step(Audio *a,float *levels){
 
 
 } // namespace preview
+
+#include <shellapi.h>
+#include <shlobj.h>
+#include <dxgi1_4.h>
+#include <wrl/client.h>
+extern "C" uint64_t free_memory(){
+    MEMORYSTATUSEX mem={sizeof(mem)};
+    GlobalMemoryStatusEx(&mem);
+    return mem.ullAvailPhys;
+}
+extern "C" uint64_t cache_budget(){
+    uint64_t available=2048ull<<20;
+    using Microsoft::WRL::ComPtr;
+    ComPtr<IDXGIFactory1> factory;
+    if(SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(&factory)))){
+        uint64_t best=0;
+        for(UINT i=0;;i++){
+            ComPtr<IDXGIAdapter1> adapter;
+            if(FAILED(factory->EnumAdapters1(i,&adapter)))break;
+            DXGI_ADAPTER_DESC1 desc={};
+            ComPtr<IDXGIAdapter3> a;
+            DXGI_QUERY_VIDEO_MEMORY_INFO info={};
+            if(SUCCEEDED(adapter->GetDesc1(&desc)) && desc.DedicatedVideoMemory>best &&
+                SUCCEEDED(adapter.As(&a)) && SUCCEEDED(a->QueryVideoMemoryInfo(0,DXGI_MEMORY_SEGMENT_GROUP_LOCAL,&info))){
+                best=desc.DedicatedVideoMemory;
+                available=info.Budget-std::min(info.CurrentUsage,info.Budget);
+            }
+        }
+    }
+    return std::min<uint64_t>(free_memory()/8,available/8);
+}
+
+// Request only the association icon, never a shell thumbnail or the actual file.
+extern "C" bool type_icon(const wchar_t *suffix,bool folder,BYTE *rgba){
+    auto hr=CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);
+    SHFILEINFOW info={};
+    SHGetFileInfoW(suffix,folder?FILE_ATTRIBUTE_DIRECTORY:FILE_ATTRIBUTE_NORMAL,&info,sizeof info,
+                   SHGFI_USEFILEATTRIBUTES|SHGFI_ICON|SHGFI_LARGEICON);
+    if(!info.hIcon){
+        SHSTOCKICONINFO stock={sizeof(stock)};
+        if(SUCCEEDED(SHGetStockIconInfo(folder?SIID_FOLDER:SIID_DOCNOASSOC,SHGSI_ICON|SHGSI_LARGEICON,&stock)))
+            info.hIcon=stock.hIcon;
+    }
+    if(SUCCEEDED(hr))CoUninitialize();
+    if(!info.hIcon)return false;
+    BITMAPINFO b={};
+    b.bmiHeader={sizeof(BITMAPINFOHEADER),64,-64,1,32,BI_RGB};
+    HDC dc=CreateCompatibleDC(nullptr);
+    BYTE *data=nullptr;
+    auto bmp=CreateDIBSection(dc,&b,DIB_RGB_COLORS,(void**)&data,nullptr,0);
+    bool ok=false;
+    if(bmp && dc){
+        auto old=SelectObject(dc,bmp);
+        for(int i=0;i<4096;i++)((DWORD*)data)[i]=0xff111217;
+        ok=DrawIconEx(dc,0,0,info.hIcon,64,64,0,nullptr,DI_NORMAL);
+        GdiFlush();
+        for(int i=0;i<16384;i+=4){
+            rgba[i]=data[i+2];rgba[i+1]=data[i+1];rgba[i+2]=data[i];rgba[i+3]=255;
+        }
+        SelectObject(dc,old);
+    }
+    if(bmp)DeleteObject(bmp);
+    if(dc)DeleteDC(dc);
+    DestroyIcon(info.hIcon);
+    return ok;
+}

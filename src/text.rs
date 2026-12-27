@@ -4,6 +4,44 @@ use std::sync::LazyLock;
 use syntect::{easy::HighlightLines, highlighting::ThemeSet, parsing::SyntaxSet};
 static SYNTAX: LazyLock<SyntaxSet> = LazyLock::new(SyntaxSet::load_defaults_newlines);
 static THEMES: LazyLock<ThemeSet> = LazyLock::new(ThemeSet::load_defaults);
+pub fn supported(e: &str) -> bool {
+    matches!(
+        e,
+        "" | "txt"
+            | "log"
+            | "jsonl"
+            | "yaml"
+            | "yml"
+            | "toml"
+            | "ini"
+            | "cfg"
+            | "ts"
+            | "tsx"
+            | "jsx"
+            | "ps1"
+            | "go"
+            | "kt"
+            | "vue"
+            | "sql"
+            | "xml"
+            | "json"
+            | "rs"
+            | "py"
+            | "js"
+            | "c"
+            | "h"
+            | "cpp"
+            | "cs"
+            | "java"
+            | "sh"
+            | "bat"
+            | "css"
+            | "html"
+            | "rtf"
+            | "conf"
+            | "env"
+    ) || SYNTAX.find_syntax_by_extension(e).is_some()
+}
 pub struct Code(Option<HighlightLines<'static>>, bool);
 impl Code {
     pub fn new(e: &str) -> Self {
@@ -214,7 +252,7 @@ impl<R: Read + Seek> Source<R> {
                 let mut line = self.enc.decode(&b).0.replace('\t', "    ");
                 // Bound shaping cost on megabyte lines, including horizontal scroll.
                 let mut x = 16. - v.x;
-                if line.len() > 4096 || skipped != 0 {
+                if j.thumbnail || line.len() > 4096 || skipped != 0 {
                     let relative = skip - skipped;
                     let limit = (v.w / advance).ceil() as usize + 32;
                     line = line.chars().skip(relative).take(limit).collect();

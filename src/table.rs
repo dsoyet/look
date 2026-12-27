@@ -86,6 +86,7 @@ pub struct Table {
     data: BufWriter<File>,
     written: u64,
     csv_rows: Vec<u64>,
+    first_column: Option<usize>,
     encoding: Option<&'static encoding_rs::Encoding>,
     last_view: Option<View>,
     sheets: Vec<Sheet>,
@@ -146,6 +147,7 @@ impl Table {
             ),
             written: 0,
             csv_rows: vec![],
+            first_column: None,
             encoding: None,
             last_view: None,
             sheets: vec![],
@@ -156,7 +158,8 @@ impl Table {
                 let mut input = BufReader::new(f);
                 let enc = text::encoding(input.fill_buf()?)?;
                 t.encoding = Some(enc);
-                let mut reader = csv_reader(input);
+                let mut reader =
+                    csv_reader(input.take(if j.thumbnail { 4 << 20 } else { u64::MAX }));
                 t.sheet();
                 let mut record = csv::ByteRecord::new();
                 // Store byte positions only. CSV quoting and embedded newlines
@@ -166,6 +169,9 @@ impl Table {
                     ensure!(i < 16_000_000, "CSV row limit");
                     t.csv_rows.push(record.position().unwrap().byte());
                     t.sheets[0].height = i + 1;
+                    if j.thumbnail && i >= j.rows() {
+                        break;
+                    }
                     if i == 127 || i % 8192 == 8191 {
                         t.progress(j, i == 127)?;
                     }
@@ -192,7 +198,7 @@ impl Table {
                 let xml = part(&mut z, "xl/workbook.xml")?;
                 let doc = roxmltree::Document::parse(&xml)?;
                 for sheet in doc.descendants().filter(|n| n.tag_name().name() == "sheet") {
-                    if j.stopped() {
+                    if j.stopped() || (j.thumbnail && !t.sheets.is_empty()) {
                         break;
                     }
                     if let Some(target) = attr(sheet, "id").and_then(|id| rel.get(id)) {
@@ -235,6 +241,9 @@ impl Table {
             match r.read_event_into(&mut buf)? {
                 Xml::Start(e) => match e.local_name().as_ref() {
                     b"table" if ods => {
+                        if j.thumbnail && !self.sheets.is_empty() {
+                            break;
+                        }
                         self.sheet();
                         row = 0
                     }
@@ -301,6 +310,19 @@ impl Table {
                     b"row" | b"table-row" => {
                         self.row(row, nr, &cells)?;
                         row += nr;
+                        if j.thumbnail
+                            && let Some(&(c, _, _)) = cells.first()
+                        {
+                            self.first_column = Some(c.min(self.first_column.unwrap_or(c)))
+                        }
+                        if j.thumbnail
+                            && self.sheets[0]
+                                .rows
+                                .first_key_value()
+                                .is_some_and(|(&first, _)| row >= first + j.rows())
+                        {
+                            break;
+                        }
                         let initial = self.last_view.is_none() && row >= 128;
                         if initial || row % 1024 == 0 {
                             self.progress(j, initial)?;
@@ -315,10 +337,16 @@ impl Table {
         }
         Ok(())
     }
-    pub fn scene(&mut self, v: View, _: &Job) -> Result<Scene> {
+    pub fn scene(&mut self, mut v: View, j: &Job) -> Result<Scene> {
         let sheet = &self.sheets[v.page.min(self.sheets.len() - 1)];
         let w = 158. * v.z;
         let h = 29. * v.z;
+        if j.thumbnail
+            && let Some((&row, _)) = sheet.rows.first_key_value()
+        {
+            v.y = row as f64 * h as f64;
+            v.x = self.first_column.unwrap_or_default() as f32 * w;
+        }
         let x = v.x.max(0.);
         let first = (v.y / h as f64) as usize;
         let left = (x / w) as usize;
@@ -343,7 +371,14 @@ impl Table {
         let file = self.data.get_mut();
         let (mut csv, mut reader) = if let Some(&offset) = self.csv_rows.get(first) {
             file.seek(SeekFrom::Start(offset))?;
-            (Some(csv_reader(file)), None)
+            (
+                Some(csv_reader(file.take(if j.thumbnail {
+                    4 << 20
+                } else {
+                    u64::MAX
+                }))),
+                None,
+            )
         } else {
             (None, Some(BufReader::new(file)))
         };

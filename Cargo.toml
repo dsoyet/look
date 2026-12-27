@@ -7,7 +7,7 @@ edition = "2024"
 bench = ["gallery/bench"]
 
 [dependencies]
-gallery = { git = "https://github.com/dsoyet/gallery", rev = "a97dfa26da721800f5f9fbb8b4a87663b84b8c08", default-features = false }
+gallery = { git = "https://github.com/dsoyet/gallery", rev = "bd8300e658868159ce085aef58dacc032d3d2671", default-features = false, features = ["thumbnails"] }
 wgpu = { version = "26", default-features = false, features = ["std","dx12","wgsl"] }
 winit = "0.30"
 glyphon = { git = "https://github.com/grovesNL/glyphon", rev = "724ab57edbd6c59ba219cd99cf89925d056392db" }

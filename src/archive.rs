@@ -89,7 +89,7 @@ impl Archive {
         ensure!(rc == 0, "Archive open failed");
         let mut total = 0u64;
         let mut names = 0usize;
-        for i in 0..500000 {
+        for i in 0..if j.thumbnail { j.rows() } else { 500000 } {
             if j.stopped() {
                 break;
             }

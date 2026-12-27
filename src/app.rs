@@ -7,13 +7,14 @@ use winit::{
     keyboard::{KeyCode::*, ModifiersState, PhysicalKey},
     window::{Fullscreen, Window, WindowId},
 };
-pub fn run(path: PathBuf, full: bool) -> Result<()> {
+pub fn run(path: PathBuf, full: bool, options: Option<grid::Options>) -> Result<()> {
     let el = EventLoop::<Event>::with_user_event().build()?;
     let proxy = el.create_proxy();
     let mut app = App {
         proxy,
         path,
         full,
+        options,
         state: None,
     };
     el.run_app(&mut app)?;
@@ -27,9 +28,14 @@ struct App {
     proxy: EventLoopProxy<Event>,
     path: PathBuf,
     full: bool,
+    options: Option<grid::Options>,
     state: Option<StateView>,
 }
 struct StateView {
+    grid: Option<grid::Grid>,
+    start: Option<gallery::Start>,
+    restore_window: bool,
+    grid_video: bool,
     window: Arc<Window>,
     gpu: gpu::Gpu,
     view: View,
@@ -81,13 +87,25 @@ impl ApplicationHandler<Event> for App {
         let sz = window.inner_size();
         let view = View::new(sz.width.max(1), sz.height.max(1));
         // Start IO and decoding while DX12 enumerates adapters.
-        let job = (!video(&self.path)).then(|| {
+        let grid = self.options.map(|o| {
+            grid::Grid::new(
+                self.path.clone(),
+                o,
+                self.proxy.clone(),
+                [view.w as _, view.h as _],
+            )
+        });
+        let job = (grid.is_none() && !video(&self.path)).then(|| {
             trace!("open id=1 ext={}", ext(&self.path));
             Job::start(1, self.proxy.clone(), self.path.clone(), None, view)
         });
         let gpu = gpu::Gpu::new(window.clone());
         trace!("device");
         let mut s = StateView {
+            grid,
+            start: None,
+            restore_window: false,
+            grid_video: false,
             window,
             gpu,
             view,
@@ -104,15 +122,21 @@ impl ApplicationHandler<Event> for App {
             paused: false,
             closing: false,
             mods: Default::default(),
-            mouse: (0., 0.),
+            mouse: if self.options.is_some() {
+                (f32::NAN, f32::NAN)
+            } else {
+                (0., 0.)
+            },
             drag: None,
             next: None,
             depth: 0,
             direction: 1,
             prefetched: false,
         };
-        s.list();
-        if s.job.is_none() {
+        if s.grid.is_none() {
+            s.list()
+        }
+        if s.grid.is_none() && s.job.is_none() {
             s.switch(self.path.clone())
         } else {
             s.gpu.resize(view.w as _, view.h as _)
@@ -122,6 +146,11 @@ impl ApplicationHandler<Event> for App {
     fn user_event(&mut self, el: &ActiveEventLoop, event: Event) {
         let Some(s) = self.state.as_mut() else { return };
         match event {
+            Event::Grid(m) => {
+                if let Some(grid) = &mut s.grid {
+                    grid.message(*m, &s.window)
+                }
+            }
             Event::Video(state) => {
                 trace!("video id={} state={state:?}", s.id);
                 s.player = None;
@@ -132,7 +161,9 @@ impl ApplicationHandler<Event> for App {
                 if state != State::Ended {
                     s.gpu.recover_surface(s.window.clone());
                 }
-                if let Some(at) = s.pending.take() {
+                if s.grid.as_ref().is_some_and(|g| g.returning) {
+                    s.restore()
+                } else if let Some(at) = s.pending.take() {
                     s.begin(at, None)
                 } else if matches!(state, State::Failed(_)) {
                     if matches!(ext(&s.path).as_str(), "ts" | "mts") {
@@ -196,7 +227,12 @@ impl ApplicationHandler<Event> for App {
             s.view.tick += 1;
             s.update()
         }
-        let next = s.player.as_ref().and_then(|p| p.repeat(now)).or(s.next);
+        let next = s
+            .player
+            .as_ref()
+            .and_then(|p| p.repeat(now))
+            .or(s.next)
+            .or_else(|| s.grid.as_mut()?.tick(now, &s.window));
         el.set_control_flow(next.map_or(ControlFlow::Wait, ControlFlow::WaitUntil))
     }
     fn window_event(&mut self, el: &ActiveEventLoop, _: WindowId, event: WindowEvent) {
@@ -206,7 +242,7 @@ impl ApplicationHandler<Event> for App {
         }
         match event {
             WindowEvent::CloseRequested => s.close(el),
-            WindowEvent::DroppedFile(p) => {
+            WindowEvent::DroppedFile(p) if s.grid.is_none() => {
                 s.switch(p);
                 s.list()
             }
@@ -232,11 +268,22 @@ impl ApplicationHandler<Event> for App {
                     s.gpu.resize(sz.width, sz.height);
                     s.view.w = sz.width as _;
                     s.view.h = sz.height as _;
+                    if let Some(g) = &mut s.grid
+                        && g.visible
+                    {
+                        g.resize([sz.width, sz.height])
+                    }
                     s.update();
                     s.window.request_redraw()
                 }
             }
             WindowEvent::RedrawRequested if s.player.is_none() && s.kind != Kind::Video => {
+                if let Some(g) = &mut s.grid
+                    && g.visible
+                {
+                    g.draw(&mut s.gpu, &s.window);
+                    return;
+                }
                 if let Some(m) = &s.model
                     && m.animated()
                 {
@@ -265,6 +312,11 @@ impl ApplicationHandler<Event> for App {
             WindowEvent::ModifiersChanged(m) => s.mods = m.state(),
             WindowEvent::Focused(false) => {
                 s.drag = None;
+                if let Some(g) = &mut s.grid
+                    && g.visible
+                {
+                    g.turn(0, &s.window)
+                }
                 s.mods = Default::default();
                 if let Some(p) = &s.player {
                     p.hold(0, false);
@@ -300,7 +352,26 @@ impl ApplicationHandler<Event> for App {
                         return;
                     }
                     match k {
-                        Escape | KeyQ => s.close(el),
+                        Escape | KeyQ => {
+                            if !event.repeat {
+                                s.back(el)
+                            }
+                        }
+                        ArrowLeft | ArrowRight | ArrowUp | ArrowDown | PageUp | PageDown
+                            if s.browsing() =>
+                        {
+                            s.grid.as_mut().unwrap().turn(dir, &s.window)
+                        }
+                        #[cfg(feature = "bench")]
+                        F8 if s.browsing() && !event.repeat => {
+                            let grid = s.grid.as_mut().unwrap();
+                            if grid.drive.take().is_none() {
+                                grid.drive = Some(Instant::now())
+                            } else {
+                                grid.turn(0, &s.window)
+                            }
+                        }
+                        _ if s.browsing() && k != KeyF => {}
                         KeyF if !event.repeat => s.window.set_fullscreen(
                             s.window
                                 .fullscreen()
@@ -390,7 +461,46 @@ impl ApplicationHandler<Event> for App {
                     }
                 }
             }
+            WindowEvent::CursorLeft { .. } if s.browsing() => {
+                s.grid.as_mut().unwrap().leave();
+                s.mouse = (f32::NAN, f32::NAN);
+            }
             WindowEvent::MouseInput { button, state, .. } => {
+                if let Some(g) = &mut s.grid
+                    && g.visible
+                {
+                    if !s.mouse.0.is_finite()
+                        && let Ok(origin) = s.window.inner_position()
+                    {
+                        unsafe extern "system" {
+                            fn GetCursorPos(point: *mut [i32; 2]) -> i32;
+                        }
+                        let mut pos = [0; 2];
+                        if unsafe { GetCursorPos(&mut pos) } != 0 {
+                            s.mouse = ((pos[0] - origin.x) as f32, (pos[1] - origin.y) as f32)
+                        }
+                    }
+                    if button == MouseButton::Left
+                        && let Some(open) = g.click(s.mouse, state.is_pressed(), &s.window)
+                    {
+                        s.restore_window = s.window.fullscreen().is_none();
+                        if s.restore_window {
+                            s.window.set_fullscreen(Some(Fullscreen::Borderless(None)))
+                        }
+                        s.grid_video = open.start.is_some();
+                        s.start = open.start;
+                        if open.failed {
+                            s.path = open.path;
+                            s.id += 1;
+                            s.kind = Kind::Document;
+                            s.scene = grid::unavailable(&s.path, s.view);
+                            s.window.request_redraw()
+                        } else {
+                            s.switch(open.path)
+                        }
+                    }
+                    return;
+                }
                 s.drag = state.is_pressed().then_some(button);
                 if let Some(p) = &s.player {
                     p.drag(s.drag.is_some())
@@ -407,6 +517,12 @@ impl ApplicationHandler<Event> for App {
                 let dx = pos.0 - s.mouse.0;
                 let dy = pos.1 - s.mouse.1;
                 s.mouse = pos;
+                if let Some(g) = &mut s.grid
+                    && g.visible
+                {
+                    g.motion(pos, &s.window);
+                    return;
+                }
                 if let Some(button) = s.drag {
                     if let Some(p) = &s.player {
                         let k = s.window.scale_factor() as f32;
@@ -425,6 +541,14 @@ impl ApplicationHandler<Event> for App {
                     MouseScrollDelta::LineDelta(x, y) => (x, y),
                     MouseScrollDelta::PixelDelta(p) => (p.x as f32 / 60., p.y as f32 / 60.),
                 };
+                if let Some(g) = &mut s.grid
+                    && g.visible
+                {
+                    if y != 0. {
+                        g.turn(-y.signum() as i32, &s.window)
+                    }
+                    return;
+                }
                 if let Some(p) = &s.player {
                     p.motion(0., 0., y)
                 } else if s.mods.control_key()
@@ -548,6 +672,51 @@ impl StateView {
             self.window.request_redraw()
         }
     }
+    fn browsing(&self) -> bool {
+        self.grid.as_ref().is_some_and(|g| g.visible)
+    }
+    fn back(&mut self, el: &ActiveEventLoop) {
+        let Some(g) = &mut self.grid else {
+            return self.close(el);
+        };
+        if g.visible {
+            if !g.back(&self.window) {
+                self.close(el)
+            }
+        } else if let Some(p) = &self.player {
+            g.returning = true;
+            self.pending = None;
+            p.stop()
+        } else {
+            self.restore()
+        }
+    }
+    fn restore(&mut self) {
+        trace!("restore");
+        if let Some(j) = self.job.take() {
+            j.cancel()
+        }
+        self.id += 1;
+        self.depth = 0;
+        self.next = None;
+        self.pending = None;
+        self.drag = None;
+        self.model = None;
+        self.scene = Scene::default();
+        self.kind = Kind::Document;
+        self.gpu.clear();
+        if self.restore_window {
+            self.window.set_fullscreen(None);
+            self.restore_window = false
+        }
+        let sz = self.window.inner_size();
+        let size = [sz.width.max(1), sz.height.max(1)];
+        self.view = View::new(size[0], size[1]);
+        self.gpu.resize(size[0], size[1]);
+        let g = self.grid.as_mut().unwrap();
+        g.resize(size);
+        g.resume(&self.window);
+    }
     fn close(&mut self, el: &ActiveEventLoop) {
         self.closing = true;
         if let Some(j) = &self.job {
@@ -595,9 +764,14 @@ impl StateView {
         let sz = self.window.inner_size();
         self.view = View::new(sz.width.max(1), sz.height.max(1));
         self.gpu.resize(self.view.w as _, self.view.h as _);
-        if member.is_none() && video(&self.path) {
+        if member.is_none()
+            && self
+                .grid
+                .as_ref()
+                .map_or_else(|| video(&self.path), |_| self.grid_video)
+        {
             self.kind = Kind::Video;
-            if self.id > 1 {
+            if self.grid.is_none() && self.id > 1 {
                 // Erase the previous viewer before handing ownership to Gallery.
                 self.gpu.draw(&self.scene, None, self.view);
             }
@@ -605,7 +779,7 @@ impl StateView {
             let g = &self.gpu;
             match Player::open(
                 &self.path,
-                gallery::Start::At(at),
+                self.start.take().unwrap_or(gallery::Start::At(at)),
                 gallery::Projection::Auto,
                 &g.device,
                 &g.queue,

@@ -1,0 +1,969 @@
+use super::*;
+use gallery::{
+    schedule::{BATCH, PREVIEWS, plan},
+    thumbnails::{self, Renderer, Tile, cell_rect},
+};
+use std::{
+    collections::{HashMap, VecDeque},
+    sync::mpsc,
+};
+use winit::window::Window;
+
+#[derive(Clone, Copy)]
+pub struct Options {
+    n: usize,
+    frames: usize,
+    interval: Duration,
+}
+impl Options {
+    pub fn parse() -> Result<Self> {
+        let mut o = Self {
+            n: 2,
+            frames: PREVIEWS,
+            interval: Duration::from_secs(3),
+        };
+        let mut args = std::env::args_os().skip(2);
+        while let Some(a) = args.next() {
+            match a.to_str() {
+                Some("--grid") => {
+                    o.n = match args.next().as_deref().and_then(|s| s.to_str()) {
+                        Some("2x2") => 2,
+                        Some("3x3") => 3,
+                        _ => anyhow::bail!("Expected 2x2 or 3x3"),
+                    }
+                }
+                Some("--static") => o.frames = 1,
+                Some("--fullscreen") => {}
+                Some("--interval") => {
+                    o.interval = Duration::try_from_secs_f64(
+                        args.next()
+                            .context("Expected seconds")?
+                            .to_string_lossy()
+                            .parse()?,
+                    )?;
+                    ensure!(
+                        !o.interval.is_zero() && Instant::now().checked_add(o.interval).is_some(),
+                        "Invalid interval"
+                    )
+                }
+                _ => anyhow::bail!("Unknown grid option"),
+            }
+        }
+        Ok(o)
+    }
+}
+unsafe extern "C" {
+    fn type_icon(name: *const u16, folder: bool, dst: *mut u8) -> bool;
+    fn cache_budget() -> u64;
+    fn free_memory() -> u64;
+}
+fn icon(path: &Path, dir: bool) -> Option<Pic> {
+    // Serialize Shell calls and keep association icons out of the hot path.
+    static ICONS: Mutex<Vec<(String, Pic)>> = Mutex::new(Vec::new());
+    let mut icons = ICONS.lock().unwrap();
+    let key = if dir {
+        "folder".to_owned()
+    } else {
+        format!("file.{}", ext(path))
+    };
+    if let Some((_, pic)) = icons.iter().find(|(k, _)| *k == key) {
+        return Some(pic.clone());
+    }
+    let mut pic = RgbaImage::new(64, 64);
+    let suffix: Vec<u16> = key.encode_utf16().chain([0]).collect();
+    if !unsafe { type_icon(suffix.as_ptr(), dir, pic.as_mut_ptr()) } {
+        return None;
+    }
+    let pic = Arc::new(pic);
+    if icons.len() >= 64 {
+        icons.remove(0);
+    }
+    icons.push((key, pic.clone()));
+    Some(pic)
+}
+fn fallback(path: &Path, dir: bool, v: View) -> Output {
+    let mut s = Scene::default();
+    let k = (v.h * 0.25).min(v.w * 0.45).min(96.);
+    let x = (v.w - k) / 2.;
+    let y = (v.h - k) / 2. - k * 0.4;
+    if let Some(pic) = icon(path, dir) {
+        s.pic([x, y, k, k], pic)
+    } else if dir {
+        s.fill([x, y + k * 0.2, k, k * 0.66], 0xffc64a);
+        s.fill([x, y + k * 0.1, k * 0.4, k * 0.1], 0xffc64a)
+    } else {
+        s.fill([x + k * 0.13, y, k * 0.74, k], INK);
+        for i in 0..3 {
+            s.fill(
+                [
+                    x + k * 0.24,
+                    y + k * (0.35 + 0.15 * i as f32),
+                    k * 0.52,
+                    k * 0.04,
+                ],
+                0x52667c,
+            )
+        }
+    }
+    let size = (v.w / 28.).clamp(12., 23.).min(v.h / 6.);
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let w = (name.chars().count() as f32 * size * 0.8 + size).min(v.w * 0.9);
+    s.labels.push(Label {
+        rect: [(v.w - w) / 2., y + k + size * 0.5, w, size * 3.9],
+        size,
+        spans: vec![Span::new(name, INK)],
+        wrap: true,
+    });
+    Output::Scene(Kind::Document, s)
+}
+
+pub fn unavailable(path: &Path, v: View) -> Scene {
+    let Output::Scene(_, s) = fallback(path, false, v) else {
+        unreachable!()
+    };
+    s
+}
+impl Job {
+    pub(super) fn rows(&self) -> usize {
+        self.view.lock().unwrap().h as usize / 18 + 4
+    }
+    fn thumbnail(proxy: EventLoopProxy<Event>, [w, h]: [u32; 2]) -> Self {
+        Self {
+            thumbnail: true,
+            audio: Default::default(),
+            id: 0,
+            proxy,
+            stop: AtomicBool::new(false),
+            view: Mutex::new(View::new(w, h)),
+            out: Mutex::default(),
+            open: Mutex::default(),
+            wake: mpsc::sync_channel(1).0,
+        }
+    }
+    fn content(&self, path: &Path) -> Result<Output> {
+        self.load(path, None, mpsc::channel().1)?;
+        let mut out = self.out.lock().unwrap().take().context("No output")?;
+        if let Output::Scene(kind, s) = &mut out {
+            ensure!(!s.labels.is_empty() || !s.quads.is_empty(), "No content");
+            let v = *self.view.lock().unwrap();
+            for (r, p, _) in &mut s.quads {
+                let Some(pic) = p else { continue };
+                if *kind == Kind::Picture {
+                    let k = (v.w / r[2]).max(v.h / r[3]);
+                    *r = [
+                        (v.w - r[2] * k) / 2.,
+                        (v.h - r[3] * k) / 2.,
+                        r[2] * k,
+                        r[3] * k,
+                    ];
+                }
+                // Bound staging for large source images and embedded Office artwork.
+                if pic.len() > 8 << 20 {
+                    let k = (r[2] / pic.width() as f32)
+                        .max(r[3] / pic.height() as f32)
+                        .clamp(0., 1.);
+                    if k < 0.9 {
+                        *pic = Arc::new(image::imageops::resize(
+                            &**pic,
+                            (pic.width() as f32 * k).ceil().max(1.) as _,
+                            (pic.height() as f32 * k).ceil().max(1.) as _,
+                            image::imageops::FilterType::Triangle,
+                        ));
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
+}
+
+type Key = (usize, usize);
+fn batch_start(f: usize) -> usize {
+    if f == 0 {
+        0
+    } else {
+        1 + (f - 1) / BATCH * BATCH
+    }
+}
+fn cell_at(
+    screen: [u32; 2],
+    n: usize,
+    range: std::ops::Range<usize>,
+    p: (f32, f32),
+) -> Option<usize> {
+    range.into_iter().find(|&i| {
+        let ([x, y], [w, h]) = cell_rect(screen, n, i);
+        p.0 >= x as f32 && p.0 < (x + w) as f32 && p.1 >= y as f32 && p.1 < (y + h) as f32
+    })
+}
+
+type Stamp = Option<(std::time::SystemTime, u64)>;
+fn stamp(p: &Path) -> Stamp {
+    let m = p.metadata().ok()?;
+    Some((m.modified().ok()?, m.len()))
+}
+struct Entry {
+    path: PathBuf,
+    dir: bool,
+    stamp: Stamp,
+}
+struct Folder {
+    id: u64,
+    files: Vec<Entry>,
+    pos: f32,
+    cache: HashMap<Key, Cached>,
+}
+impl Folder {
+    fn empty(id: u64) -> Self {
+        Self {
+            id,
+            files: vec![],
+            pos: 0.,
+            cache: HashMap::new(),
+        }
+    }
+}
+struct Cached {
+    tile: Tile,
+    video: bool,
+    failed: bool,
+    // A bit per completed batch start, including missing timestamps.
+    done: u16,
+    size: [u32; 2],
+}
+enum Data {
+    Video(thumbnails::Picture),
+    Content(Output, bool),
+    Miss,
+}
+struct Batch {
+    job: Arc<Job>,
+    key: Key,
+    size: [u32; 2],
+    items: VecDeque<Data>,
+}
+impl Batch {
+    fn provide(&mut self, path: &Path, dir: bool, frames: usize) {
+        let j = &self.job;
+        if j.stopped() {
+            return;
+        }
+        let e = ext(path);
+        let known = thumbnails::video_extension(&e) && e != "ogg";
+        if self.key.1 == 0
+            && !dir
+            && !known
+            && let Ok(o) = j.content(path)
+        {
+            self.items.push_back(Data::Content(o, false));
+            return;
+        }
+        if !dir && (known || thumbnails::video_header(path)) {
+            for p in thumbnails::sample(path, self.key.1, frames, self.size, Some(&j.stop)) {
+                self.items.push_back(p.map_or(Data::Miss, Data::Video))
+            }
+            if self.key.1 != 0 || matches!(self.items.front(), Some(Data::Video(_))) {
+                return;
+            }
+            self.items.clear();
+            if matches!(e.as_str(), "ts" | "mts")
+                && let Ok(o) = j.content(path)
+            {
+                self.items.push_back(Data::Content(o, false));
+                return;
+            }
+        }
+        if !j.stopped() {
+            let [w, h] = self.size;
+            self.items
+                .push_back(Data::Content(fallback(path, dir, View::new(w, h)), true))
+        }
+    }
+}
+type Active = HashMap<Key, Arc<Job>>;
+fn request(
+    e: &Entry,
+    key: Key,
+    size: [u32; 2],
+    frames: usize,
+    proxy: &EventLoopProxy<Event>,
+) -> (Arc<Job>, Work) {
+    let f = key.1;
+    let (path, dir) = (e.path.clone(), e.dir);
+    let job = Arc::new(Job::thumbnail(proxy.clone(), size));
+    let mut b = Batch {
+        job: job.clone(),
+        key,
+        size,
+        items: VecDeque::new(),
+    };
+    let work: Work = Box::new(move || {
+        #[cfg(feature = "bench")]
+        let start = Instant::now();
+        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            b.provide(&path, dir, frames)
+        }))
+        .is_err()
+        {
+            b.items.clear();
+            if f == 0 {
+                b.items.push_back(Data::Content(
+                    fallback(&path, dir, View::new(size[0], size[1])),
+                    true,
+                ))
+            } else {
+                b.items.resize_with(BATCH, || Data::Miss)
+            }
+        }
+        trace!(
+            "decoded index={} sample={f} ext={} us_decode={}",
+            key.0,
+            ext(&path),
+            start.elapsed().as_micros()
+        );
+        let proxy = b.job.proxy.clone();
+        send(&proxy, Reply::Ready(b))
+    });
+    (job, work)
+}
+pub struct Message(Reply);
+enum Reply {
+    Files(u64, Vec<Entry>, Active),
+    Ready(Batch),
+    Check(u64, Vec<(usize, Stamp)>),
+}
+fn send(proxy: &EventLoopProxy<Event>, r: Reply) {
+    let _ = proxy.send_event(Event::Grid(Box::new(Message(r))));
+}
+struct Press {
+    origin: (f32, f32),
+    page: f32,
+    moved: bool,
+}
+pub struct Open {
+    pub path: PathBuf,
+    pub start: Option<gallery::Start>,
+    pub failed: bool,
+}
+pub struct Grid {
+    options: Options,
+    proxy: EventLoopProxy<Event>,
+    tx: mpsc::SyncSender<Work>,
+    workers: usize,
+    folder: Folder,
+    parents: Vec<Folder>,
+    serial: u64,
+    screen: [u32; 2],
+    renderer: Option<Renderer>,
+    budget: u64,
+    active: Active,
+    pending: VecDeque<Batch>,
+    wanted: Vec<Key>,
+    press: Option<Press>,
+    frame: usize,
+    rotate: Option<Instant>,
+    check: Instant,
+    checking: bool,
+    shown: HashMap<usize, usize>,
+    #[cfg(feature = "bench")]
+    pub drive: Option<Instant>,
+    pub visible: bool,
+    pub returning: bool,
+}
+impl Grid {
+    pub fn new(path: PathBuf, o: Options, proxy: EventLoopProxy<Event>, screen: [u32; 2]) -> Self {
+        let workers = std::thread::available_parallelism()
+            .map_or(2, usize::from)
+            .div_ceil(2)
+            .clamp(2, if o.n == 3 { 12 } else { 8 })
+            .min((unsafe { free_memory() } / (512 << 20)).max(1) as usize);
+        #[cfg(feature = "bench")]
+        let workers = std::env::var("GRID_WORKERS")
+            .ok()
+            .and_then(|s| s.parse::<usize>().ok())
+            .unwrap_or(workers)
+            .clamp(1, 16);
+        let (tx, rx) = mpsc::sync_channel::<Work>(workers + 2);
+        let rx = Arc::new(Mutex::new(rx));
+        for _ in 0..workers {
+            let rx = rx.clone();
+            std::thread::spawn(move || {
+                loop {
+                    let Ok(work) = rx.lock().unwrap().recv() else {
+                        break;
+                    };
+                    work()
+                }
+            });
+        }
+        let mut grid = Self {
+            options: o,
+            proxy,
+            tx,
+            workers,
+            folder: Folder::empty(0),
+            parents: vec![],
+            serial: 0,
+            screen,
+            renderer: None,
+            budget: 0,
+            active: HashMap::new(),
+            pending: VecDeque::new(),
+            wanted: vec![],
+            press: None,
+            frame: 0,
+            rotate: None,
+            check: Instant::now(),
+            checking: false,
+            shown: HashMap::new(),
+            #[cfg(feature = "bench")]
+            drive: None,
+            visible: true,
+            returning: false,
+        };
+        grid.scan(path);
+        grid
+    }
+    fn scan(&mut self, path: PathBuf) {
+        self.serial += 1;
+        let id = self.serial;
+        self.folder = Folder::empty(id);
+        let proxy = self.proxy.clone();
+        let tx = self.tx.clone();
+        let (workers, o, screen) = (self.workers, self.options, self.screen);
+        schedule(Box::new(move || {
+            let mut files = vec![];
+            if let Ok(entries) = fs::read_dir(path) {
+                for e in entries.flatten() {
+                    let m = if e.file_type().is_ok_and(|t| t.is_symlink()) {
+                        e.path().metadata().ok()
+                    } else {
+                        e.metadata().ok()
+                    };
+                    files.push(Entry {
+                        path: e.path(),
+                        dir: m.as_ref().is_some_and(|m| m.is_dir()),
+                        stamp: m.and_then(|m| Some((m.modified().ok()?, m.len()))),
+                    });
+                }
+            }
+            files.sort_unstable_by(|a, b| a.path.cmp(&b.path));
+            // Start the first decode wave while the host is still creating its DX12 device.
+            let mut active = Active::new();
+            let mut work = vec![];
+            if id == 1 {
+                for (i, e) in files.iter().take(workers.min(o.n * o.n)).enumerate() {
+                    let (j, w) = request(e, (i, 0), cell_rect(screen, o.n, i).1, o.frames, &proxy);
+                    active.insert((i, 0), j);
+                    work.push(w)
+                }
+            }
+            send(&proxy, Reply::Files(id, files, active));
+            for w in work {
+                if tx.send(w).is_err() {
+                    break;
+                }
+            }
+        }));
+    }
+    fn count(&self) -> usize {
+        self.options.n.pow(2)
+    }
+    fn size(&self, i: usize) -> [u32; 2] {
+        cell_rect(self.screen, self.options.n, i).1
+    }
+    fn range(&self) -> std::ops::Range<usize> {
+        let p = self.folder.pos;
+        p.floor() as usize * self.count()
+            ..((p.ceil() as usize + 1) * self.count()).min(self.folder.files.len())
+    }
+    fn replan(&mut self) {
+        self.wanted = if self.visible {
+            plan(
+                self.folder.pos,
+                self.count(),
+                self.folder.files.len(),
+                self.options.frames,
+            )
+        } else {
+            vec![]
+        };
+        for (k, j) in &self.active {
+            if !self.wanted.contains(k) {
+                j.cancel()
+            }
+        }
+        self.pending.retain(|b| !b.job.stopped());
+        self.active
+            .retain(|_, j| !j.stopped() || Arc::strong_count(j) > 1);
+        self.pump()
+    }
+    fn pump(&mut self) {
+        if !self.visible {
+            return;
+        }
+        for &key @ (i, f) in &self.wanted {
+            if self.active.len() >= self.workers {
+                break;
+            }
+            let size = self.size(i);
+            if self.active.contains_key(&key)
+                || self
+                    .folder
+                    .cache
+                    .get(&(i, 0))
+                    .is_some_and(|c| c.size == size && (f == 0 || c.done & (1 << f) != 0))
+            {
+                continue;
+            }
+            if f != 0
+                && !self
+                    .folder
+                    .cache
+                    .get(&(i, 0))
+                    .is_some_and(|c| c.video && c.size == size)
+            {
+                continue;
+            }
+            let e = &self.folder.files[i];
+            let (job, work) = request(e, key, size, self.options.frames, &self.proxy);
+            if self.tx.try_send(work).is_err() {
+                break;
+            }
+            self.active.insert(key, job);
+        }
+    }
+    pub fn message(&mut self, m: Message, w: &Window) {
+        match m.0 {
+            Reply::Files(id, files, active) if id == self.folder.id => {
+                trace!("entries={}", files.len());
+                self.folder.files = files;
+                for (key, j) in active {
+                    let v = *j.view.lock().unwrap();
+                    if [v.w as u32, v.h as u32] != self.size(key.0) {
+                        j.cancel()
+                    }
+                    self.active.insert(key, j);
+                }
+                self.replan();
+            }
+            Reply::Ready(b) => {
+                if !self
+                    .active
+                    .get(&b.key)
+                    .is_some_and(|j| Arc::ptr_eq(j, &b.job))
+                {
+                    return;
+                }
+                if b.job.stopped() || b.items.is_empty() {
+                    self.active.remove(&b.key);
+                    self.pump();
+                    return;
+                }
+                if b.key.1 == 0 && self.range().contains(&b.key.0) {
+                    self.pending.push_front(b)
+                } else {
+                    self.pending.push_back(b)
+                }
+            }
+            Reply::Check(id, changes) => {
+                self.checking = false;
+                if id != self.folder.id || changes.is_empty() {
+                    return;
+                }
+                for (i, t) in changes {
+                    self.folder.files[i].stamp = t;
+                    self.folder.cache.retain(|&(n, _), _| n != i);
+                    for (&(n, _), j) in &self.active {
+                        if n == i {
+                            j.cancel()
+                        }
+                    }
+                }
+                self.replan()
+            }
+            _ => return,
+        }
+        if self.visible {
+            w.request_redraw()
+        }
+    }
+    fn trim(&mut self) {
+        let mut used: u64 = self
+            .parents
+            .iter()
+            .chain([&self.folder])
+            .flat_map(|f| f.cache.values())
+            .map(|c| c.tile.bytes)
+            .sum();
+        if used <= self.budget {
+            return;
+        }
+        for f in &mut self.parents {
+            used -= f.cache.values().map(|c| c.tile.bytes).sum::<u64>();
+            f.cache.clear();
+            if used <= self.budget {
+                return;
+            }
+        }
+        let page = self.folder.pos.round() as usize;
+        let visible = self.range();
+        let count = self.count();
+        let mut keys: Vec<_> = self.folder.cache.keys().copied().collect();
+        keys.sort_unstable_by_key(|&(i, f)| {
+            let distance = (i / count).abs_diff(page);
+            let priority = match (visible.contains(&i), f) {
+                (true, 0) => 0,
+                (false, 0) if distance == 1 => 1,
+                (true, _) => 2,
+                _ => 3,
+            };
+            (priority, distance, f)
+        });
+        for k in keys.into_iter().rev() {
+            if used <= self.budget || (visible.contains(&k.0) && k.1 == 0) {
+                break;
+            }
+            used -= self.folder.cache.remove(&k).unwrap().tile.bytes;
+            let batch = batch_start(k.1);
+            // Do not immediately refill an evicted batch under memory pressure.
+            self.wanted.retain(|&key| key != (k.0, batch));
+            if batch != 0
+                && let Some(base) = self.folder.cache.get_mut(&(k.0, 0))
+            {
+                base.done &= !(1 << batch);
+            }
+        }
+    }
+    fn upload(&mut self, g: &mut gpu::Gpu) {
+        if self.renderer.is_none() {
+            self.renderer = Some(Renderer::new(&g.device, &g.queue, gpu::FORMAT));
+            self.budget = unsafe { cache_budget() }.clamp(128 << 20, 768 << 20);
+            #[cfg(feature = "bench")]
+            if let Some(mib) = std::env::var("GRID_CACHE_MIB")
+                .ok()
+                .and_then(|v| v.parse::<u64>().ok())
+            {
+                self.budget = self.budget.min(mib.clamp(1, 768) << 20)
+            }
+            trace!("budget={} workers={}", self.budget, self.workers);
+        }
+        if self.pending.is_empty() {
+            return;
+        }
+        let limit = if self.press.is_some() { 1 } else { 4 };
+        let mut bytes = 0u64;
+        for _ in 0..limit {
+            if bytes >= 16 << 20 {
+                break;
+            }
+            let Some(mut b) = self.pending.pop_front() else {
+                break;
+            };
+            let (i, f) = b.key;
+            let index = if f == 0 { 0 } else { f + BATCH - b.items.len() };
+            let renderer = self.renderer.as_mut().unwrap();
+            let size = b.size;
+            let item = b.items.pop_front().unwrap();
+            bytes += match &item {
+                Data::Video(p) => p.upload_bytes(),
+                Data::Content(Output::Scene(_, s), _) => s
+                    .quads
+                    .iter()
+                    .filter_map(|(_, p, _)| p.as_ref())
+                    .map(|p| p.len() as u64)
+                    .sum(),
+                Data::Content(Output::Model(_), _) => 16 << 20,
+                Data::Miss => 0,
+            };
+            let c = match item {
+                Data::Video(p) => Some(Cached {
+                    tile: renderer.upload(&p),
+                    video: true,
+                    failed: false,
+                    done: 0,
+                    size,
+                }),
+                Data::Content(o, failed) => Some(Cached {
+                    tile: renderer.tile(&g.thumbnail(o, size), size),
+                    failed,
+                    video: false,
+                    done: 0,
+                    size,
+                }),
+                Data::Miss => None,
+            };
+            if let Some(c) = c {
+                trace!(
+                    "tile index={i} sample={index} fallback={} video={} pts={} bytes={}",
+                    c.failed, c.video, c.tile.pts, c.tile.bytes
+                );
+
+                self.folder.cache.insert((i, index), c);
+            }
+            if b.items.is_empty() {
+                self.active.remove(&b.key);
+                if f > 0
+                    && let Some(base) = self.folder.cache.get_mut(&(i, 0))
+                {
+                    base.done |= 1 << f;
+                }
+            } else {
+                self.pending.push_front(b)
+            }
+        }
+        self.trim();
+        self.pump()
+    }
+    pub fn draw(&mut self, g: &mut gpu::Gpu, w: &Arc<Window>) {
+        self.upload(g);
+        let Ok(frame) = g.surface.get_current_texture() else {
+            g.recover_surface(w.clone());
+            w.request_redraw();
+            return;
+        };
+        let view = frame.texture.create_view(&Default::default());
+        let mut enc = g.device.create_command_encoder(&Default::default());
+        self.shown.clear();
+        let mut animated = false;
+        for i in self.range() {
+            if let Some(c) = self.folder.cache.get(&(i, 0)) {
+                let mut f = 0;
+                if c.video
+                    && (1..self.options.frames).any(|f| self.folder.cache.contains_key(&(i, f)))
+                {
+                    animated = true;
+                    if self.folder.cache.contains_key(&(i, self.frame)) {
+                        f = self.frame
+                    }
+                }
+                self.shown.insert(i, f);
+            }
+        }
+        if animated {
+            self.rotate
+                .get_or_insert_with(|| Instant::now() + self.options.interval);
+        } else {
+            self.rotate = None
+        }
+        {
+            let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
+                color_attachments: &[Some(gpu::attachment(&view))],
+                ..Default::default()
+            });
+            self.renderer.as_ref().unwrap().draw(
+                &mut pass,
+                self.screen,
+                self.options.n,
+                self.folder.pos,
+                self.shown
+                    .iter()
+                    .map(|(&i, &f)| (i, &self.folder.cache[&(i, f)].tile)),
+            );
+        }
+        g.queue.submit([enc.finish()]);
+        w.pre_present_notify();
+        frame.present();
+        trace!(
+            "grid page={} visible={} total={} frame={} cached={} idle={}",
+            self.folder.pos,
+            self.shown.len(),
+            self.range().len(),
+            self.frame,
+            self.folder.cache.len(),
+            self.active.is_empty()
+        );
+        if !self.pending.is_empty() {
+            w.request_redraw()
+        }
+    }
+    pub fn tick(&mut self, now: Instant, w: &Window) -> Option<Instant> {
+        if !self.visible {
+            return None;
+        }
+        #[cfg(feature = "bench")]
+        if let Some(start) = self.drive {
+            self.navigate(0.5 + 0.499 * (start.elapsed().as_secs_f32() * 5.).cos(), w);
+            w.request_redraw();
+        }
+        if self.rotate.is_some_and(|t| t <= now) {
+            self.frame = (self.frame + 1) % self.options.frames;
+            self.rotate = None;
+            w.request_redraw()
+        }
+        if self.folder.files.is_empty() {
+            return None;
+        }
+        if now >= self.check && !self.checking {
+            self.check = now + Duration::from_secs(2);
+            let files: Vec<_> = self
+                .range()
+                .map(|i| {
+                    let e = &self.folder.files[i];
+                    (i, e.path.clone(), e.stamp)
+                })
+                .collect();
+            let id = self.folder.id;
+            let proxy = self.proxy.clone();
+            self.checking = self
+                .tx
+                .try_send(Box::new(move || {
+                    let changes = files
+                        .into_iter()
+                        .filter_map(|(i, p, t)| {
+                            let new = stamp(&p);
+                            (t != new).then_some((i, new))
+                        })
+                        .collect::<Vec<_>>();
+                    send(&proxy, Reply::Check(id, changes))
+                }))
+                .is_ok();
+        }
+        if self.checking {
+            return self.rotate;
+        }
+        Some(self.rotate.map_or(self.check, |r| r.min(self.check)))
+    }
+    pub fn resize(&mut self, screen: [u32; 2]) {
+        if self.screen != screen {
+            self.screen = screen;
+            for j in self.active.values() {
+                j.cancel()
+            }
+            self.replan()
+        }
+    }
+    fn navigate(&mut self, p: f32, w: &Window) {
+        let last = self.folder.files.len().saturating_sub(1) / self.count();
+        let next = p.clamp(0., last as f32);
+        if next == self.folder.pos {
+            return;
+        }
+        let old = self.range();
+        self.folder.pos = next;
+        if self.range() != old {
+            self.replan();
+            self.check = Instant::now()
+        }
+        w.request_redraw()
+    }
+    pub fn turn(&mut self, dir: i32, w: &Window) {
+        self.press = None;
+        self.navigate(self.folder.pos.round() + dir as f32, w)
+    }
+    pub fn leave(&mut self) {
+        if let Some(d) = &mut self.press {
+            d.moved = true
+        }
+    }
+    pub fn motion(&mut self, p: (f32, f32), w: &Window) {
+        if let Some(d) = &mut self.press {
+            d.moved |= (p.0 - d.origin.0).hypot(p.1 - d.origin.1) > 5. * w.scale_factor() as f32;
+            if d.moved {
+                let page = d.page + (d.origin.1 - p.1) / self.screen[1] as f32;
+                self.navigate(page, w)
+            }
+        }
+    }
+    fn hit(&self, p: (f32, f32)) -> Option<usize> {
+        cell_at(self.screen, self.options.n, self.range(), p)
+    }
+    pub fn click(&mut self, p: (f32, f32), down: bool, w: &Window) -> Option<Open> {
+        if down {
+            self.press = Some(Press {
+                origin: p,
+                page: self.folder.pos,
+                moved: false,
+            });
+            return None;
+        }
+        let d = self.press.take()?;
+        if d.moved || (d.origin.0 - p.0).hypot(d.origin.1 - p.1) > 5. * w.scale_factor() as f32 {
+            self.turn(0, w);
+            return None;
+        }
+        let i = self.hit(p)?;
+        if self.hit(d.origin) != Some(i) {
+            return None;
+        }
+        let e = &self.folder.files[i];
+        let path = e.path.clone();
+        if e.dir {
+            self.suspend();
+            self.parents
+                .push(std::mem::replace(&mut self.folder, Folder::empty(0)));
+            self.scan(path);
+            self.resume(w);
+            return None;
+        }
+        let f = *self.shown.get(&i)?;
+        let c = self.folder.cache.get(&(i, f))?;
+        let start = c.video.then_some(gallery::Start::Frame {
+            pts: c.tile.pts,
+            audio_origin_us: (c.tile.audio_origin != i64::MIN).then_some(c.tile.audio_origin),
+        });
+        trace!("click index={i} sample={f} pts={}", c.tile.pts);
+        let failed = c.failed;
+        self.suspend();
+        Some(Open {
+            path,
+            start,
+            failed,
+        })
+    }
+    fn suspend(&mut self) {
+        self.visible = false;
+        self.press = None;
+        self.rotate = None;
+        self.replan();
+        self.shown.clear()
+    }
+    pub fn back(&mut self, w: &Window) -> bool {
+        if let Some(parent) = self.parents.pop() {
+            self.suspend();
+            self.folder = parent;
+            self.resume(w);
+            true
+        } else {
+            false
+        }
+    }
+    pub fn resume(&mut self, w: &Window) {
+        self.visible = true;
+        self.returning = false;
+        self.check = Instant::now();
+        self.replan();
+        w.request_redraw()
+    }
+}
+impl Drop for Grid {
+    fn drop(&mut self) {
+        for j in self.active.values() {
+            j.cancel()
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn hit_testing_uses_drawn_edges_and_skips_empty_slots() {
+        let hit = |x, y| cell_at([2560, 1600], 3, 9..14, (x, y));
+        assert_eq!(hit(852., 532.), Some(9));
+        assert_eq!(hit(853., 533.), Some(13));
+        assert_eq!(hit(1707., 533.), None);
+        assert_eq!(hit(853., 1067.), None);
+        assert_eq!(hit(-1., 0.), None);
+    }
+    #[test]
+    fn every_dynamic_sample_belongs_to_a_scheduled_batch() {
+        let planned = plan(0., 4, 1, PREVIEWS);
+        for f in 0..PREVIEWS {
+            let start = batch_start(f);
+            assert!(planned.contains(&(0, start)));
+            assert_eq!(f == 0, start == 0);
+            assert!(f - start < BATCH);
+        }
+    }
+}

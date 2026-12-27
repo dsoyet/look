@@ -67,7 +67,7 @@ impl Pdf {
         };
         ensure!(n > 0, "Empty document");
         let mut y = 0.;
-        for i in 0..n {
+        for i in 0..if j.thumbnail { 1 } else { n } {
             if j.stopped() {
                 anyhow::bail!("Cancelled")
             }
@@ -81,7 +81,7 @@ impl Pdf {
             };
             pdf.offsets.push(y);
             drop(_lock);
-            if i == 0 && n > 32 {
+            if !j.thumbnail && i == 0 && n > 32 {
                 // Publish page one before walking the rest of the page tree.
                 let v = *j.view.lock().unwrap();
                 pdf.scene(v, j)?;
@@ -106,6 +106,13 @@ impl Pdf {
         Ok(Arc::new(pic))
     }
     pub fn scene(&mut self, v: View, j: &Job) -> Result<Scene> {
+        if j.thumbnail {
+            let r = v.fit(1., self.offsets[1] as f32);
+            return Ok(picture::single(
+                v,
+                self.render(0, r[2].round().max(1.) as _, r[3].round().max(1.) as _)?,
+            ));
+        }
         let n = self.offsets.len() - 1;
         let fast = !v.refine
             && self

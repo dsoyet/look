@@ -15,7 +15,12 @@ impl Control {
     }
 }
 unsafe extern "C" {
-    fn audio_open(path: *const c_char, cover: *mut *const u8, len: *mut i32) -> *mut c_void;
+    fn audio_open(
+        path: *const c_char,
+        cover: *mut *const u8,
+        len: *mut i32,
+        silent: bool,
+    ) -> *mut c_void;
     fn audio_close(a: *mut c_void);
     fn audio_pause(a: *mut c_void, pause: bool);
     fn audio_seek(a: *mut c_void, seconds: i32);
@@ -31,7 +36,7 @@ pub fn play(path: &Path, j: &Job, rx: std::sync::mpsc::Receiver<()>) -> Result<(
     let name = CString::new(format!("file:{}", path.display()))?;
     let mut ptr = std::ptr::null();
     let mut len = 0;
-    let a = unsafe { audio_open(name.as_ptr(), &mut ptr, &mut len) };
+    let a = unsafe { audio_open(name.as_ptr(), &mut ptr, &mut len, j.thumbnail) };
     ensure!(!a.is_null(), "Cannot open audio");
     trace!("audio_open id={}", j.id);
     let _guard = Stream(a);
@@ -46,6 +51,30 @@ pub fn play(path: &Path, j: &Job, rx: std::sync::mpsc::Receiver<()>) -> Result<(
     let mut old = None;
     let mut last = Instant::now();
     let mut levels = [0.; 96];
+    if j.thumbnail && cover.is_none() {
+        let mut valid = false;
+        for chunk in levels.chunks_mut(8) {
+            let mut block = [0f32; 96];
+            if j.stopped() {
+                break;
+            }
+            match unsafe { audio_step(a, block.as_mut_ptr()) } {
+                1 => {
+                    valid = true;
+                    for (dst, part) in chunk.iter_mut().zip(block.chunks(12)) {
+                        *dst = part.iter().copied().fold(0., f32::max)
+                    }
+                }
+                0 => {}
+                _ => break,
+            }
+        }
+        ensure!(valid, "No samples");
+        let peak = levels.iter().copied().fold(0.001, f32::max);
+        for u in &mut levels {
+            *u /= peak
+        }
+    }
     while !j.stopped() {
         let seek = j.audio.steps.swap(0, Ordering::Relaxed);
         if seek != 0 {
@@ -85,6 +114,9 @@ pub fn play(path: &Path, j: &Job, rx: std::sync::mpsc::Receiver<()>) -> Result<(
                 levels.fill(0.);
             }
             j.show(Kind::Audio, s);
+            if j.thumbnail {
+                return Ok(());
+            }
             old = Some(key);
             last = Instant::now()
         }

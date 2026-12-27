@@ -16,6 +16,7 @@ mod archive;
 mod audio;
 mod document;
 mod gpu;
+mod grid;
 mod model;
 mod pdf;
 mod picture;
@@ -48,9 +49,12 @@ fn main() -> Result<()> {
     let path = std::env::args_os()
         .nth(1)
         .context("Usage: preview <file> [--fullscreen]")?;
+    let path = std::path::absolute(path)?;
+    let options = path.is_dir().then(grid::Options::parse).transpose()?;
     app::run(
-        std::path::absolute(path)?,
-        std::env::args_os().skip(2).any(|s| s == "--fullscreen"),
+        path,
+        options.is_some() || std::env::args_os().skip(2).any(|s| s == "--fullscreen"),
+        options,
     )
 }
 fn ext(p: &Path) -> String {
@@ -236,6 +240,7 @@ impl Scene {
     }
 }
 enum Event {
+    Grid(Box<grid::Message>),
     Video(gallery::State),
     Ready,
     Neighbors(PathBuf, Vec<PathBuf>),
@@ -271,6 +276,7 @@ fn schedule(mut work: Work) {
     });
 }
 struct Job {
+    thumbnail: bool,
     audio: audio::Control,
     id: u64,
     proxy: EventLoopProxy<Event>,
@@ -295,6 +301,10 @@ impl Job {
         if self.stopped() {
             return;
         }
+        if self.thumbnail {
+            *self.out.lock().unwrap() = Some(o);
+            return;
+        }
         trace!("ready id={}", self.id);
         let notify = self.out.lock().unwrap().replace(o).is_none();
         if notify {
@@ -313,6 +323,7 @@ impl Job {
     ) -> Arc<Self> {
         let (wake, rx) = std::sync::mpsc::sync_channel(1);
         let job = Arc::new(Self {
+            thumbnail: false,
             audio: Default::default(),
             id,
             proxy,
@@ -386,6 +397,15 @@ impl Job {
                     Box::new(move |v| d.scene(v))
                 }
                 _ => {
+                    if self.thumbnail {
+                        ensure!(text::supported(&e), "Unknown type");
+                        let mut bytes = vec![];
+                        File::open(path)?.take(256 << 10).read_to_end(&mut bytes)?;
+                        let mut t = text::Source::new(Cursor::new(bytes), &e)?;
+                        let v = *self.view.lock().unwrap();
+                        self.show(Kind::Document, t.scene(v, self)?);
+                        return Ok(());
+                    }
                     let mut t = text::Source::new(File::open(path)?, &e)?;
                     Box::new(move |v| Ok((Kind::Document, t.scene(v, self)?)))
                 }
@@ -404,6 +424,9 @@ impl Job {
             let again = s.refine;
             if !self.stopped() && (!refine || self.view.lock().unwrap().same_view(v)) {
                 self.show(k, s);
+            }
+            if self.thumbnail {
+                break;
             }
             refine = false;
             if again {

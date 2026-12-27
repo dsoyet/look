@@ -71,12 +71,12 @@ impl Text {
             renderer,
         }
     }
-    fn prepare(&mut self, g: &Gpu, labels: &[crate::Label]) -> bool {
+    fn prepare(&mut self, g: &Gpu, v: View, labels: &[crate::Label]) -> bool {
         self.viewport.update(
             &g.queue,
             Resolution {
-                width: g.config.width,
-                height: g.config.height,
+                width: v.w as _,
+                height: v.h as _,
             },
         );
         let mut previous = std::mem::take(&mut self.layouts);
@@ -330,7 +330,7 @@ impl Canvas {
             && self
                 .text
                 .get_or_insert_with(|| Text::new(g))
-                .prepare(g, &s.labels);
+                .prepare(g, v, &s.labels);
         let mut pass = enc.begin_render_pass(&RenderPassDescriptor {
             label: None,
             color_attachments: &[Some(attachment(target))],
@@ -438,6 +438,45 @@ impl Gpu {
             }
             c.tiles.clear()
         }
+    }
+    pub fn thumbnail(&mut self, o: Output, [width, height]: [u32; 2]) -> TextureView {
+        // An opaque raster already at cell size needs no intermediate render pass.
+        if let Output::Scene(Kind::Picture, s) = &o
+            && let [(_, Some(p), _)] = s.quads.as_slice()
+            && p.dimensions() == (width, height)
+            && p.pixels().all(|c| c[3] == 255)
+        {
+            return texture(self, p, 0, 0, width, height);
+        }
+        let v = View::new(width, height);
+        let target = self
+            .device
+            .create_texture(&TextureDescriptor {
+                label: None,
+                size: Extent3d {
+                    width,
+                    height,
+                    depth_or_array_layers: 1,
+                },
+                mip_level_count: 1,
+                sample_count: 1,
+                dimension: TextureDimension::D2,
+                format: FORMAT,
+                usage: TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT,
+                view_formats: &[],
+            })
+            .create_view(&Default::default());
+        let mut enc = self.device.create_command_encoder(&Default::default());
+        match o {
+            Output::Scene(_, s) => {
+                let mut c = self.canvas.take().unwrap_or_else(|| Canvas::new(self));
+                c.draw(self, &mut enc, &target, &s, v);
+                self.canvas = Some(c)
+            }
+            Output::Model(m) => model::Renderer::new(self, m).draw(self, &mut enc, &target, v),
+        }
+        self.queue.submit([enc.finish()]);
+        target
     }
     pub fn draw(&mut self, s: &Scene, m: Option<&mut model::Renderer>, v: View) -> bool {
         let Ok(frame) = self.surface.get_current_texture() else {

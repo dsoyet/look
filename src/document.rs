@@ -33,7 +33,10 @@ impl Document {
         let e = ext(path);
         if matches!(e.as_str(), "md" | "markdown" | "mdown") {
             d.markdown(
-                &text::decode(&limited(File::open(path)?, 32 << 20)?)?,
+                &text::decode(&limited(
+                    File::open(path)?.take(if j.thumbnail { 256 << 10 } else { u64::MAX }),
+                    32 << 20,
+                )?)?,
                 path.parent(),
                 j,
             );
@@ -68,6 +71,9 @@ impl Document {
                     let rel = relations(&mut z, &format!("{folder}/_rels/{base}.rels"))
                         .unwrap_or_default();
                     d.slide(doc.root(), size, false, &rel, &mut z);
+                    if j.thumbnail {
+                        break;
+                    }
                 }
             } else {
                 let xml = part(
@@ -88,12 +94,18 @@ impl Document {
                         size = [number(dim, "page-width"), number(dim, "page-height")]
                     }
                     for page in doc.descendants().filter(|n| name(*n) == "page") {
-                        d.slide(page, size, true, &BTreeMap::new(), &mut z)
+                        d.slide(page, size, true, &BTreeMap::new(), &mut z);
+                        if j.thumbnail {
+                            break;
+                        }
                     }
                 } else {
                     let rel = relations(&mut z, "word/_rels/document.xml.rels").unwrap_or_default();
                     let body = find(doc.root(), "body").context("Missing body")?;
                     for n in body.descendants().filter(|n| n.is_element()) {
+                        if j.thumbnail && d.blocks.len() >= j.rows() {
+                            break;
+                        }
                         if j.stopped() {
                             break;
                         }
@@ -141,6 +153,9 @@ impl Document {
                                     .descendants()
                                     .filter(|r| matches!(name(*r), "tr" | "table-row"))
                                 {
+                                    if j.thumbnail && d.blocks.len() >= j.rows() {
+                                        break;
+                                    }
                                     d.blocks.push(Block::Row(
                                         row.children()
                                             .filter(|c| matches!(name(*c), "tc" | "table-cell"))
@@ -290,6 +305,9 @@ impl Document {
             }
         };
         for ev in Parser::new_ext(src, Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH) {
+            if j.thumbnail && self.blocks.len() >= j.rows() {
+                break;
+            }
             if j.stopped() {
                 break;
             }

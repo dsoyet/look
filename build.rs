@@ -25,6 +25,10 @@ fn main() {
         "swscale",
         "swresample",
         "winmm",
+        "shell32",
+        "user32",
+        "gdi32",
+        "dxgi",
     ] {
         println!("cargo:rustc-link-lib={name}")
     }
