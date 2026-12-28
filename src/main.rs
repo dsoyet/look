@@ -290,6 +290,7 @@ struct Label {
 #[derive(Default)]
 struct Scene {
     layout: Option<pdf::Layout>,
+    blocks: Option<Arc<document::Layout>>,
     quads: Vec<(Rect, Option<Pic>, u32)>,
     labels: Vec<Label>,
     #[cfg(feature = "bench")]

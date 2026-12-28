@@ -716,7 +716,7 @@ dependencies = [
 [[package]]
 name = "gallery"
 version = "0.2.0"
-source = "git+https://github.com/dsoyet/gallery?rev=bd8300e658868159ce085aef58dacc032d3d2671#bd8300e658868159ce085aef58dacc032d3d2671"
+source = "git+https://github.com/dsoyet/gallery?rev=24e78ef75ccd7a1817b3ef730282e554d9c1dd3c#24e78ef75ccd7a1817b3ef730282e554d9c1dd3c"
 dependencies = [
  "bytemuck",
  "cc",

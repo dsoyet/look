@@ -31,6 +31,12 @@ struct App {
     options: Option<grid::Options>,
     state: Option<StateView>,
 }
+#[derive(Clone, Copy)]
+pub(super) enum Zoom {
+    Step(f32),
+    Default,
+}
+
 struct StateView {
     grid: Option<grid::Grid>,
     start: Option<gallery::Start>,
@@ -205,16 +211,20 @@ impl ApplicationHandler<Event> for App {
                 };
                 match o {
                     Output::Scene(k, scene) => {
+                        if scene.blocks.as_ref().is_some_and(|b| b.zoom != s.view.z) {
+                            return;
+                        }
                         s.kind = k;
                         s.next = scene
                             .delay
                             .map(|d| s.next.unwrap_or_else(|| Instant::now() + d));
-                        let mut relocated = false;
+                        let y = s.view.y;
                         if let (Some(old), Some(new)) = (&s.scene.layout, &scene.layout) {
-                            let y = new.relocate(old, s.view);
-                            relocated = (y - s.view.y).abs() > 0.01;
-                            s.view.y = y;
+                            s.view.y = new.relocate(old, s.view);
+                        } else if let (Some(old), Some(new)) = (&s.scene.blocks, &scene.blocks) {
+                            s.view.y = new.relocate(old, y);
                         }
+                        let mut relocated = (y - s.view.y).abs() > 0.01;
                         s.scene = scene;
                         s.prefetch();
                         if s.scrollable() && s.scene.height > 0. && s.view.y > s.bottom() {
@@ -367,6 +377,18 @@ impl ApplicationHandler<Event> for App {
                             p.hold(dir, false)
                         }
                         return;
+                    }
+                    if s.mods.control_key() {
+                        let zoom = match k {
+                            Equal | NumpadAdd => Some(Zoom::Step(1.)),
+                            Minus | NumpadSubtract => Some(Zoom::Step(-1.)),
+                            Digit0 | Numpad0 => Some(Zoom::Default),
+                            _ => None,
+                        };
+                        if let Some(action) = zoom {
+                            s.zoom(action, None);
+                            return;
+                        }
                     }
                     match k {
                         Escape | KeyQ => {
@@ -574,48 +596,18 @@ impl ApplicationHandler<Event> for App {
                     MouseScrollDelta::LineDelta(x, y) => (x, y),
                     MouseScrollDelta::PixelDelta(p) => (p.x as f32 / 60., p.y as f32 / 60.),
                 };
-                if let Some(g) = &mut s.grid
+                if s.mods.control_key() {
+                    s.zoom(Zoom::Step(y), Some(s.mouse))
+                } else if let Some(g) = &mut s.grid
                     && g.visible
                 {
                     if y != 0. {
                         g.turn(-y.signum() as i32, &s.window)
                     }
-                    return;
-                }
-                if let Some(p) = &s.player {
-                    p.motion(0., 0., y)
-                } else if s.mods.control_key()
+                } else if s.player.is_some()
                     || matches!(s.kind, Kind::Picture | Kind::Model | Kind::Audio)
                 {
-                    let before = s.view;
-                    let v = &mut s.view;
-                    let old = v.z;
-                    v.z = (v.z * 1.14f32.powf(y))
-                        .clamp(0.25, if s.kind == Kind::Picture { 128. } else { 6. });
-                    let k = v.z / old;
-                    let cy = if matches!(
-                        s.kind,
-                        Kind::Picture | Kind::Slides | Kind::Audio | Kind::Model
-                    ) {
-                        v.h / 2.
-                    } else {
-                        0.
-                    };
-                    let cx = if matches!(s.kind, Kind::Table | Kind::Archive) {
-                        0.
-                    } else {
-                        v.w / 2.
-                    };
-                    v.x = v.x * k + (s.mouse.0 - cx) * (k - 1.);
-                    v.y = v.y * k as f64 + ((s.mouse.1 - cy) * (k - 1.)) as f64;
-                    if s.scene.layout.is_some() {
-                        s.reflow(before);
-                        s.view.y += (s.mouse.1 * (k - 1.)) as f64;
-                    }
-                    if s.scrollable() {
-                        s.view.y = s.view.y.max(0.)
-                    }
-                    s.update()
+                    s.zoom(Zoom::Step(y), Some(s.mouse))
                 } else if s.kind == Kind::Slides {
                     s.page(-y.signum() as i32)
                 } else if s.mods.shift_key() {
@@ -672,6 +664,74 @@ impl StateView {
             .min(self.scene.pages.saturating_sub(1));
         self.reset();
         self.view.page = i;
+        self.update()
+    }
+    fn zoom(&mut self, action: Zoom, pointer: Option<(f32, f32)>) {
+        if let Some(grid) = &mut self.grid
+            && grid.visible
+        {
+            grid.zoom(action, &self.window);
+            return;
+        }
+        if let Some(player) = &self.player {
+            match action {
+                Zoom::Step(y) => player.motion(0., 0., y),
+                Zoom::Default => player.reset_fov(),
+            }
+            return;
+        }
+        if self.kind == Kind::Video {
+            return;
+        }
+        let old = self.view;
+        let reading = self.scrollable();
+        let v = &mut self.view;
+        match action {
+            Zoom::Step(y) => {
+                v.z = (old.z * 1.14f32.powf(y))
+                    .clamp(0.25, if self.kind == Kind::Picture { 128. } else { 6. });
+                if v.z == old.z {
+                    return;
+                }
+            }
+            Zoom::Default => {
+                v.z = 1.;
+                v.actual = false;
+                v.width_fit = false;
+                if !reading {
+                    v.x = 0.;
+                    v.y = 0.;
+                    self.update();
+                    return;
+                }
+            }
+        }
+        let k = v.z / old.z;
+        let (dx, dy) = pointer
+            .filter(|(x, y)| x.is_finite() && y.is_finite())
+            .map_or((0., 0.), |(x, y)| {
+                let left = matches!(self.kind, Kind::Table | Kind::Archive);
+                (
+                    x - if left { 0. } else { v.w / 2. },
+                    y - if reading { 0. } else { v.h / 2. },
+                )
+            });
+        v.x = old.x * k + dx * (k - 1.);
+        if self.scene.layout.is_some() {
+            if old.width_fit == v.width_fit && old.z == v.z {
+                return;
+            }
+            if old.width_fit != v.width_fit {
+                v.x = 0.;
+            }
+            self.reflow(old);
+            self.view.y = (self.view.y + (dy * (k - 1.)) as f64).clamp(0., self.bottom());
+        } else {
+            v.y = old.y * (v.z as f64 / old.z as f64) + (dy * (k - 1.)) as f64;
+            if reading {
+                v.y = v.y.max(0.);
+            }
+        }
         self.update()
     }
     fn reset(&mut self) {

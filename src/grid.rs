@@ -29,7 +29,8 @@ impl Options {
                     o.n = match args.next().as_deref().and_then(|s| s.to_str()) {
                         Some("2x2") => 2,
                         Some("3x3") => 3,
-                        _ => anyhow::bail!("Expected 2x2 or 3x3"),
+                        Some("4x4") => 4,
+                        _ => anyhow::bail!("Expected 2x2, 3x3 or 4x4"),
                     }
                 }
                 Some("--static") => o.frames = 1,
@@ -211,6 +212,7 @@ struct Folder {
     id: u64,
     files: Vec<Entry>,
     pos: f32,
+    anchor: usize,
     cache: HashMap<Key, Cached>,
 }
 impl Folder {
@@ -219,6 +221,7 @@ impl Folder {
             id,
             files: vec![],
             pos: 0.,
+            anchor: 0,
             cache: HashMap::new(),
         }
     }
@@ -231,6 +234,11 @@ struct Cached {
     // A bit per completed batch start, including missing timestamps.
     done: u16,
     size: [u32; 2],
+}
+impl Cached {
+    fn covers(&self, size: [u32; 2]) -> bool {
+        self.size[0] >= size[0] && self.size[1] >= size[1]
+    }
 }
 enum Data {
     Video(thumbnails::Picture),
@@ -647,7 +655,7 @@ impl Grid {
             let size = self.size(i);
             if self.active.contains_key(&key)
                 || self.folder.cache.get(&(i, 0)).is_some_and(|c| {
-                    c.size == size
+                    c.covers(size)
                         && (if f == 0 {
                             c.retry.is_none_or(|t| t > Instant::now())
                         } else {
@@ -662,7 +670,7 @@ impl Grid {
                     .folder
                     .cache
                     .get(&(i, 0))
-                    .is_some_and(|c| c.video && c.size == size)
+                    .is_some_and(|c| c.video && c.covers(size))
             {
                 continue;
             }
@@ -673,7 +681,7 @@ impl Grid {
                     .folder
                     .cache
                     .get(&key)
-                    .is_some_and(|c| c.retry.is_some() && c.size == size)
+                    .is_some_and(|c| c.retry.is_some() && c.covers(size))
             {
                 1
             } else {
@@ -853,7 +861,7 @@ impl Grid {
                             .folder
                             .cache
                             .get(&(i, 0))
-                            .is_some_and(|c| c.failed && c.size == size)
+                            .is_some_and(|c| c.failed && c.covers(size))
                     {
                         Some(Instant::now() + Duration::from_secs(1))
                     } else {
@@ -1014,6 +1022,41 @@ impl Grid {
             self.replan()
         }
     }
+    pub fn zoom(&mut self, action: app::Zoom, w: &Window) {
+        let n = match action {
+            app::Zoom::Step(y) if y > 0. => (self.options.n - 1).max(2),
+            app::Zoom::Step(y) if y < 0. => (self.options.n + 1).min(4),
+            app::Zoom::Step(_) => return,
+            app::Zoom::Default => 2,
+        };
+        if n == self.options.n {
+            return;
+        }
+        self.press = None;
+        self.options.n = n;
+        for folder in self.parents.iter_mut().chain([&mut self.folder]) {
+            folder.pos = (folder.anchor / (n * n)) as f32;
+            // A large cover can outlive batches sampled in a smaller layout.
+            let stale: Vec<_> = folder
+                .cache
+                .iter()
+                .filter_map(|(&(i, f), c)| {
+                    (f != 0 && !c.covers(cell_rect(self.screen, n, i).1))
+                        .then_some((i, batch_start(f)))
+                })
+                .collect();
+            for (i, batch) in stale {
+                if let Some(base) = folder.cache.get_mut(&(i, 0)) {
+                    base.done &= !(1 << batch);
+                }
+            }
+        }
+        for j in self.active.values() {
+            j.cancel();
+        }
+        self.replan();
+        w.request_redraw()
+    }
     fn navigate(&mut self, p: f32, w: &Window) {
         let last = self.folder.files.len().saturating_sub(1) / self.count();
         let next = p.clamp(0., last as f32);
@@ -1022,6 +1065,7 @@ impl Grid {
         }
         let old = self.range();
         self.folder.pos = next;
+        self.folder.anchor = next.round() as usize * self.count();
         if self.range() != old {
             self.replan();
             self.check = Instant::now()
@@ -1067,6 +1111,7 @@ impl Grid {
         if self.hit(d.origin) != Some(i) {
             return None;
         }
+        self.folder.anchor = i;
         let e = &self.folder.files[i];
         let path = e.path.clone();
         if e.dir {
@@ -1136,6 +1181,7 @@ mod tests {
         assert_eq!(hit(1707., 533.), None);
         assert_eq!(hit(853., 1067.), None);
         assert_eq!(hit(-1., 0.), None);
+        assert_eq!(cell_at([2560, 1600], 4, 16..32, (2559., 1599.)), Some(31));
     }
     #[test]
     fn every_dynamic_sample_belongs_to_a_scheduled_batch() {

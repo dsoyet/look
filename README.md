@@ -13,6 +13,7 @@ task run -- "C:\Files\example.pdf"
 dist\preview.exe "C:\Files\example.mp4" --fullscreen
 dist\preview.exe D:\Documents
 dist\preview.exe D:\Documents --grid 3x3 --interval 1.5
+dist\preview.exe D:\Documents --grid 4x4
 dist\preview.exe D:\Documents --grid 2x2 --static
 ```
 
@@ -22,7 +23,7 @@ Deploy the whole `dist/` directory, including the five FFmpeg DLLs, `pdfium.dll`
 
 ## Directory grid
 
-A directory opens fullscreen with four cells. Use `--grid 3x3` for nine. Every direct
+A directory opens fullscreen with four cells. Use `--grid 3x3` for nine or `--grid 4x4` for sixteen. Every direct
 entry has a cell, sorted by path. Folders combine up to four previews with the folder name. Unavailable previews show an icon and name. Drag vertically, use the wheel, arrows or Page Up/Down, then click a folder
 or a loaded file. Q or Esc returns one level and exits at the root. F toggles
 fullscreen. A file argument still opens the single-file viewer.
@@ -40,6 +41,19 @@ files use the text viewer. Unknown and extensionless files are checked for text
 using a short header sample.
 
 ## Controls
+
+In windowed or fullscreen previews, hold Ctrl and press + or = to zoom in
+(including Shift+=), or - to zoom out. Hold to repeat. Ctrl+0 restores the
+default zoom. Numpad +, - and 0 work too. These keys share wheel zoom settings
+and apply to all zoomable previews, including audio covers, slides and archives.
+Regular video is unchanged. In Grid, Ctrl+plus or Ctrl+wheel up shows fewer,
+larger cells. Ctrl+minus or Ctrl+wheel down shows more, smaller cells.
+Ctrl+0 restores 2×2. The selected entry or first visible entry stays in view.
+
+Reset fits images and the current slide, restores height fit on the current
+PDF or comic page, and restores default text and table sizing in place.
+It keeps model orientation and restores the VR180 field of view to 1.465 radians
+without changing the viewing direction or playback.
 
 | View | Input |
 | --- | --- |

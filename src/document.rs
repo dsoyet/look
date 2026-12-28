@@ -25,7 +25,28 @@ pub struct Document {
     blocks: Vec<Block>,
     slides: Vec<Slide>,
     budget: usize,
-    layout: Option<(f32, f32, Vec<f64>)>,
+    layout: Option<Arc<Layout>>,
+}
+pub struct Layout {
+    width: f32,
+    pub zoom: f32,
+    offsets: Vec<f64>,
+}
+impl Layout {
+    // Undo proportional scrolling, then follow the same block through line wrapping.
+    pub fn relocate(&self, old: &Self, y: f64) -> f64 {
+        if old.zoom == self.zoom || self.offsets.len() != old.offsets.len() {
+            return y;
+        }
+        let top = y * old.zoom as f64 / self.zoom as f64;
+        let next = old.offsets.partition_point(|&offset| offset <= top);
+        if next == 0 || next == old.offsets.len() {
+            return top;
+        }
+        let i = next - 1;
+        let fraction = (top - old.offsets[i]) / (old.offsets[next] - old.offsets[i]);
+        self.offsets[i] + fraction * (self.offsets[next] - self.offsets[i])
+    }
 }
 impl Document {
     pub fn new(path: &Path, j: &Job) -> Result<Self> {
@@ -471,7 +492,7 @@ impl Document {
         if self
             .layout
             .as_ref()
-            .is_none_or(|(width, zoom, _)| (*width, *zoom) != (w, z))
+            .is_none_or(|layout| (layout.width, layout.zoom) != (w, z))
         {
             let mut offsets = vec![24f64];
             for block in &self.blocks {
@@ -507,9 +528,15 @@ impl Document {
                 };
                 offsets.push(offsets.last().unwrap() + (height + gap) as f64);
             }
-            self.layout = Some((w, z, offsets));
+            self.layout = Some(Arc::new(Layout {
+                width: w,
+                zoom: z,
+                offsets,
+            }));
         }
-        let offsets = &self.layout.as_ref().unwrap().2;
+        let layout = self.layout.as_ref().unwrap();
+        s.blocks = Some(layout.clone());
+        let offsets = &layout.offsets;
         let first = offsets.partition_point(|y| *y <= v.y).saturating_sub(1);
         for (i, b) in self.blocks.iter().enumerate().skip(first) {
             let top = (offsets[i] - v.y) as f32;
