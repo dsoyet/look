@@ -76,6 +76,7 @@ Run on an interactive Windows desktop. Benchmarks require uv. Use `task fixtures
 ```powershell
 task test
 task fixtures
+task startup-bench -- --runs 20
 task bench -- target/fixtures/1000000.csv --mode scroll --seconds 10
 task bench -- target/fixtures/16000.jpg --mode drag --seconds 10
 task bench -- target/fixtures/mixed/1.mp4 --mode play --frames 120 --fullscreen
@@ -83,6 +84,26 @@ task stress
 task grid-bench -- target/fixtures/mixed
 task grid-bench -- D:\Videos --grid 3x3 --drag 10 --mouse
 ```
+
+`task startup-bench` generates its inputs and runs a separate Release process
+for each JPEG, MP4, PDF, text, 2×2 and 4×4 sample. Each grid row of four
+files repeats the same mix. Keep the desktop idle and close GPU-heavy apps.
+The first JPEG launch is logged separately as `warmup` so a newly linked
+executable's initial load does not skew the repeated runs. JSON lines include
+each sample and per-case P50/P95/P99 arrays in milliseconds unless marked MiB.
+
+* `loader`, `visible`, `content` and Grid `complete` start at Windows process
+  creation. They end at Rust entry, first observed visible HWND (5 ms polling),
+  first content Present and first fully populated page respectively. Blank
+  frames are excluded. Video uses Gallery's first submission signal.
+* `main_content` excludes the loader. `dx12` spans Instance creation through
+  swap chain configuration. Adapter selection includes native DX12 device
+  probing. Window creation overlaps GPU setup. File preparation starts once
+  the window size is known and can include font discovery. Avoid adding
+  overlapping stages. `first_decode` starts at window creation return.
+* `ws_mib` is the process peak working set. `vram_mib` is sampled dedicated
+  GPU memory (20 ms polling delay). Collection continues for 100 ms after
+  content or the complete grid. Short memory spikes can escape sampling.
 
 `task stress` drives 104 file changes through eight viewers. Playback sampling stops at end of stream, the frame limit or the requested duration. Use `--mode idle` to check redraws, `--software` to force software video decoding, and `--raw` for the event trace and resource samples. The last line is JSON. Run again with the same files to measure warm launches. The runner restricts PATH to Windows system directories and leaves the OS file cache intact.
 

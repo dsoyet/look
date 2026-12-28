@@ -8,9 +8,11 @@ use winit::{
     window::{Fullscreen, Window, WindowId},
 };
 pub fn run(path: PathBuf, full: bool, options: Option<grid::Options>) -> Result<()> {
+    let device = std::thread::spawn(gpu::Context::new);
     let el = EventLoop::<Event>::with_user_event().build()?;
     let proxy = el.create_proxy();
     let mut app = App {
+        device: Some(device),
         proxy,
         path,
         full,
@@ -25,6 +27,7 @@ pub fn run(path: PathBuf, full: bool, options: Option<grid::Options>) -> Result<
     Ok(())
 }
 struct App {
+    device: Option<std::thread::JoinHandle<gpu::Context>>,
     proxy: EventLoopProxy<Event>,
     path: PathBuf,
     full: bool,
@@ -88,6 +91,7 @@ impl ApplicationHandler<Event> for App {
         if self.full {
             attrs = attrs.with_fullscreen(Some(Fullscreen::Borderless(None)))
         }
+        trace!("window_begin");
         let window = Arc::new(el.create_window(attrs).unwrap());
         trace!("window scale={}", window.scale_factor());
         let sz = window.inner_size();
@@ -105,7 +109,13 @@ impl ApplicationHandler<Event> for App {
             trace!("open id=1 ext={}", ext(&self.path));
             Job::start(1, self.proxy.clone(), self.path.clone(), None, view)
         });
-        let gpu = gpu::Gpu::new(window.clone());
+        let gpu = self
+            .device
+            .take()
+            .unwrap()
+            .join()
+            .unwrap()
+            .attach(window.clone());
         trace!("device");
         let mut s = StateView {
             grid,
@@ -884,6 +894,7 @@ impl StateView {
             }
             let proxy = self.proxy.clone();
             let g = &self.gpu;
+            trace!("gallery");
             match Player::open(
                 &self.path,
                 self.start.take().unwrap_or(gallery::Start::At(at)),

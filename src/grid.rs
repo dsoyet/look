@@ -798,7 +798,9 @@ impl Grid {
     }
     fn upload(&mut self, g: &mut gpu::Gpu) {
         if self.renderer.is_none() {
+            trace!("grid_pipeline_begin");
             self.renderer = Some(Renderer::new(&g.device, &g.queue, gpu::FORMAT));
+            trace!("grid_pipeline");
             self.budget = unsafe { cache_budget() }.clamp(128 << 20, 768 << 20);
             #[cfg(feature = "bench")]
             if let Some(mib) = std::env::var("GRID_CACHE_MIB")

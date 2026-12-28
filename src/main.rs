@@ -400,6 +400,9 @@ impl Job {
         }
     }
     fn show(&self, k: Kind, s: Scene) {
+        if !s.labels.is_empty() && !self.stopped() {
+            gpu::prepare_fonts();
+        }
         self.publish(Output::Scene(k, s))
     }
     fn start(

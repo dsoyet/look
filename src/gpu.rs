@@ -20,7 +20,7 @@ pub struct Gpu {
     pub model_pipeline: std::sync::OnceLock<RenderPipeline>,
 }
 struct Canvas {
-    pipeline: RenderPipeline,
+    pipeline: Option<RenderPipeline>,
     sampler: Sampler,
     white: Pic,
     tiles: HashMap<(usize, u32, u32), (std::sync::Weak<RgbaImage>, BindGroup)>,
@@ -41,9 +41,20 @@ struct Text {
     viewport: Viewport,
     renderer: TextRenderer,
 }
+// One text renderer per process. The first decoded scene with labels can
+// scan system fonts while the window thread is still waiting for DX12.
+static FONTS: std::sync::LazyLock<Mutex<Option<FontSystem>>> = std::sync::LazyLock::new(|| {
+    trace!("font_begin");
+    let font = FontSystem::new();
+    trace!("font_end");
+    Mutex::new(Some(font))
+});
+pub fn prepare_fonts() {
+    std::sync::LazyLock::force(&FONTS);
+}
 impl Text {
     fn new(g: &Gpu) -> Self {
-        let mut font = FontSystem::new();
+        let mut font = FONTS.lock().unwrap().take().unwrap_or_else(FontSystem::new);
         let mono = font
             .db()
             .faces()
@@ -52,6 +63,7 @@ impl Text {
             .map(|x| x.0.clone())
             .unwrap_or("Consolas".into());
         font.db_mut().set_sans_serif_family("Segoe UI");
+        trace!("atlas_begin");
         let cache = Cache::new(&g.device);
         let mut atlas = TextAtlas::with_color_mode(
             &g.device,
@@ -60,7 +72,9 @@ impl Text {
             FORMAT,
             glyphon::ColorMode::Web,
         );
+        trace!("atlas");
         let renderer = TextRenderer::new(&mut atlas, &g.device, Default::default(), None);
+        trace!("text_pipeline");
         Self {
             font,
             layouts: HashMap::new(),
@@ -169,11 +183,13 @@ impl Text {
     }
 }
 pub fn pipeline(d: &Device, src: &str, layout: VertexBufferLayout, depth: bool) -> RenderPipeline {
+    trace!("shader_begin");
     let shader = d.create_shader_module(ShaderModuleDescriptor {
         label: None,
         source: ShaderSource::Wgsl(src.into()),
     });
-    d.create_render_pipeline(&RenderPipelineDescriptor {
+    trace!("shader_end");
+    let result = d.create_render_pipeline(&RenderPipelineDescriptor {
         label: None,
         layout: None,
         vertex: VertexState {
@@ -203,7 +219,9 @@ pub fn pipeline(d: &Device, src: &str, layout: VertexBufferLayout, depth: bool) 
         }),
         multiview: None,
         cache: None,
-    })
+    });
+    trace!("pipeline");
+    result
 }
 pub fn texture(g: &Gpu, p: &RgbaImage, x: u32, y: u32, w: u32, h: u32) -> TextureView {
     trace!("upload bytes={}", w as u64 * h as u64 * 4);
@@ -236,8 +254,8 @@ pub fn texture(g: &Gpu, p: &RgbaImage, x: u32, y: u32, w: u32, h: u32) -> Textur
     t.create_view(&Default::default())
 }
 impl Canvas {
-    fn new(g: &Gpu) -> Self {
-        let pipeline = pipeline(
+    fn pipeline(g: &Gpu) -> RenderPipeline {
+        pipeline(
             &g.device,
             include_str!("canvas.wgsl"),
             VertexBufferLayout {
@@ -246,14 +264,16 @@ impl Canvas {
                 attributes: &vertex_attr_array![0=>Float32x2,1=>Float32x2,2=>Float32x3],
             },
             false,
-        );
+        )
+    }
+    fn new(g: &Gpu) -> Self {
         let sampler = g.device.create_sampler(&SamplerDescriptor {
             mag_filter: FilterMode::Linear,
             min_filter: FilterMode::Linear,
             ..Default::default()
         });
         Self {
-            pipeline,
+            pipeline: None,
             sampler,
             text: None,
             white: Arc::new(RgbaImage::from_pixel(1, 1, image::Rgba([255; 4]))),
@@ -291,13 +311,14 @@ impl Canvas {
                         continue;
                     }
                     let key = (Arc::as_ptr(p) as usize, x, y);
+                    let pipeline = self.pipeline.get_or_insert_with(|| Self::pipeline(g));
                     self.tiles.entry(key).or_insert_with(|| {
                         let t = texture(g, p, x, y, tw, th);
                         (
                             Arc::downgrade(p),
                             g.device.create_bind_group(&BindGroupDescriptor {
                                 label: None,
-                                layout: &self.pipeline.get_bind_group_layout(0),
+                                layout: &pipeline.get_bind_group_layout(0),
                                 entries: &[
                                     BindGroupEntry {
                                         binding: 0,
@@ -342,7 +363,7 @@ impl Canvas {
                 contents: bytemuck::cast_slice(&vertices),
                 usage: BufferUsages::VERTEX,
             });
-            pass.set_pipeline(&self.pipeline);
+            pass.set_pipeline(self.pipeline.as_ref().unwrap());
             pass.set_vertex_buffer(0, vb.slice(..));
             for (i, key) in keys.into_iter().enumerate() {
                 let n = i as u32 * 6;
@@ -372,16 +393,19 @@ pub fn attachment(target: &TextureView) -> RenderPassColorAttachment<'_> {
         },
     }
 }
-impl Gpu {
-    pub fn new(window: Arc<winit::window::Window>) -> Self {
-        let size = window.inner_size();
+// DX12 adapter enumeration ignores the HWND. Only attach the surface on
+// the window thread once both the device and the physical size are ready.
+pub struct Context(Instance, Adapter, Device, Queue);
+impl Context {
+    pub fn new() -> Self {
+        trace!("instance_begin");
         let instance = Instance::new(&InstanceDescriptor {
             backends: Backends::DX12,
             ..Default::default()
         });
-        let surface = Arc::new(instance.create_surface(window).unwrap());
+        trace!("instance_end");
+        trace!("adapter_begin");
         let a = pollster::block_on(instance.request_adapter(&RequestAdapterOptions {
-            compatible_surface: Some(&surface),
             power_preference: PowerPreference::HighPerformance,
             ..Default::default()
         }))
@@ -395,12 +419,21 @@ impl Gpu {
             ..Default::default()
         }))
         .unwrap();
+        trace!("queue");
+        Self(instance, a, device, queue)
+    }
+    pub fn attach(self, window: Arc<winit::window::Window>) -> Gpu {
+        let Self(instance, a, device, queue) = self;
+        let size = window.inner_size();
+        trace!("surface_begin");
+        let surface = Arc::new(instance.create_surface(window).unwrap());
+        trace!("surface");
         let mut config = surface
             .get_default_config(&a, size.width.max(1), size.height.max(1))
             .unwrap();
         config.format = FORMAT;
         config.desired_maximum_frame_latency = 1;
-        Self {
+        Gpu {
             instance,
             surface,
             #[cfg(feature = "bench")]
@@ -413,6 +446,8 @@ impl Gpu {
             model_pipeline: Default::default(),
         }
     }
+}
+impl Gpu {
     pub fn recover_surface(&mut self, window: Arc<winit::window::Window>) {
         // An interrupted session can drop an acquired frame without Present.
         // DXGI ResizeBuffers retains the exhausted latency semaphore. Replace
@@ -429,7 +464,9 @@ impl Gpu {
         self.configured = true;
         self.config.width = w;
         self.config.height = h;
-        self.surface.configure(&self.device, &self.config)
+        trace!("configure");
+        self.surface.configure(&self.device, &self.config);
+        trace!("configured");
     }
     pub fn clear(&mut self) {
         if let Some(c) = &mut self.canvas {

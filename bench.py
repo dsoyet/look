@@ -70,7 +70,7 @@ def percentiles(values):
     ]
 
 
-def sample(proc, samples, done):
+def sample(proc, samples, done, interval=0.2):
     query = pdh.OpenQuery()
     counter = None
     try:
@@ -104,7 +104,7 @@ def sample(proc, samples, done):
                 )
             except psutil.NoSuchProcess:
                 break
-            done.wait(0.2)
+            done.wait(interval)
     finally:
         pdh.CloseQuery(query)
 
@@ -138,6 +138,8 @@ class Trace:
                 current = int(fields["id"])
                 opened = us
                 valid = False
+            elif kind == "gallery":
+                opened = us
             elif kind == "draw":
                 valid = (
                     fields["kind"] in ("Audio", "Model")
@@ -229,11 +231,11 @@ class Trace:
         return stages
 
 
-def run(args):
+def viewer_env(frames=-1, software=False):
     env = dict(
         os.environ,
-        PLAY_FRAMES=str(args.frames),
-        PLAY_SOFT=str(int(args.software)),
+        PLAY_FRAMES=str(frames),
+        PLAY_SOFT=str(int(software)),
         PLAY_COPY="0",
         PLAY_RING="2",
         PLAY_PAUSE="0",
@@ -243,6 +245,11 @@ def run(args):
     env["PATH"] = os.pathsep.join(
         [os.environ["SystemRoot"] + r"\System32", os.environ["SystemRoot"]]
     )
+    return env
+
+
+def run(args):
+    env = viewer_env(args.frames, args.software)
     start = time.time_ns() // 1000
     cmd = [BIN, args.file.resolve(strict=True)]
     if args.fullscreen:

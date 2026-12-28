@@ -82,6 +82,12 @@ tasks:
     deps: [fixtures, bench-build]
     cmds:
       - uv run --no-project bench.py target/fixtures/mixed/0.jpg --mode switch --count 104 {{.CLI_ARGS}}
+  startup-bench:
+    deps: [bench-build, fixtures]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    cmds:
+      - uv run --no-project startup.py {{.CLI_ARGS}}
   grid-bench:
     deps: [bench-build]
     env:
