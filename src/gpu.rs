@@ -284,7 +284,7 @@ impl Canvas {
         &mut self,
         g: &Gpu,
         enc: &mut CommandEncoder,
-        target: &TextureView,
+        target: RenderPassColorAttachment<'_>,
         s: &Scene,
         v: View,
     ) {
@@ -354,7 +354,7 @@ impl Canvas {
                 .prepare(g, v, &s.labels);
         let mut pass = enc.begin_render_pass(&RenderPassDescriptor {
             label: None,
-            color_attachments: &[Some(attachment(target))],
+            color_attachments: &[Some(target)],
             ..Default::default()
         });
         if !keys.is_empty() {
@@ -365,10 +365,12 @@ impl Canvas {
             });
             pass.set_pipeline(self.pipeline.as_ref().unwrap());
             pass.set_vertex_buffer(0, vb.slice(..));
-            for (i, key) in keys.into_iter().enumerate() {
-                let n = i as u32 * 6;
-                pass.set_bind_group(0, &self.tiles[&key].1, &[]);
-                pass.draw(n..n + 6, 0..1)
+            let mut start = 0;
+            for run in keys.chunk_by(|a, b| a == b) {
+                let end = start + run.len() as u32 * 6;
+                pass.set_bind_group(0, &self.tiles[&run[0]].1, &[]);
+                pass.draw(start..end, 0..1);
+                start = end;
             }
         }
         if text && let Some(t) = &mut self.text {
@@ -513,6 +515,18 @@ impl Gpu {
         }
         self.canvas = Some(canvas);
     }
+    pub fn draw_canvas(
+        &mut self,
+        enc: &mut CommandEncoder,
+        target: RenderPassColorAttachment<'_>,
+        scene: &Scene,
+        v: View,
+    ) {
+        let mut canvas = self.canvas.take().unwrap_or_else(|| Canvas::new(self));
+        canvas.draw(self, enc, target, scene, v);
+        self.canvas = Some(canvas);
+    }
+
     pub fn thumbnail(&mut self, o: Output, [width, height]: [u32; 2]) -> TextureView {
         // An opaque raster already at cell size needs no intermediate render pass.
         if let Output::Scene(Kind::Picture, s) = &o
@@ -527,9 +541,7 @@ impl Gpu {
         let mut enc = self.device.create_command_encoder(&Default::default());
         match o {
             Output::Scene(_, s) => {
-                let mut c = self.canvas.take().unwrap_or_else(|| Canvas::new(self));
-                c.draw(self, &mut enc, &target, &s, v);
-                self.canvas = Some(c)
+                self.draw_canvas(&mut enc, attachment(&target), &s, v);
             }
             Output::Model(m) => model::Renderer::new(self, m).draw(self, &mut enc, &target, v),
         }
@@ -551,9 +563,7 @@ impl Gpu {
         if let Some(m) = m {
             m.draw(self, &mut enc, &target, v)
         } else {
-            let mut c = self.canvas.take().unwrap_or_else(|| Canvas::new(self));
-            c.draw(self, &mut enc, &target, s, v);
-            self.canvas = Some(c)
+            self.draw_canvas(&mut enc, attachment(&target), s, v);
         }
         #[cfg(feature = "bench")]
         self.timing.mark(&mut enc);

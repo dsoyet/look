@@ -1,4 +1,5 @@
 use super::*;
+mod selection;
 mod tree;
 use gallery::{
     schedule::{BATCH, PREVIEWS, plan},
@@ -505,6 +506,7 @@ pub struct Grid {
     parents: Vec<Folder>,
     serial: u64,
     tree: tree::Tree,
+    selection: selection::Selection,
     notice: Option<Instant>,
     screen: [u32; 2],
     renderer: Option<Renderer>,
@@ -556,6 +558,7 @@ impl Grid {
             workers,
             folder: Folder::empty(0, path.clone()),
             tree: Default::default(),
+            selection: Default::default(),
             notice: None,
             parents: vec![],
             serial: 0,
@@ -711,8 +714,14 @@ impl Grid {
         match m.0 {
             Reply::Files(id, path, files, active) if id == self.serial => {
                 self.suspend();
+                let refresh = self.folder.path == path;
+                self.selection = if refresh {
+                    self.selection.refreshed(self.selected_paths(), &files)
+                } else {
+                    Default::default()
+                };
                 let old = std::mem::replace(&mut self.folder, Folder::empty(id, path));
-                if old.id != 0 && old.path != self.folder.path {
+                if old.id != 0 && !refresh {
                     self.parents.push(old);
                 }
                 self.notice = None;
@@ -976,6 +985,7 @@ impl Grid {
                     .map(|(&i, &f)| (i, &self.folder.cache[&(i, f)].tile)),
             );
         }
+        self.draw_selection(g, &mut enc, &view, w.scale_factor() as f32);
         g.queue.submit([enc.finish()]);
         self.draw_tree(g, &view, w);
         w.pre_present_notify();
@@ -1128,7 +1138,13 @@ impl Grid {
     fn hit(&self, p: (f32, f32)) -> Option<usize> {
         cell_at(self.screen, self.options.n, self.range(), p)
     }
-    pub fn click(&mut self, p: (f32, f32), down: bool, w: &Window) -> Option<Open> {
+    pub fn click(
+        &mut self,
+        p: (f32, f32),
+        down: bool,
+        mods: winit::keyboard::ModifiersState,
+        w: &Window,
+    ) -> Option<Open> {
         if down {
             self.press = Some(Press {
                 origin: p,
@@ -1147,6 +1163,12 @@ impl Grid {
             return None;
         }
         self.folder.anchor = i;
+        if mods.control_key() || mods.shift_key() || !self.selection.is_empty() {
+            self.selection
+                .click(&self.folder.files, i, mods.shift_key());
+            w.request_redraw();
+            return None;
+        }
         let e = &self.folder.files[i];
         let path = e.path.clone();
         if e.dir {
@@ -1180,6 +1202,7 @@ impl Grid {
         if let Some(parent) = self.parents.pop() {
             self.serial += 1;
             self.suspend();
+            self.selection = Default::default();
             self.folder = parent;
             self.resume(w);
             true

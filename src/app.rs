@@ -390,10 +390,18 @@ impl ApplicationHandler<Event> for App {
                     }
                     if let Some(g) = &mut s.grid
                         && g.visible
-                        && g.tree_open()
                     {
-                        g.tree_key(k, &s.window);
-                        return;
+                        if g.tree_open() {
+                            g.tree_key(k, &s.window);
+                            return;
+                        }
+                        if k == KeyA && s.mods.control_key() && !event.repeat {
+                            g.select_all(&s.window);
+                            return;
+                        }
+                        if k == Escape && !event.repeat && g.clear_selection(&s.window) {
+                            return;
+                        }
                     }
                     if s.mods.control_key() {
                         let zoom = match k {
@@ -563,7 +571,7 @@ impl ApplicationHandler<Event> for App {
                         return;
                     }
                     if button == MouseButton::Left
-                        && let Some(open) = g.click(s.mouse, state.is_pressed(), &s.window)
+                        && let Some(open) = g.click(s.mouse, state.is_pressed(), s.mods, &s.window)
                     {
                         s.restore_window = s.window.fullscreen().is_none();
                         if s.restore_window {
