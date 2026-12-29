@@ -1116,6 +1116,38 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "look"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base64 0.22.1",
+ "bytemuck",
+ "cc",
+ "chardetng",
+ "csv",
+ "encoding_rs",
+ "gallery",
+ "glam",
+ "gltf",
+ "glyphon",
+ "image",
+ "libloading",
+ "percent-encoding",
+ "png 0.18.1",
+ "pollster",
+ "pulldown-cmark",
+ "quick-xml 0.38.4",
+ "resvg",
+ "roxmltree 0.21.3",
+ "syntect",
+ "tempfile",
+ "tobj",
+ "wgpu",
+ "winit",
+ "zip",
+]
+
+[[package]]
 name = "lru"
 version = "0.16.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1660,38 +1692,6 @@ name = "presser"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e8cf8e6a8aa66ce33f63993ffc4ea4271eb5b0530a9002db8455ea6050c77bfa"
-
-[[package]]
-name = "preview"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "base64 0.22.1",
- "bytemuck",
- "cc",
- "chardetng",
- "csv",
- "encoding_rs",
- "gallery",
- "glam",
- "gltf",
- "glyphon",
- "image",
- "libloading",
- "percent-encoding",
- "png 0.18.1",
- "pollster",
- "pulldown-cmark",
- "quick-xml 0.38.4",
- "resvg",
- "roxmltree 0.21.3",
- "syntect",
- "tempfile",
- "tobj",
- "wgpu",
- "winit",
- "zip",
-]
 
 [[package]]
 name = "proc-macro-crate"

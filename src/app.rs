@@ -75,7 +75,7 @@ impl ApplicationHandler<Event> for App {
         }
         let mut attrs = Window::default_attributes()
             .with_decorations(false)
-            .with_title("Preview");
+            .with_title("Look");
         if let Some(m) = el.primary_monitor() {
             let size = m.size();
             let mut pos = m.position();

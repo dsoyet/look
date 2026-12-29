@@ -22,7 +22,7 @@ import win32pdh as pdh
 import win32process
 
 ROOT = Path(__file__).resolve().parent
-BIN = ROOT / "target/bench/preview.exe"
+BIN = ROOT / "target/bench/look.exe"
 
 
 def window(pid):
@@ -32,7 +32,7 @@ def window(pid):
         if (
             win32gui.IsWindowVisible(h)
             and win32process.GetWindowThreadProcessId(h)[1] == pid
-            and win32gui.GetWindowText(h) == "Preview"
+            and win32gui.GetWindowText(h) == "Look"
         ):
             handles.append(h)
 
@@ -276,7 +276,7 @@ def run(args):
         visible = (time.time_ns() // 1000 - start) / 1000
         wait(p, lambda: 1 in trace.content or trace.failed)
         if trace.failed:
-            raise RuntimeError("Preview failed")
+            raise RuntimeError("Look failed")
         first = len(trace.frames)
         proc.cpu_percent()
         t = time.perf_counter()

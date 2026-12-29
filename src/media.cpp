@@ -11,7 +11,7 @@ extern "C" {
 #include <libswresample/swresample.h>
 }
 
-namespace preview {
+namespace look {
 struct Stream {
     AVFormatContext *fmt = nullptr;
     AVCodecContext *dec = nullptr;
@@ -162,7 +162,7 @@ extern "C" int audio_step(Audio *a,float *levels){
 }
 
 
-} // namespace preview
+} // namespace look
 
 #include <shellapi.h>
 #include <shlobj.h>

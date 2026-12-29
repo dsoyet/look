@@ -1,8 +1,8 @@
-# Preview：极致性能的 GPU 原生文件预览工具
+# Look：极致性能的 GPU 原生文件预览工具
 
 ## 一、项目目标
 
-开发一个 Windows 原生、极简、高性能的通用文件预览工具 Preview，
+开发一个 Windows 原生、极简、高性能的通用文件预览工具 Look，
 用于替代本人日常使用的 QuickLook。
 
 采用 Rust + winit + wgpu，统一使用 GPU 原生渲染。
@@ -19,7 +19,7 @@
 
 ## 二、目录 Grid
 
-传入文件保留单文件行为。preview DIRECTORY [--grid 2x2|3x3|4x4] [--static] [--interval 正秒数]
+传入文件保留单文件行为。look DIRECTORY [--grid 2x2|3x3|4x4] [--static] [--interval 正秒数]
 自动进入全屏等分网格，默认 2×2。稳定列出全部直接子项，不过滤、不递归。
 统一缩放键及 Ctrl + 滚轮在 2×2、3×3、4×4 之间切换。放大减少分屏，缩小增加分屏，Ctrl + 0 恢复 2×2。以选中项或当前页首项为锚点，保留目录、窗口、设备、动态轮换进度及时间戳。立即复用缓存纹理，按新格物理尺寸按需异步升级，取消过期采样，沿用缓存和并发上限。
 复用窗口和 DX12 上下文，物理像素共边，无间隔、控件、装饰、页码、标题或文件名栏。
@@ -43,8 +43,8 @@
 
 支持：
 
-preview <file>
-preview <file> --fullscreen
+look <file>
+look <file> --fullscreen
 
 直接预览指定文件。
 
@@ -93,7 +93,7 @@ Space 暂停或恢复。
 左右方向键沿用 Gallery 的关键帧跳转行为。
 长按方向键连续快速跳转。
 
-复用 Preview 已创建的 wgpu Device、Queue 和 Surface。
+复用 Look 已创建的 wgpu Device、Queue 和 Surface。
 
 严格遵循 Gallery 播放库的交换链独占机制。
 停止完成后，宿主才能重新接管交换链。
@@ -483,6 +483,14 @@ src/
 ## 十六、构建与交付
 
 使用 Cargo 和 Taskfile。
+
+项目由 Preview 更名为 Look。Cargo 包、crate 和命令统一为 `look`，Windows 可执行文件为 `look.exe`，窗口标题为 `Look`。仅更名，保持现有架构、界面、交互、媒体处理和性能不变，保留已有用户配置和缓存。
+
+更名验收要求：
+
+- 编译和现有自动化测试通过，Release 构建生成 `dist/look.exe`。
+- 实际启动发布程序，验证单文件预览和目录 Grid 的核心操作。
+- 核对构建、运行、打包及基准脚本，确认旧名仅用于更名说明、预览语义或必要兼容，变更仅限更名。
 
 提供：
 

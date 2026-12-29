@@ -48,7 +48,7 @@ fn main() -> Result<()> {
     );
     let path = std::env::args_os()
         .nth(1)
-        .context("Usage: preview <file> [--fullscreen]")?;
+        .context("Usage: look <file> [--fullscreen]")?;
     let path = std::path::absolute(path)?;
     let options = path.is_dir().then(grid::Options::parse).transpose()?;
     app::run(

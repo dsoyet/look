@@ -1,6 +1,6 @@
-# Preview
+# Look
 
-Preview is a read-only, borderless Windows x64 file viewer. It uses DX12 and one wgpu device. Gallery owns presentation exclusively during video playback.
+Look is a read-only, borderless Windows x64 file viewer. It uses DX12 and one wgpu device. Gallery owns presentation exclusively during video playback.
 
 ## Build and run
 
@@ -10,11 +10,11 @@ Install Rust stable for x86_64-pc-windows-msvc, MSVC C++ tools, a Windows SDK wi
 task deps
 task build
 task run -- "C:\Files\example.pdf"
-dist\preview.exe "C:\Files\example.mp4" --fullscreen
-dist\preview.exe D:\Documents
-dist\preview.exe D:\Documents --grid 3x3 --interval 1.5
-dist\preview.exe D:\Documents --grid 4x4
-dist\preview.exe D:\Documents --grid 2x2 --static
+dist\look.exe "C:\Files\example.mp4" --fullscreen
+dist\look.exe D:\Documents
+dist\look.exe D:\Documents --grid 3x3 --interval 1.5
+dist\look.exe D:\Documents --grid 4x4
+dist\look.exe D:\Documents --grid 2x2 --static
 ```
 
 `task deps` verifies downloaded FFmpeg 9.1, PDFium chromium/8230 and libarchive (LibArchive.Net 0.3.2) packages by SHA-256 and prepares them under `target/`. For direct Cargo commands set `$env:FFMPEG_DIR = (Resolve-Path target/ffmpeg-9.1-full_build-shared).Path`.
@@ -107,7 +107,7 @@ each sample and per-case P50/P95/P99 arrays in milliseconds unless marked MiB.
 
 `task stress` drives 104 file changes through eight viewers. Playback sampling stops at end of stream, the frame limit or the requested duration. Use `--mode idle` to check redraws, `--software` to force software video decoding, and `--raw` for the event trace and resource samples. The last line is JSON. Run again with the same files to measure warm launches. The runner restricts PATH to Windows system directories and leaves the OS file cache intact.
 
-`loader_ms`, `visible_ms` and `launch_to_content_ms` start at process launch. Internal milestones start at Rust entry. First content uses the first nonempty Present return or Gallery's first frame signal. Percentile arrays report P50, P95 and P99. Update timings start when Preview handles an input update. Present intervals measure application calls and cannot determine physical display cadence. GPU timestamps cover up to 2,048 host render passes. Texture write times measure CPU work. Gallery reports video transfers and drops separately. CPU usage is normalized across logical processors. Samples contain working set and dedicated GPU memory in MiB, threads and handles.
+`loader_ms`, `visible_ms` and `launch_to_content_ms` start at process launch. Internal milestones start at Rust entry. First content uses the first nonempty Present return or Gallery's first frame signal. Percentile arrays report P50, P95 and P99. Update timings start when Look handles an input update. Present intervals measure application calls and cannot determine physical display cadence. GPU timestamps cover up to 2,048 host render passes. Texture write times measure CPU work. Gallery reports video transfers and drops separately. CPU usage is normalized across logical processors. Samples contain working set and dedicated GPU memory in MiB, threads and handles.
 
 `task grid-bench` runs an instrumented Release window on a nonempty directory.
 Use at least two pages to measure cache hits, drag and rapid paging recovery.

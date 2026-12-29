@@ -47,14 +47,14 @@ tasks:
       - cargo build --locked --release
       - task: runtime
         vars: {OUT: dist}
-      - cp target/release/preview.exe dist/
+      - cp target/release/look.exe dist/
       - cp "$FFMPEG_DIR/LICENSE" dist/FFmpeg-LICENSE.txt
       - cp target/pdfium/LICENSE dist/PDFium-LICENSE.txt
       - cp -R target/pdfium/licenses dist/
   run:
     deps: [build]
     cmds:
-      - dist/preview.exe {{.CLI_ARGS}}
+      - dist/look.exe {{.CLI_ARGS}}
   test:
     deps: [deps]
     cmds:
@@ -73,7 +73,7 @@ tasks:
       - cargo build --release --locked --features bench
       - task: runtime
         vars: {OUT: target/bench}
-      - cp target/release/preview.exe target/bench/
+      - cp target/release/look.exe target/bench/
   bench:
     deps: [bench-build]
     cmds:
