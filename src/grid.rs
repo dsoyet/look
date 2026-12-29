@@ -1,4 +1,5 @@
 use super::*;
+mod tree;
 use gallery::{
     schedule::{BATCH, PREVIEWS, plan},
     thumbnails::{self, Renderer, Tile, cell_rect},
@@ -209,6 +210,7 @@ struct Entry {
     stamp: Stamp,
 }
 struct Folder {
+    path: PathBuf,
     id: u64,
     files: Vec<Entry>,
     pos: f32,
@@ -216,8 +218,9 @@ struct Folder {
     cache: HashMap<Key, Cached>,
 }
 impl Folder {
-    fn empty(id: u64) -> Self {
+    fn empty(id: u64, path: PathBuf) -> Self {
         Self {
+            path,
             id,
             files: vec![],
             pos: 0.,
@@ -474,7 +477,9 @@ fn request(
 }
 pub struct Message(Reply);
 enum Reply {
-    Files(u64, Vec<Entry>, Active),
+    Files(u64, PathBuf, Vec<Entry>, Active),
+    Failed(u64),
+    Branches(tree::Branches),
     Ready(Batch),
     Check(u64, Vec<(usize, Stamp)>),
 }
@@ -499,6 +504,8 @@ pub struct Grid {
     folder: Folder,
     parents: Vec<Folder>,
     serial: u64,
+    tree: tree::Tree,
+    notice: Option<Instant>,
     screen: [u32; 2],
     renderer: Option<Renderer>,
     budget: u64,
@@ -547,7 +554,9 @@ impl Grid {
             proxy,
             tx,
             workers,
-            folder: Folder::empty(0),
+            folder: Folder::empty(0, path.clone()),
+            tree: Default::default(),
+            notice: None,
             parents: vec![],
             serial: 0,
             screen,
@@ -573,25 +582,29 @@ impl Grid {
     fn scan(&mut self, path: PathBuf) {
         self.serial += 1;
         let id = self.serial;
-        self.folder = Folder::empty(id);
+
         let proxy = self.proxy.clone();
         let tx = self.tx.clone();
         let (workers, o, screen) = (self.workers, self.options, self.screen);
         schedule(Box::new(move || {
             let mut files = vec![];
-            if let Ok(entries) = fs::read_dir(path) {
-                for e in entries.flatten() {
-                    let m = if e.file_type().is_ok_and(|t| t.is_symlink()) {
-                        e.path().metadata().ok()
-                    } else {
-                        e.metadata().ok()
-                    };
-                    files.push(Entry {
-                        path: e.path(),
-                        dir: m.as_ref().is_some_and(|m| m.is_dir()),
-                        stamp: m.and_then(|m| Some((m.modified().ok()?, m.len()))),
-                    });
-                }
+            let Ok(entries) = fs::read_dir(&path) else {
+                return send(&proxy, Reply::Failed(id));
+            };
+            for entry in entries {
+                let Ok(e) = entry else {
+                    return send(&proxy, Reply::Failed(id));
+                };
+                let m = if e.file_type().is_ok_and(|t| t.is_symlink()) {
+                    e.path().metadata().ok()
+                } else {
+                    e.metadata().ok()
+                };
+                files.push(Entry {
+                    path: e.path(),
+                    dir: m.as_ref().is_some_and(|m| m.is_dir()),
+                    stamp: m.and_then(|m| Some((m.modified().ok()?, m.len()))),
+                });
             }
             files.sort_unstable_by(|a, b| a.path.cmp(&b.path));
             // Start the first decode wave while the host is still creating its DX12 device.
@@ -604,7 +617,7 @@ impl Grid {
                     work.push(w)
                 }
             }
-            send(&proxy, Reply::Files(id, files, active));
+            send(&proxy, Reply::Files(id, path, files, active));
             for w in work {
                 if tx.send(w).is_err() {
                     break;
@@ -696,7 +709,14 @@ impl Grid {
     }
     pub fn message(&mut self, m: Message, w: &Window) {
         match m.0 {
-            Reply::Files(id, files, active) if id == self.folder.id => {
+            Reply::Files(id, path, files, active) if id == self.serial => {
+                self.suspend();
+                let old = std::mem::replace(&mut self.folder, Folder::empty(id, path));
+                if old.id != 0 && old.path != self.folder.path {
+                    self.parents.push(old);
+                }
+                self.notice = None;
+                self.frame = 0;
                 trace!("entries={}", files.len());
                 self.folder.files = files;
                 for (key, j) in active {
@@ -706,8 +726,13 @@ impl Grid {
                     }
                     self.active.insert(key, j);
                 }
-                self.replan();
+                if self.tree_open() {
+                    self.sync_tree(w);
+                }
+                self.resume(w);
             }
+            Reply::Failed(id) if id == self.serial => self.warn(),
+            Reply::Branches(branches) => self.loaded(branches, w),
             Reply::Ready(b) => {
                 if !self
                     .active
@@ -952,6 +977,7 @@ impl Grid {
             );
         }
         g.queue.submit([enc.finish()]);
+        self.draw_tree(g, &view, w);
         w.pre_present_notify();
         frame.present();
         trace!(
@@ -971,6 +997,13 @@ impl Grid {
         if !self.visible {
             return None;
         }
+        if self.notice.is_some_and(|t| t <= now) {
+            self.notice = None;
+            w.request_redraw();
+        }
+        self.notice.into_iter().chain(self.tick_grid(now, w)).min()
+    }
+    fn tick_grid(&mut self, now: Instant, w: &Window) -> Option<Instant> {
         #[cfg(feature = "bench")]
         if let Some(start) = self.drive {
             self.navigate(0.5 + 0.499 * (start.elapsed().as_secs_f32() * 5.).cos(), w);
@@ -1117,11 +1150,7 @@ impl Grid {
         let e = &self.folder.files[i];
         let path = e.path.clone();
         if e.dir {
-            self.suspend();
-            self.parents
-                .push(std::mem::replace(&mut self.folder, Folder::empty(0)));
             self.scan(path);
-            self.resume(w);
             return None;
         }
         let f = *self.shown.get(&i)?;
@@ -1132,6 +1161,7 @@ impl Grid {
         });
         trace!("click index={i} sample={f} pts={}", c.tile.pts);
         let failed = c.failed;
+        self.serial += 1;
         self.suspend();
         Some(Open {
             path,
@@ -1148,6 +1178,7 @@ impl Grid {
     }
     pub fn back(&mut self, w: &Window) -> bool {
         if let Some(parent) = self.parents.pop() {
+            self.serial += 1;
             self.suspend();
             self.folder = parent;
             self.resume(w);

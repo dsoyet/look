@@ -388,6 +388,13 @@ impl ApplicationHandler<Event> for App {
                         }
                         return;
                     }
+                    if let Some(g) = &mut s.grid
+                        && g.visible
+                        && g.tree_open()
+                    {
+                        g.tree_key(k, &s.window);
+                        return;
+                    }
                     if s.mods.control_key() {
                         let zoom = match k {
                             Equal | NumpadAdd => Some(Zoom::Step(1.)),
@@ -545,6 +552,16 @@ impl ApplicationHandler<Event> for App {
                             s.mouse = ((pos[0] - origin.x) as f32, (pos[1] - origin.y) as f32)
                         }
                     }
+                    if button == MouseButton::Right || g.tree_open() {
+                        if state.is_pressed() {
+                            match button {
+                                MouseButton::Right => g.toggle_tree(&s.window),
+                                MouseButton::Left => g.tree_click(s.mouse, &s.window),
+                                _ => {}
+                            }
+                        }
+                        return;
+                    }
                     if button == MouseButton::Left
                         && let Some(open) = g.click(s.mouse, state.is_pressed(), &s.window)
                     {
@@ -606,7 +623,12 @@ impl ApplicationHandler<Event> for App {
                     MouseScrollDelta::LineDelta(x, y) => (x, y),
                     MouseScrollDelta::PixelDelta(p) => (p.x as f32 / 60., p.y as f32 / 60.),
                 };
-                if s.mods.control_key() {
+                if let Some(g) = &mut s.grid
+                    && g.visible
+                    && g.tree_open()
+                {
+                    g.tree_scroll(y, &s.window)
+                } else if s.mods.control_key() {
                     s.zoom(Zoom::Step(y), Some(s.mouse))
                 } else if let Some(g) = &mut s.grid
                     && g.visible
