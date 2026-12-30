@@ -27,12 +27,18 @@ mod grid;
 mod hands;
 mod layout;
 #[cfg(target_os = "android")]
+#[path = "../android/memory.rs"]
+mod memory;
+#[cfg(target_os = "android")]
 #[path = "../android/platform.rs"]
 mod platform;
 #[cfg(target_os = "android")]
 #[path = "../android/preview.rs"]
 mod preview;
 mod scene;
+#[cfg(any(test, feature = "mobile"))]
+#[path = "../mobile/scroll.rs"]
+mod scroll;
 #[cfg(any(test, target_os = "android"))]
 #[path = "../android/sessions.rs"]
 mod sessions;
@@ -89,13 +95,18 @@ fn main() -> Result<()> {
     let path = std::env::args_os()
         .nth(1)
         .context("Usage: look <file> [--fullscreen]")?;
+    if path == "--clear-thumbnail-cache" && std::env::args_os().len() == 2 {
+        return Ok(gallery::thumbnails::clear_cache()?);
+    }
     let path = std::path::absolute(path)?;
     let options = path.is_dir().then(grid::Options::parse).transpose()?;
-    platform::run(
+    let result = platform::run(
         path,
         options.is_some() || std::env::args_os().skip(2).any(|s| s == "--fullscreen"),
         options,
-    )
+    );
+    gallery::thumbnails::finish_cache();
+    result
 }
 fn ext(p: &Path) -> String {
     p.extension()

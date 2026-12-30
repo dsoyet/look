@@ -1,5 +1,8 @@
 version: '3'
 env:
+  CC_aarch64_linux_android: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe'
+  CFLAGS_aarch64_linux_android: '--target=aarch64-linux-android30'
+  AR_aarch64_linux_android: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-ar.exe'
   FFMPEG_DIR: '{{.ROOT_DIR}}/target/ffmpeg-9.1-full_build-shared'
 vars:
   BT: '{{.ANDROID_HOME}}/build-tools/36.0.0'
@@ -137,6 +140,10 @@ tasks:
     desc: Check the installed Look SMB profile without changing it
     cmds:
       - uv run --no-project python android/diagnose_smb.py
+  diagnose:smb-cache:
+    desc: Check remote thumbnail reuse with the installed Quest profile
+    cmds:
+      - uv run --no-project python -B android/diagnose_smb.py --cache
   configure:smb:
     interactive: true
     cmds:
@@ -150,8 +157,8 @@ tasks:
       - cp target/smb-android/lib/libsmb2.so dist/{{.FLAVOR}}/lib/arm64-v8a/
       - cp target/libsmb2/LICENCE-LGPL-2.1.txt dist/META-INF/
       - mkdir -p dist/{{.FLAVOR}}/dex
-      - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d dist/{{.FLAVOR}}/dex android/SourceConfig.java
-      - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 30 --output dist/{{.FLAVOR}}/dex dist/{{.FLAVOR}}/dex/com/dsoyet/look/SourceConfig.class; exit $LASTEXITCODE'
+      - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d dist/{{.FLAVOR}}/dex android/SourceConfig.java android/Memory.java {{if eq .FLAVOR "mobile"}}mobile/Immersive.java{{else}}android/SharedThumbnails.java{{end}}
+      - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 30 --output dist/{{.FLAVOR}}/dex dist/{{.FLAVOR}}/dex/com/dsoyet/look/SourceConfig.class dist/{{.FLAVOR}}/dex/com/dsoyet/look/Memory.class {{if eq .FLAVOR "mobile"}}dist/mobile/dex/com/dsoyet/look/Immersive.class{{else}}dist/xr/dex/com/dsoyet/look/SharedThumbnails.class{{end}}; exit $LASTEXITCODE'
       - cp target/xr-preview/lib/libpdfium.so target/xr-preview/jni/arm64-v8a/libarchive-jni.so dist/{{.FLAVOR}}/lib/arm64-v8a/
       - task: key
   build:android:
@@ -164,6 +171,16 @@ tasks:
       - cp target/aarch64-linux-android/release/liblook_mobile.so dist/mobile/lib/arm64-v8a/
       - task: package:android
         vars: { SUFFIX: '', PACKAGE_SUFFIX: '' }
+      - task: package:android
+        vars: { SUFFIX: '-test', PACKAGE_SUFFIX: '.test' }
+  build:android-scroll-test:
+    env:
+      CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android30-clang.cmd'
+    cmds:
+      - task: runtime:android
+        vars: { FLAVOR: mobile }
+      - cargo build -p look-mobile --release --locked --target aarch64-linux-android --features scroll-test
+      - cp target/aarch64-linux-android/release/liblook_mobile.so dist/mobile/lib/arm64-v8a/
       - task: package:android
         vars: { SUFFIX: '-test', PACKAGE_SUFFIX: '.test' }
   package:android:
@@ -339,6 +356,15 @@ tasks:
       - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 35 --output target/hevc/probe.jar target/hevc/HevcProbe.class; exit $LASTEXITCODE'
       - pwsh -NoProfile -Command '& (uv run --no-project python -B android/quest.py --lock) -Project Look -Device 47301e5 -Action { $env:LOOK_HEVC_OWNER=$PID; uv run --no-project python -B android/hevc.py {{if eq .OVERLAY "1"}}--overlay{{end}} }'
 
+  test:android-scroll:
+    desc: Measure an isolated scroll, disk or settings run with the instrumented mobile APK
+    requires: { vars: [DEVICE] }
+    env:
+      LOOK_DEVICE: '{{.DEVICE}}'
+    preconditions:
+      - test -f dist/look-android-test.apk
+    cmds:
+      - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; $env:PYTHONDONTWRITEBYTECODE="1"; & (uv run --no-project python -B android/quest.py --lock) -Project Look -Device $transport -Action { $env:LOOK_TEST_OWNER=$PID; uv run --no-project --script android/scroll_test.py --serial $transport {{.CLI_ARGS}} }'
   test:android-storage:
     desc: Exercise the system grant UI on the K80 Ultra with a fresh test APK
     cmds:

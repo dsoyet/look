@@ -1,8 +1,6 @@
 use super::*;
 unsafe extern "C" {
     fn type_icon(name: *const u16, folder: bool, dst: *mut u8) -> bool;
-    #[link_name = "cache_budget"]
-    fn native_cache_budget() -> u64;
     #[link_name = "free_memory"]
     fn native_free_memory() -> u64;
 }
@@ -29,9 +27,6 @@ pub fn icon(path: &Path, dir: bool) -> Option<Pic> {
     }
     icons.push((key, pic.clone()));
     Some(pic)
-}
-pub fn cache_budget() -> u64 {
-    unsafe { native_cache_budget() }
 }
 pub fn free_memory() -> u64 {
     unsafe { native_free_memory() }

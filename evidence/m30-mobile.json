@@ -1,0 +1,805 @@
+{
+  "method": {
+    "array_fields": "Column order for the arrays below. Times are milliseconds unless otherwise labeled. Timing stages and resource snapshots need not cover identical samples.",
+    "samples": "Two existing collections with 96 and 176 entries. Each device used one layout in portrait.",
+    "scroll": "Before uses a separate FrameTimeline timing pass for 25053RT47C and 25053RP5CC. Other baseline metrics use the original run. After uses the scroll pass.",
+    "presentation": "Display-only FrameTimeline in the gesture window. Other layers can contribute. App submissions and render timings are separate.",
+    "display_and_app_submit": ["frames", "fps", ["p50_ms", "p95_ms", "p99_ms", "max_ms"]],
+    "drag_display": "Equals display if omitted. No release samples when omitted.",
+    "time_distributions": ["n", "p50", "p95", "p99", "max"],
+    "reverse_pages": ["drag", "release"],
+    "covers": ["static_hits", "static_total", "dynamic_hits", "video_total"],
+    "memory_kib": "Pairs of process PSS and available system memory at cold, fast and warm checkpoints.",
+    "peak": "Independent peaks. Byte units for memory and budgets. Vulkan heap telemetry was unavailable.",
+    "disk_order": ["A cold", "C same process warm", "B restart with existing disk entries"],
+    "disk": "Initial counts cover the first viewport. Phase counts include later work. Reaching the boundary does not establish complete cache coverage. L2 occupancy covers the shared store.",
+    "timing": "Upload enqueue excludes GPU completion. Playback measures tile click to first Surface draw and Back callback to Grid submission.",
+    "format": "Per-record-set stored bytes then median encode, synced write, warm read and decode microseconds over three trials.",
+    "settings": "Two phone runs returned through the permission link in a separate retest after the direct settings launch failed to return.",
+    "null": "Unavailable or no eligible observations. A missing navigation source is distinct from a hidden one.",
+    "initial": "Ten counts first-screen videos with all ten slots. Zero expected slots cannot establish successful restoration or absence of repeat decoding.",
+    "pressure": "Pressure reasons reflect observed conditions. Grid budgets may exclude resource reservations."
+  },
+  "array_fields": {
+    "motion": ["touch_ms", "finger_px", "drag_px", "drag_pages", "release_px", "release_pages", "release_ms"],
+    "brake": ["gap_ms", "travel_before_px", "max_drift_px"],
+    "cache": ["video_insertions", "repeat_insertions", "round_trip", "restored_page", "first_draw_visible", "scan_to_redraw_ms"],
+    "checkpoints": ["scan_to_first_ms", "scan_to_full_ms", "clock_spread_us", "moving_pixels_pct", "cancellations", "opened_or_selected"],
+    "peak": ["count", "resident", "inflight", "retiring", "budget", "decoder", "available", "evictions", "growth"],
+    "l2_scroll": ["hits", "dynamic", "misses", "writes", "written_bytes", "dropped", "evicted", "errors"],
+    "initial": ["scan_to_first_ms", "scan_to_full_ms", "items", "videos", "ten", "show_dynamic", "persistence_observed", "decode_requests", "video_indices_decoded", "expected_slots", "restored_slots", "pts_matches", "repeated_requests"],
+    "directory": ["reached_boundary", "full_ranges_items", "failed_indices", "swipes", "page_timeouts", "first_neighbor_ms", "directory_ms", "scroll_submit_fps", "opened_or_selected"],
+    "decode": ["codec_inits", "codec_closes", "decoded_frames", "decode_requests", "dynamic_requests", "restores", "dynamic_restores", "upload_bytes", "upload_enqueue_us", "cancellations", "shown_slots"],
+    "l2": ["hits", "dynamic", "misses", "reads", "read_bytes", "read_us", "decode_us", "writes", "written_bytes", "write_us", "encode_us", "pending", "entries", "bytes", "budget", "free", "evicted", "dropped", "corrupt", "errors"]
+  },
+  "models": {
+    "25053RT47C": {
+      "surface_px": {"before": [1280, 2640], "scroll": [1280, 2772]},
+      "columns": 2,
+      "Favorites": {
+        "entries": 96,
+        "before": {
+          "slow": {"display": [146, 119.29, [8.326, 8.326, 8.327, 16.651]], "render_ms": [148, 1.821, 2.302, 2.951, 3.431], "acquire_ms": [148, 0.121, 0.149, 0.216, 0.248], "motion": [1248.17, 1746.0, 1747.1, 0.66177, 0.0, 0.0, 0.0]},
+          "fast": {"display": [11, 120.11, [8.326, 8.326, 8.326, 8.326]], "render_ms": [13, 1.489, 2.492, 2.492, 2.492], "acquire_ms": [13, 0.104, 0.144, 0.144, 0.144], "motion": [110.87, 1774.0, 1714.4, 0.64939, 0.0, 0.0, 0.0]},
+          "reverse_pages": [-0.64939, 0.0],
+          "brake": [47.17, 0.0, 0.0],
+          "rotation": {"changed": true, "gap_ms": 3001.61},
+          "covers": [14, 18, 3, 6],
+          "return_covers": [2, 2, 1, 1],
+          "cache": [30, 0, true, 0.0, 0, 1.725],
+          "memory_kib": [[99724, 6818792], [107117, 6826336], [105925, 6818964]],
+          "grid_budget_range_bytes": [134217728, 134217728],
+          "checkpoints": [83.86, 640.44, 0.052, 66.95, 0, false],
+          "baseline_peak": {"count": 35, "resident": 118272000}
+        },
+        "after": {
+          "slow": {
+            "display": [183, 120.11, [8.326, 8.326, 8.326, 8.327]],
+            "drag_display": [144, 120.11, [8.326, 8.326, 8.326, 8.326]],
+            "release_display": [39, 120.11, [8.326, 8.326, 8.327, 8.327]],
+            "render_ms": [186, 1.955, 8.405, 12.87, 13.702],
+            "acquire_ms": [186, 0.126, 6.759, 7.628, 7.692],
+            "app_submit": [186, 120.4, [8.342, 9.276, 15.942, 16.512]],
+            "motion": [1231.61, 1746.0, 1746.0, 0.62987, 147.3, 0.05314, 324.82]
+          },
+          "fast": {
+            "display": [237, 118.6, [8.326, 8.326, 8.326, 33.303]],
+            "drag_display": [11, 120.11, [8.326, 8.326, 8.326, 8.326]],
+            "release_display": [226, 118.53, [8.326, 8.326, 8.326, 33.303]],
+            "render_ms": [241, 8.091, 9.666, 10.445, 50.943],
+            "acquire_ms": [241, 6.766, 8.147, 8.664, 8.822],
+            "app_submit": [241, 119.85, [8.232, 9.867, 10.518, 51.014]],
+            "motion": [111.18, 1774.0, 1774.0, 0.63997, 10199.4, 3.67945, 1903.19]
+          },
+          "reverse_pages": [-0.63997, -3.67945],
+          "brake": [65.18, 1026.1, 0.0],
+          "rotation": {"changed": true, "gap_ms": 3000.6},
+          "covers": [26, 50, 6, 22],
+          "return_covers": [4, 4, 2, 2],
+          "cache": [37, 0, true, 0.0, 4, 2.241],
+          "memory_kib": [[113025, 6845244], [129290, 6682384], [128690, 6669304]],
+          "grid_budget_range_bytes": [2140307456, 2147483648],
+          "peak": [43, 154288128, 7176192, 0, 2147483648, 3219456, 6237147136, 0, 0],
+          "pressure_reasons": ["initial"],
+          "l2_scroll": [0, 0, 49, 34, 120640160, 0, 0, 0],
+          "checkpoints": [59.72, 541.5, 0.052, 61.42, 13, false]
+        },
+        "disk": {
+          "A": {
+            "initial": [59.541, 516.698, 4, 2, 2, 2, false, 9, 2, null, null, null, null],
+            "adjacent_ms": [25, 683.438, 941.688, 1133.851, 1133.851],
+            "scroll_submit_interval_ms": [3741, 8.317, 9.476, 16.413, 34.259],
+            "covers": [82, 96, 0, 48],
+            "peak": [174, 624328704, 10764288, 0, 2147483648, 3219456, 6310191104, 0, 0],
+            "l2": [0, 0, 277, 277, 0, 79495, 0, 125, 443530000, 3055121, 1280987, 0, 125, 443530000, 17179869184, 72228175872, 0, 0, 0, 0],
+            "format": {"raw": [14192960, 26267, 69642, 5690, 32165], "zstd": [5087509, 55179, 21745, 1552, 27245]},
+            "memory": {"pss_kib": 114083, "available_kib": 6821792},
+            "directory": [true, 96, 1, 25, 0, 487.679, 70443.112, 120.43, false],
+            "decode": [107, 109, 139, 135, 74, 0, 0, 0, 0, 59, 80]
+          },
+          "C": {
+            "adjacent_ms": [25, 669.627, 1024.468, 1150.569, 1150.569],
+            "scroll_submit_interval_ms": [3767, 8.311, 9.208, 9.782, 21.875],
+            "covers": [91, 92, 20, 45],
+            "peak": [264, 947257344, 10764288, 0, 2147483648, 3219456, 5919727616, 0, 0],
+            "l2": [0, 0, 234, 234, 0, 57432, 0, 90, 319341600, 2017493, 871813, 0, 215, 762871600, 17179869184, 71907483648, 0, 0, 0, 0],
+            "directory": [true, 96, 0, 25, 0, 507.641, 45972.598, 121.49, false],
+            "decode": [52, 54, 97, 76, 76, 0, 0, 0, 0, 48, 65]
+          },
+          "B": {
+            "initial": [26.691, 92.593, 4, 2, 2, 2, false, 0, 0, 20, 20, 20, 0],
+            "adjacent_ms": [25, 654.752, 931.644, 987.726, 987.726],
+            "scroll_submit_interval_ms": [3747, 8.322, 8.979, 14.636, 41.259],
+            "upload_enqueue_ms": [216, 0.364, 3.075, 34.333, 42.869],
+            "covers": [93, 98, 2, 50],
+            "peak": [321, 1151778816, 10764288, 0, 2147483648, 3219456, 5613469696, 0, 0],
+            "l2": [210, 163, 190, 400, 745130400, 332308, 1918260, 63, 223539120, 1505202, 614300, 0, 278, 986410720, 17179869184, 71682985984, 0, 0, 0, 0],
+            "memory": {"pss_kib": 134659, "available_kib": 7014352},
+            "directory": [true, 96, 1, 25, 0, 487.528, 70369.996, 120.69, false],
+            "decode": [44, 44, 71, 66, 65, 216, 169, 766402560, 323635, 43, 110]
+          }
+        }
+      },
+      "Copy": {
+        "entries": 176,
+        "before": {
+          "slow": {"display": [147, 120.11, [8.326, 8.326, 8.326, 8.326]], "render_ms": [149, 1.178, 1.892, 2.372, 2.741], "acquire_ms": [149, 0.079, 0.123, 0.138, 0.221], "motion": [1243.53, 1746.0, 1745.1, 0.66102, 0.0, 0.0, 0.0]},
+          "fast": {"display": [12, 120.11, [8.326, 8.326, 8.326, 8.326]], "render_ms": [13, 1.763, 2.79, 2.79, 2.79], "acquire_ms": [13, 0.118, 0.194, 0.194, 0.194], "motion": [112.96, 1774.0, 1750.0, 0.66288, 0.0, 0.0, 0.0]},
+          "reverse_pages": [-0.66288, 0.0],
+          "brake": [66.64, 0.0, 0.0],
+          "rotation": {"changed": false},
+          "covers": [11, 18, 0, 4],
+          "return_covers": [2, 2, 0, 0],
+          "cache": [0, 0, true, 0.0, 0, 0.676],
+          "memory_kib": [[101998, 6915716], [104239, 6927744], [103067, 6930012]],
+          "grid_budget_range_bytes": [134217728, 134217728],
+          "checkpoints": [76.51, 162.22, 0.0, 16.64, 0, false],
+          "baseline_peak": {"count": 8, "resident": 27033600}
+        },
+        "after": {
+          "slow": {
+            "display": [184, 119.46, [8.326, 8.326, 8.618, 16.651]],
+            "drag_display": [145, 119.28, [8.326, 8.326, 8.326, 16.651]],
+            "release_display": [39, 120.11, [8.326, 8.326, 8.618, 8.618]],
+            "render_ms": [188, 1.514, 8.534, 9.09, 20.296],
+            "acquire_ms": [188, 0.103, 6.945, 7.299, 7.316],
+            "app_submit": [188, 120.52, [8.327, 9.116, 9.847, 20.545]],
+            "motion": [1240.7, 1746.0, 1746.0, 0.62987, 144.6, 0.05216, 322.28]
+          },
+          "fast": {
+            "display": [234, 118.58, [8.326, 8.326, 16.651, 16.651]],
+            "drag_display": [11, 120.11, [8.326, 8.326, 8.326, 8.326]],
+            "release_display": [223, 118.51, [8.326, 8.326, 16.651, 16.651]],
+            "render_ms": [238, 8.181, 9.189, 14.314, 28.851],
+            "acquire_ms": [238, 6.78, 7.377, 7.755, 8.292],
+            "app_submit": [238, 119.79, [8.314, 9.488, 14.362, 28.952]],
+            "motion": [114.61, 1774.0, 1774.0, 0.63997, 9984.5, 3.60191, 1880.25]
+          },
+          "reverse_pages": [-0.63997, -3.60191],
+          "brake": [49.17, 803.1, 0.0],
+          "rotation": {"changed": false},
+          "covers": [22, 48, 0, 11],
+          "return_covers": [2, 2, 0, 0],
+          "cache": [0, 0, true, 0.0, 4, 1.056],
+          "memory_kib": [[105157, 6940464], [114198, 6933644], [112482, 6928684]],
+          "grid_budget_range_bytes": [2147483648, 2147483648],
+          "peak": [20, 71761920, 0, 0, 2147483648, 0, 6265245696, 0, 0],
+          "pressure_reasons": ["initial"],
+          "l2_scroll": [0, 0, 8, 0, 0, 0, 0, 0],
+          "checkpoints": [78.23, 191.46, 0.001, 16.42, 12, false]
+        },
+        "disk": {
+          "A": {
+            "initial": [72.449, 144.192, 4, 0, 0, 0, false, 2, 1, null, null, null, null],
+            "adjacent_ms": [47, 665.03, 1058.953, 1129.398, 1129.398],
+            "scroll_submit_interval_ms": [6992, 8.311, 9.258, 17.783, 51.995],
+            "covers": [140, 176, 0, 58],
+            "peak": [191, 685326336, 7176192, 0, 2147483648, 12632064, 5613187072, 0, 0],
+            "l2": [0, 0, 201, 201, 0, 60167, 0, 40, 141929600, 963079, 386448, 0, 321, 1138985040, 17179869184, 71529566208, 0, 0, 0, 0],
+            "format": {"raw": [14192960, 29068, 76643, 4769, 35509], "zstd": [5333695, 58973, 36972, 1571, 34381]},
+            "memory": {"pss_kib": 105053, "available_kib": 6894596},
+            "directory": [true, 176, 33, 47, 0, 494.485, 108682.115, 120.0, false],
+            "decode": [89, 88, 69, 113, 47, 0, 0, 0, 0, 48, 25]
+          },
+          "C": {
+            "adjacent_ms": [47, 669.938, 1012.975, 1118.316, 1118.316],
+            "scroll_submit_interval_ms": [7087, 8.319, 8.868, 9.346, 18.281],
+            "covers": [139, 172, 4, 56],
+            "peak": [218, 782204928, 10764288, 0, 2147483648, 12632064, 5412671488, 0, 0],
+            "l2": [0, 0, 141, 141, 0, 30144, 0, 27, 95802480, 603394, 241339, 0, 348, 1234787520, 17179869184, 71433326592, 0, 0, 0, 0],
+            "directory": [true, 176, 0, 47, 0, 512.507, 83847.597, 121.68, false],
+            "decode": [27, 28, 59, 45, 45, 0, 0, 0, 0, 38, 23]
+          },
+          "B": {
+            "initial": [70.391, 134.452, 4, 0, 0, 0, false, 2, 1, 0, 0, null, null],
+            "adjacent_ms": [46, 679.699, 1143.855, 1202.578, 1202.578],
+            "scroll_submit_interval_ms": [6989, 8.316, 9.082, 17.035, 96.078],
+            "upload_enqueue_ms": [67, 0.412, 4.232, 27.413, 27.413],
+            "covers": [140, 176, 0, 58],
+            "peak": [230, 825262080, 10684416, 0, 2147483648, 12632064, 5433589760, 0, 0],
+            "l2": [65, 40, 157, 222, 230635600, 177197, 660366, 15, 53223600, 387040, 141534, 0, 363, 1288011120, 17179869184, 71379640320, 0, 0, 0, 0],
+            "memory": {"pss_kib": 107071, "available_kib": 6750332},
+            "directory": [true, 176, 33, 46, 0, 497.966, 109342.688, 119.93, false],
+            "decode": [60, 60, 45, 79, 42, 67, 42, 237726720, 85191, 41, 25]
+          }
+        }
+      },
+      "fullscreen": {
+        "launch": {"display_px": [1280, 2772], "frame_px": [0, 0, 1280, 2772], "surface_px": [1280, 2772], "cutout_insets_px": [0, 132, 0, 0], "status_visible": false, "navigation_visible": null, "immersive": true},
+        "landscape": {"display_px": [2772, 1280], "frame_px": [0, 0, 2772, 1280], "surface_px": [2772, 1280], "cutout_insets_px": [132, 0, 0, 0], "status_visible": false, "navigation_visible": null, "immersive": true},
+        "portrait_restored": true,
+        "resume_restored": true,
+        "settings": {"method": "permission link retest", "same_process": true, "via_link": true, "restored": true},
+        "edge": {
+          "during": {"status_visible": true, "navigation_visible": null, "transient": true},
+          "shown": true,
+          "surface_size_changed": false,
+          "restored": true,
+          "during_top": {"changed_16_pct": 5.55, "mean_abs_luma": 10.77},
+          "restored_top": {"changed_16_pct": 0.0, "mean_abs_luma": 0.0}
+        },
+        "playback": {
+          "flat": {
+            "extent": [1920, 1080],
+            "profile": 1,
+            "hardware": true,
+            "vr180": false,
+            "click_to_first_ms": 639.244,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 1200,
+            "single_open": true,
+            "pause_retained": true,
+            "captions": 1,
+            "in_cue": 1,
+            "subtitle_band_edges": 1969,
+            "same_grid": true,
+            "back_to_grid_ms": 56.486,
+            "playing_memory": {"pss_kib": 125756, "available_kib": 6635608},
+            "returned_memory": {"pss_kib": 113613, "available_kib": 6672164},
+            "codec": "av01",
+            "return_covers": null,
+            "immersive": {"window": true, "returned_window": true}
+          },
+          "vr180": {
+            "extent": [4096, 2048],
+            "profile": 8,
+            "hardware": true,
+            "vr180": true,
+            "click_to_first_ms": 317.485,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 600,
+            "single_open": true,
+            "pause_retained": true,
+            "captions": 2,
+            "in_cue": 2,
+            "subtitle_band_edges": 1807,
+            "same_grid": true,
+            "back_to_grid_ms": 64.816,
+            "playing_memory": {"pss_kib": 131307, "available_kib": 6329888},
+            "returned_memory": {"pss_kib": 121865, "available_kib": 6786328},
+            "codec": "avc",
+            "return_covers": [0, 5, 0, 2],
+            "immersive": {"window": true, "rotated": true, "returned_window": true}
+          }
+        }
+      }
+    },
+    "25053RP5CC": {
+      "surface_px": {"before": [2136, 3200], "scroll": [2136, 3200]},
+      "columns": 3,
+      "Favorites": {
+        "entries": 96,
+        "before": {
+          "slow": {"display": [147, 120.0, [8.334, 8.347, 8.391, 8.434]], "render_ms": [150, 1.536, 8.209, 8.912, 10.969], "acquire_ms": [150, 0.092, 0.267, 0.333, 0.384], "motion": [1248.44, 2016.0, 2006.5, 0.62703, 0.0, 0.0, 0.0]},
+          "fast": {"display": [11, 119.99, [8.333, 8.34, 8.34, 8.34]], "render_ms": [13, 0.748, 1.383, 1.383, 1.383], "acquire_ms": [13, 0.105, 0.204, 0.204, 0.204], "motion": [113.37, 2048.0, 2031.0, 0.63468, 0.0, 0.0, 0.0]},
+          "reverse_pages": [-0.63468, 0.0],
+          "brake": [33.58, 0.0, 0.0],
+          "rotation": {"changed": true, "gap_ms": 3000.55},
+          "covers": [24, 33, 6, 14],
+          "return_covers": [3, 3, 1, 1],
+          "cache": [47, 3, true, 0.0, 0, 0.769],
+          "memory_kib": [[388133, 6623416], [657720, 6369768], [657448, 6234652]],
+          "grid_budget_range_bytes": [134217728, 134217728],
+          "checkpoints": [51.69, 1319.58, 0.025, 46.58, 3, false],
+          "baseline_peak": {"count": 44, "resident": 133656640}
+        },
+        "after": {
+          "slow": {
+            "display": [199, 120.0, [8.334, 8.343, 8.35, 8.352]],
+            "drag_display": [147, 120.0, [8.334, 8.343, 8.35, 8.352]],
+            "release_display": [52, 120.0, [8.333, 8.34, 8.343, 8.343]],
+            "render_ms": [202, 0.749, 8.335, 8.703, 14.022],
+            "acquire_ms": [202, 0.091, 0.157, 0.22, 0.3],
+            "app_submit": [202, 120.59, [8.329, 8.772, 9.374, 14.106]],
+            "motion": [1243.43, 2016.0, 2016.0, 0.63, 227.0, 0.07095, 433.12]
+          },
+          "fast": {
+            "display": [320, 120.0, [8.333, 8.341, 8.348, 8.371]],
+            "drag_display": [10, 120.01, [8.334, 8.336, 8.336, 8.336]],
+            "release_display": [310, 120.0, [8.333, 8.341, 8.348, 8.371]],
+            "render_ms": [323, 8.264, 8.537, 9.92, 15.539],
+            "acquire_ms": [323, 0.082, 0.297, 0.855, 1.555],
+            "app_submit": [323, 120.49, [8.335, 8.616, 9.97, 15.607]],
+            "motion": [107.7, 2048.0, 2048.0, 0.64, 16202.0, 5.06312, 2580.96]
+          },
+          "reverse_pages": [-0.64, -4.88934],
+          "brake": [49.51, 970.9, 0.0],
+          "rotation": {"changed": true, "gap_ms": 1242.65},
+          "covers": [54, 138, 16, 64],
+          "return_covers": [6, 6, 3, 3],
+          "cache": [41, 0, true, 0.0, 9, 2.095],
+          "memory_kib": [[387424, 6694868], [661407, 6445248], [661419, 6282500]],
+          "grid_budget_range_bytes": [2136616256, 2147483648],
+          "peak": [60, 217347840, 10867392, 0, 2147483648, 3112960, 5686079488, 0, 0],
+          "pressure_reasons": ["initial"],
+          "l2_scroll": [0, 0, 88, 41, 124549168, 0, 0, 0],
+          "checkpoints": [33.43, 1348.89, 0.0, 49.36, 33, false]
+        },
+        "disk": {
+          "A": {
+            "initial": [46.204, 1149.208, 9, 3, 3, 3, false, 17, 3, null, null, null, null],
+            "adjacent_ms": [10, 1481.578, 2305.906, 2305.906, 2305.906],
+            "scroll_submit_interval_ms": [1669, 8.33, 9.013, 9.867, 53.19],
+            "covers": [27, 96, 0, 48],
+            "peak": [133, 481787712, 10867392, 0, 2147483648, 12443648, 5097566208, 0, 0],
+            "l2": [0, 0, 148, 148, 0, 33089, 0, 84, 255159040, 574423, 653580, 0, 84, 255159040, 17179869184, 305960165376, 0, 0, 0, 0],
+            "format": {"raw": [12147040, 18303, 13543, 4809, 19127], "zstd": [3949798, 28439, 6816, 341, 17152]},
+            "memory": {"pss_kib": 656819, "available_kib": 6459968},
+            "directory": [true, 96, 1, 10, 0, 663.706, 50604.501, 120.08, false],
+            "decode": [73, 74, 91, 90, 32, 0, 0, 0, 0, 28, 75]
+          },
+          "C": {
+            "adjacent_ms": [10, 699.683, 737.908, 737.908, 737.908],
+            "scroll_submit_interval_ms": [1664, 8.328, 8.691, 9.116, 13.882],
+            "upload_enqueue_ms": [2, 0.53, 0.637, 0.637, 0.637],
+            "covers": [89, 90, 9, 43],
+            "peak": [164, 594084096, 14437504, 0, 2147483648, 3112960, 5186322432, 0, 0],
+            "l2": [2, 2, 88, 90, 6077792, 20905, 19923, 31, 94177296, 197270, 207669, 0, 115, 349336336, 17179869184, 305865715712, 0, 0, 0, 0],
+            "directory": [true, 96, 0, 10, 0, 676.864, 21319.285, 120.57, false],
+            "decode": [20, 20, 36, 28, 28, 2, 2, 6077632, 1167, 20, 50]
+          },
+          "B": {
+            "initial": [43.788, 82.541, 9, 3, 3, 3, false, 0, 0, 30, 30, 30, 0],
+            "adjacent_ms": [10, 714.887, 1283.435, 1283.435, 1283.435],
+            "scroll_submit_interval_ms": [1663, 8.324, 8.865, 10.439, 19.328],
+            "upload_enqueue_ms": [115, 0.333, 1.273, 34.782, 35.021],
+            "covers": [86, 96, 0, 48],
+            "peak": [174, 627298496, 7244928, 0, 2147483648, 0, 5799751680, 0, 0],
+            "l2": [115, 68, 71, 186, 349336336, 417591, 863657, 10, 30388960, 60447, 71921, 0, 125, 379725296, 17179869184, 305834950656, 0, 0, 0, 0],
+            "memory": {"pss_kib": 671756, "available_kib": 6368648},
+            "directory": [true, 96, 1, 10, 0, 1283.435, 46741.512, 120.46, false],
+            "decode": [13, 14, 24, 25, 24, 115, 68, 349327136, 132227, 18, 91]
+          }
+        }
+      },
+      "Copy": {
+        "entries": 176,
+        "before": {
+          "slow": {"display": [142, 117.5, [8.334, 8.359, 16.661, 16.669]], "render_ms": [144, 2.437, 4.691, 12.059, 13.041], "acquire_ms": [144, 0.116, 0.23, 0.389, 1.429], "motion": [1235.87, 2016.0, 2012.2, 0.6288, 0.0, 0.0, 0.0]},
+          "fast": {"display": [10, 120.08, [8.332, 8.352, 8.352, 8.352]], "render_ms": [12, 4.718, 15.178, 15.178, 15.178], "acquire_ms": [12, 0.138, 0.505, 0.505, 0.505], "motion": [110.82, 2048.0, 2040.4, 0.63764, 0.0, 0.0, 0.0]},
+          "reverse_pages": [-0.62018, 0.0],
+          "brake": [56.16, 0.0, 0.0],
+          "rotation": {"changed": false},
+          "covers": [19, 30, 0, 4],
+          "return_covers": [3, 3, 0, 0],
+          "cache": [2, 0, true, 0.0, 0, 1.092],
+          "memory_kib": [[388630, 5779924], [397371, 5719504], [446803, 5655008]],
+          "grid_budget_range_bytes": [134217728, 134217728],
+          "checkpoints": [48.9, 6683.2, 0.026, 49.58, 3, false],
+          "baseline_peak": {"count": 18, "resident": 54681600}
+        },
+        "after": {
+          "slow": {
+            "display": [196, 119.39, [8.333, 8.347, 8.385, 16.679]],
+            "drag_display": [144, 119.17, [8.333, 8.349, 8.385, 16.679]],
+            "release_display": [52, 120.0, [8.333, 8.341, 8.373, 8.373]],
+            "render_ms": [199, 1.072, 8.566, 8.936, 9.172],
+            "acquire_ms": [199, 0.112, 0.245, 0.374, 0.374],
+            "app_submit": [199, 119.55, [8.329, 9.24, 15.296, 19.171]],
+            "motion": [1240.73, 2016.0, 2016.0, 0.63, 232.7, 0.0727, 431.25]
+          },
+          "fast": {
+            "display": [311, 120.0, [8.333, 8.342, 8.366, 8.422]],
+            "drag_display": [11, 120.01, [8.332, 8.339, 8.339, 8.339]],
+            "release_display": [300, 120.0, [8.333, 8.342, 8.367, 8.422]],
+            "render_ms": [314, 8.246, 8.896, 10.509, 18.584],
+            "acquire_ms": [314, 0.097, 0.496, 1.364, 3.674],
+            "app_submit": [314, 120.12, [8.327, 8.985, 11.788, 18.628]],
+            "motion": [118.4, 2048.0, 2048.0, 0.64, 15105.4, 4.72044, 2501.91]
+          },
+          "reverse_pages": [-0.64, -4.72044],
+          "brake": [49.84, 894.3, 0.0],
+          "rotation": {"changed": false},
+          "covers": [41, 132, 0, 34],
+          "return_covers": [5, 6, 0, 1],
+          "cache": [1, 0, true, 0.0, 9, 6.924],
+          "memory_kib": [[390339, 5835960], [400393, 5770208], [399990, 5766024]],
+          "grid_budget_range_bytes": [2140238720, 2147483648],
+          "peak": [26, 94184064, 7244928, 0, 2147483648, 0, 5774155776, 0, 0],
+          "pressure_reasons": ["initial"],
+          "l2_scroll": [0, 0, 49, 1, 3038896, 0, 0, 0],
+          "checkpoints": [50.68, 6874.28, 0.0, 35.8, 39, false]
+        },
+        "disk": {
+          "A": {
+            "initial": [53.155, 415.799, 9, 2, 2, 2, false, 10, 2, null, null, null, null],
+            "adjacent_ms": [19, 842.744, 1237.009, 1237.009, 1237.009],
+            "scroll_submit_interval_ms": [3250, 8.334, 9.779, 13.274, 60.911],
+            "covers": [160, 176, 0, 58],
+            "peak": [209, 757094976, 10867392, 0, 2147483648, 100663296, 5889183744, 0, 0],
+            "l2": [0, 0, 206, 206, 0, 41491, 0, 91, 276448400, 584899, 672410, 0, 216, 656173696, 17179869184, 305557151744, 0, 0, 0, 0],
+            "format": {"raw": [12149888, 17191, 12829, 5380, 16995], "zstd": [4324374, 29214, 7327, 420, 16931]},
+            "memory": {"pss_kib": 406363, "available_kib": 6605544},
+            "directory": [true, 176, 0, 19, 0, 661.515, 63860.175, 119.69, false],
+            "decode": [92, 91, 123, 114, 49, 0, 0, 0, 0, 43, 79]
+          },
+          "C": {
+            "adjacent_ms": [19, 746.82, 914.129, 914.129, 914.129],
+            "scroll_submit_interval_ms": [3259, 8.325, 8.764, 9.26, 12.28],
+            "covers": [168, 168, 7, 54],
+            "peak": [241, 873013824, 10867392, 0, 2147483648, 12582912, 5221437440, 0, 0],
+            "l2": [0, 0, 144, 144, 0, 18346, 0, 32, 97219040, 190912, 206412, 0, 248, 753392736, 17179869184, 305459531776, 0, 0, 0, 0],
+            "directory": [true, 176, 0, 19, 0, 670.547, 38158.606, 120.64, false],
+            "decode": [29, 30, 60, 46, 46, 0, 0, 0, 0, 38, 64]
+          },
+          "B": {
+            "initial": [61.98, 98.923, 9, 2, 2, 2, false, 0, 0, 20, 20, 20, 0],
+            "adjacent_ms": [19, 810.814, 1161.206, 1161.206, 1161.206],
+            "scroll_submit_interval_ms": [3247, 8.328, 9.023, 14.277, 67.506],
+            "upload_enqueue_ms": [123, 0.333, 1.526, 39.887, 43.181],
+            "covers": [167, 176, 0, 58],
+            "peak": [256, 924183488, 14437504, 0, 2147483648, 50331648, 5723619328, 0, 0],
+            "l2": [123, 65, 124, 247, 373667440, 448419, 910581, 17, 51655536, 114924, 102993, 0, 265, 805048272, 17179869184, 305407733760, 0, 0, 0, 0],
+            "memory": {"pss_kib": 409313, "available_kib": 6713324},
+            "directory": [true, 176, 0, 19, 0, 664.061, 63697.769, 119.62, false],
+            "decode": [24, 24, 45, 42, 42, 123, 65, 373657600, 167872, 35, 92]
+          }
+        }
+      },
+      "fullscreen": {
+        "launch": {"display_px": [2136, 3200], "frame_px": [0, 0, 2136, 3200], "surface_px": [2136, 3200], "cutout_insets_px": [0, 0, 0, 0], "status_visible": false, "navigation_visible": false, "immersive": true},
+        "landscape": {"display_px": [3200, 2136], "frame_px": [0, 0, 3200, 2136], "surface_px": [3200, 2136], "cutout_insets_px": [0, 0, 0, 0], "status_visible": false, "navigation_visible": false, "immersive": true},
+        "portrait_restored": true,
+        "resume_restored": true,
+        "settings": {"method": "system settings", "grant_retained": true, "restored": true},
+        "edge": {
+          "during": {"status_visible": true, "navigation_visible": true, "transient": true},
+          "shown": true,
+          "surface_size_changed": false,
+          "restored": true,
+          "during_top": {"changed_16_pct": 2.11, "mean_abs_luma": 3.52},
+          "restored_top": {"changed_16_pct": 0.0, "mean_abs_luma": 0.0}
+        },
+        "playback": {
+          "flat": {
+            "extent": [1920, 1080],
+            "profile": 1,
+            "hardware": true,
+            "vr180": false,
+            "click_to_first_ms": 104.609,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 1260,
+            "single_open": true,
+            "pause_retained": true,
+            "captions": 1,
+            "in_cue": 1,
+            "subtitle_band_edges": 4733,
+            "same_grid": true,
+            "back_to_grid_ms": 37.442,
+            "playing_memory": {"pss_kib": 396346, "available_kib": 6527372},
+            "returned_memory": {"pss_kib": 406126, "available_kib": 6577168},
+            "codec": "av01",
+            "return_covers": null,
+            "immersive": {"window": true, "returned_window": true}
+          },
+          "vr180": {
+            "extent": [4096, 2048],
+            "profile": 8,
+            "hardware": true,
+            "vr180": true,
+            "click_to_first_ms": 132.438,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 660,
+            "single_open": true,
+            "pause_retained": true,
+            "captions": 2,
+            "in_cue": 2,
+            "subtitle_band_edges": 3969,
+            "same_grid": true,
+            "back_to_grid_ms": 36.662,
+            "playing_memory": {"pss_kib": 405987, "available_kib": 6109544},
+            "returned_memory": {"pss_kib": 399418, "available_kib": 5317396},
+            "codec": "avc",
+            "return_covers": [0, 7, 0, 2],
+            "immersive": {"window": true, "rotated": true, "returned_window": true}
+          },
+          "vr180_8k": {
+            "extent": [8192, 4096],
+            "profile": 1,
+            "hardware": true,
+            "vr180": true,
+            "click_to_first_ms": 149.797,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 60,
+            "same_grid": true,
+            "back_to_grid_ms": 73.189,
+            "playing_memory": {"pss_kib": 446951, "available_kib": 5185468},
+            "returned_memory": {"pss_kib": 415959, "available_kib": 6418628},
+            "codec": "hevc",
+            "return_covers": null,
+            "immersive": {"window": true, "returned_window": true}
+          }
+        }
+      }
+    },
+    "25060RK16C": {
+      "surface_px": {"before": [1280, 2640], "scroll": [1280, 2772]},
+      "columns": 2,
+      "Favorites": {
+        "entries": 96,
+        "before": {
+          "slow": {
+            "display": [150, 120.42, [8.305, 8.354, 8.422, 8.467]],
+            "render_ms": [150, 1.759, 2.657, 3.087, 3.388],
+            "acquire_ms": [150, 0.304, 0.415, 0.52, 0.62],
+            "app_submit": [150, 121.29, [8.32, 9.605, 10.172, 10.293]],
+            "motion": [1250.6, 1746.0, 1742.0, 0.65986, 0.0, 0.0, 0.0]
+          },
+          "fast": {
+            "display": [14, 120.42, [8.302, 8.467, 8.467, 8.467]],
+            "render_ms": [13, 1.796, 3.915, 3.915, 3.915],
+            "acquire_ms": [13, 0.324, 0.431, 0.431, 0.431],
+            "app_submit": [13, 123.19, [8.172, 9.581, 9.581, 9.581]],
+            "motion": [111.66, 1774.0, 1701.5, 0.64451, 0.0, 0.0, 0.0]
+          },
+          "reverse_pages": [-0.64451, 0.0],
+          "brake": [28.07, 0.0, 0.0],
+          "rotation": {"changed": true, "gap_ms": 3001.94},
+          "covers": [16, 20, 4, 7],
+          "return_covers": [2, 2, 1, 1],
+          "cache": [30, 0, true, 0.0, 0, 1.181],
+          "memory_kib": [[169194, 4972220], [308972, 4731232], [308489, 4811596]],
+          "grid_budget_range_bytes": [134217728, 134217728],
+          "checkpoints": [42.32, 481.61, 0.0, 66.95, 0, false],
+          "baseline_peak": {"count": 35, "resident": 118272000}
+        },
+        "after": {
+          "slow": {
+            "display": [190, 120.41, [8.306, 8.371, 8.45, 8.51]],
+            "drag_display": [151, 120.41, [8.305, 8.362, 8.398, 8.51]],
+            "release_display": [39, 120.44, [8.306, 8.415, 8.45, 8.45]],
+            "render_ms": [188, 1.863, 9.021, 10.034, 10.305],
+            "acquire_ms": [188, 0.313, 7.991, 9.158, 9.181],
+            "app_submit": [188, 120.85, [8.271, 10.039, 14.142, 17.395]],
+            "motion": [1252.37, 1746.0, 1746.0, 0.62987, 144.5, 0.05214, 320.1]
+          },
+          "fast": {
+            "display": [242, 120.41, [8.306, 8.386, 8.483, 8.553]],
+            "drag_display": [13, 120.43, [8.306, 8.334, 8.334, 8.334]],
+            "release_display": [229, 120.42, [8.306, 8.386, 8.483, 8.553]],
+            "render_ms": [243, 8.028, 10.232, 11.552, 29.237],
+            "acquire_ms": [243, 7.108, 9.045, 9.844, 9.927],
+            "app_submit": [243, 121.44, [8.18, 10.307, 11.595, 29.282]],
+            "motion": [113.48, 1774.0, 1774.0, 0.63997, 10090.0, 3.63995, 1895.2]
+          },
+          "reverse_pages": [-0.63997, -3.63995],
+          "brake": [27.28, 425.4, 0.0],
+          "rotation": {"changed": true, "gap_ms": 3001.21},
+          "covers": [30, 50, 7, 22],
+          "return_covers": [4, 4, 2, 2],
+          "cache": [43, 0, true, 0.0, 4, 5.938],
+          "memory_kib": [[177052, 5314056], [362273, 5163468], [315042, 5133084]],
+          "grid_budget_range_bytes": [1549961216, 1666851968],
+          "peak": [51, 188192448, 7380096, 0, 1674232064, 3182592, 4209160192, 0, 0],
+          "pressure_reasons": ["memory", "recover"],
+          "l2_scroll": [0, 0, 51, 43, 152574320, 0, 0, 0],
+          "checkpoints": [36.33, 515.86, 0.077, 61.52, 11, false]
+        },
+        "disk": {
+          "A": {
+            "initial": [29.734, 530.54, 4, 2, 2, 2, false, 9, 2, null, null, null, null],
+            "adjacent_ms": [25, 675.87, 929.258, 981.691, 981.691],
+            "scroll_submit_interval_ms": [3742, 8.289, 10.076, 14.649, 56.219],
+            "covers": [91, 98, 0, 50],
+            "peak": [138, 509226624, 10644480, 0, 1674779776, 3182592, 3572502528, 0, 0],
+            "l2": [0, 0, 241, 241, 0, 54435, 0, 89, 315793360, 805336, 739539, 0, 89, 315793360, 17179869184, 155422883840, 0, 0, 0, 0],
+            "format": {"raw": [14192960, 23452, 19523, 6480, 24416], "zstd": [4536282, 42211, 10817, 814, 23401]},
+            "memory": {"pss_kib": 317471, "available_kib": 5216108},
+            "directory": [true, 96, 1, 25, 0, 505.904, 69081.257, 120.72, false],
+            "decode": [90, 90, 4112, 115, 63, 0, 0, 0, 0, 51, 70]
+          },
+          "C": {
+            "adjacent_ms": [25, 647.207, 971.407, 1000.083, 1000.083],
+            "scroll_submit_interval_ms": [3761, 8.309, 9.932, 10.975, 23.041],
+            "covers": [91, 92, 9, 45],
+            "peak": [170, 627308160, 11070144, 0, 1874075264, 3182592, 3611480064, 0, 0],
+            "l2": [0, 0, 171, 171, 0, 28386, 0, 32, 113543680, 277615, 292615, 0, 121, 429337040, 17179869184, 155306250240, 0, 0, 0, 0],
+            "directory": [true, 96, 0, 25, 0, 511.953, 44087.759, 121.35, false],
+            "decode": [35, 36, 2419, 57, 57, 0, 0, 0, 0, 49, 54]
+          },
+          "B": {
+            "initial": [46.835, 60.217, 4, 2, 2, 2, false, 0, 0, 20, 20, 20, 0],
+            "adjacent_ms": [25, 642.334, 957.93, 1040.676, 1040.676],
+            "scroll_submit_interval_ms": [3753, 8.299, 10.047, 13.415, 29.941],
+            "upload_enqueue_ms": [115, 0.362, 17.612, 28.096, 29.136],
+            "covers": [91, 96, 0, 48],
+            "peak": [165, 605753280, 11070144, 0, 1835589568, 3182592, 3971948544, 0, 0],
+            "l2": [112, 65, 143, 255, 397402880, 584510, 1112946, 6, 21289440, 62471, 63999, 0, 127, 450626480, 17179869184, 155282382848, 0, 0, 0, 0],
+            "memory": {"pss_kib": 322941, "available_kib": 5205640},
+            "directory": [true, 96, 1, 25, 0, 499.07, 68707.57, 120.92, false],
+            "decode": [26, 26, 2216, 51, 50, 115, 68, 408038400, 225169, 46, 79]
+          }
+        }
+      },
+      "Copy": {
+        "entries": 176,
+        "before": {
+          "slow": {
+            "display": [150, 120.35, [8.304, 8.372, 8.432, 9.058]],
+            "render_ms": [148, 1.391, 2.59, 3.431, 3.979],
+            "acquire_ms": [148, 0.212, 0.368, 0.439, 0.551],
+            "app_submit": [148, 120.1, [8.342, 9.729, 14.205, 15.024]],
+            "motion": [1250.24, 1746.0, 1736.5, 0.65777, 0.0, 0.0, 0.0]
+          },
+          "fast": {
+            "display": [14, 120.43, [8.307, 8.346, 8.346, 8.346]],
+            "render_ms": [13, 1.276, 5.678, 5.678, 5.678],
+            "acquire_ms": [13, 0.176, 0.423, 0.423, 0.423],
+            "app_submit": [13, 126.77, [8.149, 10.477, 10.477, 10.477]],
+            "motion": [114.72, 1774.0, 1804.0, 0.68335, 0.0, 0.0, 0.0]
+          },
+          "reverse_pages": [-0.63679, 0.0],
+          "brake": [25.05, 0.0, 0.0],
+          "rotation": {"changed": true, "gap_ms": 3001.59},
+          "covers": [14, 18, 0, 4],
+          "return_covers": [2, 2, 0, 0],
+          "cache": [8, 0, true, 0.0, 0, 2.118],
+          "memory_kib": [[666987, 3798792], [723449, 4161892], [773136, 4192896]],
+          "grid_budget_range_bytes": [134217728, 134217728],
+          "checkpoints": [56.18, 2189.9, 0.077, 49.68, 4, false],
+          "baseline_peak": {"count": 14, "resident": 47308800}
+        },
+        "after": {
+          "slow": {
+            "display": [190, 120.41, [8.304, 8.356, 8.392, 8.409]],
+            "drag_display": [151, 120.41, [8.305, 8.356, 8.392, 8.409]],
+            "release_display": [39, 120.42, [8.301, 8.382, 8.386, 8.386]],
+            "render_ms": [187, 1.333, 8.709, 10.703, 21.29],
+            "acquire_ms": [187, 0.203, 7.771, 8.747, 9.358],
+            "app_submit": [187, 120.16, [8.318, 9.419, 14.884, 21.367]],
+            "motion": [1252.21, 1746.0, 1746.0, 0.62987, 141.8, 0.05117, 318.93]
+          },
+          "fast": {
+            "display": [245, 120.41, [8.305, 8.374, 8.418, 8.47]],
+            "drag_display": [13, 120.41, [8.306, 8.47, 8.47, 8.47]],
+            "release_display": [232, 120.42, [8.305, 8.374, 8.411, 8.45]],
+            "render_ms": [243, 8.199, 9.977, 14.29, 37.726],
+            "acquire_ms": [243, 7.191, 8.611, 9.366, 9.853],
+            "app_submit": [243, 119.99, [8.361, 10.085, 14.384, 37.94]],
+            "motion": [108.58, 1774.0, 1774.0, 0.63997, 10371.1, 3.7414, 1921.56]
+          },
+          "reverse_pages": [-0.63997, -3.69289],
+          "brake": [30.34, 484.3, 0.0],
+          "rotation": {"changed": true, "gap_ms": 3000.68},
+          "covers": [23, 46, 1, 11],
+          "return_covers": [2, 2, 0, 0],
+          "cache": [9, 0, true, 0.0, 4, 2.858],
+          "memory_kib": [[204880, 4415700], [1107297, 3681236], [860617, 4107080]],
+          "grid_budget_range_bytes": [1248237504, 1452029952],
+          "peak": [23, 84871104, 7380096, 0, 1452029952, 0, 3977801728, 0, 0],
+          "pressure_reasons": ["memory", "recover"],
+          "l2_scroll": [0, 0, 42, 9, 31934160, 0, 0, 0],
+          "checkpoints": [42.88, 2197.23, 0.154, 49.04, 21, false]
+        },
+        "disk": {
+          "A": {
+            "initial": [46.311, 225.107, 4, 1, 1, 1, false, 5, 1, null, null, null, null],
+            "adjacent_ms": [46, 667.209, 1015.048, 1064.529, 1064.529],
+            "scroll_submit_interval_ms": [7013, 8.29, 10.279, 16.081, 80.04],
+            "covers": [172, 176, 0, 58],
+            "peak": [268, 988932864, 11070144, 0, 2012513024, 76283904, 3762167808, 0, 0],
+            "l2": [0, 0, 419, 419, 0, 101058, 0, 150, 532236000, 1449136, 1469235, 0, 150, 532236000, 17179869184, 155173916672, 0, 0, 0, 0],
+            "format": {"raw": [14192960, 31677, 28376, 8723, 33801], "zstd": [4882941, 50529, 12810, 1104, 31236]},
+            "memory": {"pss_kib": 306410, "available_kib": 5126644},
+            "directory": [true, 176, 0, 46, 0, 505.681, 103880.303, 120.58, false],
+            "decode": [139, 138, 217, 181, 119, 0, 0, 0, 0, 93, 88]
+          },
+          "C": {
+            "adjacent_ms": [47, 683.462, 1049.645, 1179.373, 1179.373],
+            "scroll_submit_interval_ms": [7093, 8.292, 9.999, 10.996, 16.461],
+            "upload_enqueue_ms": [14, 0.361, 0.756, 0.756, 0.756],
+            "covers": [172, 172, 27, 56],
+            "peak": [373, 1376387904, 18393792, 0, 2147483648, 76283904, 3522842624, 0, 0],
+            "l2": [14, 14, 343, 357, 49675360, 153229, 148989, 105, 372565200, 937534, 1008288, 0, 255, 904801200, 17179869184, 154795720704, 0, 0, 0, 0],
+            "directory": [true, 176, 0, 47, 0, 510.332, 79025.528, 121.49, false],
+            "decode": [80, 81, 167, 119, 119, 14, 14, 49674240, 5748, 88, 72]
+          },
+          "B": {
+            "initial": [98.918, 117.828, 4, 1, 1, 1, false, 0, 0, 10, 10, 10, 0],
+            "adjacent_ms": [47, 660.978, 1010.937, 1044.976, 1044.976],
+            "scroll_submit_interval_ms": [7031, 8.3, 10.107, 16.488, 57.44],
+            "upload_enqueue_ms": [261, 0.364, 1.122, 31.066, 40.462],
+            "covers": [172, 176, 0, 58],
+            "peak": [446, 1638818304, 14703744, 0, 2147483648, 51118080, 3776946176, 0, 0],
+            "l2": [263, 205, 305, 568, 933187120, 1785611, 2681887, 82, 290955680, 777354, 833244, 0, 337, 1195756880, 17179869184, 154497892352, 0, 0, 0, 0],
+            "memory": {"pss_kib": 200662, "available_kib": 5408900},
+            "directory": [true, 176, 0, 47, 0, 498.581, 104127.231, 120.22, false],
+            "decode": [71, 70, 133, 109, 109, 261, 203, 926069760, 297101, 81, 113]
+          }
+        }
+      },
+      "fullscreen": {
+        "launch": {"display_px": [1280, 2772], "frame_px": [0, 0, 1280, 2772], "surface_px": [1280, 2772], "cutout_insets_px": [0, 132, 0, 0], "status_visible": false, "navigation_visible": null, "immersive": true},
+        "landscape": {"display_px": [2772, 1280], "frame_px": [0, 0, 2772, 1280], "surface_px": [2772, 1280], "cutout_insets_px": [132, 0, 0, 0], "status_visible": false, "navigation_visible": null, "immersive": true},
+        "portrait_restored": true,
+        "resume_restored": true,
+        "settings": {"method": "permission link retest", "same_process": true, "via_link": true, "restored": true},
+        "edge": {
+          "during": {"status_visible": true, "navigation_visible": null, "transient": true},
+          "shown": true,
+          "surface_size_changed": false,
+          "restored": true,
+          "during_top": {"changed_16_pct": 5.49, "mean_abs_luma": 8.97},
+          "restored_top": {"changed_16_pct": 0.0, "mean_abs_luma": 0.0}
+        },
+        "attempts_8k": 4,
+        "playback": {
+          "flat": {
+            "extent": [1920, 1080],
+            "profile": 1,
+            "hardware": true,
+            "vr180": false,
+            "click_to_first_ms": 247.408,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 1080,
+            "single_open": true,
+            "pause_retained": true,
+            "captions": 1,
+            "in_cue": 1,
+            "subtitle_band_edges": 1969,
+            "same_grid": true,
+            "back_to_grid_ms": 50.156,
+            "playing_memory": {"pss_kib": 242494, "available_kib": 5073584},
+            "returned_memory": {"pss_kib": 192061, "available_kib": 5187136},
+            "codec": "av01",
+            "return_covers": null,
+            "immersive": {"window": true, "returned_window": true}
+          },
+          "vr180": {
+            "extent": [4096, 2048],
+            "profile": 8,
+            "hardware": true,
+            "vr180": true,
+            "click_to_first_ms": 118.912,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 600,
+            "single_open": true,
+            "pause_retained": true,
+            "captions": 2,
+            "in_cue": 2,
+            "subtitle_band_edges": 1807,
+            "same_grid": true,
+            "back_to_grid_ms": 42.637,
+            "playing_memory": {"pss_kib": 481372, "available_kib": 4828056},
+            "returned_memory": {"pss_kib": 195443, "available_kib": 4952064},
+            "codec": "avc",
+            "return_covers": [0, 5, 0, 2],
+            "immersive": {"window": true, "rotated": true, "returned_window": true}
+          },
+          "vr180_8k_main": {
+            "extent": [8192, 4096],
+            "profile": 1,
+            "hardware": true,
+            "vr180": true,
+            "click_to_first_ms": 125.849,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 60,
+            "same_grid": true,
+            "back_to_grid_ms": 54.426,
+            "playing_memory": {"pss_kib": 1200070, "available_kib": 3785448},
+            "returned_memory": {"pss_kib": 224623, "available_kib": 5208888},
+            "codec": "hevc",
+            "return_covers": null,
+            "immersive": {"window": true, "returned_window": true}
+          },
+          "vr180_8k_main10": {
+            "extent": [8192, 4096],
+            "profile": 2,
+            "hardware": true,
+            "vr180": true,
+            "click_to_first_ms": 198.929,
+            "pts_delta_us": 0,
+            "surface_frames_at_least": 60,
+            "same_grid": true,
+            "back_to_grid_ms": 79.315,
+            "playing_memory": {"pss_kib": 1677465, "available_kib": 3506716},
+            "returned_memory": {"pss_kib": 829043, "available_kib": 3963216},
+            "codec": "hevc",
+            "return_covers": null,
+            "immersive": {"window": true, "returned_window": true}
+          }
+        }
+      }
+    }
+  }
+}

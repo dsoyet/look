@@ -1,6 +1,6 @@
 fn main() {
     println!(
-        "cargo::rustc-check-cfg=cfg(feature, values(\"mobile\", \"stereo-test\", \"startup-test\"))"
+        "cargo::rustc-check-cfg=cfg(feature, values(\"mobile\", \"stereo-test\", \"startup-test\", \"scroll-test\"))"
     );
     let root = std::path::PathBuf::from(
         std::env::var_os("FFMPEG_DIR").expect("Use task deps and set FFMPEG_DIR"),

@@ -53,6 +53,9 @@ pub fn check_public(app: &AndroidApp) {
 }
 
 pub fn init(app: &AndroidApp) {
+    if let Err(e) = memory::init(app) {
+        log::warn!("Cache monitor unavailable: {e}");
+    }
     check_public(app);
     if let Some(id) = smb::init(app) {
         let _ = ROOT.set(Path::new("/SMB").join(id).join("SMB"));

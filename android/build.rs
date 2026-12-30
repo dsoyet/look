@@ -1,6 +1,6 @@
 fn main() {
     println!(
-        "cargo::rustc-check-cfg=cfg(feature, values(\"mobile\", \"caption-test\", \"stereo-test\", \"startup-test\"))"
+        "cargo::rustc-check-cfg=cfg(feature, values(\"mobile\", \"caption-test\", \"stereo-test\", \"startup-test\", \"scroll-test\"))"
     );
     println!("cargo::rustc-check-cfg=cfg(feature, values(\"bench\"))");
     println!(

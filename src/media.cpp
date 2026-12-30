@@ -166,35 +166,11 @@ extern "C" int audio_step(Audio *a,float *levels){
 
 #include <shellapi.h>
 #include <shlobj.h>
-#include <dxgi1_4.h>
-#include <wrl/client.h>
 extern "C" uint64_t free_memory(){
     MEMORYSTATUSEX mem={sizeof(mem)};
     GlobalMemoryStatusEx(&mem);
     return mem.ullAvailPhys;
 }
-extern "C" uint64_t cache_budget(){
-    uint64_t available=2048ull<<20;
-    using Microsoft::WRL::ComPtr;
-    ComPtr<IDXGIFactory1> factory;
-    if(SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(&factory)))){
-        uint64_t best=0;
-        for(UINT i=0;;i++){
-            ComPtr<IDXGIAdapter1> adapter;
-            if(FAILED(factory->EnumAdapters1(i,&adapter)))break;
-            DXGI_ADAPTER_DESC1 desc={};
-            ComPtr<IDXGIAdapter3> a;
-            DXGI_QUERY_VIDEO_MEMORY_INFO info={};
-            if(SUCCEEDED(adapter->GetDesc1(&desc)) && desc.DedicatedVideoMemory>best &&
-                SUCCEEDED(adapter.As(&a)) && SUCCEEDED(a->QueryVideoMemoryInfo(0,DXGI_MEMORY_SEGMENT_GROUP_LOCAL,&info))){
-                best=desc.DedicatedVideoMemory;
-                available=info.Budget-std::min(info.CurrentUsage,info.Budget);
-            }
-        }
-    }
-    return std::min<uint64_t>(free_memory()/8,available/8);
-}
-
 // Request only the association icon, never a shell thumbnail or the actual file.
 extern "C" bool type_icon(const wchar_t *suffix,bool folder,BYTE *rgba){
     auto hr=CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED);

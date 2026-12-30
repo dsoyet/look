@@ -1,0 +1,166 @@
+{
+  "model": "25053RP5CC",
+  "extent": [
+    8192,
+    4096
+  ],
+  "codec": "HEVC",
+  "fps": 60,
+  "original": {
+    "failure": "first dynamic sample preroll exceeded deadline",
+    "timeout_ms": 4000,
+    "decoder_output_observed_frames": 180,
+    "affected_main": 3,
+    "affected_main10": 1
+  },
+  "segment_sync": [
+    {
+      "position": 3,
+      "actual_cover": true,
+      "codec": "c2.xring.hevc.decoder",
+      "duration_us": 1267966700,
+      "profile": 1,
+      "first_ms": 310.451,
+      "delta_us": 0,
+      "draws_min": 60,
+      "vr180": true,
+      "video_luma_range": [
+        5,
+        195
+      ],
+      "returned": true,
+      "rotation": 1,
+      "timeout_count": 0
+    },
+    {
+      "position": 7,
+      "actual_cover": true,
+      "codec": "c2.xring.hevc.decoder",
+      "duration_us": 1036952583,
+      "profile": 1,
+      "first_ms": 167.369,
+      "delta_us": 0,
+      "draws_min": 60,
+      "vr180": true,
+      "video_luma_range": [
+        4,
+        248
+      ],
+      "returned": true,
+      "rotation": 1,
+      "timeout_count": 0
+    },
+    {
+      "position": 11,
+      "actual_cover": true,
+      "codec": "c2.xring.hevc.decoder",
+      "duration_us": 2482313166,
+      "profile": 1,
+      "first_ms": 218.943,
+      "delta_us": 0,
+      "draws_min": 60,
+      "vr180": true,
+      "video_luma_range": [
+        15,
+        255
+      ],
+      "returned": true,
+      "rotation": 1,
+      "timeout_count": 0
+    },
+    {
+      "position": 15,
+      "actual_cover": true,
+      "codec": "c2.xring.hevc.decoder",
+      "duration_us": 2414128383,
+      "profile": 2,
+      "first_ms": 6209.023,
+      "delta_us": 0,
+      "draws_min": 60,
+      "vr180": true,
+      "video_luma_range": [
+        0,
+        219
+      ],
+      "returned": true,
+      "rotation": 1,
+      "timeout_count": 0
+    }
+  ],
+  "inclusive_lookup": {
+    "original_target_us": 116583133,
+    "previous_sync_us": 113630183,
+    "first_with_inclusive_lookup_us": 116583133,
+    "results": [
+      {
+        "position": 15,
+        "actual_cover": true,
+        "codec": "c2.xring.hevc.decoder",
+        "duration_us": 2414128383,
+        "profile": 2,
+        "first_ms": 381.779,
+        "delta_us": 0,
+        "draws_min": 60,
+        "seek_gap_us": [
+          0
+        ],
+        "vr180": true,
+        "video_luma_range": [
+          0,
+          173
+        ],
+        "returned": true,
+        "rotation": 1,
+        "timeout_count": 0
+      }
+    ]
+  },
+  "requested_tile": {
+    "position": 3,
+    "metric": "Mean absolute change in the inner 80% of the tile in RGB (0-255). Cover time includes launch and polling. Codec count covers the entire Grid before this tile appeared.",
+    "before_maintenance_entry_update": [
+      {
+        "columns": 3,
+        "cover_pts_us": 60176783,
+        "rotation_slot": 1,
+        "rotation_pts_us": 185435250,
+        "mean_abs_rgb_delta": 71.705,
+        "cover_observed_ms": 729.5,
+        "codec_opens_before_cover": 2,
+        "tile_errors": 0
+      },
+      {
+        "columns": 3,
+        "cover_pts_us": 60176783,
+        "rotation_slot": 1,
+        "rotation_pts_us": 185435250,
+        "mean_abs_rgb_delta": 71.705,
+        "cover_observed_ms": 348.8,
+        "codec_opens_before_cover": 0,
+        "tile_errors": 0
+      }
+    ],
+    "after_final_update": [
+      {
+        "columns": 3,
+        "cover_pts_us": 60176783,
+        "rotation_slot": 1,
+        "rotation_pts_us": 185435250,
+        "mean_abs_rgb_delta": 71.705,
+        "cover_observed_ms": 461.3,
+        "codec_opens_before_cover": 0,
+        "tile_errors": 0
+      },
+      {
+        "columns": 3,
+        "cover_pts_us": 60176783,
+        "rotation_slot": 1,
+        "rotation_pts_us": 185435250,
+        "mean_abs_rgb_delta": 71.705,
+        "cover_observed_ms": 396.0,
+        "codec_opens_before_cover": 0,
+        "tile_errors": 0
+      }
+    ]
+  }
+}

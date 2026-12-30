@@ -1,0 +1,901 @@
+{
+  "before": {
+    "pages": [
+      [
+        0,
+        59.721,
+        2973.009
+      ],
+      [
+        1,
+        0.132,
+        0.132
+      ],
+      [
+        2,
+        195.851,
+        1167.192
+      ],
+      [
+        1,
+        0.13,
+        0.13
+      ],
+      [
+        0,
+        0.107,
+        0.107
+      ],
+      [
+        1,
+        0.102,
+        0.102
+      ]
+    ],
+    "rotation": true,
+    "directory_ms": 12611.428,
+    "browse": {
+      "cpu_ms": {
+        "n": 975,
+        "maximum": 18.488,
+        "p50": 13.886,
+        "p95": 14.263,
+        "p99": 14.503
+      },
+      "predicted_ms": {
+        "n": 975,
+        "maximum": 13.902,
+        "p50": 13.888,
+        "p95": 13.896,
+        "p99": 13.9
+      }
+    },
+    "video_ms": 170.936,
+    "delta_us": 0,
+    "hardware_8k": true,
+    "directory_return": true,
+    "pss_kib": 292510,
+    "available_kib": 2829980,
+    "stats": {
+      "cpu_ms": {
+        "n": 1607,
+        "maximum": 55.336,
+        "p50": 13.889,
+        "p95": 14.309,
+        "p99": 15.034
+      },
+      "predicted_ms": {
+        "n": 1607,
+        "maximum": 55.527,
+        "p50": 13.888,
+        "p95": 13.896,
+        "p99": 13.9
+      },
+      "pages": [
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 0,
+          "first_ms": 59.721,
+          "complete_ms": 2973.009,
+          "next_render_ms": 2986.412
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.132,
+          "complete_ms": 0.132,
+          "next_render_ms": 13.716
+        },
+        {
+          "rows": 3,
+          "page": 2,
+          "visible": 6,
+          "hits": 0,
+          "first_ms": 195.851,
+          "complete_ms": 1167.192,
+          "next_render_ms": 1180.782
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.13,
+          "complete_ms": 0.13,
+          "next_render_ms": 13.895
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.107,
+          "complete_ms": 0.107,
+          "next_render_ms": 13.585
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.102,
+          "complete_ms": 0.102,
+          "next_render_ms": 13.93
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.344,
+          "complete_ms": 0.344,
+          "next_render_ms": 12.613
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 10,
+          "hits": 10,
+          "first_ms": 0.033,
+          "complete_ms": 0.033,
+          "next_render_ms": 13.334
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 0,
+          "first_ms": 60.593,
+          "complete_ms": 2999.823,
+          "next_render_ms": 3013.541
+        }
+      ],
+      "inserted": 113,
+      "repeated_insertions": 24,
+      "first_video_from_folder_hit_ms": 400.271,
+      "cover_hit_fraction": 0.7025,
+      "insertions_per_second": 5.049,
+      "wall_imports_before_layout": 116,
+      "imports_already_cached": 26,
+      "shared_references": null,
+      "peak_combined_bytes": null,
+      "observed_cache_sum_upper_bytes": 42188800,
+      "largest_single_ahb_bytes": 67928064,
+      "evictions": 0,
+      "rotation_slots": [
+        1,
+        2
+      ],
+      "decoded_at_close": 114,
+      "thumb_stages": {
+        "extractor": 74,
+        "create": 74,
+        "configure": 74,
+        "start": 74,
+        "started": 74,
+        "seek": 119,
+        "decoded": 68,
+        "acquired": 68,
+        "import": 116,
+        "closed": 73,
+        "flush": 50
+      },
+      "elapsed_ms": 22381.772,
+      "peak_single_window_bytes": 42188800,
+      "budget_bytes": 134217728,
+      "peak_active": 2,
+      "peak_pending": 1,
+      "cover_hits": 85,
+      "cover_lookups": 121,
+      "max_unique_shown_pts": 3,
+      "hot_turn_ms": {
+        "n": 6,
+        "maximum": 13.93,
+        "p50": 13.585,
+        "p95": 13.93,
+        "p99": 13.93
+      },
+      "stage_us": {
+        "lock_us": {
+          "n": 74,
+          "maximum": 29053,
+          "p50": 1,
+          "p95": 1,
+          "p99": 29053
+        },
+        "submit_us": {
+          "n": 116,
+          "maximum": 14352,
+          "p50": 7071,
+          "p95": 14059,
+          "p99": 14191
+        },
+        "gpu_us": {
+          "n": 116,
+          "maximum": 673,
+          "p50": 266,
+          "p95": 493,
+          "p99": 628
+        }
+      }
+    },
+    "before_playback_opens": 54,
+    "before_playback_failures": 0,
+    "two_windows": {
+      "first_page_shared_covers": 15,
+      "first_page_shared_dynamic": 21,
+      "peak_unique_bytes": 26154240,
+      "closed": true
+    }
+  },
+  "cold": {
+    "pages": [
+      [
+        0,
+        59.498,
+        3028.204
+      ],
+      [
+        1,
+        0.222,
+        0.222
+      ],
+      [
+        2,
+        0.127,
+        0.127
+      ],
+      [
+        1,
+        0.1,
+        0.1
+      ],
+      [
+        0,
+        0.087,
+        0.087
+      ],
+      [
+        1,
+        0.095,
+        0.095
+      ]
+    ],
+    "rotation": true,
+    "samples_per_page": [
+      120,
+      137,
+      60
+    ],
+    "directory_ms": 58330.025,
+    "browse": {
+      "cpu_ms": {
+        "n": 4658,
+        "maximum": 41.544,
+        "p50": 13.889,
+        "p95": 14.199,
+        "p99": 14.439
+      },
+      "predicted_ms": {
+        "n": 4658,
+        "maximum": 41.664,
+        "p50": 13.888,
+        "p95": 13.888,
+        "p99": 13.892
+      }
+    },
+    "committed_before_backtrack": 0,
+    "codec_opens_to_complete": 106,
+    "video_ms": 178.776,
+    "delta_us": 0,
+    "hardware_8k": true,
+    "directory_return": true,
+    "pss_kib": 619381,
+    "available_kib": 2906712,
+    "stats": {
+      "cpu_ms": {
+        "n": 4980,
+        "maximum": 41.544,
+        "p50": 13.89,
+        "p95": 14.205,
+        "p99": 14.498
+      },
+      "predicted_ms": {
+        "n": 4980,
+        "maximum": 41.664,
+        "p50": 13.888,
+        "p95": 13.888,
+        "p99": 13.892
+      },
+      "pages": [
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 0,
+          "first_ms": 59.498,
+          "complete_ms": 3028.204,
+          "next_render_ms": 3041.148
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.222,
+          "complete_ms": 0.222,
+          "next_render_ms": 13.887
+        },
+        {
+          "rows": 3,
+          "page": 2,
+          "visible": 6,
+          "hits": 6,
+          "first_ms": 0.127,
+          "complete_ms": 0.127,
+          "next_render_ms": 13.677
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.1,
+          "complete_ms": 0.1,
+          "next_render_ms": 14.386
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.087,
+          "complete_ms": 0.087,
+          "next_render_ms": 13.849
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.095,
+          "complete_ms": 0.095,
+          "next_render_ms": 13.916
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.243,
+          "complete_ms": 0.243,
+          "next_render_ms": 14.632
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 10,
+          "hits": 10,
+          "first_ms": 0.029,
+          "complete_ms": 0.029,
+          "next_render_ms": 13.904
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.131,
+          "complete_ms": 0.131,
+          "next_render_ms": 13.812
+        }
+      ],
+      "inserted": 317,
+      "repeated_insertions": 0,
+      "first_video_from_folder_hit_ms": 420.053,
+      "cover_hit_fraction": 0.876,
+      "insertions_per_second": 4.579,
+      "wall_imports_before_layout": 318,
+      "imports_already_cached": 0,
+      "shared_references": null,
+      "peak_combined_bytes": null,
+      "observed_cache_sum_upper_bytes": 138289152,
+      "largest_single_ahb_bytes": 67928064,
+      "evictions": 0,
+      "rotation_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "decoded_at_close": 318,
+      "thumb_stages": {
+        "extractor": 118,
+        "create": 118,
+        "configure": 118,
+        "start": 118,
+        "started": 118,
+        "seek": 319,
+        "decoded": 118,
+        "acquired": 118,
+        "import": 318,
+        "closed": 118,
+        "flush": 201
+      },
+      "elapsed_ms": 69231.854,
+      "peak_single_window_bytes": 138289152,
+      "budget_bytes": 276404224,
+      "peak_active": 2,
+      "peak_pending": 1,
+      "cover_hits": 106,
+      "cover_lookups": 121,
+      "max_unique_shown_pts": 10,
+      "hot_turn_ms": {
+        "n": 8,
+        "maximum": 14.632,
+        "p50": 13.887,
+        "p95": 14.632,
+        "p99": 14.632
+      },
+      "stage_us": {
+        "lock_us": {
+          "n": 118,
+          "maximum": 2,
+          "p50": 1,
+          "p95": 1,
+          "p99": 2
+        },
+        "submit_us": {
+          "n": 318,
+          "maximum": 14723,
+          "p50": 7326,
+          "p95": 14025,
+          "p99": 14443
+        },
+        "gpu_us": {
+          "n": 318,
+          "maximum": 770,
+          "p50": 257,
+          "p95": 509,
+          "p99": 585
+        }
+      }
+    },
+    "peak": {
+      "count": 331,
+      "resident": 138289152,
+      "budget": 536870912,
+      "inflight": 2088960,
+      "retiring": 0,
+      "gpu_budget": 0,
+      "gpu_usage": 0,
+      "available": 2627584000,
+      "decoder": 67928064,
+      "evictions": 0
+    },
+    "restores": 0,
+    "upload_us": 0,
+    "uploads_bytes": 0,
+    "before_playback_memory": {
+      "count": 331,
+      "resident": 138289152,
+      "inflight": 0,
+      "retiring": 0,
+      "budget": 276404224,
+      "decoder": 0,
+      "available": 1621934080,
+      "gpu_budget": 0,
+      "gpu_usage": 0,
+      "evictions": 0,
+      "growth": 0,
+      "reason": "memory"
+    },
+    "before_playback_disk": {
+      "hits": 0,
+      "dynamic": 0,
+      "misses": 320,
+      "reads": 320,
+      "read_bytes": 0,
+      "read_us": 65805,
+      "decode_us": 0,
+      "writes": 317,
+      "written_bytes": 129868560,
+      "write_us": 2207446,
+      "encode_us": 356857,
+      "raw_bytes": 129843200,
+      "pending": 0,
+      "entries": 317,
+      "bytes": 129868560,
+      "budget": 8589934592,
+      "free": 181584142336,
+      "evicted": 0,
+      "dropped": 0,
+      "corrupt": 0,
+      "errors": 0,
+      "reason": "initial"
+    },
+    "format_trials": {
+      "records": 4,
+      "raw": [
+        {
+          "bytes": 1638720,
+          "encode_us": 4197,
+          "write_us": 16013,
+          "read_us": 644,
+          "decode_us": 3934
+        },
+        {
+          "bytes": 1638720,
+          "encode_us": 4188,
+          "write_us": 19591,
+          "read_us": 671,
+          "decode_us": 3411
+        },
+        {
+          "bytes": 1638720,
+          "encode_us": 3879,
+          "write_us": 27268,
+          "read_us": 692,
+          "decode_us": 4345
+        }
+      ],
+      "zstd": [
+        {
+          "bytes": 1004013,
+          "encode_us": 11083,
+          "write_us": 15039,
+          "read_us": 458,
+          "decode_us": 5440
+        },
+        {
+          "bytes": 1004013,
+          "encode_us": 9762,
+          "write_us": 14742,
+          "read_us": 668,
+          "decode_us": 5241
+        },
+        {
+          "bytes": 1004013,
+          "encode_us": 10679,
+          "write_us": 23660,
+          "read_us": 429,
+          "decode_us": 5750
+        }
+      ]
+    },
+    "before_playback_opens": 118,
+    "before_playback_failures": 1,
+    "two_windows": {
+      "first_page_shared_covers": 13,
+      "first_page_shared_dynamic": 0,
+      "peak_unique_bytes": 71483392,
+      "closed": true
+    }
+  },
+  "restart": {
+    "pages": [
+      [
+        0,
+        14.117,
+        191.632
+      ],
+      [
+        1,
+        0.172,
+        0.172
+      ],
+      [
+        2,
+        0.123,
+        0.123
+      ],
+      [
+        1,
+        0.09,
+        0.09
+      ],
+      [
+        0,
+        0.096,
+        0.096
+      ],
+      [
+        1,
+        0.082,
+        0.082
+      ]
+    ],
+    "rotation": true,
+    "samples_per_page": [
+      120,
+      137,
+      60
+    ],
+    "directory_ms": 41761.256,
+    "browse": {
+      "cpu_ms": {
+        "n": 3104,
+        "maximum": 18.192,
+        "p50": 13.89,
+        "p95": 14.046,
+        "p99": 14.172
+      },
+      "predicted_ms": {
+        "n": 3104,
+        "maximum": 13.899,
+        "p50": 13.888,
+        "p95": 13.888,
+        "p99": 13.889
+      }
+    },
+    "committed_before_backtrack": 263,
+    "codec_opens_to_complete": 1,
+    "video_ms": 185.431,
+    "delta_us": 0,
+    "hardware_8k": true,
+    "directory_return": true,
+    "pss_kib": 550620,
+    "available_kib": 3051492,
+    "stats": {
+      "cpu_ms": {
+        "n": 3611,
+        "maximum": 55.73,
+        "p50": 13.89,
+        "p95": 14.056,
+        "p99": 14.261
+      },
+      "predicted_ms": {
+        "n": 3611,
+        "maximum": 55.536,
+        "p50": 13.888,
+        "p95": 13.888,
+        "p99": 13.889
+      },
+      "pages": [
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 0,
+          "first_ms": 14.117,
+          "complete_ms": 191.632,
+          "next_render_ms": 205.447
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.172,
+          "complete_ms": 0.172,
+          "next_render_ms": 13.877
+        },
+        {
+          "rows": 3,
+          "page": 2,
+          "visible": 6,
+          "hits": 6,
+          "first_ms": 0.123,
+          "complete_ms": 0.123,
+          "next_render_ms": 13.884
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.09,
+          "complete_ms": 0.09,
+          "next_render_ms": 13.809
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.096,
+          "complete_ms": 0.096,
+          "next_render_ms": 13.475
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.082,
+          "complete_ms": 0.082,
+          "next_render_ms": 13.826
+        },
+        {
+          "rows": 3,
+          "page": 1,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.135,
+          "complete_ms": 0.135,
+          "next_render_ms": 11.851
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 10,
+          "hits": 10,
+          "first_ms": 0.026,
+          "complete_ms": 0.026,
+          "next_render_ms": 13.628
+        },
+        {
+          "rows": 3,
+          "page": 0,
+          "visible": 15,
+          "hits": 15,
+          "first_ms": 0.115,
+          "complete_ms": 0.115,
+          "next_render_ms": 13.711
+        }
+      ],
+      "inserted": 317,
+      "repeated_insertions": 0,
+      "first_video_from_folder_hit_ms": 28.126,
+      "cover_hit_fraction": 0.876,
+      "insertions_per_second": 6.314,
+      "wall_imports_before_layout": 1,
+      "imports_already_cached": 0,
+      "shared_references": null,
+      "peak_combined_bytes": null,
+      "observed_cache_sum_upper_bytes": 138289152,
+      "largest_single_ahb_bytes": 67928064,
+      "evictions": 0,
+      "rotation_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "decoded_at_close": 1,
+      "thumb_stages": {
+        "extractor": 1,
+        "create": 1,
+        "configure": 1,
+        "start": 1,
+        "started": 1,
+        "seek": 2,
+        "decoded": 1,
+        "acquired": 1,
+        "import": 1,
+        "flush": 1,
+        "closed": 1
+      },
+      "elapsed_ms": 50205.179,
+      "peak_single_window_bytes": 138289152,
+      "budget_bytes": 301625344,
+      "peak_active": 2,
+      "peak_pending": 1,
+      "cover_hits": 106,
+      "cover_lookups": 121,
+      "max_unique_shown_pts": 10,
+      "hot_turn_ms": {
+        "n": 8,
+        "maximum": 13.884,
+        "p50": 13.711,
+        "p95": 13.884,
+        "p99": 13.884
+      },
+      "stage_us": {
+        "lock_us": {
+          "n": 1,
+          "maximum": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "submit_us": {
+          "n": 1,
+          "maximum": 6733,
+          "p50": 6733,
+          "p95": 6733,
+          "p99": 6733
+        },
+        "gpu_us": {
+          "n": 1,
+          "maximum": 611,
+          "p50": 611,
+          "p95": 611,
+          "p99": 611
+        }
+      }
+    },
+    "peak": {
+      "count": 331,
+      "resident": 138289152,
+      "budget": 415342592,
+      "inflight": 2506752,
+      "retiring": 0,
+      "gpu_budget": 0,
+      "gpu_usage": 0,
+      "available": 2291752960,
+      "decoder": 67928064,
+      "evictions": 0
+    },
+    "restores": 317,
+    "upload_us": 70273,
+    "uploads_bytes": 129843200,
+    "before_playback_memory": {
+      "count": 331,
+      "resident": 138289152,
+      "inflight": 0,
+      "retiring": 0,
+      "budget": 309780480,
+      "decoder": 0,
+      "available": 1685614592,
+      "gpu_budget": 0,
+      "gpu_usage": 0,
+      "evictions": 0,
+      "growth": 0,
+      "reason": "memory"
+    },
+    "before_playback_disk": {
+      "hits": 317,
+      "dynamic": 285,
+      "misses": 3,
+      "reads": 320,
+      "read_bytes": 129868560,
+      "read_us": 715429,
+      "decode_us": 423447,
+      "writes": 0,
+      "written_bytes": 0,
+      "write_us": 0,
+      "encode_us": 0,
+      "raw_bytes": 0,
+      "pending": 0,
+      "entries": 317,
+      "bytes": 129868560,
+      "budget": 8589934592,
+      "free": 181583708160,
+      "evicted": 0,
+      "dropped": 0,
+      "corrupt": 0,
+      "errors": 0,
+      "reason": "initial"
+    },
+    "before_playback_opens": 1,
+    "before_playback_failures": 1,
+    "cache_verification": {
+      "matched_pts": 317,
+      "cover": 32,
+      "max_error_us": 0,
+      "complete_sets": 31,
+      "incomplete_sets": [
+        7
+      ]
+    }
+  },
+  "scope": {
+    "platform": "Quest 3",
+    "layout": "3x5",
+    "pages": [
+      "page_index",
+      "first_cover_ready_ms",
+      "all_covers_ready_ms"
+    ],
+    "timebase": "OpenXR callback CPU intervals and prediction reported separately. Video hit to submitted stereo projection.",
+    "l1_initial_mib": 512,
+    "l2_initial_gib": 8,
+    "directory": "Before waits for covers. A and B allow 38 s per page for ten samples. One incomplete batch on both passes.",
+    "gpu_budget_zero": "unavailable"
+  }
+}

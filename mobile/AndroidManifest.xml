@@ -15,5 +15,10 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity-alias android:name="com.dsoyet.look.ClearThumbnails"
+            android:targetActivity="android.app.NativeActivity" android:exported="true"
+            android:permission="android.permission.DUMP">
+            <meta-data android:name="android.app.lib_name" android:value="look_mobile"/>
+        </activity-alias>
     </application>
 </manifest>

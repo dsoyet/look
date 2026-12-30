@@ -216,7 +216,7 @@ while sampling the native YCbCr image. M15 maps PQ and HLG to the sRGB eye targe
 
 Selecting a tile on the Quest wall immediately isolates it while the player opens. Press **B** during loading to cancel and choose another file. A real nearby video sync frame may appear first. Playback and audio then settle at the timestamp shown by the selected thumbnail. The loading tile is excluded from video startup measurements.
 
-The Gallery planner prioritizes visible covers, the current and upcoming rotation, then adjacent covers in scroll order. Look keeps ten samples at the default three-second interval. On Quest a sync sample near the midpoint is usable only inside the same time slice. Two low-priority batches can share a local decoder session. A click preempts sampling. Compatible views reuse versioned GPU tiles and their actual timestamps. Both windows draw from a single 128 MiB cache budget, with separate accounting for decoder buffers and outstanding work. There is no on-disk thumbnail store.
+The Gallery planner prioritizes visible covers, the current and upcoming rotation, then adjacent covers in scroll order. Look keeps ten samples at the default three-second interval. On Android and Quest a sync sample near the midpoint is usable only inside the same time slice. Two low-priority batches can share a local decoder session. A click preempts sampling. Compatible views reuse versioned GPU tiles and their actual timestamps. Both windows share a GPU budget, a disk store and a decoder. See [thumbnail caching](#thumbnail-caching-m304m309).
 
 Use `task test:xr-startup -- all --clips A B C D` with four zero-based Movies positions including folders. Choose two ordinary 4K videos and two 8K Main10 VR180 videos in the current sorted directory. The test expects at least three 3×5 pages. Use `grid`, `shared` or `play` instead of `all` for one suite. Only `play` and `all` need the four positions. Use the same positions and files for comparisons. The isolated package enables timing. Local results under `dist/quest-*` distinguish application callbacks, predictions, the first two-eye video submission, exact convergence and the advancing audio clock. See [measurements and limitations](ACCEPTANCE.md). For a short check of the actual Release native library in an Operator wrapper, use `task test:xr-media -- --quick`.
 
@@ -306,6 +306,12 @@ On a phone or tablet, install the signed APK and tap **Allow access to all files
 
 For development, `task storage:android DEVICE=$serial` still opens the system settings page. On the authorized K80 Ultra, run `task test:android-storage` after building to exercise denial, grant and playback on a fresh isolated package. The tree exposes public storage, app files and any configured share. Use `task configure:android-smb DEVICE=$serial` to provision a separate app-private SMB profile via the existing sealed transfer. Append `-- --forget` to remove that profile. Media access is read-only.
 
+### Immersive browsing (M30.1–M30.3)
+
+Grid, images, flat video and VR180 fill the display. Swipe in from a system edge to reveal the bars temporarily. Immersive mode returns after rotation, resume or a trip to Android settings.
+
+Drag slowly for direct control. Flick to coast across pages. Touch the screen to stop and flick again in the same direction to accelerate. The Grid can stop between pages. Fast motion favors cached tiles, visible covers and limited prefetch in the direction of travel. Dynamic sampling resumes as motion slows. Video playback preempts background sampling.
+
 Tap to open, swipe vertically to scroll, pinch to change density or image zoom, and hold to select. Tap with two fingers to toggle the directory tree. System Back dismisses the current view or moves up. In video, tap the centre to pause or resume. The outer 30% on either side steps backward or forward by one minute. Hold a side to scan through keyframes, then release to refine. Hold the centre to switch between flat and VR180, and drag to look around. VR180 and 180_LR / 180_SBS filename hints start in the projected view.
 
 `task test:android-install DEVICE=$serial` installs and upgrades the release and test APKs. It keeps the authorized release installation, checks actual Favorites playback and exit, verifies a temporary test-only data marker across replacement, then removes the test instance. Both packages must have the same signing key as any version being replaced. It refuses to overwrite an existing test installation.
@@ -321,6 +327,28 @@ On the tested Snapdragon 8s Gen 4 phone, 4096×2048 AVC60 VR180 worked. The devi
 ### Redmi K80 Ultra compatibility (M26.3)
 
 The shared Android player recognizes the regular MediaTek AVC, HEVC and AV1 hardware components. It keeps the codec-selected PRIVATE format for direct Vulkan sampling. After `task build:android`, run `task test:k80-media` with the authorized K80 attached. The test compares a named HEVC decoder on a standard Surface with Gallery thumbnails and playback. It uses existing files and a separate app. See [the measured formats](evidence/m26-3-mtk.json).
+
+### Xiaomi Pad 7S Pro sampling
+
+A long run of interdependent frames can exhaust the thumbnail deadline even when hardware decoding works. Look now reports a thumbnail timeout separately. A dynamic tile uses a real sync frame inside its time slice when available and stores the actual timestamp for playback. The [four 8K checks](evidence/m30-tablet.json) include Main and Main10.
+
+## Thumbnail caching (M30.4–M30.9)
+
+| Platform | Initial GPU target | Initial disk target |
+| --- | ---: | ---: |
+| Windows Look or Gallery | 2 GiB per process | 32 GiB shared |
+| Android phones and tablets | 2 GiB | 16 GiB |
+| Quest 3 | 512 MiB across windows | 8 GiB |
+
+These targets allocate nothing up front. The Gallery policy grows the working set when there is headroom, reserves resources for playback and trims under pressure. Windows tracks the rendering adapter's local and nonlocal DXGI segments separately from system RAM. Android combines memory callbacks, available RAM and Vulkan heap information where supported.
+
+Look reuses GPU tiles first. A worker can restore a compatible image or video thumbnail from disk, including the original timestamp, without opening a video decoder. The key accounts for source, file version, time slice, resolution and render policy. Only missing samples need generating. A changed file or an unknown version can require fresh decoding. A network listing is still needed to check the remote identity. Background writes can be skipped under load. A disk error leaves the GPU cache usable.
+
+The default records contain lossless RGBA8 thumbnails after scaling and projection. Treat this local store as sensitive. The thumbnails can remain after the original media is no longer available. Only final thumbnail textures are read back asynchronously and restored. Full video still goes directly from hardware decoder surfaces to GPU sampling.
+
+Windows Look and Gallery share `$env:XDG_CACHE_HOME\gallery\thumbnails` or `$env:LOCALAPPDATA\gallery\thumbnails` when XDG is unset. Use `look.exe --clear-thumbnail-cache` or `gallery.exe --clear-thumbnail-cache` to clear the shared store. Android uses the app's private no-backup directory. The shell-only maintenance entry is `com.dsoyet.look.ClearThumbnails` in the installed app package. Launch it with `am start -S -W -n <package>/com.dsoyet.look.ClearThumbnails` on the selected device under its test lock. The app can repopulate visible items immediately. Clearing leaves original media and connection settings intact.
+
+For a fresh, separate Android test installation run `task build:android-scroll-test`, then `task test:android-scroll DEVICE=$serial -- --phase after --suite scroll`. Choose `disk`, `tablet` or `settings` instead for the other checks. Use `task test:xr-startup -- cache --disk` for Quest. Use `task diagnose:smb-cache` to check two launches against one video in the installed Quest profile. This uses a short-lived request guarded by the Android DUMP permission and does not export the connection profile. The Windows comparison script takes folders of existing real videos and instrumented Release builds. Run `uv run --script windows_cache.py --help` for its arguments. The script isolates the disk cache and preserves the system file cache. See [measured results](ACCEPTANCE.md).
 
 ## Automatic Chinese subtitles (M25–M26)
 

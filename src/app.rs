@@ -307,6 +307,9 @@ impl<H: Host> Viewer<H> {
         }
     }
     pub fn tick(&mut self, now: Instant) -> Option<Instant> {
+        if let Some(grid) = &mut self.grid {
+            grid.maintain(&self.gpu);
+        }
         if self.next.is_some_and(|t| t <= now) {
             self.next = None;
             self.view.tick += 1;

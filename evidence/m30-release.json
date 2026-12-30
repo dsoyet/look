@@ -1,0 +1,130 @@
+{
+  "gallery": "7baa8f6ceb68792d1b259455a53c8937e7b1de9d",
+  "xr": "3ebcedf146730d062c6741477a679c15a035a77b",
+  "wgpu": "31.0.1",
+  "packages": {
+    "look": {
+      "archive": "look-windows-x64.zip",
+      "bytes": 66778707,
+      "sha256": "bb556b3d11bcc249ae79185806037899beeef210add7ec514667e62f682059cc",
+      "exe_sha256": "bf5f85ed2ff6947f99b4b7b42d1ae9ef0da69b7c224381d971e65e643943b080"
+    },
+    "gallery": {
+      "archive": "gallery-windows-x64.zip",
+      "bytes": 57320160,
+      "sha256": "3871b4307aacae6ee47730980a20d3895dddc9e13de736f37e51e0019c12b7e1",
+      "exe_sha256": "a38a5a6d95ba714746867d92de2c58a08da50b5091edda87499217de522d2bfa"
+    },
+    "android": {
+      "file": "look-android.apk",
+      "bytes": 13972229,
+      "sha256": "1d8cff67490ef927dc938c220b8aaec59cd51092b4f3a630dafb71907f8d647e",
+      "signature_verified": true,
+      "operator_or_benchmark": false,
+      "native_sha256": "21bf06679c5aebdae7aa12183a3899cee7ff049fff8c942f7409c82347dc8b73"
+    },
+    "xr": {
+      "file": "look-xr.apk",
+      "bytes": 14443408,
+      "sha256": "ba31f65d9d7df8cc8e98240ceedc737e10206aa4dfac7b1f89e5ef861c115abb",
+      "signature_verified": true,
+      "operator_or_benchmark": false,
+      "native_sha256": "6a112fc6de0e55feca003a1ff879210f40f0319ada84142f8ea189612a325fcb"
+    }
+  },
+  "devices": [
+    {
+      "device": "25053RT47C",
+      "apk_sha256": "1d8cff67490ef927dc938c220b8aaec59cd51092b4f3a630dafb71907f8d647e",
+      "permission_before": true,
+      "install": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1656,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "sha_match": true,
+      "identity_retained": true,
+      "authorized": true,
+      "probe_free": true,
+      "grid": true
+    },
+    {
+      "device": "25053RP5CC",
+      "apk_sha256": "1d8cff67490ef927dc938c220b8aaec59cd51092b4f3a630dafb71907f8d647e",
+      "permission_before": true,
+      "install": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 1245,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "sha_match": true,
+      "identity_retained": true,
+      "authorized": true,
+      "probe_free": true
+    },
+    {
+      "device": "25060RK16C",
+      "apk_sha256": "1d8cff67490ef927dc938c220b8aaec59cd51092b4f3a630dafb71907f8d647e",
+      "permission_before": true,
+      "install": {
+        "model": "25060RK16C",
+        "root_uid": 0,
+        "elapsed_ms": 1553,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "sha_match": true,
+      "identity_retained": true,
+      "authorized": true,
+      "probe_free": true,
+      "grid": true
+    },
+    {
+      "device": "Quest 3",
+      "apk_sha256": "ba31f65d9d7df8cc8e98240ceedc737e10206aa4dfac7b1f89e5ef861c115abb",
+      "identity_retained": true,
+      "authorized": true,
+      "sha_match": true,
+      "probe_free": true,
+      "operator_removed": true,
+      "release_stereo_grid": true,
+      "smb_root": true
+    }
+  ],
+  "smb": {
+    "scope": "Installed Quest profile, one existing video. File read counters record first payload reads per stream and exclude directory metadata.",
+    "runs": [
+      {
+        "slots": 10,
+        "decoder_opens": 4,
+        "file_opens": 4,
+        "file_reads": 4,
+        "selected": true,
+        "projection": true,
+        "rotated": true,
+        "failed_batches": 0
+      },
+      {
+        "slots": 10,
+        "decoder_opens": 0,
+        "file_opens": 0,
+        "file_reads": 0,
+        "selected": true,
+        "projection": true,
+        "rotated": true,
+        "failed_batches": 0,
+        "same_pts": true
+      }
+    ]
+  },
+  "device_reboot": false,
+  "tests": {
+    "windows_look": 34,
+    "windows_gallery": 23,
+    "real_exhaustion": false
+  }
+}

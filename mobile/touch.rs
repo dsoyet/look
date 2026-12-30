@@ -1,5 +1,6 @@
 //! Defer taps until release so pinching cannot open a file or start a seek.
 use super::*;
+use crate::shared::scroll::{Drag, Fling};
 use app::{Button, Key, Modifiers};
 use winit::event::{Touch, TouchPhase};
 
@@ -38,10 +39,26 @@ pub(super) struct InputState {
     held: bool,
     pinch: Option<f32>,
     seek: Option<Key>,
+    tracker: Option<Drag>,
+    fling: Option<Fling>,
 }
 
 impl InputState {
+    pub fn animating(&self) -> bool {
+        self.fling.is_some()
+    }
+
+    fn stop(v: &mut Viewport) {
+        let grid = v.grid.as_mut().unwrap();
+        grid.set_speed(0.);
+        grid.set_scrolling(false);
+        v.host.request_redraw();
+    }
+
     pub fn cancel(&mut self, v: &mut Viewport) {
+        if self.animating() || (self.drag && self.tracker.is_some()) {
+            Self::stop(v);
+        }
         if let Some((video, _)) = v.host.video.get_mut() {
             video.set_scrubbing(false);
         }
@@ -61,6 +78,23 @@ impl InputState {
     }
 
     pub fn tick(&mut self, now: Instant, v: &mut Viewport) -> Option<Instant> {
+        if (self.animating() || self.tracker.is_some())
+            && (!v.browsing() || v.grid.as_ref().unwrap().tree_open())
+        {
+            self.cancel(v);
+            return None;
+        }
+        if let Some(fling) = &self.fling {
+            let grid = v.grid.as_mut().unwrap();
+            let (target, speed) = fling.at(now);
+            let delta = target - grid.scroll_bounds().0;
+            grid.set_speed(speed);
+            if (delta != 0. && !grid.scroll_by(delta, &v.host)) || speed == 0. {
+                self.fling = None;
+                Self::stop(v);
+            }
+            return None;
+        }
         if now < self.deadline? {
             return self.deadline;
         }
@@ -94,17 +128,96 @@ impl InputState {
         (a.0 - b.0).hypot(a.1 - b.1).max(1.)
     }
 
-    pub fn handle(&mut self, t: Touch, v: &mut Viewport, app: &AndroidApp) {
-        let p = (t.location.x as f32, t.location.y as f32);
+    fn moved(&mut self, now: Instant, p: Point, last: Point, v: &mut Viewport) {
         let slop = 7. * v.host.scale;
         let tree = v.browsing() && v.grid.as_ref().unwrap().tree_open();
+        let (dx, dy) = (p.0 - last.0, p.1 - last.1);
+        if let Some(old) = self.pinch {
+            if self.points.len() != 2 || tree || v.playing() {
+                return;
+            }
+            let dist = self.distance();
+            let steps = (dist / old).ln() / 1.14f32.ln();
+            if steps.abs() >= if v.browsing() { 1.5 } else { 0.05 } {
+                let (_, a) = self.points[0];
+                let (_, b) = self.points[1];
+                self.drag = true;
+                self.pinch = Some(dist);
+                modifier(v, true);
+                v.input(Input::Motion(((a.0 + b.0) / 2., (a.1 + b.1) / 2.)));
+                v.input(Input::Wheel(0., steps));
+                modifier(v, false);
+            }
+            return;
+        }
+        if self.held {
+            return;
+        }
+        if let Some(tracker) = &mut self.tracker {
+            tracker.sample(now, p.1);
+        }
+        let first = !self.drag;
+        if first {
+            if (p.0 - self.start.0).hypot(p.1 - self.start.1) <= slop {
+                return;
+            }
+            self.drag = true;
+            self.deadline = None;
+            if !v.playing() && !v.browsing() {
+                v.input(Input::Motion(self.start));
+                v.input(Input::Button(Button::Left, true));
+            }
+        }
+        if let Some(tracker) = &self.tracker {
+            let grid = v.grid.as_mut().unwrap();
+            if first {
+                grid.set_scrolling(true);
+            }
+            grid.set_speed(tracker.speed(now, v.host.scale));
+            // Apply the full displacement once the gesture crosses touch slop.
+            grid.scroll_by(if first { self.start.1 - p.1 } else { -dy }, &v.host);
+        } else if tree {
+            v.input(Input::Wheel(0., dy / (102. * v.host.scale)));
+        } else if v.playing() {
+            if let Some([yaw, pitch]) = v.host.camera.get() {
+                let k = 2. / v.host.extent[1] as f32;
+                v.host.camera.set(Some([
+                    (yaw - dx * k).clamp(-1.57, 1.57),
+                    (pitch + dy * k).clamp(-1.57, 1.57),
+                ]));
+            }
+        } else {
+            v.input(Input::Motion(p));
+        }
+    }
+
+    pub fn handle(&mut self, t: Touch, v: &mut Viewport, app: &AndroidApp) {
+        let now = Instant::now();
+        let p = (t.location.x as f32, t.location.y as f32);
+        let grid = v.browsing() && !v.grid.as_ref().unwrap().tree_open();
+        if !grid && (self.animating() || self.tracker.is_some()) {
+            self.cancel(v);
+        }
         match t.phase {
             TouchPhase::Started => {
                 self.points.push((t.id, p));
                 if self.points.len() == 1 {
                     self.start = p;
-                    self.deadline = Some(Instant::now() + Duration::from_millis(450));
+                    if grid {
+                        self.tracker = Some(Drag::new(now, p.1, self.fling.take()));
+                    }
+                    if self.tracker.as_ref().is_some_and(Drag::braking) {
+                        Self::stop(v);
+                    } else {
+                        self.deadline = Some(now + Duration::from_millis(450));
+                    }
                 } else if self.points.len() == 2 && !self.held {
+                    if let Some(tracker) = self.tracker.take() {
+                        if self.drag {
+                            Self::stop(v);
+                        }
+                        self.drag |= tracker.braking();
+                    }
                     self.deadline = None;
                     self.pinch = Some(self.distance());
                     v.input(Input::Blur);
@@ -112,66 +225,23 @@ impl InputState {
                     self.cancel(v);
                 }
             }
-            TouchPhase::Moved => {
-                let Some((_, last)) = self.points.iter_mut().find(|(id, _)| *id == t.id) else {
-                    return;
-                };
-                let (dx, dy) = (p.0 - last.0, p.1 - last.1);
-                *last = p;
-                if let Some(old) = self.pinch {
-                    if self.points.len() != 2 || tree || v.playing() {
-                        return;
-                    }
-                    let dist = self.distance();
-                    let steps = (dist / old).ln() / 1.14f32.ln();
-                    if steps.abs() >= if v.browsing() { 1.5 } else { 0.05 } {
-                        let (_, a) = self.points[0];
-                        let (_, b) = self.points[1];
-                        self.drag = true;
-                        self.pinch = Some(dist);
-                        modifier(v, true);
-                        v.input(Input::Motion(((a.0 + b.0) / 2., (a.1 + b.1) / 2.)));
-                        v.input(Input::Wheel(0., steps));
-                        modifier(v, false);
-                    }
-                    return;
-                }
-                if self.held {
-                    return;
-                }
-                if !self.drag {
-                    if (p.0 - self.start.0).hypot(p.1 - self.start.1) <= slop {
-                        return;
-                    }
-                    self.drag = true;
-                    self.deadline = None;
-                    if !v.playing() && !tree {
-                        v.input(Input::Motion(self.start));
-                        v.input(Input::Button(Button::Left, true));
-                    }
-                }
-                if tree {
-                    v.input(Input::Wheel(0., dy / (102. * v.host.scale)));
-                } else if v.playing() {
-                    if let Some([yaw, pitch]) = v.host.camera.get() {
-                        let k = 2. / v.host.extent[1] as f32;
-                        v.host.camera.set(Some([
-                            (yaw - dx * k).clamp(-1.57, 1.57),
-                            (pitch + dy * k).clamp(-1.57, 1.57),
-                        ]));
-                    }
-                } else {
-                    v.input(Input::Motion(p));
-                }
-            }
-            TouchPhase::Ended => {
+            TouchPhase::Moved | TouchPhase::Ended => {
                 let Some(i) = self.points.iter().position(|(id, _)| *id == t.id) else {
                     return;
                 };
+                let last = std::mem::replace(&mut self.points[i].1, p);
+                // ACTION_UP may contain displacement absent from the last move.
+                if last != p {
+                    self.moved(now, p, last, v);
+                }
+                if t.phase == TouchPhase::Moved {
+                    return;
+                }
                 self.points.swap_remove(i);
                 if !self.points.is_empty() {
                     return;
                 }
+                let mut fling = None;
                 if let Some(action) = self.seek.take() {
                     key(v, action, false);
                     if let Some((video, _)) = v.host.video.get_mut() {
@@ -183,10 +253,18 @@ impl InputState {
                         v.input(Input::Button(Button::Right, true));
                     }
                 } else if self.drag {
-                    if !v.playing() && !tree {
+                    if let Some(tracker) = self.tracker.take() {
+                        let grid = v.grid.as_mut().unwrap();
+                        fling = tracker.release(now, v.host.scale, grid.scroll_bounds());
+                        if let Some(f) = &fling {
+                            grid.set_speed(f.at(now).1);
+                        } else {
+                            Self::stop(v);
+                        }
+                    } else if !v.playing() && !v.browsing() {
                         v.input(Input::Button(Button::Left, false));
                     }
-                } else if !self.held {
+                } else if !self.held && !self.tracker.as_ref().is_some_and(Drag::braking) {
                     if v.playing() {
                         let action = self.zone(v);
                         key(v, action, true);
@@ -206,7 +284,10 @@ impl InputState {
                         tap(v, p, false);
                     }
                 }
-                *self = Self::default();
+                *self = Self {
+                    fling,
+                    ..Self::default()
+                };
             }
             TouchPhase::Cancelled => self.cancel(v),
         }

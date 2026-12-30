@@ -45,10 +45,6 @@ pub fn icon(_: &Path, _: bool) -> Option<Pic> {
     None
 }
 
-pub fn cache_budget() -> u64 {
-    128 << 20
-}
-
 struct Display {
     captions: Cell<Option<gallery::captions::Overlay>>,
     video: Cell<Option<(gallery::android::Video, Playback)>>,
@@ -225,6 +221,7 @@ impl Shared {
 #[cfg(not(feature = "mobile"))]
 impl Drop for Shared {
     fn drop(&mut self) {
+        self.covers.shutdown();
         self.sampler.close();
     }
 }

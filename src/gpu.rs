@@ -273,7 +273,7 @@ pub fn texture(g: &Gpu, p: &RgbaImage, x: u32, y: u32, w: u32, h: u32) -> Textur
         sample_count: 1,
         dimension: TextureDimension::D2,
         format: TextureFormat::Rgba8Unorm,
-        usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST,
+        usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST | TextureUsages::COPY_SRC,
         view_formats: &[],
         texture_binding_view_dimension: None,
     });
@@ -499,7 +499,9 @@ impl Gpu {
                 sample_count: 1,
                 dimension: TextureDimension::D2,
                 format: self.target.format,
-                usage: TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT,
+                usage: TextureUsages::TEXTURE_BINDING
+                    | TextureUsages::RENDER_ATTACHMENT
+                    | TextureUsages::COPY_SRC,
                 #[cfg(windows)]
                 view_formats: &[],
                 // Canvas writes encoded RGB. Sample through the sRGB view for

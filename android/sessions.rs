@@ -119,6 +119,10 @@ impl MediaGate {
     }
     pub fn claim(self: &Arc<Self>) -> Option<Playback> {
         let jobs = self.0.lock().unwrap().take()?;
+        #[cfg(target_os = "android")]
+        if let Some(cache) = super::memory::disk() {
+            cache.set_playing(true);
+        }
         for stop in jobs.into_iter().filter_map(|job| job.upgrade()) {
             stop.store(true, Ordering::Release);
         }
@@ -129,6 +133,10 @@ impl MediaGate {
 pub struct Playback(Arc<MediaGate>);
 impl Drop for Playback {
     fn drop(&mut self) {
+        #[cfg(target_os = "android")]
+        if let Some(cache) = super::memory::disk() {
+            cache.set_playing(false);
+        }
         *self.0.0.lock().unwrap() = Some(Vec::new());
     }
 }

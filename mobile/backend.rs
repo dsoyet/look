@@ -9,6 +9,8 @@ use winit::{
     window::{Window, WindowId},
 };
 
+#[path = "immersive.rs"]
+mod immersive;
 #[path = "storage.rs"]
 mod storage;
 #[path = "touch.rs"]
@@ -174,7 +176,7 @@ impl Screen {
             }
         };
         surface.configure(&device, &config);
-        let sampler = Arc::new(Sampler::new(&device, &queue));
+        let sampler = Arc::new(Sampler::new(&device, &queue).with_segment_sync());
         let canvas = gpu::Gpu::new(
             device,
             queue,
@@ -277,6 +279,8 @@ impl Screen {
         let Some(surface) = &self.surface else {
             return Ok(());
         };
+        #[cfg(feature = "scroll-test")]
+        let start = Instant::now();
         let frame = match surface.get_current_texture() {
             Success(frame) | Suboptimal(frame) => frame,
             Lost => return self.resize(true),
@@ -287,6 +291,8 @@ impl Screen {
             }
             Validation => anyhow::bail!("Surface validation failure"),
         };
+        #[cfg(feature = "scroll-test")]
+        let acquire = start.elapsed().as_micros();
         let v = &mut self.viewer;
         v.host.dirty.set(false);
         if let Some((video, _)) = v.host.video.get_mut() {
@@ -352,6 +358,14 @@ impl Screen {
             v.input(Input::Redraw);
             v.host.target = None;
             v.gpu.queue.present(frame);
+            #[cfg(feature = "scroll-test")]
+            if v.browsing() {
+                log::info!(
+                    "M30 frame page={} render_us={} acquire_us={acquire}",
+                    v.grid.as_ref().unwrap().page(),
+                    start.elapsed().as_micros()
+                );
+            }
             if let Some(point) = v
                 .grid
                 .as_mut()
@@ -369,12 +383,14 @@ impl Drop for Screen {
     fn drop(&mut self) {
         self.viewer.input(Input::Close);
         self.viewer.host.video.take();
+        self.viewer.grid.as_ref().unwrap().shutdown();
         self.sampler.close();
     }
 }
 
 impl ApplicationHandler for Look {
     fn resumed(&mut self, events: &ActiveEventLoop) {
+        immersive::apply(&self.app);
         let result = if let Some(s) = &mut self.screen {
             s.active = true;
             s.refresh_storage(&self.app);
@@ -409,6 +425,7 @@ impl ApplicationHandler for Look {
             }
             WindowEvent::Focused(false) => s.pause(),
             WindowEvent::Focused(true) => {
+                immersive::apply(&self.app);
                 s.active = true;
                 s.refresh_storage(&self.app);
                 s.viewer.host.request_redraw();
@@ -417,6 +434,13 @@ impl ApplicationHandler for Look {
             WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. }
                 if s.surface.is_some() =>
             {
+                let size: [u32; 2] = s.window.inner_size().into();
+                if size == s.viewer.host.extent
+                    && s.viewer.host.scale == s.window.scale_factor() as f32
+                {
+                    return;
+                }
+                immersive::apply(&self.app);
                 s.resize(false)
             }
             WindowEvent::RedrawRequested if s.active => s.render(),
@@ -429,11 +453,22 @@ impl ApplicationHandler for Look {
                     ) =>
             {
                 s.touch.cancel(&mut s.viewer);
+                #[cfg(feature = "scroll-test")]
+                log::info!("M30 back");
                 s.viewer.touch_back();
                 return;
             }
             WindowEvent::Touch(t) if s.active => {
                 s.touch.handle(t, &mut s.viewer, &self.app);
+                #[cfg(feature = "scroll-test")]
+                if t.phase != winit::event::TouchPhase::Moved {
+                    log::info!(
+                        "M30 touch={:?} page={} y={}",
+                        t.phase,
+                        s.viewer.grid.as_ref().unwrap().page(),
+                        t.location.y
+                    );
+                }
                 return;
             }
             _ => return,
@@ -454,8 +489,12 @@ impl ApplicationHandler for Look {
         }
         s.sampler.submit();
         let v = &mut s.viewer;
+        let generation = v.grid.as_ref().unwrap().generation();
         for event in s.events.try_iter() {
             v.event(event);
+        }
+        if v.grid.as_ref().unwrap().generation() != generation {
+            s.touch.cancel(v);
         }
         let now = Instant::now();
         let hold = s.touch.tick(now, v);
@@ -469,7 +508,7 @@ impl ApplicationHandler for Look {
         if let Some(at) = [tick, hold, sample].into_iter().flatten().min() {
             events.set_control_flow(ControlFlow::WaitUntil(at));
         }
-        if v.host.dirty.get() || v.playing() {
+        if v.host.dirty.get() || v.playing() || s.touch.animating() {
             s.window.request_redraw();
         }
     }

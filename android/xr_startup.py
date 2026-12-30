@@ -63,6 +63,7 @@ def collect(stream, events):
         elif not message.startswith(
             (
                 "M27 ",
+                "M30 ",
                 "M21 ",
                 "MediaCodec=",
                 "thumb MediaCodec=",
@@ -392,13 +393,227 @@ def playback(rows, clips):
     return trials
 
 
+def cache_pass(name, total):
+    from xr_report import frames
+
+    with session(name) as (c, events):
+        origin = wait(events, "^Movies$")
+        result = {"pages": []}
+        pages = math.ceil(total / 15)
+
+        def page(number, mark, delta):
+            if delta:
+                turn(c, delta)
+            lo = wait(
+                events,
+                rf"^M27 cache .*visible=[1-9]\d* rows=3 page={number} ",
+                mark,
+                55,
+            )
+            hi = wait(
+                events,
+                rf"^M27 cache .*visible={min(15, total - number * 15)} rows=3 page={number} ",
+                lo,
+                55,
+            )
+            plan = wait(events, rf"^M27 plan rows=3 page={number} ", mark, 3)
+            result["pages"].append(
+                [
+                    number,
+                    round((events[lo][0] - events[plan][0]) / 1000, 3),
+                    round((events[hi][0] - events[plan][0]) / 1000, 3),
+                ]
+            )
+            return hi
+
+        for number in range(pages):
+            complete = page(
+                number, origin if not number else len(events), int(number > 0)
+            )
+            if number == 0:
+                try:
+                    wait(events, r"^Thumbnail index=\d+ sample=9 ", origin, 35)
+                    wait(events, r"^Thumbnail show index=\d+ sample=[1-9]", origin, 12)
+                    result["rotation"] = True
+                except TimeoutError:
+                    result["rotation"] = False
+            if args.disk:
+                # The two traversals use the same readiness rule. Cover-ready
+                # time is recorded before waiting for background writes.
+                wall_until = time.monotonic() + 38
+                while time.monotonic() < wall_until:
+                    records = [
+                        (int(m[1]), int(m[2]))
+                        for _, _, text in events[origin:]
+                        if (m := re.match(r"Thumbnail index=(\d+) sample=(\d+) ", text))
+                    ]
+                    keys = {(i, f) for i, f in records if i // 15 == number}
+                    if (
+                        keys
+                        and len(keys) == 10 * len({i for i, f in keys})
+                        and all(
+                            frozenset(range(10))
+                            == frozenset(k for j, k in keys if j == i)
+                            for i in {j for j, _ in keys}
+                        )
+                    ):
+                        break
+                    time.sleep(0.2)
+                result.setdefault("samples_per_page", []).append(len(keys))
+        result["directory_ms"] = round(
+            (events[complete][0] - events[origin][0]) / 1000, 3
+        )
+        for number in reversed(range(pages - 1)):
+            page(number, len(events), -1)
+        result["browse"] = frames(events[origin:])
+        result["committed_before_backtrack"] = sum(
+            m.startswith("M30 restore ") for t, _, m in events[origin : complete + 1]
+        )
+        result["codec_opens_to_complete"] = sum(
+            m.startswith("thumb MediaCodec=")
+            for t, _, m in events[origin : complete + 1]
+        )
+        result["preplay"] = len(events)
+        page(1, len(events), 1)
+        point(c, 25, 3)
+        mark = len(events)
+        tap(c)
+        hit = wait(events, "^Hit 25$", mark)
+        click = wait(events, "Thumbnail click index=25 ", hit)
+        first = wait(events, "AHB -> XR x2 frame=1 ", click, 15)
+        submit = wait(
+            events,
+            "Submitted CompositionLayerProjection=true .*projection_front=true",
+            first,
+        )
+        exact = wait(events, "M27 settled", first - 15, 12)
+        result["video_ms"] = round((events[submit][0] - events[hit][0]) / 1000, 3)
+        result["delta_us"] = int(events[exact][2].split("=")[-1]) - int(
+            events[click][2].split("=")[-1]
+        )
+        result["hardware_8k"] = any(
+            re.search(r"^MediaCodec=.*hardware=1 video/hevc 8192x4096 ", m)
+            for _, _, m in events[hit:submit]
+        )
+        tap(c, "A")
+        wait(events, "eye_order=0,1", submit, 8)
+        mark = len(events)
+        tap(c, "B")
+        wait(events, "Sphere rows=3 cols=5 page=1 ", mark)
+        mark = len(events)
+        tap(c, "B")
+        wait(events, "Sphere rows=3 cols=5 page=0 ", mark)
+        folder = entries("/sdcard").index("Movies")
+        point(c, folder, 3)
+        mark = len(events)
+        tap(c)
+        entered = wait(events, "^Movies$", mark)
+        wait(events, r"M27 cache .*visible=15 rows=3 page=0 ", entered, 55)
+        result["directory_return"] = True
+        pss = adb("shell", "dumpsys", "meminfo", "-s", adb("shell", "pidof", PKG))
+        m = re.search(r"TOTAL PSS:\s+(\d+)", pss)
+        result["pss_kib"] = int(m[1]) if m else None
+        result["available_kib"] = int(
+            re.search(r"MemAvailable:\s+(\d+)", adb("shell", "cat", "/proc/meminfo"))[1]
+        )
+        time.sleep(1.0)
+        result["stats"] = report_grid(events)
+        result["memory"] = [
+            m for _, _, m in events if m.startswith(("M30 memory ", "M30 disk "))
+        ][-4:]
+        result["format_trials"] = next(
+            (m for _, _, m in events if m.startswith("M30 compare ")), None
+        )
+        result["peak"] = {
+            field: max(
+                (
+                    int(m[1])
+                    for _, _, text in events
+                    if text.startswith("M30 memory ")
+                    and (m := re.search(rf"\b{field}=(\d+)", text))
+                ),
+                default=None,
+            )
+            for field in (
+                "count",
+                "resident",
+                "budget",
+                "inflight",
+                "retiring",
+                "gpu_budget",
+                "gpu_usage",
+                "available",
+                "decoder",
+                "evictions",
+            )
+        }
+        result["restores"] = sum(
+            m.startswith("M30 restore ")
+            for _, _, m in events[origin : result["preplay"]]
+        )
+        result["upload_us"] = sum(
+            int(m[1])
+            for _, _, text in events[origin : result["preplay"]]
+            if (m := re.search(r"M30 restore .*upload_us=(\d+)", text))
+        )
+        result["uploads_bytes"] = sum(
+            int(m[1])
+            for _, _, text in events[origin : result["preplay"]]
+            if (m := re.search(r"M30 restore .*bytes=(\d+)", text))
+        )
+    (OUT / (name + "-summary.json")).write_text(json.dumps(result, indent=2))
+    print(name, result["pages"], result["video_ms"], result["delta_us"], flush=True)
+    return events[origin:click]
+
+
+def verify_restores(cold, restart):
+    """Match titles by stable Grid order over an unchanged test directory."""
+
+    def samples(events, pattern):
+        return {
+            (int(m[1]), int(m[2])): int(m[3])
+            for _, _, text in events
+            if (m := re.match(pattern, text))
+        }
+
+    expected = samples(cold, r"Thumbnail index=(\d+) sample=(\d+) pts_us=(\d+)")
+    restored = samples(restart, r"M30 restore index=(\d+) sample=(\d+) .*pts=(\d+)")
+    matches = sum(restored.get(key) == pts for key, pts in expected.items())
+    repeats = sum(
+        (int(m[1]), int(m[2])) in restored
+        for _, _, text in restart
+        if (m := re.match(r"M27 sample index=(\d+) first=(\d+)", text))
+    )
+    report = {
+        "generated": len(expected),
+        "exact": matches,
+        "restored": len(restored),
+        "repeated_requests": repeats,
+        "complete_sets": sum(
+            all((i, k) in restored for k in range(10)) for i in {i for i, _ in restored}
+        ),
+    }
+    (OUT / "cache-verification.json").write_text(json.dumps(report, indent=2))
+    if not expected or matches != len(expected) or repeats:
+        raise RuntimeError(
+            "Review incomplete writes, changed samples or duplicate decode requests"
+        )
+
+
 if __name__ == "__quest__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("suite", choices=["grid", "play", "shared", "all"])
+    parser.add_argument("suite", choices=["grid", "play", "shared", "all", "cache"])
     parser.add_argument(
         "--clips", type=int, nargs=4, metavar=("FLAT_A", "FLAT_B", "SBS_A", "SBS_B")
     )
+    parser.add_argument("--disk", action="store_true")
     args = parser.parse_args(sys.argv[1:])
+    if args.suite == "cache":
+        total = len(entries("/sdcard/Movies"))
+        cold = cache_pass("cold", total)
+        if args.disk:
+            verify_restores(cold, cache_pass("restart", total))
+        shared()
     if args.suite in ("play", "all") and not args.clips:
         parser.error("Choose two 4K and two Main10 8K Movies indices")
     if args.suite in ("grid", "all"):

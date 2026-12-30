@@ -3,7 +3,7 @@ use app::{Button, Host, Input, Key, Modifiers, Ui, Viewer};
 mod display;
 mod system;
 use display::Display;
-pub use system::{cache_budget, free_memory, icon, roots};
+pub use system::{free_memory, icon, roots};
 use winit::{
     application::ApplicationHandler,
     event::{MouseButton, MouseScrollDelta, WindowEvent},

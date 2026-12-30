@@ -43,6 +43,80 @@ impl Options {
 }
 
 impl Grid {
+    pub fn shutdown(&self) {
+        self.proxy.covers.shutdown();
+    }
+    pub fn generation(&self) -> u64 {
+        self.folder.id
+    }
+    pub fn scroll_bounds(&self) -> (f32, f32) {
+        let h = self.screen[1] as f32;
+        (
+            self.folder.pos * h,
+            limit(self.folder.files.len(), self.options.n) * h,
+        )
+    }
+    pub fn scroll_by(&mut self, pixels: f32, w: &impl Ui) -> bool {
+        let h = self.screen[1].max(1) as f32;
+        self.navigate(self.folder.pos + pixels / h, w);
+        let (offset, last) = self.scroll_bounds();
+        offset > 0. && offset < last
+    }
+    pub fn set_speed(&mut self, speed: f32) {
+        let pages = speed.abs() / self.screen[1].max(1) as f32;
+        self.ahead = if pages > 3. {
+            self.options.n
+        } else if pages > 1. {
+            2
+        } else {
+            1
+        };
+    }
+    pub fn set_scrolling(&mut self, active: bool) {
+        if self.scrolling != active {
+            self.scrolling = active;
+            self.rotate = None;
+            self.replan();
+        }
+    }
+    #[cfg(feature = "scroll-test")]
+    pub fn page(&self) -> f32 {
+        self.folder.pos
+    }
+
+    #[cfg(feature = "scroll-test")]
+    pub(super) fn measure_covers(&mut self) {
+        let n = self.options.n;
+        let row = self.folder.pos * n as f32;
+        let visible =
+            row.floor() as usize * n..((row.ceil() as usize + n) * n).min(self.folder.files.len());
+        let mut total = 0;
+        let mut hits = 0;
+        let mut dynamic = 0;
+        let mut videos = 0;
+        for i in visible.clone() {
+            if self.measured.0 == self.folder.id && self.measured.1.contains(&i) {
+                continue;
+            }
+            total += 1;
+            let good = |slot| {
+                self.folder
+                    .cache
+                    .get(&(i, slot))
+                    .is_some_and(|c| !c.failed && c.covers(self.size(i)))
+            };
+            hits += usize::from(good(0));
+            if video(&self.folder.files[i].path) {
+                videos += 1;
+                dynamic += usize::from((1..self.options.frames).any(good));
+            }
+        }
+        if total > 0 {
+            log::info!("M30 covers hits={hits} total={total} dynamic={dynamic} videos={videos}");
+        }
+        self.measured = (self.folder.id, visible);
+    }
+
     pub fn columns(&mut self, n: usize, w: &impl Ui) {
         if n == self.options.n {
             return;
@@ -69,6 +143,7 @@ impl Grid {
     pub fn storage_changed(&mut self) {
         self.tree = Default::default();
         self.parents.clear();
+        self.history.clear();
         // The previous permission scope is not a Back destination.
         self.folder.id = 0;
         self.scan(initial(&self.proxy).unwrap_or_else(|| self.root.clone()));

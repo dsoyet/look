@@ -27,5 +27,12 @@
                 <category android:name="com.oculus.intent.category.VR"/>
             </intent-filter>
         </activity>
+        <activity-alias android:name="com.dsoyet.look.ClearThumbnails"
+            android:targetActivity="android.app.NativeActivity" android:exported="true"
+            android:permission="android.permission.DUMP">
+            <meta-data android:name="android.app.lib_name" android:value="look_xr"/>
+        </activity-alias>
+        <receiver android:name="com.dsoyet.look.SharedThumbnails"
+            android:exported="true" android:permission="android.permission.DUMP"/>
     </application>
 </manifest>

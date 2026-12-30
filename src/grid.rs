@@ -5,7 +5,9 @@ use super::*;
 mod mobile;
 #[cfg(feature = "mobile")]
 pub(super) use mobile::video_error;
+mod residency;
 mod selection;
+use residency::{Ledger, Resident};
 mod tree;
 #[cfg(all(target_os = "android", not(feature = "mobile")))]
 pub(crate) mod wall;
@@ -99,17 +101,37 @@ impl Options {
     }
 }
 
-// The paged planner only animates whole pages. A touch scroll can settle
-// between them, with the first and last rows only partly visible.
 #[cfg(any(feature = "mobile", test))]
-fn mobile_plan(pos: f32, n: usize, count: usize, frames: usize, dragging: bool) -> Vec<Key> {
-    let mut keys = plan(pos, n * n, count, frames);
-    if !dragging && pos.fract() != 0. {
-        let top = pos * n as f32;
-        let first = top.floor() as usize * n;
-        let end = ((top.ceil() as usize + n) * n).min(count);
+fn touch_range(pos: f32, n: usize, count: usize) -> std::ops::Range<usize> {
+    let row = pos * n as f32;
+    (row.floor() as usize * n).min(count)..((row.ceil() as usize + n) * n).min(count)
+}
+
+// Restrict Gallery's page plan to intersecting rows and a short lookahead.
+// During motion no decoder is reserved for a future rotation.
+#[cfg(any(feature = "mobile", test))]
+fn mobile_plan(
+    pos: f32,
+    n: usize,
+    count: usize,
+    frames: usize,
+    moving: bool,
+    backward: bool,
+    ahead: usize,
+) -> Vec<Key> {
+    let visible = touch_range(pos, n, count);
+    let mut keys = plan(pos, n * n, count, if moving { 1 } else { frames });
+    if moving {
+        keys.retain(|(i, _)| visible.contains(i));
+        let extra = if backward {
+            visible.start.saturating_sub(n * ahead)..visible.start
+        } else {
+            visible.end..(visible.end + n * ahead).min(count)
+        };
+        keys.extend(extra.map(|i| (i, 0)));
+    } else if pos.fract() != 0. {
         for f in (1..frames).step_by(BATCH) {
-            keys.extend((first..end).map(|i| (i, f)));
+            keys.extend(visible.clone().map(|i| (i, f)));
         }
     }
     keys
@@ -225,10 +247,26 @@ fn cell_at(
     })
 }
 
+#[cfg(windows)]
 type Stamp = Option<(std::time::SystemTime, u64)>;
+#[cfg(target_os = "android")]
+type Stamp = Option<(std::time::SystemTime, u64, (u64, u64, u64))>;
+fn metadata_stamp(m: fs::Metadata) -> Stamp {
+    #[cfg(target_os = "android")]
+    {
+        use std::os::unix::fs::MetadataExt;
+        Some((
+            m.modified().ok()?,
+            m.len(),
+            (m.ino(), m.ctime() as u64, m.ctime_nsec() as u64),
+        ))
+    }
+    #[cfg(windows)]
+    Some((m.modified().ok()?, m.len()))
+}
 fn stamp(p: &Path) -> Stamp {
     let m = p.metadata().ok()?;
-    Some((m.modified().ok()?, m.len()))
+    metadata_stamp(m)
 }
 struct Entry {
     path: PathBuf,
@@ -244,11 +282,13 @@ fn entries(
         return Ok(smb::list(relative, cancel)?
             .into_iter()
             .map(|e| {
-                let time = std::time::UNIX_EPOCH.checked_add(Duration::from_millis(e.modified));
+                let time = std::time::UNIX_EPOCH.checked_add(Duration::from_nanos(e.modified));
                 Entry {
                     path: path.join(e.name),
                     dir: e.dir,
-                    stamp: time.map(|t| (t, e.bytes)),
+                    stamp: time
+                        .filter(|_| e.modified > 0)
+                        .map(|t| (t, e.bytes, e.version)),
                 }
             })
             .collect());
@@ -272,7 +312,7 @@ fn entries(
         files.push(Entry {
             path: e.path(),
             dir: m.as_ref().is_some_and(|m| m.is_dir()),
-            stamp: m.and_then(|m| Some((m.modified().ok()?, m.len()))),
+            stamp: m.and_then(metadata_stamp),
         });
     }
     Ok(files)
@@ -298,16 +338,19 @@ impl Folder {
     }
 }
 #[cfg(target_os = "android")]
-type FileKey = (PathBuf, std::time::SystemTime, u64, usize, usize);
+type FileKey = (PathBuf, Stamp, usize, usize);
 #[cfg(target_os = "android")]
 struct SharedTile {
-    tile: std::sync::Weak<Tile>,
+    tile: std::sync::Weak<Resident>,
     video: bool,
     size: [u32; 2],
 }
 #[cfg(target_os = "android")]
 #[derive(Default)]
 pub struct Covers {
+    ledger: Arc<Ledger>,
+    #[cfg(not(feature = "mobile"))]
+    windows: std::sync::atomic::AtomicUsize,
     tiles: Mutex<HashMap<FileKey, SharedTile>>,
     pending: Mutex<HashMap<FileKey, std::sync::Weak<Job>>>,
 }
@@ -315,16 +358,13 @@ pub struct Covers {
 #[cfg(target_os = "android")]
 impl Entry {
     fn cover(&self, sample: usize, frames: usize) -> Option<FileKey> {
-        let (modified, len) = self.stamp?;
-        (!self.dir).then(|| (self.path.clone(), modified, len, sample, frames))
+        self.stamp?;
+        (!self.dir).then(|| (self.path.clone(), self.stamp, sample, frames))
     }
 }
 
 struct Cached {
-    #[cfg(windows)]
-    tile: Tile,
-    #[cfg(target_os = "android")]
-    tile: Arc<Tile>,
+    tile: Arc<Resident>,
     video: bool,
     failed: bool,
     retry: Option<Instant>,
@@ -332,18 +372,61 @@ struct Cached {
     done: u16,
     size: [u32; 2],
 }
+fn adequate([w, h]: [u32; 2], [x, y]: [u32; 2]) -> bool {
+    w >= x && h >= y && (w as u64 * y as u64).abs_diff(h as u64 * x as u64) <= u64::from(w.max(h))
+}
 impl Cached {
     fn covers(&self, size: [u32; 2]) -> bool {
-        self.size[0] >= size[0] && self.size[1] >= size[1]
+        adequate(self.size, size)
     }
 }
 enum Data {
     #[cfg(target_os = "android")]
-    Shared(Arc<Tile>, bool, [u32; 2]),
+    Shared(Arc<Resident>, bool, [u32; 2]),
+    #[cfg(target_os = "android")]
+    Restored(Picture, bool),
     Video(Picture),
+    #[cfg(windows)]
+    Image(Raster),
     Content(Output, bool),
     Mosaic(PathBuf, Vec<Data>),
     Miss,
+}
+
+#[cfg(windows)]
+enum Raster {
+    Restored(Picture),
+    Decoded(Output, thumbnails::Save),
+}
+
+#[cfg(windows)]
+impl Raster {
+    fn tile(self, g: &mut gpu::Gpu, r: &mut Renderer, size: [u32; 2]) -> Tile {
+        match self {
+            Self::Restored(p) => r.upload(&p),
+            Self::Decoded(o, save) => save.image(r, &g.thumbnail(o, size), size),
+        }
+    }
+}
+
+#[cfg(target_os = "android")]
+fn restore(
+    sampler: &gallery::android::thumbnail::Sampler,
+    sample: &gallery::disk::Sample,
+    _index: usize,
+    _slot: usize,
+) -> Result<Picture> {
+    #[cfg(any(feature = "scroll-test", feature = "startup-test"))]
+    let start = Instant::now();
+    let result = sampler.restore_rgba(&sample.pixels, sample.extent, sample.pts)?;
+    #[cfg(any(feature = "scroll-test", feature = "startup-test"))]
+    log::info!(
+        "M30 restore index={_index} sample={_slot} bytes={} upload_us={} pts={}",
+        sample.pixels.len(),
+        start.elapsed().as_micros(),
+        sample.pts
+    );
+    Ok(result)
 }
 
 #[cfg(target_os = "android")]
@@ -357,6 +440,8 @@ fn video_tile(r: &Renderer, picture: &Picture) -> Tile {
 struct Batch {
     #[cfg(target_os = "android")]
     failure: gallery::schedule::Failure,
+    #[cfg(target_os = "android")]
+    disk_keys: Vec<gallery::disk::Key>,
     job: Arc<Job>,
     key: Key,
     end: usize,
@@ -379,8 +464,10 @@ fn mosaic(
         let tile = match part {
             #[cfg(windows)]
             Data::Video(p) => r.upload(&p),
+            #[cfg(windows)]
+            Data::Image(image) => image.tile(g, r, extent),
             #[cfg(target_os = "android")]
-            Data::Video(p) => video_tile(r, &p),
+            Data::Video(p) | Data::Restored(p, _) => video_tile(r, &p),
             Data::Content(o, false) => r.tile(&g.thumbnail(o, extent), extent),
             _ => unreachable!(),
         };
@@ -428,6 +515,52 @@ fn mosaic(
     r.tile(&target, size)
 }
 
+#[cfg(target_os = "android")]
+fn cache_keys(
+    path: &Path,
+    version: Stamp,
+    range: std::ops::Range<usize>,
+    frames: usize,
+    size: [u32; 2],
+) -> Vec<gallery::disk::Key> {
+    let Some((modified, len, (inode, ctime, ns))) = version else {
+        return vec![];
+    };
+    let Ok(time) = modified.duration_since(std::time::UNIX_EPOCH) else {
+        return vec![];
+    };
+    let remote = source::relative(path).is_some();
+    // The SMB root namespace includes the configured server, share, account
+    // and subdirectory. A virtual path additionally names the actual share.
+    if len == 0 || time.is_zero() || (!remote && stamp(path) != version) {
+        return vec![];
+    }
+    let mut name = Vec::from(if remote {
+        b"smb:".as_slice()
+    } else {
+        b"local:".as_slice()
+    });
+    name.extend_from_slice(path.as_os_str().as_encoded_bytes());
+    for id in [inode, ctime, ns] {
+        name.extend_from_slice(&id.to_le_bytes());
+    }
+    // Encoded RGBA8, source-derived range and HDR-to-SDR, automatic left-eye
+    // VR180 crop. The source version fixes its track metadata. Quest may
+    // choose an in-segment sync sample instead of the exact midpoint.
+    let params = if !video(path) {
+        0x0100
+    } else if cfg!(feature = "mobile") {
+        0x0203
+    } else {
+        0x0202
+    };
+    range
+        .map(|slot| {
+            gallery::disk::Key::new(&name, len, time.as_nanos(), slot, frames, size, params)
+        })
+        .collect()
+}
+
 impl Batch {
     fn folder(&self, path: &Path) -> Option<Data> {
         let local = || -> Option<Vec<PathBuf>> {
@@ -468,6 +601,8 @@ impl Batch {
             let mut child = Batch {
                 #[cfg(target_os = "android")]
                 failure: Default::default(),
+                #[cfg(target_os = "android")]
+                disk_keys: vec![],
                 job: Arc::new(job),
                 key: (0, 0),
                 end: 1,
@@ -535,6 +670,36 @@ impl Batch {
         #[cfg(windows)]
         let e = ext(path);
         let known = video(path);
+        #[cfg(windows)]
+        if self.key.1 == 0 && !known && picture::supported(&e) {
+            let image = match thumbnails::image(path, self.size) {
+                thumbnails::Image::Hit(p) => Raster::Restored(p),
+                thumbnails::Image::Miss(Some(save)) => {
+                    let Ok(o) = j.content(path) else { return };
+                    Raster::Decoded(o, save)
+                }
+                thumbnails::Image::Miss(None) => {
+                    if let Ok(o) = j.content(path) {
+                        self.items.push_back(Data::Content(o, false));
+                    }
+                    return;
+                }
+            };
+            self.items.push_back(Data::Image(image));
+            return;
+        }
+        #[cfg(target_os = "android")]
+        if !known
+            && let Some(cache) = memory::disk()
+            && let Some(key) = self.disk_keys.first()
+            && let Some(sampler) = j.proxy.sampler.upgrade()
+            && let Some(sample) = cache.load(key)
+            && !j.stopped()
+            && let Ok(p) = restore(&sampler, &sample, self.key.0, 0)
+        {
+            self.items.push_back(Data::Restored(p, false));
+            return;
+        }
         if self.key.1 == 0
             && !known
             && let Ok(o) = j.content(path)
@@ -550,66 +715,102 @@ impl Batch {
             && j.proxy.gate.register(&j.stop)
         {
             let first = self.key.1;
-            #[cfg(feature = "startup-test")]
-            log::info!(
-                "M27 sample index={} first={first} width={}",
-                self.key.0,
-                self.size[0]
-            );
-            // Media NDK needs a JNIEnv on the decoding thread. Reuse the
-            // NativeActivity VM and detach automatically when the worker exits.
-            let samples = jni::JavaVM::singleton()
-                .map_err(anyhow::Error::from)
-                .and_then(|vm| {
-                    vm.attach_current_thread(|_| {
-                        if let Some(relative) = source::relative(path) {
-                            let media = source::media(relative, &j.stop, Arc::default())?;
-                            sampler.sample_stream(media, first, frames, self.size, &j.stop)
-                        } else {
-                            sampler.sample_range(path, first..self.end, frames, self.size, &j.stop)
-                        }
-                    })
-                });
-            match samples {
-                Ok(samples) => {
-                    for p in samples {
-                        self.items.push_back(p.map_or(Data::Miss, Data::Video));
+            let mut slot = first;
+            let mut restored: Vec<Option<Picture>> = (first..self.end)
+                .map(|k| {
+                    if j.stopped() {
+                        return None;
                     }
+                    let sample = memory::disk()?.load(self.disk_keys.get(k - first)?)?;
+                    if !sample.video || j.stopped() {
+                        return None;
+                    }
+                    restore(&sampler, &sample, self.key.0, k).ok()
+                })
+                .collect();
+            while slot < self.end && !j.stopped() {
+                if let Some(pic) = restored[slot - first].take() {
+                    self.items.push_back(Data::Restored(pic, true));
+                    slot += 1;
+                    continue;
                 }
-                Err(e) if !j.stopped() => {
-                    use gallery::android::{DecoderError, DecoderErrorKind};
-                    if e.downcast_ref::<DecoderError>().is_some_and(|d| {
-                        matches!(d.kind, DecoderErrorKind::Busy | DecoderErrorKind::Resources)
-                    }) || e.downcast_ref::<std::io::Error>().is_some_and(|io| {
-                        matches!(
-                            io.kind(),
-                            std::io::ErrorKind::WouldBlock
-                                | std::io::ErrorKind::TimedOut
-                                | std::io::ErrorKind::Interrupted
-                        )
-                    }) {
-                        self.failure = gallery::schedule::Failure::Transient;
-                    }
-                    #[cfg(feature = "mobile")]
-                    {
-                        log::warn!(
-                            "Thumbnail failed index={} sample={first}: {e:#}",
-                            self.key.0
-                        );
-                        if first == 0 {
-                            let [w, h] = self.size;
-                            let message = platform::decoder_message(&e);
-                            let scene = mobile::video_error(path, View::new(w, h), message);
-                            self.items.push_back(Data::Content(
-                                Output::Scene(Kind::Document, scene),
-                                true,
-                            ));
+                let end = (slot + 1..self.end)
+                    .find(|&n| restored[n - first].is_some())
+                    .unwrap_or(self.end);
+                #[cfg(any(feature = "scroll-test", feature = "startup-test"))]
+                log::info!(
+                    "M27 sample index={} first={slot} width={}",
+                    self.key.0,
+                    self.size[0]
+                );
+                let samples = jni::JavaVM::singleton()
+                    .map_err(anyhow::Error::from)
+                    .and_then(|vm| {
+                        vm.attach_current_thread(|_| {
+                            if let Some(relative) = source::relative(path) {
+                                let media = source::media(relative, &j.stop, Arc::default())?;
+                                sampler.sample_stream_range(
+                                    media,
+                                    slot..end,
+                                    frames,
+                                    self.size,
+                                    &j.stop,
+                                )
+                            } else {
+                                sampler.sample_range(path, slot..end, frames, self.size, &j.stop)
+                            }
+                        })
+                    });
+                match samples {
+                    Ok(samples) => self.items.extend(
+                        samples
+                            .into_iter()
+                            .map(|p| p.map_or(Data::Miss, Data::Video)),
+                    ),
+                    Err(e) if !j.stopped() => {
+                        use gallery::android::{DecoderError, DecoderErrorKind};
+                        if e.downcast_ref::<DecoderError>().is_some_and(|d| {
+                            matches!(
+                                d.kind,
+                                DecoderErrorKind::Busy
+                                    | DecoderErrorKind::Resources
+                                    | DecoderErrorKind::ThumbnailTimeout
+                            )
+                        }) || e.downcast_ref::<std::io::Error>().is_some_and(|io| {
+                            matches!(
+                                io.kind(),
+                                std::io::ErrorKind::WouldBlock
+                                    | std::io::ErrorKind::TimedOut
+                                    | std::io::ErrorKind::Interrupted
+                            )
+                        }) {
+                            self.failure = gallery::schedule::Failure::Transient;
+                        }
+                        #[cfg(feature = "mobile")]
+                        {
+                            log::warn!(
+                                "Thumbnail failed index={} sample={first}: {e:#}",
+                                self.key.0
+                            );
+                            if first == 0 {
+                                let [w, h] = self.size;
+                                let message = platform::decoder_message(&e);
+                                let scene = mobile::video_error(path, View::new(w, h), message);
+                                self.items.push_back(Data::Content(
+                                    Output::Scene(Kind::Document, scene),
+                                    true,
+                                ));
+                            }
+                        }
+                        #[cfg(not(feature = "mobile"))]
+                        log::warn!("Thumbnail failed: {e:#}");
+                        if first != 0 {
+                            self.items.resize_with(end - first, || Data::Miss);
                         }
                     }
-                    #[cfg(not(feature = "mobile"))]
-                    log::warn!("Thumbnail {}: {e:#}", path.display());
+                    Err(_) => return,
                 }
-                Err(_) => return,
+                slot = end;
             }
             if first == 0 && matches!(self.items.front(), Some(Data::Miss)) {
                 self.items.clear();
@@ -649,6 +850,8 @@ fn request(
     let (path, dir) = (e.path.clone(), e.dir);
     let job = Arc::new(Job::thumbnail(proxy.clone(), size));
     #[cfg(target_os = "android")]
+    let version = e.stamp;
+    #[cfg(target_os = "android")]
     let mut end = end;
     #[cfg(target_os = "android")]
     let shared = if let Some(key) = e.cover(f, frames) {
@@ -670,7 +873,7 @@ fn request(
             (f..end)
                 .map(|index| {
                     let entry = cache.get(&e.cover(index, frames)?)?;
-                    (entry.size[0] >= size[0] && entry.size[1] >= size[1]).then_some(())?;
+                    adequate(entry.size, size).then_some(())?;
                     Some(Data::Shared(entry.tile.upgrade()?, entry.video, entry.size))
                 })
                 .collect::<Option<VecDeque<_>>>()
@@ -699,6 +902,8 @@ fn request(
     let mut b = Batch {
         #[cfg(target_os = "android")]
         failure: Default::default(),
+        #[cfg(target_os = "android")]
+        disk_keys: vec![],
         job: job.clone(),
         key,
         end,
@@ -713,6 +918,10 @@ fn request(
             if let Some(tiles) = shared {
                 b.items = tiles;
                 return;
+            }
+            #[cfg(target_os = "android")]
+            if !dir && (video(&path) || picture::supported(&ext(&path))) {
+                b.disk_keys = cache_keys(&path, version, f..end, frames, size);
             }
             b.provide(&path, dir, frames)
         }))
@@ -773,6 +982,8 @@ pub struct Grid {
     scan_cancel: Arc<AtomicBool>,
     folder: Folder,
     parents: Vec<Folder>,
+    history: Vec<Folder>,
+    ledger: Arc<Ledger>,
     serial: u64,
     tree: tree::Tree,
     selection: selection::Selection,
@@ -785,23 +996,38 @@ pub struct Grid {
     #[cfg(target_os = "android")]
     renderer: Option<std::rc::Rc<Renderer>>,
     budget: u64,
+    #[cfg(feature = "bench")]
+    override_budget: Option<u64>,
     #[cfg(all(target_os = "android", not(feature = "mobile")))]
     changed: bool,
     active: Active,
     pending: VecDeque<Batch>,
     wanted: Vec<Key>,
+    #[cfg(feature = "mobile")]
+    scrolling: bool,
+    #[cfg(feature = "mobile")]
+    ahead: usize,
     press: Option<Press>,
     frame: usize,
     backward: bool,
     rotate: Option<Instant>,
     check: Instant,
     checking: bool,
+    #[cfg(feature = "scroll-test")]
+    measured: (u64, std::ops::Range<usize>),
     shown: HashMap<usize, usize>,
     #[cfg(feature = "bench")]
     pub drive: Option<Instant>,
     pub visible: bool,
     pub returning: bool,
 }
+#[cfg(target_os = "android")]
+impl Covers {
+    pub fn shutdown(&self) {
+        self.ledger.shutdown();
+    }
+}
+
 impl Grid {
     pub fn new(path: PathBuf, o: Options, proxy: Notifier, screen: [u32; 2]) -> Self {
         #[cfg(target_os = "android")]
@@ -840,7 +1066,14 @@ impl Grid {
             .filter(|_| !proxy.local)
             .or_else(source::public)
             .map_or(path, Path::to_owned);
+        #[cfg(all(target_os = "android", not(feature = "mobile")))]
+        proxy.covers.windows.fetch_add(1, Ordering::Relaxed);
         let mut grid = Self {
+            #[cfg(target_os = "android")]
+            ledger: proxy.covers.ledger.clone(),
+            #[cfg(windows)]
+            ledger: Arc::default(),
+            history: Vec::new(),
             options: o,
             proxy,
             tx,
@@ -859,18 +1092,26 @@ impl Grid {
             serial: 0,
             screen,
             renderer: None,
-            budget: 0,
+            budget: residency::INITIAL,
+            #[cfg(feature = "bench")]
+            override_budget: None,
             #[cfg(all(target_os = "android", not(feature = "mobile")))]
             changed: false,
             active: HashMap::new(),
             pending: VecDeque::new(),
             wanted: vec![],
+            #[cfg(feature = "mobile")]
+            scrolling: false,
+            #[cfg(feature = "mobile")]
+            ahead: 0,
             press: None,
             frame: 0,
             backward: false,
             rotate: None,
             check: Instant::now(),
             checking: false,
+            #[cfg(feature = "scroll-test")]
+            measured: Default::default(),
             shown: HashMap::new(),
             #[cfg(feature = "bench")]
             drive: None,
@@ -896,6 +1137,23 @@ impl Grid {
         schedule(
             &self.proxy,
             Box::new(move || {
+                #[cfg(all(target_os = "android", not(feature = "mobile")))]
+                let (path, filter) = if id == 1
+                    && !proxy.local
+                    && xr_backend::SHARED_THUMBNAILS.load(Ordering::Relaxed)
+                    && source::root() == Some(path.as_path())
+                {
+                    let sample = smb::list(Path::new(""), &cancel)
+                        .and_then(|list| smb::diagnostic_file(&list, &cancel, true));
+                    let Ok(relative) = sample else {
+                        log::warn!("SMB_CACHE no eligible video");
+                        return send(&proxy, Reply::Failed(id));
+                    };
+                    let file = path.join(relative);
+                    (file.parent().unwrap().to_owned(), Some(file))
+                } else {
+                    (path, None)
+                };
                 #[cfg(target_os = "android")]
                 let result = entries(&path, &cancel);
                 #[cfg(target_os = "android")]
@@ -913,6 +1171,11 @@ impl Grid {
                     }
                     return send(&proxy, Reply::Failed(id));
                 };
+                #[cfg(all(target_os = "android", not(feature = "mobile")))]
+                if let Some(file) = filter {
+                    files.retain(|entry| entry.path == file);
+                    log::info!("SMB_CACHE selected={}", files.len());
+                }
                 files.sort_unstable_by(|a, b| a.path.cmp(&b.path));
                 // Start the first decode wave while the host is still creating its DX12 device.
                 let mut active = Active::new();
@@ -946,9 +1209,14 @@ impl Grid {
         self.options.size(self.screen, i)
     }
     fn range(&self) -> std::ops::Range<usize> {
-        let p = self.folder.pos;
-        p.floor() as usize * self.count()
-            ..((p.ceil() as usize + 1) * self.count()).min(self.folder.files.len())
+        #[cfg(feature = "mobile")]
+        return touch_range(self.folder.pos, self.options.n, self.folder.files.len());
+        #[cfg(not(feature = "mobile"))]
+        {
+            let p = self.folder.pos;
+            p.floor() as usize * self.count()
+                ..((p.ceil() as usize + 1) * self.count()).min(self.folder.files.len())
+        }
     }
     fn priority(&self) -> Priority {
         Priority::new(self.frame, self.options.frames, self.backward)
@@ -981,7 +1249,9 @@ impl Grid {
                 self.options.n,
                 self.folder.files.len(),
                 self.options.frames,
-                self.press.as_ref().is_some_and(|d| d.moved),
+                self.scrolling,
+                self.backward,
+                self.ahead,
             );
             #[cfg(not(feature = "mobile"))]
             let keys = plan(
@@ -998,7 +1268,8 @@ impl Grid {
                 .iter()
                 .filter(|((_, f), _)| *f == 0)
                 .map(|((i, _), c)| (c.tile.bytes, c.video && visible.contains(i)));
-            let constrained = self.budget > 0 && pressure(covers, self.options.frames, self.budget);
+            let constrained =
+                self.budget == 0 || pressure(covers, self.options.frames, self.budget);
             self.priority().order(&mut keys, visible, constrained);
             keys
         } else {
@@ -1124,6 +1395,7 @@ impl Grid {
             Reply::Files(id, path, files, active) if id == self.serial => {
                 self.suspend();
                 let refresh = self.folder.path == path;
+                self.history.retain(|f| !f.cache.is_empty());
                 self.selection = if refresh {
                     self.selection.refreshed(self.selected_paths(), &files)
                 } else {
@@ -1137,6 +1409,24 @@ impl Grid {
                     && (!self.parents.is_empty() || old.path.parent() != Some(&self.folder.path));
                 if push {
                     self.parents.push(old);
+                } else if old.id != 0 && !old.cache.is_empty() {
+                    self.history.push(old);
+                }
+                if let Some(slot) = self
+                    .history
+                    .iter()
+                    .rposition(|f| f.path == self.folder.path)
+                {
+                    let mut previous = self.history.remove(slot);
+                    // Reuse only slots with the same version and ordering.
+                    previous.cache.retain(|&(i, _), _| {
+                        let Some(now) = files.get(i) else {
+                            return false;
+                        };
+                        let old = &previous.files[i];
+                        old.path == now.path && old.stamp.is_some() && old.stamp == now.stamp
+                    });
+                    self.folder.cache = previous.cache;
                 }
                 self.notice = None;
                 #[cfg(target_os = "android")]
@@ -1221,24 +1511,42 @@ impl Grid {
             w.request_redraw()
         }
     }
+    #[cfg(target_os = "android")]
     fn cache_bytes(&self) -> u64 {
-        self.parents
-            .iter()
-            .chain([&self.folder])
-            .flat_map(|f| f.cache.values())
-            .map(|c| c.tile.bytes)
-            .sum()
+        self.ledger.bytes()
+    }
+
+    pub fn maintain(&mut self, g: &gpu::Gpu) {
+        self.ledger.flush(&g.queue);
+        let budget = self.ledger.target(g, &self.proxy);
+        #[cfg(feature = "bench")]
+        let budget = if let Some(limit) = self.override_budget {
+            budget.min(limit)
+        } else {
+            budget
+        };
+        self.budget = budget;
+        if self.ledger.bytes() > budget {
+            #[cfg(all(target_os = "android", not(feature = "mobile")))]
+            {
+                self.changed = true;
+                if !self.options.sphere && self.proxy.covers.windows.load(Ordering::Relaxed) > 1 {
+                    return;
+                }
+            }
+            Self::trim(&mut [self], budget);
+        }
     }
     // Compare victims across windows instead of reserving unused space for
     // a second one. A video texture shared by two Grids is charged once.
     fn trim(grids: &mut [&mut Self], budget: u64) {
-        let mut used: u64 = grids.iter().map(|g| g.cache_bytes()).sum();
+        let ledger = grids[0].ledger.clone();
+        let used = ledger.bytes();
         if used <= budget {
             return;
         }
         let mut victims = Vec::new();
-        #[cfg(target_os = "android")]
-        let mut owners = HashMap::new();
+
         for (slot, g) in grids.iter().enumerate() {
             let priority = g.priority();
             let visible = g.range();
@@ -1246,18 +1554,10 @@ impl Grid {
             let page = g.folder.pos.round() as usize;
             for (depth, folder) in std::iter::once(&g.folder)
                 .chain(g.parents.iter().rev())
+                .chain(g.history.iter().rev())
                 .enumerate()
             {
                 for &key @ (i, f) in folder.cache.keys() {
-                    #[cfg(target_os = "android")]
-                    {
-                        let tile = &folder.cache[&key].tile;
-                        let references = owners.entry(Arc::as_ptr(tile)).or_insert(0_u32);
-                        if *references > 0 {
-                            used -= tile.bytes;
-                        }
-                        *references += 1;
-                    }
                     let distance = (i / count).abs_diff(page);
                     if depth == 0
                         && g.visible
@@ -1267,11 +1567,16 @@ impl Grid {
                     {
                         continue;
                     }
-                    let rank = if depth > 0 || !g.visible || (distance > 1 && !visible.contains(&i))
-                    {
-                        if f == 0 { 5 } else { 6 }
+                    let rank = if depth > 0 || !g.visible {
+                        if f == 0 { 8 } else { 9 }
+                    } else if visible.contains(&i) {
+                        priority.rank(&visible, key).min(2)
+                    } else if distance <= 1 {
+                        if f == 0 { 3 } else { 4 }
+                    } else if f == 0 {
+                        6
                     } else {
-                        priority.rank(&visible, key)
+                        7
                     };
                     if rank > 0 {
                         victims.push((rank, depth, distance, slot, (i, batch_start(f))));
@@ -1281,8 +1586,9 @@ impl Grid {
         }
         victims.sort_unstable();
         victims.dedup();
-        for (_, depth, _, slot, (i, batch)) in victims.into_iter().rev() {
-            if used <= budget {
+        // Release in small batches. Further trims happen on later frames.
+        for (_, depth, _, slot, (i, batch)) in victims.into_iter().rev().take(16) {
+            if ledger.bytes() <= budget {
                 break;
             }
             let grid = &mut grids[slot];
@@ -1290,9 +1596,12 @@ impl Grid {
                 // Don't immediately refill a discarded batch under pressure.
                 grid.wanted.retain(|&key| key != (i, batch));
                 &mut grid.folder
-            } else {
+            } else if depth <= grid.parents.len() {
                 let index = grid.parents.len() - depth;
                 &mut grid.parents[index]
+            } else {
+                let index = grid.history.len() + grid.parents.len() - depth;
+                &mut grid.history[index]
             };
             let end = if batch == 0 { 1 } else { batch + BATCH };
             for f in batch..end {
@@ -1301,15 +1610,8 @@ impl Grid {
                 };
                 #[cfg(feature = "startup-test")]
                 log::info!("M27 evict index={i} sample={f}");
-                #[cfg(target_os = "android")]
-                {
-                    let references = owners.get_mut(&Arc::as_ptr(&entry.tile)).unwrap();
-                    *references -= 1;
-                    if *references > 0 {
-                        continue;
-                    }
-                }
-                used -= entry.tile.bytes;
+                ledger.evict();
+                drop(entry);
             }
             if let Some(base) = folder.cache.get_mut(&(i, 0)) {
                 base.done &= !(1 << batch);
@@ -1322,7 +1624,8 @@ impl Grid {
         if self.changed || other.changed {
             self.changed = false;
             other.changed = false;
-            Self::trim(&mut [self, other], platform::cache_budget());
+            let budget = self.budget.min(other.budget);
+            Self::trim(&mut [self, other], budget);
             #[cfg(feature = "startup-test")]
             {
                 let mut unique = std::collections::HashSet::new();
@@ -1351,19 +1654,22 @@ impl Grid {
                 self.renderer = Some(g.grid.clone());
             }
             trace!("grid_pipeline");
-            self.budget = platform::cache_budget().clamp(128 << 20, 768 << 20);
+            self.budget = residency::INITIAL;
             #[cfg(feature = "bench")]
             if let Some(mib) = std::env::var("GRID_CACHE_MIB")
                 .ok()
                 .and_then(|v| v.parse::<u64>().ok())
             {
-                self.budget = self.budget.min(mib.clamp(1, 768) << 20)
+                self.override_budget = Some(mib.max(1).saturating_mul(1 << 20));
             }
             trace!("budget={} workers={}", self.budget, self.workers);
         }
         if self.pending.is_empty() {
             return;
         }
+        #[cfg(feature = "mobile")]
+        let limit = if self.scrolling { 1 } else { 2 };
+        #[cfg(not(feature = "mobile"))]
         let limit = if self.press.is_some() { 1 } else { 4 };
         let mut bytes = 0u64;
         for _ in 0..limit {
@@ -1382,9 +1688,24 @@ impl Grid {
                 self.active.remove(&b.key);
                 continue;
             }
+            #[cfg(feature = "mobile")]
+            if self.scrolling
+                && self.ahead >= 2
+                && matches!(b.items.front(), Some(Data::Content(..) | Data::Mosaic(..)))
+            {
+                // Text and scene rasterization can build pipelines. Keep moving
+                // the cached wall; submit the heavy item when motion slows.
+                self.pending.push_back(b);
+                break;
+            }
             let renderer = self.renderer.as_mut().unwrap();
             let size = b.size;
             let item = b.items.pop_front().unwrap();
+            #[cfg(target_os = "android")]
+            let persist = matches!(
+                &item,
+                Data::Video(_) | Data::Content(Output::Scene(Kind::Picture, _), false)
+            );
             #[cfg(feature = "startup-test")]
             if matches!(item, Data::Shared(..) | Data::Video(_)) {
                 log::info!(
@@ -1404,8 +1725,10 @@ impl Grid {
             bytes += match &item {
                 #[cfg(windows)]
                 Data::Video(p) => p.upload_bytes(),
+                #[cfg(windows)]
+                Data::Image(_) => u64::from(size[0]) * u64::from(size[1]) * 4,
                 #[cfg(target_os = "android")]
-                Data::Video(_) | Data::Shared(..) => 0,
+                Data::Video(_) | Data::Shared(..) | Data::Restored(..) => 0,
                 Data::Content(Output::Scene(_, s), _) => s
                     .quads
                     .iter()
@@ -1418,6 +1741,24 @@ impl Grid {
             };
             let c = match item {
                 #[cfg(target_os = "android")]
+                Data::Restored(pic, video) => Some(Cached {
+                    tile: self.ledger.hold(video_tile(renderer, &pic)),
+                    size: [pic.view.texture().width(), pic.view.texture().height()],
+                    video,
+                    failed: false,
+                    retry: None,
+                    done: 0,
+                }),
+                #[cfg(windows)]
+                Data::Image(image) => Some(Cached {
+                    tile: self.ledger.hold(image.tile(g, renderer, size)),
+                    video: false,
+                    failed: false,
+                    retry: None,
+                    done: 0,
+                    size,
+                }),
+                #[cfg(target_os = "android")]
                 Data::Shared(tile, video, size) => Some(Cached {
                     tile,
                     video,
@@ -1428,9 +1769,9 @@ impl Grid {
                 }),
                 Data::Video(p) => Some(Cached {
                     #[cfg(windows)]
-                    tile: renderer.upload(&p),
+                    tile: self.ledger.hold(renderer.upload(&p)),
                     #[cfg(target_os = "android")]
-                    tile: Arc::new(video_tile(renderer, &p)),
+                    tile: self.ledger.hold(video_tile(renderer, &p)),
                     video: true,
                     failed: false,
                     retry: None,
@@ -1438,10 +1779,7 @@ impl Grid {
                     size,
                 }),
                 Data::Content(o, failed) => Some(Cached {
-                    #[cfg(windows)]
-                    tile: renderer.tile(&g.thumbnail(o, size), size),
-                    #[cfg(target_os = "android")]
-                    tile: Arc::new(renderer.tile(&g.thumbnail(o, size), size)),
+                    tile: self.ledger.hold(renderer.tile(&g.thumbnail(o, size), size)),
                     failed,
                     #[cfg(target_os = "android")]
                     retry: {
@@ -1481,10 +1819,7 @@ impl Grid {
                     size,
                 }),
                 Data::Mosaic(path, parts) => Some(Cached {
-                    #[cfg(windows)]
-                    tile: mosaic(g, renderer, &path, size, parts),
-                    #[cfg(target_os = "android")]
-                    tile: Arc::new(mosaic(g, renderer, &path, size, parts)),
+                    tile: self.ledger.hold(mosaic(g, renderer, &path, size, parts)),
                     video: false,
                     failed: false,
                     retry: None,
@@ -1494,6 +1829,45 @@ impl Grid {
                 Data::Miss => None,
             };
             if let Some(c) = c {
+                #[cfg(target_os = "android")]
+                if persist
+                    && !self.proxy.gate.playing()
+                    && let Some(&key) = b.disk_keys.get(index - f)
+                    && let Some(cache) = memory::disk()
+                {
+                    gallery::thumbnails::persist_texture(
+                        &g.device,
+                        &g.queue,
+                        cache,
+                        key,
+                        gallery::disk::Sample {
+                            pts: c.tile.pts,
+                            video: c.video,
+                            extent: c.size,
+                            viewport: c.size,
+                            ..Default::default()
+                        },
+                        None,
+                        &c.tile.view,
+                    );
+                }
+                // Adjacent sample slots can refer to the same actual frame on
+                // short clips. Keep one physical texture for that rendition.
+                let mut c = c;
+                if c.video
+                    && let Some(same) = (0..self.options.frames)
+                        .filter_map(|k| self.folder.cache.get(&(i, k)))
+                        .find(|other| {
+                            other.video
+                                && other.size == c.size
+                                && other.tile.pts == c.tile.pts
+                                && other.tile.eye == c.tile.eye
+                                && other.tile.mirror == c.tile.mirror
+                                && other.tile.angle == c.tile.angle
+                        })
+                {
+                    c.tile = same.tile.clone();
+                }
                 #[cfg(target_os = "android")]
                 if c.video {
                     log::info!(
@@ -1546,11 +1920,12 @@ impl Grid {
         {
             self.changed = true;
         }
-        let budget = self.budget;
-        Self::trim(&mut [self], budget);
+        self.maintain(g);
         self.pump()
     }
     fn choose_frames(&mut self) {
+        #[cfg(feature = "scroll-test")]
+        self.measure_covers();
         #[cfg(target_os = "android")]
         let previous = self.shown.clone();
         self.shown.clear();
@@ -1576,6 +1951,8 @@ impl Grid {
                 self.shown.insert(i, f);
             }
         }
+        #[cfg(feature = "mobile")]
+        let animated = animated && !self.scrolling;
         if animated {
             self.rotate
                 .get_or_insert_with(|| Instant::now() + self.options.interval);
@@ -1606,6 +1983,18 @@ impl Grid {
         self.draw_tree(g, view, w);
     }
     pub fn presented(&self, w: &impl Ui) {
+        #[cfg(any(feature = "scroll-test", feature = "startup-test"))]
+        {
+            let r = self.range();
+            let ready = r.clone().filter(|i| self.shown.contains_key(i)).count();
+            log::info!(
+                "M30 visible first={} end={} ready={} total={}",
+                r.start,
+                r.end,
+                ready,
+                self.folder.files.len()
+            );
+        }
         #[cfg(feature = "startup-test")]
         log::info!(
             "M27 cache bytes={} budget={} active={} pending={} visible={} rows={} page={} slot={}",
@@ -1642,6 +2031,10 @@ impl Grid {
             self.folder.cache.len(),
             self.active.is_empty()
         );
+        #[cfg(feature = "mobile")]
+        if self.scrolling && self.ahead >= 2 {
+            return;
+        }
         if !self.pending.is_empty() {
             w.request_redraw()
         }
@@ -1671,6 +2064,10 @@ impl Grid {
             w.request_redraw()
         }
         if self.folder.files.is_empty() {
+            return None;
+        }
+        #[cfg(feature = "mobile")]
+        if self.scrolling {
             return None;
         }
         if now >= self.check && !self.checking {
@@ -1752,7 +2149,12 @@ impl Grid {
     }
     fn relayout(&mut self, w: &impl Ui) {
         self.press = None;
-        for folder in self.parents.iter_mut().chain([&mut self.folder]) {
+        for folder in self
+            .parents
+            .iter_mut()
+            .chain(self.history.iter_mut())
+            .chain([&mut self.folder])
+        {
             #[cfg(not(feature = "mobile"))]
             {
                 folder.pos = (folder.anchor / self.options.count()) as f32;
@@ -1788,10 +2190,11 @@ impl Grid {
             return;
         }
         let old = self.range();
+        let reversed = self.backward != (next < self.folder.pos);
         self.backward = next < self.folder.pos;
         self.folder.pos = next;
         self.folder.anchor = next.round() as usize * self.count();
-        if self.range() != old {
+        if self.range() != old || (cfg!(feature = "mobile") && reversed) {
             self.replan();
             self.check = Instant::now()
         }
@@ -1940,7 +2343,10 @@ impl Grid {
             self.serial += 1;
             self.suspend();
             self.selection = Default::default();
-            self.folder = parent;
+            let old = std::mem::replace(&mut self.folder, parent);
+            if !old.cache.is_empty() {
+                self.history.push(old);
+            }
             self.resume(w);
             true
         } else {
@@ -1957,6 +2363,8 @@ impl Grid {
 }
 impl Drop for Grid {
     fn drop(&mut self) {
+        #[cfg(all(target_os = "android", not(feature = "mobile")))]
+        self.proxy.covers.windows.fetch_sub(1, Ordering::Relaxed);
         #[cfg(target_os = "android")]
         {
             self.scan_cancel.store(true, Ordering::Relaxed);
@@ -1977,19 +2385,23 @@ mod tests {
     use super::*;
     #[test]
     fn touch_scroll_animates_visible_rows_after_release() {
-        let covers = mobile_plan(7.15, 2, 40, PREVIEWS, true);
+        let covers = mobile_plan(7.15, 2, 40, PREVIEWS, true, false, 1);
         assert!(covers.iter().all(|&(_, f)| f == 0));
-        let settled = mobile_plan(7.15, 2, 40, PREVIEWS, false);
+        assert_eq!(
+            mobile_plan(1., 2, 20, PREVIEWS, true, true, 1),
+            [(4, 0), (5, 0), (6, 0), (7, 0), (2, 0), (3, 0)]
+        );
+        let settled = mobile_plan(7.15, 2, 40, PREVIEWS, false, false, 0);
         assert!(settled.starts_with(&covers));
         for f in [1, 4, 7] {
             let rows = settled.iter().filter_map(|&(i, k)| (k == f).then_some(i));
             assert!(rows.eq(28..34));
         }
         assert_eq!(
-            mobile_plan(1., 2, 8, PREVIEWS, false),
+            mobile_plan(1., 2, 8, PREVIEWS, false, false, 0),
             plan(1., 4, 8, PREVIEWS)
         );
-        let last = mobile_plan(0.5, 2, 5, PREVIEWS, false);
+        let last = mobile_plan(0.5, 2, 5, PREVIEWS, false, false, 0);
         assert!(last.contains(&(4, 1)));
         assert!(last.iter().all(|&(i, f)| i < 5 && (f == 0 || i >= 2)));
     }

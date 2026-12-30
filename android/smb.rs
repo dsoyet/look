@@ -347,6 +347,7 @@ pub struct Entry {
     pub dir: bool,
     pub bytes: u64,
     pub modified: u64,
+    pub version: (u64, u64, u64),
 }
 
 pub fn list(relative: &Path, cancel: &AtomicBool) -> Result<Vec<Entry>> {
@@ -441,6 +442,7 @@ fn disk_shares(ipc: &Session) -> Result<Vec<Entry>> {
                         dir: true,
                         bytes: 0,
                         modified: 0,
+                        version: (0, 0, 0),
                     });
                 }
             }
@@ -481,10 +483,11 @@ fn enumerate(s: Session, path: CString, cancel: &AtomicBool, probe: bool) -> Res
                     name: name.to_owned(),
                     dir: st.kind == 1,
                     bytes: st.size,
+                    version: (st.ino, st.ctime, st.ctime_ns),
                     modified: st
                         .mtime
-                        .saturating_mul(1000)
-                        .saturating_add(st.mtime_ns / 1_000_000),
+                        .saturating_mul(1_000_000_000)
+                        .saturating_add(st.mtime_ns),
                 });
             }
         }
@@ -592,7 +595,11 @@ impl File {
 
 // Visit at most twelve folders, never deeper than one directory within
 // a disk share. Skip system, hidden and potentially sensitive names.
-fn diagnostic_file(entries: &[Entry], cancel: &AtomicBool) -> Result<PathBuf> {
+pub(crate) fn diagnostic_file(
+    entries: &[Entry],
+    cancel: &AtomicBool,
+    video_only: bool,
+) -> Result<PathBuf> {
     fn visible(entry: &&Entry) -> bool {
         let name = entry.name.to_lowercase();
         !name.starts_with(['.', '$', '@', '#'])
@@ -614,13 +621,16 @@ fn diagnostic_file(entries: &[Entry], cancel: &AtomicBool) -> Result<PathBuf> {
             .any(|s| name.contains(s))
     }
 
-    fn candidate(entries: &[Entry]) -> Option<&Entry> {
+    fn candidate(entries: &[Entry], video_only: bool) -> Option<&Entry> {
         entries
             .iter()
             .filter(visible)
             .filter(|e| !e.dir && e.bytes > 1)
             .filter_map(|entry| {
                 let path = Path::new(&entry.name);
+                if video_only && !super::video(path) {
+                    return None;
+                }
                 let ext = super::ext(path);
                 if super::video(path) || super::picture::supported(&ext) {
                     Some((0, entry))
@@ -654,7 +664,7 @@ fn diagnostic_file(entries: &[Entry], cancel: &AtomicBool) -> Result<PathBuf> {
             .map(|(_, entry)| entry)
     }
 
-    if let Some(entry) = candidate(entries) {
+    if let Some(entry) = candidate(entries, video_only) {
         return Ok(PathBuf::from(&entry.name));
     }
     const LIMIT: usize = 12;
@@ -683,7 +693,7 @@ fn diagnostic_file(entries: &[Entry], cancel: &AtomicBool) -> Result<PathBuf> {
             files.len(),
             files.iter().filter(|e| !e.dir).count()
         );
-        if let Some(entry) = candidate(&files) {
+        if let Some(entry) = candidate(&files, video_only) {
             return Ok(folder.join(&entry.name));
         }
         if SERVER_ROOT.get() == Some(&true) && folder.components().count() == 1 {
@@ -744,7 +754,7 @@ fn diagnose() -> Result<()> {
             entries.len()
         );
     }
-    let path = diagnostic_file(&entries, &cancel)?;
+    let path = diagnostic_file(&entries, &cancel, false)?;
     let file = open(&path, &cancel)?;
     log::info!("SMB_CHECK file open OK");
     let read = |at| {
