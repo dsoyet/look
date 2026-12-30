@@ -1,0 +1,27 @@
+running 25 tests
+test app::controls::tests::anchored_aim_hits_each_cell_and_rejects_misses ... ok
+test grid::selection::tests::range_and_refresh_follow_paths ... ok
+test hands::tests::pending_chords_keep_focus_and_pinching_into_a_fist_cancels ... ok
+test hands::tests::chords_share_the_touch_mapping ... ok
+test spatial::tests::gestures_separate_pose_and_scale_and_cancel_on_loss ... ok
+test grid::selection::tests::brackets_fit_odd_cells_at_multiple_scales ... ok
+test archive::tests::numeric_paths ... ok
+test spatial::tests::transformed_cells_match_video_and_canvas_on_both_surfaces ... ok
+test grid::tests::every_dynamic_sample_belongs_to_a_scheduled_batch ... ok
+test table::tests::shared_strings_resolve_rich_runs_and_entities ... ok
+test sessions::tests::playback_preempts_both_samplers_and_releases_on_drop ... ok
+test table::tests::csv_positions_reopen_multiline_records ... ok
+test hands::tests::pinch_requires_neutral_and_stable_edges ... ok
+test pdf::tests::fit_preserves_page_and_position ... ok
+test sessions::tests::focus_capture_isolation_limits_and_release ... ok
+test hands::tests::tracking_loss_and_touch_handoff_cancel_the_press ... ok
+test tests::original_pixels_are_aligned_on_odd_sized_windows ... ok
+test text::tests::incomplete_utf8_sample_and_utf16_bom ... ok
+test text::probe_tests::headers ... ok
+test hands::tests::spatial_gestures_own_input_until_both_release ... ok
+test grid::tests::hit_testing_uses_drawn_edges_and_skips_empty_slots ... ok
+test text::tests::long_rows_are_not_split_at_chunk_boundaries ... ok
+test tests::semantic_and_header_priority ... ok
+test tests::local_assets_stay_inside_document_directory ... ok
+test desktop::display::draws_into_external_texture_without_a_window ... ok
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s

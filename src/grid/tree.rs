@@ -22,6 +22,10 @@ fn children(
     }
     let mut dirs = vec![];
     for e in fs::read_dir(path)? {
+        #[cfg(target_os = "android")]
+        if cancel.load(Ordering::Relaxed) {
+            return Err(std::io::ErrorKind::Interrupted.into());
+        }
         let e = e?;
         if e.file_type()
             .is_ok_and(|t| t.is_dir() || (cfg!(windows) && t.is_symlink() && e.path().is_dir()))

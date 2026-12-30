@@ -1,21 +1,4 @@
-use glam::{Mat4, Quat, Vec3};
-
 pub(crate) const SIZE: [u32; 2] = [1280, 960];
-
-/// Inverse of screen.wgsl. OpenXR aim points along local -Z.
-fn intersect(anchor: Mat4, origin: Vec3, aim: Quat) -> Option<(f32, f32)> {
-    let inverse = anchor.inverse();
-    let p = inverse.transform_point3(origin);
-    let d = inverse.transform_vector3(aim * Vec3::NEG_Z);
-    if !aim.is_normalized() || d.z >= -1e-6 || p.z <= -2. {
-        return None;
-    }
-    let point = p + d * ((-2. - p.z) / d.z);
-    let u = point.x / 2.4 + 0.5;
-    let v = 0.5 - point.y / 1.8;
-    ((0.0..1.0).contains(&u) && (0.0..1.0).contains(&v))
-        .then_some((u * SIZE[0] as f32, v * SIZE[1] as f32))
-}
 
 #[cfg(target_os = "android")]
 use super::{Button, Duration, Host, Input, Instant, Key, Kind, Modifiers, Viewer};
@@ -26,8 +9,6 @@ pub(crate) struct Controls {
     pub pointer: Option<(f32, f32)>,
     pub stereo: bool,
     pub swap: bool,
-    pub mixed_reality: bool,
-    stick_click: bool,
     tracked: bool,
     trigger: bool,
     pressed: bool,
@@ -42,7 +23,8 @@ impl Controls {
         &mut self,
         viewer: &mut Viewer<impl Host>,
         controller: Option<xr_runtime::Controller>,
-        anchor: Mat4,
+        hit: Option<(f32, f32)>,
+        previous: Option<xr_runtime::Controller>,
         now: Instant,
     ) {
         let key = |v: &mut Viewer<_>, key| {
@@ -67,13 +49,6 @@ impl Controls {
             }
             return;
         };
-        let p = c.aim.position;
-        let q = c.aim.orientation;
-        let hit = intersect(
-            anchor,
-            Vec3::new(p.x, p.y, p.z),
-            Quat::from_xyzw(q.x, q.y, q.z, q.w),
-        );
         if let Some(point) = hit {
             if Some(point) != self.pointer {
                 viewer.input(Input::Motion(point));
@@ -89,17 +64,14 @@ impl Controls {
         // Wait for neutral on focus recovery. Mid-press tracking loss must never
         // synthesize a click on whichever file happens to be under the next ray.
         if !self.tracked {
-            self.stick_click = c.stick_click;
-            self.a = c.a;
-            self.b = c.b;
-            self.trigger = c.trigger > 0.35;
+            // A switch between visible panels can coincide with a fresh
+            // press. A source change has no previous sample.
+            let before = previous.unwrap_or(c);
+            self.a = before.a;
+            self.b = before.b;
+            self.trigger = before.trigger > 0.35;
             self.tracked = true;
         }
-        if c.stick_click && !self.stick_click && !self.stereo {
-            self.mixed_reality = !self.mixed_reality;
-            log::info!("MR requested={}", self.mixed_reality);
-        }
-        self.stick_click = c.stick_click;
         let back = c.b && !self.b;
         let action = c.a && !self.a;
         self.b = c.b;
@@ -181,7 +153,12 @@ impl Controls {
 
 #[cfg(test)]
 mod tests {
+    use super::super::super::spatial::Spatial;
     use super::*;
+    use glam::{Mat4, Quat, Vec3};
+    fn intersect(anchor: Mat4, origin: Vec3, aim: Quat) -> Option<(f32, f32)> {
+        Spatial::new(anchor, 0).hit(origin, aim).map(|(_, hit)| hit)
+    }
 
     #[test]
     fn anchored_aim_hits_each_cell_and_rejects_misses() {

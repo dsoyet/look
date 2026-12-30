@@ -207,3 +207,63 @@ CS64 使用本轮创建的临时只读共享、独立限时账号和样本子目
 | 图片输入到 Present P50 / P95 / P99 | 4.100 / 8.355 / 8.580 | 4.108 / 8.344 / 8.589 |
 
 [1080p60 的 120 帧](evidence/m14/windows/31-paired-play.json)为 59.987 FPS，间隔 16.667 / 17.125 / 17.353 ms。[WinMM 30 Hz 样本](evidence/m14/windows/audio.json)含启动为 28.928 FPS，音画误差 P95 为 2.437 ms。均为 D3D12VA 直接 SRV，播放上传、中间复制、重复与丢帧均为零。
+
+## M15
+
+2026-12-30 在 CS64 通过 Wi-Fi ADB 串行驱动 Quest 3，Android 14，系统 52270740038100520。使用 Look Test、Meta XR Operator 与 MetaCam，无需佩戴。基线 Look 966343d、Gallery b3c1626、XR 4b4e2b9。wgpu 保持 31.0.1。
+
+`task test:xr-hdr` 的[样本定义](evidence/m15/charts.json)与[运行时记录](evidence/m15/hdr.log)覆盖四段 1024×512 HEVC。窗口和 VR180 分别捕获同一暂停帧，检查中性灰、灰阶顺序和六个彩条的主次通道。[采样数据及格式全集](evidence/m15/hdr.json)包括窗口八列以及 VR180 视野内的中间六列。下表为 MetaCam 8 位灰阶中值，HDR 参考亮度为 0、1、10、50、100、203、400、1000 cd/m²。
+
+| 样本 | 窗口 | VR180 |
+|---|---|---|
+| BT.709 8 位限幅 | [0 36 73 109 146 182 219 255](evidence/m15/sdr709.png) | [36 73 109 146 182 219](evidence/m15/sdr709-vr.png) |
+| BT.601 8 位全幅 | [0 36 74 109 146 182 219 255](evidence/m15/sdr601.png) | [36 73 109 146 182 219](evidence/m15/sdr601-vr.png) |
+| BT.2020 PQ 10 位限幅 | [0 27 89 163 196 222 242 255](evidence/m15/hdr10.png) | [27 89 163 196 222 242](evidence/m15/hdr10-vr.png) |
+| BT.2020 HLG 10 位全幅 | [0 27 89 163 196 222 242 255](evidence/m15/hlg.png) | [27 89 163 196 222 242](evidence/m15/hlg-vr.png) |
+
+四例均用 c2.qti.hevc.decoder 硬解和 Vulkan 直接采样外部 AHB，8 位 external=506、10 位 external=654。PQ 静态元数据含 MaxCLL 1000、MaxFALL 400。应用只在采样时执行一次矩阵与范围转换，浮点着色至 sRGB 输出。测试截图由合成器外部采集。未测驱动内部复制。
+
+**HDR 转 SDR 通过。原生 HDR 未验收。** 当前运行时列出 XR_FB_color_space、XR_KHR_composition_layer_color_scale_bias 和 XR_META_passthrough_color_lut。可用色域含 REC2020、REC709、P3、ADOBE_RGB、QUEST、RIFT_CV1、RIFT_S、UNMANAGED，交换链格式含 R16G16B16A16_SFLOAT。运行时未提供可确认的 PQ 或 HLG 显示传递函数，使用默认色域、R8G8B8A8_SRGB。截图无法测量物理亮度。
+
+## M16
+
+[运行时](evidence/m16/hands.log)启用 XR_EXT_hand_tracking、XR_FB_hand_tracking_aim，左右 tracker 创建成功，xrLocateHandJointsEXT 从非活跃切换为活跃。`task test:xr-hands` 在真机注入 [Operator 合成姿态](evidence/m16/hand-operator.jsonl)，[全部断言通过](evidence/m16/m16.json)。从[指向](evidence/m16/hand-aim.png)到[拖动翻页](evidence/m16/hand-scroll.png)，食指捏合仅一次命中 (319.9, 240.2) 的第 5 项，进入[图片](evidence/m16/hand-preview.png)。[双手捏合](evidence/m16/hand-pinch.png)将宽度从 2.4 m 调至 3.730 m，[双拳](evidence/m16/hand-fist.png)同时改变中心和旋转。
+
+Operator 没有独立的中指和无名指捏合预设。这些组合、滞回、回中、追踪丢失、Touch 切换和双手互斥由确定性姿态单测覆盖。未使用真人手部，未测真实遮挡、舒适度或识别率。
+
+## M17
+
+`task test:xr-spatial` 通过。用 Operator 模拟右手控制器，在[平面](evidence/m17/flat.png)上标定一次 VIEW 与初始双眼中心的偏移。按住 Grip 与摇杆点击，平移并转动 0.13 rad，再用 Grip 与摇杆[缩小并移远](evidence/m17/transformed.png)。宽度从 2.400 调至 2.031 m，切换到 [1.2 rad 曲面](evidence/m17/curved.png)。运行时启用了 XR_KHR_composition_layer_cylinder，静止期间跨帧复用第 43 次更新的 Canvas。
+
+[变换及命中记录](evidence/m17/m17.json)中，变换后平面左下格命中 (334.4,720.2)，曲面右上目录、其中的[图片](evidence/m17/picture.png)与右下视频分别命中 (963.4,240.4)、(330.6,240.4)、(963.3,720.5)。[图层日志](evidence/m17/m17.log)记录了 MR 中曲面、视频投影、[VR180](evidence/m17/vr180.png) 隐藏透视及普通窗口、恢复普通投影与透视、停止后返回曲面。往返前后中心、旋转、尺寸和曲率相同。未采集真实房间画面。
+
+MetaCam 画面逐通道平均绝对差按 0–255 计。平面变换 27.055，切曲面 5.420，[返回](evidence/m17/returned.png)相对曲面 0.315，[复位](evidence/m17/reset.png)相对初始 0.609。单个 OpenXR Session 和 Vulkan 适配器。
+
+另在临时测试构建中跳过申请 Cylinder 扩展，触发 [Projection 网格回退](evidence/m17/mesh/m17.log)。同一台头显的[控制器序列](evidence/m17/mesh/m17.json)通过，[曲面](evidence/m17/mesh/curved.png)和[返回](evidence/m17/mesh/returned.png)的平均差为 0.167，复位差为 0.458。普通构建仍按运行时能力选择原生层。未在缺少该扩展的其他机型上测试。
+
+## M18
+
+`task test:xr-windows` 通过。CS64 仅临时共享两个样本，Quest 协商签名 SMB 3.1.1。[双窗](evidence/m18/two-sources.png)分别浏览 SMB 根和本地 local 子目录。分别选择同名但内容不同的 0.png，独立改变[窗口位置与宽度](evidence/m18/selected.png)。一窗宽 2.400 → 2.118 m，另一窗 0.960 → 0.727 m，各上移 0.09 m。每步核对另一窗空间参数，并核对取消 SMB 选择后本地文件仍被选中。
+
+[普通视频与本地 Grid](evidence/m18/video-and-local.png)进入 [VR180](evidence/m18/immersive.png) 时只提交视频 Projection。[返回](evidence/m18/restored.png)后两个窗口的几何状态不变。SMB 视频占用解码器时本地视频请求停留在 Grid。停止 SMB 视频后本地视频成功起播。播放中[关闭本地窗口](evidence/m18/closed-local.png)释放了 12 个导入图像对应的播放器和槽 1，随后只提交一个 Quad。关闭时 Grid 有 0 个在途任务、4,915,200 字节缓存待释放。取消活跃采样任务由确定性测试覆盖，未测 GPU 驱动回收延迟。
+
+[状态记录](evidence/m18/m18.json)与[日志摘录](evidence/m18/m18.log)显示一个进程、一个 Session、一个 Adreno 740 适配器。两个 Browser 分别比较其 Device 和 Queue 与运行库句柄，均相同。使用一份共享 Canvas、字体和缩略图采样器。普通 APK 保留可选手部支持，无 Operator、实验功能或测试专用权限。真机测试只安装 Look Test，已释放模拟输入、转发、测试配置和包，删除临时只读共享、账号和样本。
+
+### CS64 Windows 回归
+
+Look、Gallery 的 Release 构建、Clippy 与测试通过。Look [25 项](evidence/m18/windows/tests.log)，Gallery 11 项。XR 原示例和 Look Android Release 构建与 Clippy 通过。三仓库 wgpu 31.0.1。Look 使用 Gallery `e7ed2fc31b667d9ef6c786c2fc9a6c526d034ca6` 和 XR `eb0d57b61a2520b2a01fd1f6486e852eb61a1106`。
+
+[Windows 自动操作](evidence/m18/windows/accept.log)覆盖 GPU Grid、[多选](evidence/m18/windows/multi.png)、树、图片、PDF、文字和动态缩略图。Grid、单选、多选、图片、文字与基线截图逐像素一致。[事件记录](evidence/m18/windows/ui.log)核对非首帧 PTS 起播、暂停、继续、Stopped、Surface 交还与图片恢复。DX12、D3D12VA 直接 SRV、WinMM 路径沿用原实现。[1080p60](evidence/m18/windows/play.json)和[带音频的 540p30](evidence/m18/windows/audio.json)各提交 120 帧，分别 59.981 和 27.956 FPS，含启动。后者音画偏差 P95 为 2.271 ms。两例丢帧、重复、视频上传与 GPU 复制字节均为零。
+
+[三轮交替短基准](evidence/m18/windows/paired-windows.json)中位数，单位 ms。Grid 间隔和图片提交延时列出 P50 / P95 / P99。
+
+| 指标 | 966343d | M18 |
+|---|---:|---:|
+| JPEG / MP4 / PDF / TXT 首帧 | 348.352 / 415.056 / 370.954 / 393.290 | 358.530 / 398.283 / 356.024 / 386.356 |
+| 四格 / 十六格首屏 | 412.952 / 418.549 | 410.478 / 419.417 |
+| Grid 拖动帧间隔 | 4.168 / 4.358 / 6.259 | 4.167 / 4.363 / 6.931 |
+| 图片更新到呈现 | 0.479 / 0.873 / 1.318 | 0.515 / 0.923 / 1.398 |
+
+JPEG 首帧增加 10.178 ms，Grid 拖动 P99 增加 0.672 ms，图片更新 P95 增加 0.050 ms。其余首帧指标有升有降。短样本无法证明完全没有性能变化。本轮不重跑已验收的本地与 SMB 8K60 Main10 专项。M13、音频 xrun、长播、功耗与温度留在 [TODO](TODO.md)。
+
+真机记录按阶段采集。手势序列完成后补充了跨窗按压期间的组合键保护、跳过渲染时的输入中断及后台任务收尾。M17、M18 使用包含这些调整的集成代码。依赖发布后以固定 SHA 重建并复查 Clippy、单元测试、[两种 APK 的清单与内容](evidence/m18/packages.json)。最终包未覆盖设备上原有的普通应用。

@@ -2,6 +2,7 @@ use super::*;
 pub(crate) use app::controls::SIZE;
 use app::{Host, Input, Ui, Viewer, controls::Controls};
 use gallery::android::thumbnail::Sampler;
+use sessions::{MediaGate, Playback};
 use std::{
     cell::Cell,
     sync::{atomic::AtomicU64, mpsc},
@@ -12,6 +13,10 @@ use wgpu::{PredefinedColorSpace, TextureFormat, TextureView, TextureViewDescript
 pub struct Notifier {
     tx: mpsc::Sender<Event>,
     pub sampler: std::sync::Weak<Sampler>,
+    pub gate: Arc<MediaGate>,
+    pub covers: Arc<grid::Covers>,
+    pub local: bool,
+    pub slot: usize,
 }
 impl Notifier {
     pub fn send(&self, event: Event) {
@@ -29,7 +34,7 @@ pub fn cache_budget() -> u64 {
 }
 
 struct Display {
-    video: Cell<Option<gallery::android::Video>>,
+    video: Cell<Option<(gallery::android::Video, Playback)>>,
     opening: Cell<Option<(Instant, Arc<AtomicU64>)>>,
     extent: [u32; 2],
     target: Option<TextureView>,
@@ -80,8 +85,9 @@ impl Host for Display {
         gpu: &gpu::Gpu,
         path: &Path,
         start: gallery::Start,
-        _: Notifier,
+        proxy: Notifier,
     ) -> Result<gallery::Player, &'static str> {
+        let lease = proxy.gate.claim().ok_or("Video busy")?;
         log::info!("Video open {}", path.display());
         self.opening.set(None);
         let result = if let Some(relative) = source::relative(path) {
@@ -114,7 +120,7 @@ impl Host for Display {
             log::error!("Video open failed: {e:#}");
             "Video unavailable"
         })?;
-        self.video.set(Some(video));
+        self.video.set(Some((video, lease)));
         Ok(player)
     }
 }
@@ -123,13 +129,52 @@ pub struct Browser {
     viewer: Viewer<Display>,
     events: mpsc::Receiver<Event>,
     controls: Controls,
-    sampler: Arc<Sampler>,
+}
+
+pub struct Shared {
+    pub canvas: gpu::Gpu,
+    pub sampler: Arc<Sampler>,
+    gate: Arc<MediaGate>,
+    covers: Arc<grid::Covers>,
+}
+
+impl Shared {
+    pub fn new(runtime: &xr_runtime::Gpu) -> Self {
+        let canvas = gpu::Gpu::new(
+            runtime.device.clone(),
+            runtime.queue.clone(),
+            gpu::Target {
+                size: SIZE,
+                format: TextureFormat::Rgba8Unorm,
+                color_space: PredefinedColorSpace::Srgb,
+            },
+        )
+        .expect("Create Look Canvas");
+        Self {
+            canvas,
+            sampler: Arc::new(Sampler::new(runtime.device, runtime.queue)),
+            gate: Arc::default(),
+            covers: Arc::default(),
+        }
+    }
+}
+
+impl Drop for Shared {
+    fn drop(&mut self) {
+        self.sampler.close();
+    }
 }
 
 impl Browser {
-    pub fn new(runtime: &xr_runtime::Gpu, root: PathBuf, options: grid::Options) -> Self {
+    pub fn new(
+        runtime: &xr_runtime::Gpu,
+        shared: &Shared,
+        root: PathBuf,
+        options: grid::Options,
+        slot: usize,
+        local: bool,
+    ) -> Self {
         let (tx, events) = mpsc::channel();
-        let sampler = Arc::new(Sampler::new(runtime.device, runtime.queue));
         if let Err(e) = fs::create_dir_all(&root) {
             log::error!("Cannot create {}: {e}", root.display());
         }
@@ -138,20 +183,15 @@ impl Browser {
             Some(options),
             Notifier {
                 tx,
-                sampler: Arc::downgrade(&sampler),
+                sampler: Arc::downgrade(&shared.sampler),
+                gate: shared.gate.clone(),
+                covers: shared.covers.clone(),
+                local,
+                slot,
             },
             SIZE,
             || {
-                let canvas = gpu::Gpu::new(
-                    runtime.device.clone(),
-                    runtime.queue.clone(),
-                    gpu::Target {
-                        size: SIZE,
-                        format: TextureFormat::Rgba8Unorm,
-                        color_space: PredefinedColorSpace::Srgb,
-                    },
-                )
-                .expect("Create Look Canvas");
+                let canvas = shared.canvas.clone();
                 let display = Display {
                     video: Cell::new(None),
                     opening: Cell::new(None),
@@ -168,11 +208,15 @@ impl Browser {
                 (display, canvas)
             },
         );
+        log::info!(
+            "Browser slot={slot} shared_device={} shared_queue={}",
+            viewer.gpu.device == *runtime.device,
+            viewer.gpu.queue == *runtime.queue
+        );
         Self {
             viewer,
             events,
             controls: Controls::default(),
-            sampler,
         }
     }
     pub fn fallback_texture(&self) -> Option<TextureView> {
@@ -209,25 +253,40 @@ impl Browser {
     pub fn pointer(&self) -> Option<(f32, f32)> {
         self.controls.pointer
     }
-    pub fn passthrough(&self) -> bool {
-        self.controls.mixed_reality && !self.controls.stereo
+    pub fn immersive(&self) -> bool {
+        self.playing() && self.controls.stereo
     }
-    pub fn draw_video(&mut self, frame: &mut xr_runtime::Frame, anchor: glam::Mat4) -> bool {
+
+    pub fn draw_video(
+        &mut self,
+        frame: &mut xr_runtime::Frame,
+        anchor: glam::Mat4,
+        space: &spatial::Spatial,
+    ) -> bool {
         let slot = self.viewer.host.video.get_mut();
-        let Some(video) = slot else { return false };
+        let Some((video, _lease)) = slot else {
+            return false;
+        };
         if let Err(e) = frame.projection() {
             log::error!("Eye acquisition: {e:#}");
             return false;
         }
         let stereo = self.controls.stereo.then_some(self.controls.swap);
-        let matrices =
-            super::xr_backend::projection::matrices(&frame.views, anchor, stereo.is_some());
+        let matrices = super::xr_backend::projection::matrices(
+            &frame.views,
+            if stereo.is_some() {
+                anchor
+            } else {
+                space.video_anchor()
+            },
+            stereo.is_some(),
+        );
         let time = frame.predicted_display_time.as_nanos();
         // The encoder is untouched. Gallery records both layers or neither.
         // The runtime submits immediately after render and keeps the views alive.
         let drawn = unsafe {
             frame.with_eye_targets(|encoder, targets| {
-                video.draw(encoder, targets, matrices, stereo, time)
+                video.draw_curved(encoder, targets, matrices, stereo, time, space.curvature)
             })
         };
         let state = video.state();
@@ -237,6 +296,7 @@ impl Browser {
         ) {
             log::info!("Video terminal {state:?}");
             *slot = None;
+            self.controls.stereo = false;
             self.viewer.event(Event::Video(state));
         }
         let drawn = drawn.unwrap_or_else(|e| {
@@ -259,14 +319,18 @@ impl Browser {
         }
         drawn
     }
-    pub fn update(&mut self, controller: Option<xr_runtime::Controller>, anchor: glam::Mat4) {
-        self.sampler.submit();
+    pub fn update(
+        &mut self,
+        controller: Option<xr_runtime::Controller>,
+        hit: Option<(f32, f32)>,
+        previous: Option<xr_runtime::Controller>,
+    ) {
         for event in self.events.try_iter() {
             self.viewer.event(event);
         }
         let now = Instant::now();
         self.controls
-            .update(&mut self.viewer, controller, anchor, now);
+            .update(&mut self.viewer, controller, hit, previous, now);
         self.viewer.tick(now);
     }
 }
@@ -275,6 +339,5 @@ impl Drop for Browser {
     fn drop(&mut self) {
         self.viewer.input(Input::Close);
         self.viewer.host.video.take();
-        self.sampler.close();
     }
 }

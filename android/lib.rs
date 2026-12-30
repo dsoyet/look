@@ -3,12 +3,10 @@
 use super::*;
 pub(super) mod projection;
 use glam::{Mat4, Quat, Vec3};
-use wgpu::{
-    BindGroup, BindGroupDescriptor, BindGroupEntry, BindingResource, BlendState, Buffer,
-    BufferDescriptor, BufferUsages, ColorTargetState, ColorWrites, FragmentState, RenderPipeline,
-    RenderPipelineDescriptor, VertexState, include_wgsl,
-};
-use xr_runtime::{AndroidApp, Application, Frame, Gpu, Quad, openxr as xr};
+mod panel;
+use sessions::{MAX_WINDOWS, Windows};
+use spatial::{Manipulator, Motion, Spatial};
+use xr_runtime::{AndroidApp, Application, Controller, Frame, Gpu, openxr as xr};
 
 static ROOT: std::sync::OnceLock<(PathBuf, grid::Options)> = std::sync::OnceLock::new();
 
@@ -76,14 +74,27 @@ fn android_main(app: AndroidApp) {
 }
 
 struct Screen {
-    browser: platform::Browser,
+    // Drop all browsers (including any player) before closing the sampler.
+    windows: Windows<platform::Browser>,
+    shared: platform::Shared,
+    panel: panel::Panel,
+    hands: hands::Hands,
+    previous: Option<Controller>,
+    grab: Option<Grab>,
+    motion: Manipulator,
+    moving: bool,
+    last_prune: Instant,
+    mr: bool,
+    anchor: Option<Mat4>,
     #[cfg(feature = "stereo-test")]
     test: projection::Test,
-    pipeline: RenderPipeline,
-    cursor: Buffer,
-    group: BindGroup,
-    pointer: Option<(f32, f32)>,
-    anchor: Option<Mat4>,
+}
+
+struct Grab {
+    origin: Vec3,
+    aim: Quat,
+    began: Instant,
+    moved: bool,
 }
 
 fn position(view: &xr::View) -> Vec3 {
@@ -98,82 +109,47 @@ fn rotation(view: &xr::View) -> Quat {
 
 impl Application for Screen {
     const QUAD_EXTENT: Option<[u32; 2]> = Some(platform::SIZE);
+    const MAX_PANELS: usize = MAX_WINDOWS;
     const ANDROID_VIDEO: bool = true;
     const RIGHT_CONTROLLER: bool = true;
+    const HAND_TRACKING: bool = true;
     const PASSTHROUGH: bool = true;
+
     fn new(gpu: &Gpu) -> Self {
-        let dev = gpu.device;
+        let shared = platform::Shared::new(gpu);
         let (root, options) = ROOT.get().unwrap();
-        let browser = platform::Browser::new(gpu, root.clone(), *options);
-        let fallback = browser.fallback_texture();
-        let direct = fallback.is_none();
-        let shader = dev.create_shader_module(include_wgsl!("screen.wgsl"));
-        let pipeline = dev.create_render_pipeline(&RenderPipelineDescriptor {
-            label: None,
-            layout: None,
-            vertex: VertexState {
-                module: &shader,
-                entry_point: Some(if direct { "cursor_vs" } else { "screen_vs" }),
-                compilation_options: Default::default(),
-                buffers: &[],
-            },
-            primitive: Default::default(),
-            depth_stencil: None,
-            multisample: Default::default(),
-            fragment: Some(FragmentState {
-                module: &shader,
-                entry_point: Some(if direct { "cursor_fs" } else { "screen_fs" }),
-                compilation_options: Default::default(),
-                targets: &[Some(ColorTargetState {
-                    format: gpu.quad.unwrap().format,
-                    blend: direct.then_some(BlendState::ALPHA_BLENDING),
-                    write_mask: ColorWrites::ALL,
-                })],
-            }),
-            multiview_mask: None,
-            cache: None,
-        });
-        let cursor = dev.create_buffer(&BufferDescriptor {
-            label: None,
-            size: 8,
-            usage: BufferUsages::UNIFORM | BufferUsages::COPY_DST,
-            mapped_at_creation: false,
-        });
-        let mut entries = vec![BindGroupEntry {
-            binding: 0,
-            resource: cursor.as_entire_binding(),
-        }];
-        if let Some(texture) = &fallback {
-            entries.push(BindGroupEntry {
-                binding: 1,
-                resource: BindingResource::TextureView(texture),
-            });
-        }
-        let group = dev.create_bind_group(&BindGroupDescriptor {
-            label: None,
-            layout: &pipeline.get_bind_group_layout(0),
-            entries: &entries,
-        });
+        let browser = platform::Browser::new(gpu, &shared, root.clone(), *options, 0, false);
+        log::info!(
+            "Windows limit={} cylinder={}",
+            gpu.panel_limit,
+            gpu.cylinder
+        );
         Self {
-            pipeline,
-            cursor,
-            group,
-            pointer: None,
-            browser,
+            windows: Windows::new(gpu.panel_limit, Mat4::IDENTITY, browser),
+            shared,
+            panel: panel::Panel::new(gpu),
+            hands: Default::default(),
+            previous: None,
+            grab: None,
+            motion: Default::default(),
+            moving: false,
+            last_prune: Instant::now(),
+            mr: false,
+            anchor: None,
             #[cfg(feature = "stereo-test")]
             test: projection::Test::new(gpu),
-            anchor: None,
         }
     }
 
     fn render(&mut self, mut frame: Frame) {
         let views = frame.views;
-        // Freeze the initial binocular midpoint and direction in LOCAL space.
-        let model = *self.anchor.get_or_insert_with(|| {
-            Mat4::from_rotation_translation(
+        let anchor = *self.anchor.get_or_insert_with(|| {
+            let model = Mat4::from_rotation_translation(
                 rotation(&views[0]).slerp(rotation(&views[1]), 0.5),
                 (position(&views[0]) + position(&views[1])) * 0.5,
-            )
+            );
+            self.windows.active().space = Spatial::new(model, 0);
+            model
         });
         #[cfg(feature = "stereo-test")]
         if cfg!(feature = "stereo-test") {
@@ -181,64 +157,182 @@ impl Application for Screen {
                 log::error!("Stereo acquisition: {e:#}");
                 return;
             }
-            self.test.draw(&mut frame, model);
+            self.test.draw(&mut frame, anchor);
             return;
         }
-        self.browser.update(frame.controller, model);
-        frame.set_passthrough(self.browser.passthrough());
-        if self.browser.draw_video(&mut frame, model) {
+        self.shared.sampler.submit();
+        // A cancelled worker can outlive its window and drop the last
+        // reference after close, even with no further Canvas redraw.
+        if self.last_prune.elapsed() >= Duration::from_secs(1) {
+            self.shared.canvas.prune();
+            self.last_prune = Instant::now();
+        }
+        self.input(&mut frame, anchor);
+        let immersive = self.windows.active().content.immersive();
+        frame.set_passthrough(self.mr && !immersive);
+
+        // The single native video pass owns the fresh eye encoder. Retained
+        // panel draws use the session's separate panel encoder.
+        let mut video = None;
+        for (slot, window) in self.windows.slots.iter_mut().enumerate() {
+            let Some(w) = window else { continue };
+            if w.content.playing() && w.content.draw_video(&mut frame, anchor, &w.space) {
+                video = Some(slot);
+                break;
+            }
+        }
+        if immersive && video.is_some() {
             return;
         }
-        // Keep ray input at full precision. Subpixel tracking noise alone
-        // should not repaint a stationary cursor on the 1280x960 canvas.
-        let pointer = self.browser.pointer().map(|(x, y)| (x.round(), y.round()));
-        let dirty = !self.browser.playing() && (self.browser.dirty() || self.pointer != pointer);
-        let (_, rotation, _) = model.to_scale_rotation_translation();
-        let centre = model.transform_point3(Vec3::NEG_Z * 2.);
-        let panel = Quad {
-            pose: xr::Posef {
-                orientation: xr::Quaternionf {
-                    x: rotation.x,
-                    y: rotation.y,
-                    z: rotation.z,
-                    w: rotation.w,
-                },
-                position: xr::Vector3f {
-                    x: centre.x,
-                    y: centre.y,
-                    z: centre.z,
-                },
-            },
-            size: xr::Extent2Df {
-                width: 2.4,
-                height: 1.8,
-            },
-            over_projection: false,
-        };
-        let gpu = frame.gpu;
-        if let Err(e) = frame.quad(panel, dirty, |encoder, target| {
-            self.browser.redraw(target);
-            self.pointer = pointer;
-            let direct = !gpu.quad.unwrap().format.has_srgb_suffix();
-            if direct && pointer.is_none() {
-                return;
+        let focus = self.windows.focus;
+        frame.set_projection_front(video == Some(focus));
+        for slot in [1 - focus, focus] {
+            let Some(w) = &mut self.windows.slots[slot] else {
+                continue;
+            };
+            if !w.space.visible || video == Some(slot) || (immersive && slot != focus) {
+                continue;
             }
-            let (x, y) = pointer.unwrap_or((-100., -100.));
-            gpu.queue
-                .write_buffer(&self.cursor, 0, bytemuck::bytes_of(&[x, y]));
-            let mut color = gpu::attachment(target);
-            if direct {
-                color.ops.load = wgpu::LoadOp::Load;
+            if let Err(e) = self.panel.draw(&mut frame, slot, &w.space, &mut w.content) {
+                log::error!("Panel {slot} draw: {e:#}");
             }
-            let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                color_attachments: &[Some(color)],
-                ..Default::default()
-            });
-            pass.set_pipeline(&self.pipeline);
-            pass.set_bind_group(0, &self.group, &[]);
-            pass.draw(0..6, 0..1);
-        }) {
-            log::error!("Quad draw: {e:#}");
+        }
+    }
+}
+
+impl Screen {
+    fn input(&mut self, frame: &mut Frame, anchor: Mat4) {
+        let (controller, dual) = self.hands.sample(frame);
+        let before = std::mem::replace(&mut self.previous, controller);
+        let old = self.windows.focus;
+        let immersive = self.windows.active().content.immersive();
+        let mut routed = controller;
+        let mut motion = if immersive { None } else { dual };
+        let mut hit = None;
+
+        if let Some(c) = controller {
+            let last = before.unwrap_or(c);
+            let p = c.aim.position;
+            let q = c.aim.orientation;
+            let origin = Vec3::new(p.x, p.y, p.z);
+            let aim = Quat::from_xyzw(q.x, q.y, q.z, q.w);
+            let grip = c.grip >= 0.5;
+            let stick = grip && c.stick.iter().any(|v| v.abs() >= 0.3);
+            if !immersive && self.grab.is_none() && !self.moving {
+                hit = self.windows.point(origin, aim, c.trigger >= 0.35);
+            }
+            if !immersive && self.grab.is_none() && c.stick_click && !last.stick_click {
+                if grip {
+                    self.grab = Some(Grab {
+                        origin,
+                        aim,
+                        began: Instant::now(),
+                        moved: false,
+                    });
+                    self.motion.update(
+                        &mut self.windows.active().space,
+                        Some(Motion::Drag { origin, aim }),
+                    );
+                } else {
+                    self.mr = !self.mr;
+                    log::info!("MR requested={}", self.mr);
+                }
+            }
+            if let Some(grab) = &mut self.grab {
+                routed = None;
+                grab.moved |= origin.distance(grab.origin) > 0.025
+                    || aim.angle_between(grab.aim).abs() > 0.035;
+                if c.stick_click && grip {
+                    motion = Some(if grab.moved {
+                        Motion::Drag { origin, aim }
+                    } else {
+                        Motion::Drag {
+                            origin: grab.origin,
+                            aim: grab.aim,
+                        }
+                    });
+                } else {
+                    if !grab.moved && grab.began.elapsed() < Duration::from_millis(500) {
+                        self.windows.active().space.toggle_curve();
+                    }
+                    self.grab = None;
+                }
+            } else if !immersive
+                && (c.b || c.a)
+                && (self.moving || (grip && (c.trigger >= 0.35 || last.trigger >= 0.35)))
+            {
+                // Suppress a chord during capture. A skipped intersection
+                // does not mean the user pointed outside both windows.
+                routed = None;
+            } else if !immersive && grip && (c.b || (c.a && hit.is_none())) {
+                routed = None;
+                if c.b && !last.b {
+                    if hit.is_some() {
+                        self.windows.active().space = Spatial::new(anchor, self.windows.focus);
+                        self.trace_window("reset");
+                    } else if let Some(slot) = self.windows.close() {
+                        self.panel.release(frame, slot);
+                        self.shared.canvas.prune();
+                        log::info!("Window close slot={slot}");
+                    }
+                } else if c.a && !last.a && hit.is_none() {
+                    let (root, options) = ROOT.get().unwrap();
+                    if self.windows.create(anchor, |slot| {
+                        platform::Browser::new(
+                            frame.gpu,
+                            &self.shared,
+                            root.clone(),
+                            *options,
+                            slot,
+                            true,
+                        )
+                    }) {
+                        self.trace_window("create");
+                    }
+                }
+            } else if stick && !immersive {
+                routed = None;
+                motion = Some(Motion::Stick(c.stick));
+            }
+        } else {
+            self.grab = None;
+            self.windows.cancel();
+        }
+        if old != self.windows.focus {
+            self.trace_window("focus");
+        }
+        self.motion.update(&mut self.windows.active().space, motion);
+        if self.moving && motion.is_none() {
+            self.trace_window("transform");
+        }
+        self.moving = motion.is_some();
+        let focus = self.windows.focus;
+        for (i, slot) in self.windows.slots.iter_mut().enumerate() {
+            let Some(w) = slot else { continue };
+            if i == focus {
+                w.content.update(routed, hit, before);
+            } else if !immersive {
+                w.content.update(None, None, None);
+            }
+        }
+        if immersive != self.windows.active().content.immersive() {
+            self.trace_window("immersive");
+        }
+    }
+
+    fn trace_window(&self, action: &str) {
+        for (i, slot) in self.windows.slots.iter().enumerate() {
+            if let Some(w) = slot {
+                log::info!(
+                    "Window {action} slot={i} focus={} center={:?} rotation={:?} width={} curve={} immersive={}",
+                    self.windows.focus,
+                    w.space.center.to_array(),
+                    w.space.rotation.to_array(),
+                    w.space.size[0],
+                    w.space.curvature,
+                    w.content.immersive()
+                );
+            }
         }
     }
 }

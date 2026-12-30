@@ -236,3 +236,28 @@ tasks:
       - task: install:xr-test
       - task: codecs:xr
       - uv run --no-project android/media_test.py {{.CLI_ARGS}}
+
+  fixtures:xr-hdr:
+    cmds:
+      - task: ffmpeg
+      - uv run --no-project python android/hdr_fixtures.py
+  fixtures:xr-windows:
+    cmds:
+      - task: ffmpeg
+      - uv run --no-project python android/media_fixtures.py --windows
+  # Use the same isolated installation for these serial checks. The final
+  # case requires its own read-only test share, configured before launch.
+  test:xr-hdr:
+    cmds:
+      - task: fixtures:xr-hdr
+      - uv run --no-project android/hdr_test.py
+  test:xr-hands:
+    cmds:
+      - uv run --no-project python android/hand_test.py
+  test:xr-spatial:
+    cmds:
+      - task: fixtures:xr-windows
+      - uv run --no-project android/spatial_test.py
+  test:xr-windows:
+    cmds:
+      - uv run --no-project python android/windows_test.py

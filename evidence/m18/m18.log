@@ -1,0 +1,98 @@
+12-30 19:41:51.008 19922 19950 I LookXR  : xr_runtime::gpu: wgpu AdapterInfo { name: "Adreno (TM) 740", vendor: 20803, device: 1124403968, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "Qualcomm Technologies Inc. Adreno Vulkan Driver", driver_info: "Driver Build: 3dbacedba8, I13e643cb5c, 1768227585\nDate: 01/12/26\nCompiler Version: E031.50.14.00\nDriver Branch: \n", backend: Vulkan, subgroup_min_size: 64, subgroup_max_size: 128, transient_saves_memory: Some(true), limit_bucket: None }
+12-30 19:41:51.084 19922 19950 I LookXR  : xr_runtime::runtime: Session created
+12-30 19:41:51.097 19922 19950 I LookXR  : xr_runtime::runtime: Panels limit=2 cylinder=true (XR_KHR_composition_layer_cylinder)
+12-30 19:41:51.117 19922 19950 I LookXR  : look_xr::shared::platform: Browser slot=0 shared_device=true shared_queue=true
+12-30 19:41:51.184 19922 20016 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=2
+12-30 19:41:51.199 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=1 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=false
+12-30 19:41:51.336 19922 20014 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 19:41:51.393 19922 20014 I LookXR  : look_xr::shared::source: SMB media close bytes=262144 read_us=27712 cached_blocks=1
+12-30 19:41:51.395 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/SMB/e73f966a67602ff2/SMB n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=67108864 frame=0 slot=0
+12-30 19:41:53.689 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=3 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=false
+12-30 19:41:54.022 19922 19950 I LookXR  : look_xr::shared::platform: Browser slot=1 shared_device=true shared_queue=true
+12-30 19:41:54.022 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window create slot=0 focus=1 center=[-0.000161618, 1.3868042, -1.4409972] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.4 curve=0 immersive=false
+12-30 19:41:54.022 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window create slot=1 focus=1 center=[1.4997687, 1.0306712, -1.0897447] rotation=[0.34355664, -0.3534537, -0.14676026, 0.8576134] width=0.96 curve=0 immersive=false
+12-30 19:41:54.022 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=0 focus=1 center=[-0.000161618, 1.3868042, -1.4409972] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.4 curve=0 immersive=false
+12-30 19:41:54.022 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=1 focus=1 center=[1.4997687, 1.0306712, -1.0897447] rotation=[0.34355664, -0.3534537, -0.14676026, 0.8576134] width=0.96 curve=0 immersive=false
+12-30 19:41:54.027 19922 19950 I LookXR  : xr_runtime::panels: Panel allocated slot=1
+12-30 19:41:54.028 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=4 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:41:54.082 19922 20050 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 19:41:54.160 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=67108864 frame=0 slot=1
+12-30 19:41:54.924 19922 19950 I LookXR  : look_xr::shared::grid: Hit x=407.9 y=240.2 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local grip=false
+12-30 19:41:54.986 19922 20050 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 19:41:55.036 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=4915200 budget=67108864 frame=0 slot=1
+12-30 19:41:56.202 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=11 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:42:04.896 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=0 focus=0 center=[-0.000161618, 1.3868042, -1.4409972] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.4 curve=0 immersive=false
+12-30 19:42:04.896 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=1 focus=0 center=[1.4997687, 1.0306712, -1.0897447] rotation=[0.34355664, -0.3534537, -0.14676026, 0.8576134] width=0.96 curve=0 immersive=false
+12-30 19:42:04.898 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/SMB/e73f966a67602ff2/SMB n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=67108864 frame=0 slot=0
+12-30 19:42:05.327 19922 19950 I LookXR  : look_xr::shared::grid: Hit x=355.1 y=240.1 index=0 path=/SMB/e73f966a67602ff2/SMB/0.png grip=true
+12-30 19:42:05.338 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/SMB/e73f966a67602ff2/SMB n=2 page=0 visible=2 selected=1 tree=false cached=2 bytes=2457600 budget=67108864 frame=0 slot=0
+12-30 19:42:06.077 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window transform slot=0 focus=0 center=[-0.000161618, 1.3868042, -1.4409972] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:42:06.077 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window transform slot=1 focus=0 center=[1.4997687, 1.0306712, -1.0897447] rotation=[0.34355664, -0.3534537, -0.14676026, 0.8576134] width=0.96 curve=0 immersive=false
+12-30 19:42:06.202 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=16 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:42:07.160 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window transform slot=0 focus=0 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:42:07.160 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window transform slot=1 focus=0 center=[1.4997687, 1.0306712, -1.0897447] rotation=[0.34355664, -0.3534537, -0.14676026, 0.8576134] width=0.96 curve=0 immersive=false
+12-30 19:42:07.424 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=0 focus=1 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:42:07.424 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=1 focus=1 center=[1.4997687, 1.0306712, -1.0897447] rotation=[0.34355664, -0.3534537, -0.14676026, 0.8576134] width=0.96 curve=0 immersive=false
+12-30 19:42:07.425 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=4915200 budget=67108864 frame=0 slot=1
+12-30 19:42:08.021 19922 19950 I LookXR  : look_xr::shared::grid: Hit x=407.9 y=240.2 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local/0.png grip=true
+12-30 19:42:08.022 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local n=2 page=0 visible=2 selected=1 tree=false cached=2 bytes=4915200 budget=67108864 frame=0 slot=1
+12-30 19:42:08.702 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=22 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:42:09.202 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window transform slot=0 focus=1 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:42:09.202 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window transform slot=1 focus=1 center=[1.4997687, 1.0306712, -1.0897447] rotation=[0.34355664, -0.3534537, -0.14676026, 0.8576134] width=0.7272109 curve=0 immersive=false
+12-30 19:42:10.396 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window transform slot=0 focus=1 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:42:10.396 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window transform slot=1 focus=1 center=[1.5005662, 1.0955486, -1.0273725] rotation=[0.3435567, -0.35345376, -0.14676027, 0.85761344] width=0.7272109 curve=0 immersive=false
+12-30 19:42:11.202 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=27 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:42:23.020 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=0 focus=0 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:42:23.020 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=1 focus=0 center=[1.5005662, 1.0955486, -1.0273725] rotation=[0.3435567, -0.35345376, -0.14676027, 0.85761344] width=0.7272109 curve=0 immersive=false
+12-30 19:42:23.022 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/SMB/e73f966a67602ff2/SMB n=2 page=0 visible=2 selected=1 tree=false cached=2 bytes=2457600 budget=67108864 frame=0 slot=0
+12-30 19:42:23.215 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/SMB/e73f966a67602ff2/SMB n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=67108864 frame=0 slot=0
+12-30 19:42:23.701 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=30 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:42:24.034 19922 19950 I LookXR  : look_xr::shared::grid: Hit x=999.8 y=240.1 index=1 path=/SMB/e73f966a67602ff2/SMB/1.mp4 grip=false
+12-30 19:42:24.034 19922 19950 I LookXR  : look_xr::shared::platform: Video open /SMB/e73f966a67602ff2/SMB/1.mp4
+12-30 19:42:24.036 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=true quad_updates=31 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:42:24.127 19922 20304 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 19:42:24.228 19922 19950 I GalleryXR: buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 19:42:24.228 19922 19950 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 19:42:24.261 19922 19950 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=1500000 predicted_ns=763305173200 eye_order=-1,-1
+12-30 19:42:24.261 19922 19950 I LookXR  : look_xr::shared::platform: SMB media first_draw bytes=524288 elapsed_us=226491
+12-30 19:42:24.261 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=true quad_updates=31 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=true
+12-30 19:42:40.255 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window immersive slot=0 focus=0 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=true
+12-30 19:42:40.255 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window immersive slot=1 focus=0 center=[1.5005662, 1.0955486, -1.0273725] rotation=[0.3435567, -0.35345376, -0.14676027, 0.85761344] width=0.7272109 curve=0 immersive=false
+12-30 19:42:40.256 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=false quad_updates=31 CompositionLayerPassthroughFB=false panels=0 cylinders=0 mesh=false projection_front=false
+12-30 19:42:40.920 19922 19950 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1200 PTS=1500000 predicted_ns=779998721348 eye_order=0,1
+12-30 19:42:51.378 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window immersive slot=0 focus=0 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:42:51.378 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window immersive slot=1 focus=0 center=[1.5005662, 1.0955486, -1.0273725] rotation=[0.3435567, -0.35345376, -0.14676027, 0.85761344] width=0.7272109 curve=0 immersive=false
+12-30 19:42:51.379 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=true quad_updates=31 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=true
+12-30 19:42:51.754 19922 19950 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1980 PTS=1500000 predicted_ns=790831460825 eye_order=-1,-1
+12-30 19:43:06.767 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=0 focus=1 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:43:06.767 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=1 focus=1 center=[1.5005662, 1.0955486, -1.0273725] rotation=[0.3435567, -0.35345376, -0.14676027, 0.85761344] width=0.7272109 curve=0 immersive=false
+12-30 19:43:06.768 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local n=2 page=0 visible=2 selected=1 tree=false cached=2 bytes=4915200 budget=67108864 frame=0 slot=1
+12-30 19:43:06.769 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=true quad_updates=32 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=false
+12-30 19:43:06.948 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=4915200 budget=67108864 frame=0 slot=1
+12-30 19:43:07.559 19922 19950 I LookXR  : look_xr::shared::grid: Hit x=1076.0 y=240.2 index=1 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local/1.mp4 grip=false
+12-30 19:43:07.559 19922 19950 I LookXR  : look_xr::shared::grid: Video busy, keeping Grid
+12-30 19:43:07.934 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=0 focus=0 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:43:07.934 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=1 focus=0 center=[1.5005662, 1.0955486, -1.0273725] rotation=[0.3435567, -0.35345376, -0.14676027, 0.85761344] width=0.7272109 curve=0 immersive=false
+12-30 19:43:07.935 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=true quad_updates=34 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=true
+12-30 19:43:08.156 19922 19950 I LookXR  : look_xr::shared::platform: Video terminal Stopped
+12-30 19:43:08.157 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/SMB/e73f966a67602ff2/SMB n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=67108864 frame=0 slot=0
+12-30 19:43:08.158 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=true quad_updates=35 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:43:08.170 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=35 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:43:08.173 19922 20304 I GalleryXR: close imported=1 rendered=3160 decoded=17 dropped=0 preroll=15
+12-30 19:43:08.173 19922 20304 I LookXR  : look_xr::shared::source: SMB media close bytes=786432 read_us=48906 cached_blocks=3
+12-30 19:43:08.768 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=0 focus=1 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:43:08.768 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=1 focus=1 center=[1.5005662, 1.0955486, -1.0273725] rotation=[0.3435567, -0.35345376, -0.14676027, 0.85761344] width=0.7272109 curve=0 immersive=false
+12-30 19:43:08.769 19922 19950 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=4915200 budget=67108864 frame=0 slot=1
+12-30 19:43:09.254 19922 19950 I LookXR  : look_xr::shared::grid: Hit x=1076.0 y=240.2 index=1 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/local/1.mp4 grip=false
+12-30 19:43:09.254 19922 19950 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/local/1.mp4
+12-30 19:43:09.271 19922 19950 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 19:43:09.289 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=true quad_updates=37 CompositionLayerPassthroughFB=false panels=2 cylinders=0 mesh=false projection_front=false
+12-30 19:43:09.332 19922 19950 I GalleryXR: buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 19:43:09.332 19922 19950 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 19:43:09.369 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=true quad_updates=37 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=true
+12-30 19:43:09.875 19922 19950 I GalleryXR: close imported=12 rendered=35 decoded=28 dropped=0 preroll=15
+12-30 19:43:09.875 19922 19950 I LookXR  : look_xr::shared::grid: Grid release jobs=0 cache_bytes=4915200
+12-30 19:43:09.876 19922 19950 I LookXR  : xr_runtime::panels: Panel released slot=1
+12-30 19:43:09.876 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window close slot=1
+12-30 19:43:09.876 19922 19950 I LookXR  : look_xr::shared::xr_backend: Window focus slot=0 focus=0 center=[0.00063604116, 1.4516816, -1.3786249] rotation=[0.37356767, 0.0016458114, -0.004115359, 0.92759234] width=2.1180904 curve=0 immersive=false
+12-30 19:43:09.876 19922 19950 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=16 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=false

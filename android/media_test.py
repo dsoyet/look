@@ -55,6 +55,8 @@ def av(data):
 
 @contextmanager
 def session(name, files, trace=False, extras=()):
+    if adb("shell", "getprop", "ro.product.model") != "Quest 3":
+        raise RuntimeError("Expected a Quest 3")
     prop = "log.tag.GalleryXR"
     old = adb("shell", "getprop", prop)
     created = []

@@ -22,6 +22,9 @@ use desktop as platform;
 mod document;
 mod gpu;
 mod grid;
+#[cfg(any(test, target_os = "android"))]
+#[path = "../android/hands.rs"]
+mod hands;
 mod layout;
 #[cfg(target_os = "android")]
 #[path = "../android/platform.rs"]
@@ -30,12 +33,18 @@ mod platform;
 #[path = "../android/preview.rs"]
 mod preview;
 mod scene;
+#[cfg(any(test, target_os = "android"))]
+#[path = "../android/sessions.rs"]
+mod sessions;
 #[cfg(target_os = "android")]
 #[path = "../android/smb.rs"]
 mod smb;
 #[cfg(target_os = "android")]
 #[path = "../android/source.rs"]
 mod source;
+#[cfg(any(test, target_os = "android"))]
+#[path = "../android/spatial.rs"]
+mod spatial;
 #[cfg(target_os = "android")]
 #[path = "../android/lib.rs"]
 mod xr_backend;
@@ -273,9 +282,20 @@ enum Output {
 // One active viewer plus one retiring decoder. A newer open replaces any
 // pending request while an uninterruptible library call finishes.
 type Work = Box<dyn FnOnce() + Send>;
-fn schedule(mut work: Work) {
-    static JOBS: Mutex<(usize, Option<Work>)> = Mutex::new((0, None));
-    let mut state = JOBS.lock().unwrap();
+fn schedule(_owner: &Notifier, mut work: Work) {
+    type Jobs = Mutex<(usize, Option<Work>)>;
+    #[cfg(windows)]
+    static JOBS: Jobs = Mutex::new((0, None));
+    #[cfg(windows)]
+    let jobs = &JOBS;
+    // A retiring preview must never let a different window overwrite this
+    // window's pending directory scan. Video arbitration remains global.
+    #[cfg(target_os = "android")]
+    static JOBS: [Jobs; sessions::MAX_WINDOWS] =
+        [const { Mutex::new((0, None)) }; sessions::MAX_WINDOWS];
+    #[cfg(target_os = "android")]
+    let jobs = &JOBS[_owner.slot];
+    let mut state = jobs.lock().unwrap();
     if state.0 == 2 {
         state.1 = Some(work);
         return;
@@ -285,7 +305,7 @@ fn schedule(mut work: Work) {
     std::thread::spawn(move || {
         loop {
             work();
-            let mut state = JOBS.lock().unwrap();
+            let mut state = jobs.lock().unwrap();
             if let Some(next) = state.1.take() {
                 work = next
             } else {
@@ -359,12 +379,16 @@ impl Job {
             wake,
         });
         let j = job.clone();
-        schedule(Box::new(move || {
-            if j.stopped() {
-                return;
-            }
-            trace!("load id={}", j.id);
-            if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| j.load(&path, data, rx)))
+        schedule(
+            &job.proxy,
+            Box::new(move || {
+                if j.stopped() {
+                    return;
+                }
+                trace!("load id={}", j.id);
+                if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    j.load(&path, data, rx)
+                }))
                 .map_or(true, |r| {
                     #[cfg(target_os = "android")]
                     if let Err(e) = &r
@@ -373,12 +397,12 @@ impl Job {
                         log::warn!("Cannot preview {}: {e:#}", path.display());
                     }
                     r.is_err()
-                })
-            {
-                trace!("error id={}", j.id);
-                j.show(Kind::Document, Scene::error());
-            }
-        }));
+                }) {
+                    trace!("error id={}", j.id);
+                    j.show(Kind::Document, Scene::error());
+                }
+            }),
+        );
         job
     }
     fn load(

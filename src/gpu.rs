@@ -14,13 +14,24 @@ pub struct Target {
     pub color_space: PredefinedColorSpace,
 }
 
+#[cfg_attr(target_os = "android", derive(Clone))]
 pub struct Gpu {
     pub device: Device,
     pub queue: Queue,
     target: Target,
     #[cfg(feature = "bench")]
     pub timing: crate::timing::Timing,
+    #[cfg(windows)]
     canvas: Option<Canvas>,
+    // Android panels are drawn serially on the same XR thread. Share the
+    // canvas (including the font atlas and tile bindings) and pipelines.
+    #[cfg(target_os = "android")]
+    canvas: std::rc::Rc<std::cell::RefCell<Option<Canvas>>>,
+    #[cfg(target_os = "android")]
+    pub grid: std::rc::Rc<gallery::thumbnails::Renderer>,
+    #[cfg(target_os = "android")]
+    pub model_pipeline: std::rc::Rc<std::cell::OnceCell<RenderPipeline>>,
+    #[cfg(windows)]
     pub model_pipeline: std::sync::OnceLock<RenderPipeline>,
 }
 struct Canvas {
@@ -435,14 +446,21 @@ impl Gpu {
         Ok(Self {
             #[cfg(feature = "bench")]
             timing: crate::timing::Timing::new(&device),
+            #[cfg(target_os = "android")]
+            grid: std::rc::Rc::new(gallery::thumbnails::Renderer::new(
+                &device,
+                &queue,
+                target.format,
+            )),
             device,
             queue,
             target,
-            canvas: None,
+            canvas: Default::default(),
             model_pipeline: Default::default(),
         })
     }
 
+    #[cfg(windows)]
     pub fn target(&self) -> Target {
         self.target
     }
@@ -451,11 +469,21 @@ impl Gpu {
         self.target.size = size;
     }
     pub fn clear(&mut self) {
-        if let Some(c) = &mut self.canvas {
+        #[cfg(target_os = "android")]
+        let canvas = &mut *self.canvas.borrow_mut();
+        #[cfg(windows)]
+        let canvas = &mut self.canvas;
+        if let Some(c) = canvas {
             if let Some(t) = &mut c.text {
                 t.layouts.clear();
             }
             c.tiles.clear()
+        }
+    }
+    #[cfg(target_os = "android")]
+    pub fn prune(&self) {
+        if let Some(c) = self.canvas.borrow_mut().as_mut() {
+            c.tiles.retain(|_, (pic, _)| pic.strong_count() != 0);
         }
     }
     pub fn thumbnail_target(&self, [width, height]: [u32; 2]) -> TextureView {
@@ -499,7 +527,14 @@ impl Gpu {
             text.atlas.trim();
             self.queue.submit([enc.finish()]);
         }
-        self.canvas = Some(canvas);
+        #[cfg(windows)]
+        {
+            self.canvas = Some(canvas);
+        }
+        #[cfg(target_os = "android")]
+        {
+            self.canvas.replace(Some(canvas));
+        }
     }
     pub fn draw_canvas(
         &mut self,
@@ -510,7 +545,14 @@ impl Gpu {
     ) {
         let mut canvas = self.canvas.take().unwrap_or_else(|| Canvas::new(self));
         canvas.draw(self, enc, target, scene, v);
-        self.canvas = Some(canvas);
+        #[cfg(windows)]
+        {
+            self.canvas = Some(canvas);
+        }
+        #[cfg(target_os = "android")]
+        {
+            self.canvas.replace(Some(canvas));
+        }
     }
 
     pub fn thumbnail(&mut self, o: Output, [width, height]: [u32; 2]) -> TextureView {

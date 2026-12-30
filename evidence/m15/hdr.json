@@ -1,0 +1,448 @@
+{
+  "capabilities": [
+    "XR color extensions=[\"XR_FB_color_space\", \"XR_KHR_composition_layer_color_scale_bias\", \"XR_META_passthrough_color_lut\"]",
+    "XR color formats=[R8G8_SRGB, R8G8B8A8_SRGB, R8_UNORM, R8G8_UNORM, R8G8B8A8_UNORM, R8_SNORM, R8G8_SNORM, R8G8B8A8_SNORM, R8_SRGB, R16_UNORM, R16G16_UNORM, R16G16B16A16_UNORM, R16_SNORM, R16G16_SNORM, R16G16B16A16_SNORM, R16_UINT, R16G16_UINT, R16G16B16A16_UINT, R16_SINT, R16G16_SINT, R16G16B16A16_SINT, R16_SFLOAT, R16G16_SFLOAT, R16G16B16A16_SFLOAT, R32_SFLOAT, R4G4B4A4_UNORM_PACK16, A1R5G5B5_UNORM_PACK16, ETC2_R8G8B8_UNORM_BLOCK, ETC2_R8G8B8A1_UNORM_BLOCK, ETC2_R8G8B8A8_UNORM_BLOCK, ETC2_R8G8B8_SRGB_BLOCK, ETC2_R8G8B8A1_SRGB_BLOCK, ETC2_R8G8B8A8_SRGB_BLOCK, EAC_R11_UNORM_BLOCK, EAC_R11G11_UNORM_BLOCK, EAC_R11_SNORM_BLOCK, EAC_R11G11_SNORM_BLOCK, ASTC_4X4_UNORM_BLOCK, ASTC_5X4_UNORM_BLOCK, ASTC_5X5_UNORM_BLOCK, ASTC_6X5_UNORM_BLOCK, ASTC_6X6_UNORM_BLOCK, ASTC_8X5_UNORM_BLOCK, ASTC_8X6_UNORM_BLOCK, ASTC_8X8_UNORM_BLOCK, ASTC_10X5_UNORM_BLOCK, ASTC_10X6_UNORM_BLOCK, ASTC_10X8_UNORM_BLOCK, ASTC_10X10_UNORM_BLOCK, ASTC_12X10_UNORM_BLOCK, ASTC_12X12_UNORM_BLOCK, ASTC_4X4_SRGB_BLOCK, ASTC_5X4_SRGB_BLOCK, ASTC_5X5_SRGB_BLOCK, ASTC_6X5_SRGB_BLOCK, ASTC_6X6_SRGB_BLOCK, ASTC_8X5_SRGB_BLOCK, ASTC_8X6_SRGB_BLOCK, ASTC_8X8_SRGB_BLOCK, ASTC_10X5_SRGB_BLOCK, ASTC_10X6_SRGB_BLOCK, ASTC_10X8_SRGB_BLOCK, ASTC_10X10_SRGB_BLOCK, ASTC_12X10_SRGB_BLOCK, ASTC_12X12_SRGB_BLOCK, D16_UNORM, X8_D24_UNORM_PACK32, D32_SFLOAT, D24_UNORM_S8_UINT] spaces=Some(Ok([UNMANAGED, REC2020, REC709, RIFT_CV1, RIFT_S, QUEST, P3, ADOBE_RGB]))",
+    "XR output=R8G8B8A8_SRGB gamut=runtime-default native_hdr=false"
+  ],
+  "sdr709": {
+    "log_checks": [
+      "hardware=1 video/hevc",
+      "bits=8",
+      "model=2 range=1",
+      "transfer=3 peak=1000",
+      "AHB -> XR x2",
+      "eye_order=-1,-1",
+      "eye_order=0,1",
+      "close imported="
+    ],
+    "metacam": {
+      "window": {
+        "grey": [
+          0,
+          36,
+          73,
+          109,
+          146,
+          182,
+          219,
+          255
+        ],
+        "bars": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            199,
+            1,
+            0
+          ],
+          [
+            0,
+            186,
+            0
+          ],
+          [
+            1,
+            0,
+            190
+          ],
+          [
+            1,
+            186,
+            183
+          ],
+          [
+            200,
+            0,
+            189
+          ],
+          [
+            181,
+            182,
+            2
+          ],
+          [
+            182,
+            182,
+            182
+          ]
+        ]
+      },
+      "vr180": {
+        "grey": [
+          36,
+          73,
+          109,
+          146,
+          182,
+          219
+        ],
+        "bars": [
+          [
+            199,
+            1,
+            0
+          ],
+          [
+            0,
+            186,
+            0
+          ],
+          [
+            1,
+            0,
+            190
+          ],
+          [
+            1,
+            185,
+            183
+          ],
+          [
+            200,
+            0,
+            189
+          ],
+          [
+            181,
+            182,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "sdr601": {
+    "log_checks": [
+      "hardware=1 video/hevc",
+      "bits=8",
+      "model=3 range=0",
+      "transfer=3 peak=1000",
+      "AHB -> XR x2",
+      "eye_order=-1,-1",
+      "eye_order=0,1",
+      "close imported="
+    ],
+    "metacam": {
+      "window": {
+        "grey": [
+          0,
+          36,
+          74,
+          109,
+          146,
+          182,
+          219,
+          255
+        ],
+        "bars": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            199,
+            1,
+            0
+          ],
+          [
+            1,
+            186,
+            1
+          ],
+          [
+            1,
+            0,
+            190
+          ],
+          [
+            0,
+            185,
+            185
+          ],
+          [
+            199,
+            0,
+            187
+          ],
+          [
+            183,
+            181,
+            2
+          ],
+          [
+            182,
+            182,
+            182
+          ]
+        ]
+      },
+      "vr180": {
+        "grey": [
+          36,
+          73,
+          109,
+          146,
+          182,
+          219
+        ],
+        "bars": [
+          [
+            199,
+            1,
+            0
+          ],
+          [
+            1,
+            185,
+            1
+          ],
+          [
+            1,
+            0,
+            190
+          ],
+          [
+            0,
+            186,
+            185
+          ],
+          [
+            199,
+            0,
+            187
+          ],
+          [
+            182,
+            182,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "hdr10": {
+    "log_checks": [
+      "hardware=1 video/hevc",
+      "bits=10",
+      "model=4 range=1",
+      "transfer=6 peak=1000",
+      "AHB -> XR x2",
+      "eye_order=-1,-1",
+      "eye_order=0,1",
+      "close imported=",
+      "MaxCLL=1000 MaxFALL=400"
+    ],
+    "metacam": {
+      "window": {
+        "grey": [
+          0,
+          27,
+          89,
+          163,
+          196,
+          222,
+          242,
+          255
+        ],
+        "bars": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            118,
+            136
+          ],
+          [
+            0,
+            244,
+            123
+          ],
+          [
+            0,
+            72,
+            255
+          ],
+          [
+            0,
+            241,
+            234
+          ],
+          [
+            255,
+            124,
+            234
+          ],
+          [
+            236,
+            227,
+            2
+          ],
+          [
+            222,
+            222,
+            222
+          ]
+        ]
+      },
+      "vr180": {
+        "grey": [
+          27,
+          89,
+          163,
+          196,
+          222,
+          242
+        ],
+        "bars": [
+          [
+            255,
+            118,
+            136
+          ],
+          [
+            0,
+            244,
+            123
+          ],
+          [
+            0,
+            72,
+            255
+          ],
+          [
+            0,
+            241,
+            232
+          ],
+          [
+            255,
+            124,
+            234
+          ],
+          [
+            236,
+            227,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "hlg": {
+    "log_checks": [
+      "hardware=1 video/hevc",
+      "bits=10",
+      "model=4 range=0",
+      "transfer=7 peak=1000",
+      "AHB -> XR x2",
+      "eye_order=-1,-1",
+      "eye_order=0,1",
+      "close imported="
+    ],
+    "metacam": {
+      "window": {
+        "grey": [
+          0,
+          27,
+          89,
+          163,
+          196,
+          222,
+          242,
+          255
+        ],
+        "bars": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            255,
+            88,
+            116
+          ],
+          [
+            0,
+            241,
+            124
+          ],
+          [
+            0,
+            53,
+            217
+          ],
+          [
+            0,
+            240,
+            229
+          ],
+          [
+            255,
+            96,
+            230
+          ],
+          [
+            234,
+            227,
+            1
+          ],
+          [
+            222,
+            222,
+            222
+          ]
+        ]
+      },
+      "vr180": {
+        "grey": [
+          27,
+          89,
+          163,
+          196,
+          222,
+          242
+        ],
+        "bars": [
+          [
+            255,
+            88,
+            116
+          ],
+          [
+            0,
+            242,
+            122
+          ],
+          [
+            0,
+            53,
+            217
+          ],
+          [
+            0,
+            240,
+            231
+          ],
+          [
+            255,
+            96,
+            230
+          ],
+          [
+            234,
+            227,
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

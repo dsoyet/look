@@ -6,10 +6,10 @@ use app::{Modifiers, Ui};
 #[cfg(target_os = "android")]
 use gallery::android::thumbnail::Picture;
 #[cfg(windows)]
-use gallery::thumbnails::Picture;
+use gallery::thumbnails::{self, Picture};
 use gallery::{
     schedule::{BATCH, PREVIEWS, plan},
-    thumbnails::{self, Renderer, Tile},
+    thumbnails::{Renderer, Tile},
 };
 use std::{
     collections::{HashMap, VecDeque},
@@ -221,6 +221,10 @@ fn entries(
     }
     let mut files = vec![];
     for entry in fs::read_dir(path)? {
+        #[cfg(target_os = "android")]
+        if cancel.load(Ordering::Relaxed) {
+            return Err(std::io::ErrorKind::Interrupted.into());
+        }
         let e = entry?;
         #[cfg(target_os = "android")]
         if !e.file_type().is_ok_and(|t| t.is_file() || t.is_dir()) {
@@ -259,8 +263,25 @@ impl Folder {
         }
     }
 }
+#[cfg(target_os = "android")]
+type FileKey = (PathBuf, std::time::SystemTime, u64, [u32; 2]);
+#[cfg(target_os = "android")]
+#[derive(Default)]
+pub struct Covers(Mutex<HashMap<FileKey, (std::sync::Weak<Tile>, bool)>>);
+
+#[cfg(target_os = "android")]
+impl Entry {
+    fn cover(&self, size: [u32; 2]) -> Option<FileKey> {
+        let (modified, len) = self.stamp?;
+        (!self.dir).then(|| (self.path.clone(), modified, len, size))
+    }
+}
+
 struct Cached {
+    #[cfg(windows)]
     tile: Tile,
+    #[cfg(target_os = "android")]
+    tile: Arc<Tile>,
     video: bool,
     failed: bool,
     retry: Option<Instant>,
@@ -274,6 +295,8 @@ impl Cached {
     }
 }
 enum Data {
+    #[cfg(target_os = "android")]
+    Shared(Arc<Tile>, bool),
     Video(Picture),
     Content(Output, bool),
     Mosaic(PathBuf, Vec<Data>),
@@ -297,7 +320,8 @@ struct Batch {
 
 fn mosaic(
     g: &mut gpu::Gpu,
-    r: &mut Renderer,
+    #[cfg(windows)] r: &mut Renderer,
+    #[cfg(target_os = "android")] r: &Renderer,
     path: &Path,
     size: [u32; 2],
     parts: Vec<Data>,
@@ -469,6 +493,7 @@ impl Batch {
         if known
             && !j.stopped()
             && let Some(sampler) = j.proxy.sampler.upgrade()
+            && j.proxy.gate.register(&j.stop)
         {
             let first = self.key.1;
             // Media NDK needs a JNIEnv on the decoding thread. Reuse the
@@ -530,6 +555,12 @@ fn request(
     let f = key.1;
     let (path, dir) = (e.path.clone(), e.dir);
     let job = Arc::new(Job::thumbnail(proxy.clone(), size));
+    #[cfg(target_os = "android")]
+    let shared = e.cover(size).filter(|_| f == 0).and_then(|key| {
+        let cache = proxy.covers.0.lock().unwrap();
+        let (tile, video) = cache.get(&key)?;
+        Some(Data::Shared(tile.upgrade()?, *video))
+    });
     let mut b = Batch {
         job: job.clone(),
         key,
@@ -540,6 +571,11 @@ fn request(
         #[cfg(feature = "bench")]
         let start = Instant::now();
         if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            #[cfg(target_os = "android")]
+            if let Some(cover) = shared {
+                b.items.push_back(cover);
+                return;
+            }
             b.provide(&path, dir, frames)
         }))
         .is_err()
@@ -602,7 +638,10 @@ pub struct Grid {
     selection: selection::Selection,
     notice: Option<Instant>,
     screen: [u32; 2],
+    #[cfg(windows)]
     renderer: Option<Renderer>,
+    #[cfg(target_os = "android")]
+    renderer: Option<std::rc::Rc<Renderer>>,
     budget: u64,
     active: Active,
     pending: VecDeque<Batch>,
@@ -650,7 +689,9 @@ impl Grid {
         #[cfg(target_os = "android")]
         let root = path.clone();
         #[cfg(target_os = "android")]
-        let path = source::root().map_or(path, Path::to_owned);
+        let path = source::root()
+            .filter(|_| !proxy.local)
+            .map_or(path, Path::to_owned);
         let mut grid = Self {
             options: o,
             proxy,
@@ -699,32 +740,42 @@ impl Grid {
         let proxy = self.proxy.clone();
         let tx = self.tx.clone();
         let (workers, o, screen) = (self.workers, self.options, self.screen);
-        schedule(Box::new(move || {
-            #[cfg(target_os = "android")]
-            let result = entries(&path, &cancel);
-            #[cfg(windows)]
-            let result = entries(&path);
-            let Ok(mut files) = result else {
-                return send(&proxy, Reply::Failed(id));
-            };
-            files.sort_unstable_by(|a, b| a.path.cmp(&b.path));
-            // Start the first decode wave while the host is still creating its DX12 device.
-            let mut active = Active::new();
-            let mut work = vec![];
-            if id == 1 {
-                for (i, e) in files.iter().take(workers.min(o.n * o.n)).enumerate() {
-                    let (j, w) = request(e, (i, 0), cell_rect(screen, o.n, i).1, o.frames, &proxy);
-                    active.insert((i, 0), j);
-                    work.push(w)
+        schedule(
+            &self.proxy,
+            Box::new(move || {
+                #[cfg(target_os = "android")]
+                let result = entries(&path, &cancel);
+                #[cfg(target_os = "android")]
+                if cancel.load(Ordering::Relaxed) {
+                    return;
                 }
-            }
-            send(&proxy, Reply::Files(id, path, files, active));
-            for w in work {
-                if tx.send(w).is_err() {
-                    break;
+                #[cfg(windows)]
+                let result = entries(&path);
+                let Ok(mut files) = result else {
+                    return send(&proxy, Reply::Failed(id));
+                };
+                files.sort_unstable_by(|a, b| a.path.cmp(&b.path));
+                // Start the first decode wave while the host is still creating its DX12 device.
+                let mut active = Active::new();
+                let mut work = vec![];
+                // On Android start work only after the owning Grid accepts
+                // Files. Closing a window during a scan cannot orphan jobs.
+                if cfg!(windows) && id == 1 {
+                    for (i, e) in files.iter().take(workers.min(o.n * o.n)).enumerate() {
+                        let (j, w) =
+                            request(e, (i, 0), cell_rect(screen, o.n, i).1, o.frames, &proxy);
+                        active.insert((i, 0), j);
+                        work.push(w)
+                    }
                 }
-            }
-        }));
+                send(&proxy, Reply::Files(id, path, files, active));
+                for w in work {
+                    if tx.send(w).is_err() {
+                        break;
+                    }
+                }
+            }),
+        );
     }
     fn count(&self) -> usize {
         self.options.n.pow(2)
@@ -797,6 +848,12 @@ impl Grid {
                 continue;
             }
             let e = &self.folder.files[i];
+            #[cfg(target_os = "android")]
+            if self.proxy.gate.playing()
+                && (f != 0 || (video(&e.path) && self.folder.cache.contains_key(&key)))
+            {
+                continue;
+            }
             // Retry a failed cover once using Gallery's alternate static seek point.
             let frames = if f == 0
                 && self
@@ -947,9 +1004,20 @@ impl Grid {
     pub fn upload(&mut self, g: &mut gpu::Gpu) {
         if self.renderer.is_none() {
             trace!("grid_pipeline_begin");
-            self.renderer = Some(Renderer::new(&g.device, &g.queue, g.target().format));
+            #[cfg(windows)]
+            {
+                self.renderer = Some(Renderer::new(&g.device, &g.queue, g.target().format));
+            }
+            #[cfg(target_os = "android")]
+            {
+                self.renderer = Some(g.grid.clone());
+            }
             trace!("grid_pipeline");
             self.budget = platform::cache_budget().clamp(128 << 20, 768 << 20);
+            #[cfg(target_os = "android")]
+            {
+                self.budget /= super::sessions::MAX_WINDOWS as u64;
+            }
             #[cfg(feature = "bench")]
             if let Some(mib) = std::env::var("GRID_CACHE_MIB")
                 .ok()
@@ -991,7 +1059,7 @@ impl Grid {
                 #[cfg(windows)]
                 Data::Video(p) => p.upload_bytes(),
                 #[cfg(target_os = "android")]
-                Data::Video(_) => 0,
+                Data::Video(_) | Data::Shared(..) => 0,
                 Data::Content(Output::Scene(_, s), _) => s
                     .quads
                     .iter()
@@ -1003,11 +1071,20 @@ impl Grid {
                 Data::Miss => 0,
             };
             let c = match item {
+                #[cfg(target_os = "android")]
+                Data::Shared(tile, video) => Some(Cached {
+                    tile,
+                    video,
+                    size,
+                    failed: false,
+                    retry: None,
+                    done: 0,
+                }),
                 Data::Video(p) => Some(Cached {
                     #[cfg(windows)]
                     tile: renderer.upload(&p),
                     #[cfg(target_os = "android")]
-                    tile: video_tile(renderer, &p),
+                    tile: Arc::new(video_tile(renderer, &p)),
                     video: true,
                     failed: false,
                     retry: None,
@@ -1015,8 +1092,17 @@ impl Grid {
                     size,
                 }),
                 Data::Content(o, failed) => Some(Cached {
+                    #[cfg(windows)]
                     tile: renderer.tile(&g.thumbnail(o, size), size),
+                    #[cfg(target_os = "android")]
+                    tile: Arc::new(renderer.tile(&g.thumbnail(o, size), size)),
                     failed,
+                    #[cfg(target_os = "android")]
+                    retry: (failed
+                        && video(&self.folder.files[i].path)
+                        && self.proxy.gate.playing())
+                    .then(Instant::now),
+                    #[cfg(windows)]
                     retry: if cfg!(windows)
                         && failed
                         && !self.folder.files[i].dir
@@ -1036,7 +1122,10 @@ impl Grid {
                     size,
                 }),
                 Data::Mosaic(path, parts) => Some(Cached {
+                    #[cfg(windows)]
                     tile: mosaic(g, renderer, &path, size, parts),
+                    #[cfg(target_os = "android")]
+                    tile: Arc::new(mosaic(g, renderer, &path, size, parts)),
                     video: false,
                     failed: false,
                     retry: None,
@@ -1060,6 +1149,17 @@ impl Grid {
                     c.failed, c.video, c.tile.pts, c.tile.bytes
                 );
 
+                #[cfg(target_os = "android")]
+                if index == 0
+                    && !c.failed
+                    && let Some(key) = self.folder.files[i].cover(size)
+                {
+                    // A weak index shares the versioned cover without extending
+                    // the lifetime or the bounded budgets of the two Grids.
+                    let mut cache = self.proxy.covers.0.lock().unwrap();
+                    cache.retain(|_, (tile, _)| tile.strong_count() != 0);
+                    cache.insert(key, (Arc::downgrade(&c.tile), c.video));
+                }
                 self.folder.cache.insert((i, index), c);
             }
             if b.items.is_empty() {
@@ -1121,7 +1221,7 @@ impl Grid {
                 self.folder.pos,
                 self.shown
                     .iter()
-                    .map(|(&i, &f)| (i, &self.folder.cache[&(i, f)].tile)),
+                    .map(|(&i, &f)| -> (usize, &Tile) { (i, &self.folder.cache[&(i, f)].tile) }),
             );
         }
         self.draw_selection(g, &mut enc, view, w.scale_factor());
@@ -1131,7 +1231,7 @@ impl Grid {
     pub fn presented(&self, w: &impl Ui) {
         #[cfg(target_os = "android")]
         log::info!(
-            "Grid path={} n={} page={} visible={} selected={} tree={} cached={} bytes={} budget={} frame={}",
+            "Grid path={} n={} page={} visible={} selected={} tree={} cached={} bytes={} budget={} frame={} slot={}",
             self.folder.path.display(),
             self.options.n,
             self.folder.pos,
@@ -1141,7 +1241,8 @@ impl Grid {
             self.folder.cache.len(),
             self.cache_bytes(),
             self.budget,
-            self.frame
+            self.frame,
+            self.proxy.slot
         );
         trace!(
             "grid page={} visible={} total={} frame={} cached={} idle={}",
@@ -1357,6 +1458,11 @@ impl Grid {
         let f = *self.shown.get(&i)?;
         let c = self.folder.cache.get(&(i, f))?;
         #[cfg(target_os = "android")]
+        if video(&path) && self.proxy.gate.playing() {
+            log::info!("Video busy, keeping Grid");
+            return None;
+        }
+        #[cfg(target_os = "android")]
         let start = video(&path).then(|| {
             let pts = c.tile.pts.max(0);
             log::info!("Thumbnail click index={i} sample={f} pts_us={pts}");
@@ -1415,7 +1521,14 @@ impl Grid {
 impl Drop for Grid {
     fn drop(&mut self) {
         #[cfg(target_os = "android")]
-        self.scan_cancel.store(true, Ordering::Relaxed);
+        {
+            self.scan_cancel.store(true, Ordering::Relaxed);
+            log::info!(
+                "Grid release jobs={} cache_bytes={}",
+                self.active.len(),
+                self.cache_bytes()
+            );
+        }
         for j in self.active.values() {
             j.cancel()
         }

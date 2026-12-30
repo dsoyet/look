@@ -32,3 +32,32 @@ fn cursor(p: vec2f) -> vec4f {
     let c = cursor(p.xy);
     return vec4f(mix(color.rgb, c.rgb, c.a), 1.0);
 }
+
+// Fallback for runtimes without XR_KHR_composition_layer_cylinder.
+// The physical width follows the arc. Z uses the same units as X.
+struct Surface {
+    clip: array<mat4x4f, 2>,
+    angle: f32,
+}
+struct Vertex {
+    @builtin(position) position: vec4f,
+    @location(0) uv: vec2f,
+}
+@group(0) @binding(2) var<uniform> surface: Surface;
+@group(0) @binding(3) var linear_sampler: sampler;
+
+@vertex fn mesh_vs(@builtin(vertex_index) i: u32,
+                   @builtin(instance_index) eye: u32) -> Vertex {
+    let c = corner(i % 6u);
+    let uv = vec2f((f32(i / 6u) + c.x) / 64.0, c.y);
+    let a = surface.angle * (uv.x - 0.5);
+    let r = 2.0 / surface.angle;
+    let point = vec4f(r * sin(a), 1.0 - 2.0 * uv.y, r * (1.0 - cos(a)), 1);
+    return Vertex(surface.clip[eye] * point, uv);
+}
+
+@fragment fn mesh_fs(v: Vertex) -> @location(0) vec4f {
+    let color = textureSampleLevel(screen, linear_sampler, v.uv, 0.);
+    let c = cursor(v.uv * vec2f(textureDimensions(screen)));
+    return vec4f(mix(color.rgb, c.rgb, c.a), 1.);
+}

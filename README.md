@@ -2,7 +2,7 @@
 
 Look is a read-only, borderless Windows x64 file viewer. It uses DX12 and one wgpu device. Gallery owns presentation exclusively during video playback.
 
-The [Quest 3 app](#quest-3) shares the viewer and Grid, adds Touch controls, and plays flat and stereo VR180 video on the OpenXR device.
+The [Quest 3 app](#quest-3) shares the viewer and Grid, supports Touch and hands in two spatial windows, and plays flat, curved and stereo VR180 video on the OpenXR device.
 
 ## Windows build and run
 
@@ -150,7 +150,7 @@ Keep `dist/local.p12` for replacement installs. This local test key uses a publi
 
 ### Local files and Touch (M4–M5)
 
-The current ARM64 build (API 30+) browses the NativeActivity external files directory, normally /sdcard/Android/data/com.dsoyet.look/files. Launch once, then push readable files there with adb push. Subdirectories must be traversable by the app. No storage permission is requested. The right Touch ray points at the fixed screen. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
+The current ARM64 build (API 30+) browses the NativeActivity external files directory, normally /sdcard/Android/data/com.dsoyet.look/files. Launch once, then push readable files there with adb push. Subdirectories must be traversable by the app. No storage permission is requested. The right Touch ray focuses the nearest window. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
 
 The Android entry shares Viewer, Grid, the Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries. Device image codecs and fonts supplement Rust decoding and glyphon. Use task build:xr, install:xr and run:xr as before. task test:xr expects an empty app files directory and removes only its four smoke fixtures. task test:xr-input uses a separate com.dsoyet.look.test package and its own sample directory, Meta XR Operator 207.0.1, Meta VR CLI and MetaCam. Only the test APK adds the Operator layer and experimental feature. Both builds use INTERNET for SMB. Inspect dist/quest-* for captures and logs.
 
@@ -185,8 +185,7 @@ For a cold start, append `--ez static true` or `--ef interval 1.5` to
 
 The [Quest 3 measurements](ACCEPTANCE.md#quest-m10) include both 8-bit and
 10-bit buffers. The player handles visible crops, range and matrix selection
-while sampling the native YCbCr image. The OpenXR eyes remain sRGB. No HDR
-display or tone mapping is provided.
+while sampling the native YCbCr image. M15 maps PQ and HLG to the sRGB eye targets on the GPU.
 
 | Task | Purpose |
 | --- | --- |
@@ -202,7 +201,7 @@ the ADB shell. Neither APK bundles it.
 
 ### Spatial display and mixed reality (M11–M12)
 
-Grid, the tree and static previews occupy a 2.4 × 1.8 m OpenXR Quad two metres ahead of the initial view. Canvas renders directly into a mutable view of the 1280 × 960 sRGB swapchain on Quest 3. A clean screen reuses the previous image. On a runtime without mutable views the retained Canvas is sampled into the sRGB target on changes. Flat and VR180 video use the projection layer.
+Grid, the tree and static previews start on a 2.4 × 1.8 m OpenXR Quad two metres ahead of the initial view. Canvas renders directly into a mutable view of the 1280 × 960 sRGB swapchain on Quest 3. A clean screen reuses the previous image. On a runtime without mutable views the retained Canvas is sampled into the sRGB target on changes. Flat and VR180 video use the projection layer.
 
 VR starts with a black background. Press the right thumbstick to toggle passthrough. While watching video, A enters or leaves VR180. Immersive video suspends the MR background and restores the preference on return. The runtime falls back to VR when passthrough is unavailable. No camera permission, camera image API or room model is used.
 
@@ -215,6 +214,51 @@ VR starts with a black background. Press the right thumbstick to toggle passthro
 
 The host encrypts the fields with the app's Android Keystore public key. ADB transfers only a public key and sealed data. The app imports the ciphertext into its private no-backup directory. Use a trusted host and USB connection. No password belongs in a command, URI or project file.
 
-The ARM64 build compiles [libsmb2](https://github.com/sahlberg/libsmb2/tree/0c773fceb7371c59c3cbbf84183ce0aa15f02e37) as a separate LGPL-2.1-or-later shared library using the existing NDK and uv-managed CMake and Ninja. The APK includes the license. The build keeps the pinned library source in target/libsmb2. See android/smb_build.py to rebuild it. No Windows networking backend changes.
+The ARM64 build compiles [libsmb2](https://github.com/sahlberg/libsmb2/tree/0c773fceb7371c59c3cbbf84183ce0aa15f02e37) as a separate LGPL-2.1-or-later shared library using the existing NDK and uv-managed CMake and Ninja. The APK includes the license. The build keeps the pinned library source in target/libsmb2. See android/smb_build.py to rebuild it. The Windows networking backend is unchanged.
 
 Static parser staging is limited to 64 MiB per file and 128 MiB total. Each open compressed media input caches up to 32 × 256 KiB. Audio and video have separate bounded packet queues. A failed read can reconnect once to the same file version. Cancellation is checked between SMB calls, with a four-second SMB command timeout. Name resolution and reconnects can extend wall time. No complete video download is required.
+
+### Quest video colour (M15)
+
+The XR player reads the extractor's colour information and uses recognized MediaCodec output values for the actual decoded image. Vulkan resolves missing sampler information and performs one matrix and range conversion. Gallery keeps floating-point RGB through PQ or HLG decoding, conversion to Rec.709 and highlight compression. The sRGB attachment encodes the final result. The SDR path preserves the existing code values. This applies to video tiles, flat and curved video and both VR180 eyes.
+
+This build presents **HDR mapped to SDR**. A ten-bit AHardwareBuffer, a wide-gamut colour space or a floating-point swapchain alone cannot establish native HDR output. Check the `XR color` and `XR output` lines in logcat for the session's advertised formats, colour spaces and selected output. See [acceptance](ACCEPTANCE.md#m15) for measurements and limits.
+
+### Hands and spatial windows (M16–M18)
+
+Start with an open hand. Aim with either hand, with the right hand preferred when both are idle. A valid right Touch aim takes priority. On tracking loss, release the controls or open the hand before continuing. A hand pinch means touching the thumb to the indicated finger. No toolbar is needed.
+
+| Action | Right Touch | Hands |
+|---|---|---|
+| Point or focus | Aim at a window | Use the hand ray |
+| Open, drag or scroll | Trigger, hold to drag | Index pinch, hold and move to drag |
+| Select multiple files | Grip + Trigger | Left fist + right index pinch |
+| Tree, open archive member, enter or leave VR180 | A | Right middle pinch |
+| Back, clear selection, stop video | B | Left middle pinch |
+| Pause or resume | Trigger | Index pinch |
+| Enter right-first VR180 | Grip + A over video | Left fist + right middle pinch over video |
+| Toggle passthrough | Click stick | Right ring pinch |
+| Move and rotate the window | Hold Grip + stick click, move or turn the controller | Move two fists and rotate the line between them |
+| Move closer or farther | Grip + stick Y | Move both fists toward or away from you |
+| Resize the window | Grip + stick X | Pinch both index fingers and change their separation |
+| Toggle flat or curved | Grip + short stick click without dragging | Left fist + short right ring pinch |
+| Reset the window | Grip + B over the window | Left ring pinch with the pointer over the window |
+| Create a local window | Grip + A with ray outside both windows | Left fist + right middle pinch outside both |
+| Close the focused window | Grip + B with ray outside both windows | Left ring pinch outside both |
+
+A short click takes less than 0.5 s. Move the controller over 25 mm or turn it over 2° during the chord to drag. Without Grip the stick still changes Grid density, scrolls, zooms content or seeks. Focus follows the nearest hit. A press stays with its original window until release or cancellation. Moving the ray outside all windows keeps the last focus. When both hands are available, left-hand modifiers use the right-hand ray.
+
+The first window uses the configured SMB folder if present. The second starts at local storage, to the right. Use each window's tree to change its source. Each keeps its own folder, selection, preview, view and physical transform. The last window stays open. Two slots share the session, GPU, font atlas, pipelines, versioned covers and one thumbnail sampler. A single video owns playback and audio. Stop it before opening a second video. VR180 temporarily hides both windows and suspends passthrough. A returns to the same spatial video, B returns to Grid.
+
+### Serial checks on Quest
+
+Select the authorized Quest with `ANDROID_SERIAL`. Use `task build:xr-test` and `task install:xr-test` once with a clean Look Test profile. Run these commands one at a time. Output goes to `dist/quest-*`. Keep personal content out of the test profile and captured view.
+
+| Check | Inputs and result |
+|---|---|
+| `task test:xr-hdr` | Generate and verify tagged HEVC charts, then compare window and VR180 MetaCam samples with the expected grey and colour values. |
+| `task test:xr-hands` | Verify trackers and inject simulated joints with XR Operator. Physical hand quality requires separate assessment. |
+| `task test:xr-spatial` | Measure transforms and ray hits, check curved browsing and MR/VR180 restoration. |
+| `task test:xr-windows` | With the test SMB source configured, exercise both windows, decoder exclusion, restoration and close. |
+
+For the final case only, `task fixtures:xr-windows` prepares `dist/xr-windows` with two test files. Expose just this fixture directory on an isolated read-only SMB share and point `task configure:smb -- --test` at it. The test supplies its own local subfolder. After the run, clear the test profile, remove the temporary share and uninstall `com.dsoyet.look.test`. Keep the ordinary APK separate.

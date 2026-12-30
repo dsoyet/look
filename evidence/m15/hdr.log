@@ -1,0 +1,48 @@
+12-30 19:33:07.844 14774 14797 I LookXR  : xr_runtime::color: XR color extensions=["XR_FB_color_space", "XR_KHR_composition_layer_color_scale_bias", "XR_META_passthrough_color_lut"]
+12-30 19:33:07.979 14774 14797 I LookXR  : xr_runtime::color: XR color formats=[R8G8_SRGB, R8G8B8A8_SRGB, R8_UNORM, R8G8_UNORM, R8G8B8A8_UNORM, R8_SNORM, R8G8_SNORM, R8G8B8A8_SNORM, R8_SRGB, R16_UNORM, R16G16_UNORM, R16G16B16A16_UNORM, R16_SNORM, R16G16_SNORM, R16G16B16A16_SNORM, R16_UINT, R16G16_UINT, R16G16B16A16_UINT, R16_SINT, R16G16_SINT, R16G16B16A16_SINT, R16_SFLOAT, R16G16_SFLOAT, R16G16B16A16_SFLOAT, R32_SFLOAT, R4G4B4A4_UNORM_PACK16, A1R5G5B5_UNORM_PACK16, ETC2_R8G8B8_UNORM_BLOCK, ETC2_R8G8B8A1_UNORM_BLOCK, ETC2_R8G8B8A8_UNORM_BLOCK, ETC2_R8G8B8_SRGB_BLOCK, ETC2_R8G8B8A1_SRGB_BLOCK, ETC2_R8G8B8A8_SRGB_BLOCK, EAC_R11_UNORM_BLOCK, EAC_R11G11_UNORM_BLOCK, EAC_R11_SNORM_BLOCK, EAC_R11G11_SNORM_BLOCK, ASTC_4X4_UNORM_BLOCK, ASTC_5X4_UNORM_BLOCK, ASTC_5X5_UNORM_BLOCK, ASTC_6X5_UNORM_BLOCK, ASTC_6X6_UNORM_BLOCK, ASTC_8X5_UNORM_BLOCK, ASTC_8X6_UNORM_BLOCK, ASTC_8X8_UNORM_BLOCK, ASTC_10X5_UNORM_BLOCK, ASTC_10X6_UNORM_BLOCK, ASTC_10X8_UNORM_BLOCK, ASTC_10X10_UNORM_BLOCK, ASTC_12X10_UNORM_BLOCK, ASTC_12X12_UNORM_BLOCK, ASTC_4X4_SRGB_BLOCK, ASTC_5X4_SRGB_BLOCK, ASTC_5X5_SRGB_BLOCK, ASTC_6X5_SRGB_BLOCK, ASTC_6X6_SRGB_BLOCK, ASTC_8X5_SRGB_BLOCK, ASTC_8X6_SRGB_BLOCK, ASTC_8X8_SRGB_BLOCK, ASTC_10X5_SRGB_BLOCK, ASTC_10X6_SRGB_BLOCK, ASTC_10X8_SRGB_BLOCK, ASTC_10X10_SRGB_BLOCK, ASTC_12X10_SRGB_BLOCK, ASTC_12X12_SRGB_BLOCK, D16_UNORM, X8_D24_UNORM_PACK32, D32_SFLOAT, D24_UNORM_S8_UINT] spaces=Some(Ok([UNMANAGED, REC2020, REC709, RIFT_CV1, RIFT_S, QUEST, P3, ADOBE_RGB]))
+12-30 19:33:07.979 14774 14797 I LookXR  : xr_runtime::color: XR output=R8G8B8A8_SRGB gamut=runtime-default native_hdr=false
+12-30 19:33:08.142 14774 14863 I GalleryXR: AHB format=0 external=506 model=3 range=0 chroma=1,1 flags=8ff881
+12-30 19:33:08.234 14774 14862 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 19:33:08.379 14774 14863 I GalleryXR: AHB format=0 external=654 model=4 range=1 chroma=1,1 flags=808ff003
+12-30 19:33:08.466 14774 14862 I GalleryXR: AHB format=0 external=654 model=4 range=0 chroma=1,1 flags=808ff003
+12-30 19:33:10.547 14774 14797 I LookXR  : look_xr::shared::grid: Hit x=404.2 y=240.1 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.mp4 grip=false
+12-30 19:33:10.547 14774 14797 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.mp4
+12-30 19:33:10.568 14774 14797 I GalleryXR: MediaCodec=c2.qti.hevc.decoder hardware=1 video/hevc 1024x512 duration_us=20000000 profile=1 level=64 fps=12.000
+12-30 19:33:10.598 14774 14797 I GalleryXR: buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 19:33:10.598 14774 14797 I GalleryXR: color primaries=1 transfer=3 peak=1000 output=SDR
+12-30 19:33:10.598 14774 14797 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 19:33:10.627 14774 14797 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=2500000 predicted_ns=209679595210 eye_order=-1,-1
+12-30 19:33:21.075 14774 14797 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-30 19:33:21.435 14774 14797 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=780 PTS=2750000 predicted_ns=220512317509 eye_order=0,1
+12-30 19:33:32.792 14774 14797 I GalleryXR: close imported=4 rendered=1596 decoded=11 dropped=0 preroll=6
+12-30 19:33:33.546 14774 14797 I LookXR  : look_xr::shared::grid: Hit x=1044.1 y=240.0 index=1 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/1.mp4 grip=false
+12-30 19:33:33.546 14774 14797 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/1.mp4
+12-30 19:33:33.564 14774 14797 I GalleryXR: MediaCodec=c2.qti.hevc.decoder hardware=1 video/hevc 1024x512 duration_us=20000000 profile=1 level=64 fps=12.000
+12-30 19:33:33.596 14774 14797 I GalleryXR: buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=4 range=1
+12-30 19:33:33.596 14774 14797 I GalleryXR: color primaries=4 transfer=3 peak=1000 output=SDR
+12-30 19:33:33.596 14774 14797 I GalleryXR: AHB format=0 external=506 model=3 range=0 chroma=1,1 flags=8ff881
+12-30 19:33:33.632 14774 14797 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=2500000 predicted_ns=232678282144 eye_order=-1,-1
+12-30 19:33:44.587 14774 14797 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-30 19:33:45.308 14774 14797 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=840 PTS=2833333 predicted_ns=244385956271 eye_order=0,1
+12-30 19:33:57.291 14774 14797 I GalleryXR: close imported=5 rendered=1701 decoded=12 dropped=0 preroll=6
+12-30 19:33:58.268 14774 14797 I LookXR  : look_xr::shared::grid: Hit x=404.0 y=719.8 index=2 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/2.mp4 grip=false
+12-30 19:33:58.268 14774 14797 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/2.mp4
+12-30 19:33:58.285 14774 14797 I GalleryXR: MediaCodec=c2.qti.hevc.decoder hardware=1 video/hevc 1024x512 duration_us=20000000 profile=4096 level=64 fps=12.000
+12-30 19:33:58.316 14774 14797 I GalleryXR: HDR10 R=35400,14600 G=8500,39850 B=6550,2300 W=15635,16450 max=1000 min=50 MaxCLL=1000 MaxFALL=400
+12-30 19:33:58.317 14774 14797 I GalleryXR: buffer format=0x7fa30c09 bits=10 width=1024 height=512 stride=1152 bytes=1191936 standard=6 range=2
+12-30 19:33:58.317 14774 14797 I GalleryXR: color primaries=6 transfer=6 peak=1000 output=PQ-to-SDR
+12-30 19:33:58.317 14774 14797 I GalleryXR: AHB format=0 external=654 model=4 range=1 chroma=1,1 flags=808ff003
+12-30 19:33:58.362 14774 14797 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=2500000 predicted_ns=257399102365 eye_order=-1,-1
+12-30 19:34:09.947 14774 14797 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-30 19:34:10.029 14774 14797 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=840 PTS=2833333 predicted_ns=269106776498 eye_order=0,1
+12-30 19:34:22.650 14774 14797 I GalleryXR: close imported=5 rendered=1747 decoded=12 dropped=0 preroll=6
+12-30 19:34:23.433 14774 14797 I LookXR  : look_xr::shared::grid: Hit x=1044.0 y=719.5 index=3 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/3.mp4 grip=false
+12-30 19:34:23.433 14774 14797 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/3.mp4
+12-30 19:34:23.447 14774 14797 I GalleryXR: MediaCodec=c2.qti.hevc.decoder hardware=1 video/hevc 1024x512 duration_us=20000000 profile=2 level=64 fps=12.000
+12-30 19:34:23.483 14774 14797 I GalleryXR: buffer format=0x7fa30c09 bits=10 width=1024 height=512 stride=1152 bytes=1191936 standard=6 range=1
+12-30 19:34:23.483 14774 14797 I GalleryXR: color primaries=6 transfer=7 peak=1000 output=HLG-to-SDR
+12-30 19:34:23.483 14774 14797 I GalleryXR: AHB format=0 external=654 model=4 range=0 chroma=1,1 flags=808ff003
+12-30 19:34:23.531 14774 14797 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=2500000 predicted_ns=282564338080 eye_order=-1,-1
+12-30 19:34:34.001 14774 14797 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-30 19:34:34.361 14774 14797 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=780 PTS=2750000 predicted_ns=293438736008 eye_order=0,1
+12-30 19:34:50.107 14774 14797 I GalleryXR: close imported=4 rendered=1912 decoded=11 dropped=0 preroll=6

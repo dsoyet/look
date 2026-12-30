@@ -1,0 +1,37 @@
+{
+  "gallery": "e7ed2fc31b667d9ef6c786c2fc9a6c526d034ca6",
+  "xr": "eb0d57b61a2520b2a01fd1f6486e852eb61a1106",
+  "wgpu": "31.0.1",
+  "apks": [
+    {
+      "apk": "look-xr.apk",
+      "sha256": "5EEBA0D0B4F592DC8902A51167FC2E54974664D5ABDBB38ECBB774741CB92CB8",
+      "manifest": [
+        "package: name='com.dsoyet.look' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "uses-permission: name='org.khronos.openxr.permission.OPENXR'",
+        "uses-permission: name='org.khronos.openxr.permission.OPENXR_SYSTEM'",
+        "uses-permission: name='android.permission.INTERNET'",
+        "uses-permission: name='com.oculus.permission.HAND_TRACKING'",
+        "  uses-feature-not-required: name='oculus.software.handtracking'"
+      ],
+      "operator": []
+    },
+    {
+      "apk": "look-test.apk",
+      "sha256": "F687750B6433FA0833DCAA2DE533554E5E2F8F9A35BCEDF2BDD0E6FE0258F6EE",
+      "manifest": [
+        "package: name='com.dsoyet.look.test' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+        "uses-permission: name='org.khronos.openxr.permission.OPENXR'",
+        "uses-permission: name='org.khronos.openxr.permission.OPENXR_SYSTEM'",
+        "uses-permission: name='android.permission.INTERNET'",
+        "uses-permission: name='com.oculus.permission.HAND_TRACKING'",
+        "  uses-feature-not-required: name='com.oculus.experimental.enabled'",
+        "  uses-feature-not-required: name='oculus.software.handtracking'"
+      ],
+      "operator": [
+        "lib/arm64-v8a/libXrApiLayer_METAX_operator.so",
+        "assets/openxr/1/api_layers/implicit.d/XrApiLayer_METAX_operator.json"
+      ]
+    }
+  ]
+}

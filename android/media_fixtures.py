@@ -2,7 +2,9 @@
 
 import json
 import os
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 BIN = Path(os.environ["FFMPEG_DIR"]) / "bin"
@@ -119,6 +121,14 @@ def sample(name, codec, width, height, hz, depth=8, source=None, seconds=7, audi
     assert (len(streams) > 1) == audio
     samples[name] = {"streams": streams, "gallery_stream": source if reuse else None}
 
+
+if sys.argv[1:] == ["--windows"]:
+    sample("vr-marker", "h264", 1024, 512, 30, seconds=12)
+    share = Path("dist/xr-windows")
+    share.mkdir(exist_ok=True)
+    shutil.copyfile("android/sun.png", share / "0.png")
+    shutil.copyfile(OUT / "vr-marker.mp4", share / "1.mp4")
+    sys.exit()
 
 sample("marker", "h264", 960, 540, 30, seconds=72)
 sample("vr-marker", "h264", 1024, 512, 30, seconds=12)
