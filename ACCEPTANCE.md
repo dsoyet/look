@@ -72,3 +72,13 @@
 每版 30 次启动中，DX12 初始化 P50 从历史的 265.1 ms 变为同轮的 313.0 / 316.5 ms。TXT 首帧增加 10.5 ms，其中配置完成至首帧为 23.7 / 23.8 ms。Grid 拖动脚本附带的首屏耗时波动较大（400.2 / 453.0 ms），用 `startup.py` 对同一个 `mixed` 目录交替启动各 5 次，首屏为 384.6 / 385.7 ms。两版 Grid 均无回退，纹理上传均为 59.12 MiB。
 
 两版 120 帧 H.264 播放均为 D3D12VA 直接采样（`hw=1`、`direct_srv=1`），上传和 GPU 复制均为 0 字节，无丢帧或重复帧。同轮短测未发现明显性能退化。
+
+## M4 · 2026-12-30
+
+CS64 与 Quest 3。XR 3fab2ba、Gallery 200cf9c、wgpu 31.0.1。普通 APK 的四格真实文件颜色与布局自动比对[通过](evidence/m4/normal.json)。独立 Operator 包在 FOCUSED 下模拟右手 Aim、Trigger、Grip、A/B 和摇杆。核对 [Grid](evidence/m4/grid.png)、[拖动缩放](evidence/m4/zoom.png)、[多选四角](evidence/m4/selection.png)、[目录树](evidence/m4/tree.png)、[命中与导航](evidence/m4/input.log)及[结果](evidence/m4/result.json)。两格命中分别为 0.png、1.png。应用完成返回、翻页、2/3/4 列切换并打开 4-docs。首次 ADB 部署的子目录缺少遍历权限，仅为该测试目录补足读取和遍历位后，12 个文件均可访问。未改系统安全设置。Operator 内置 MediaProjection 不可用，截图通过 MetaCam 取得。
+
+## M5 · 2026-12-30
+
+同一固定屏幕逐项打开 JPEG、TXT、Rust 高亮、Markdown、PDF、DOCX、XLSX、PPTX、ZIP、RAR、CBZ、OBJ。[十二张 MetaCam 原图](evidence/m5/)已分别对照[文件和渲染类型](evidence/m5/result.json)及[预览日志](evidence/m5/preview.log)。验证代表样本，不推断所有编码变体或设备字体可用。
+
+Windows task build、task test（16 项，含 29 个格心与越界射线）、Clippy 通过。图片、文本、Grid、单选、多选与既有基线逐像素一致。树、动态缩略图、播放暂停继续、Stopped 后重新配置及恢复[通过](evidence/m4/windows.log)。沿用上节脚本与口径，JPEG/MP4/PDF/TXT 首帧中位 351.5/366.7/341.6/359.5 ms，2×2/4×4 整页 389.6/387.0 ms。Grid 拖动 P50/P95/P99 为 4.164/4.364/6.359 ms。图片输入到 Present 为 0.439/0.849/1.285 ms，较上节增加 0.059/0.128/0.176 ms。[1080p60 120 帧](evidence/m4/windows-play.json) 59.977 FPS，direct_srv=1，硬解，零上传、零复制、零丢帧。

@@ -5,6 +5,7 @@ use app::Key;
 pub(super) type Branches = Vec<(PathBuf, std::io::Result<Vec<PathBuf>>)>;
 
 fn children(path: &Path) -> std::io::Result<Vec<PathBuf>> {
+    #[cfg(windows)]
     if path.as_os_str().is_empty() {
         return platform::roots();
     }
@@ -12,7 +13,7 @@ fn children(path: &Path) -> std::io::Result<Vec<PathBuf>> {
     for e in fs::read_dir(path)? {
         let e = e?;
         if e.file_type()
-            .is_ok_and(|t| t.is_dir() || (t.is_symlink() && e.path().is_dir()))
+            .is_ok_and(|t| t.is_dir() || (cfg!(windows) && t.is_symlink() && e.path().is_dir()))
         {
             dirs.push(e.path());
         }
@@ -120,12 +121,16 @@ impl Grid {
         }
         let proxy = self.proxy.clone();
         let request = paths.clone();
+        #[cfg(windows)]
         let current = self.folder.path.clone();
         let work = Box::new(move || {
             gpu::prepare_fonts();
             let branches = request
                 .into_iter()
                 .map(|p| {
+                    #[cfg(target_os = "android")]
+                    let dirs = children(&p);
+                    #[cfg(windows)]
                     let dirs = children(&p).map(|mut dirs| {
                         // Preserve the spelling used by the caller on Windows, including
                         // lower-case drive letters and extended-length path prefixes.
@@ -203,8 +208,22 @@ impl Grid {
     pub(super) fn sync_tree(&mut self, w: &impl Ui) {
         self.tree.selected = self.folder.path.clone();
         self.tree.current = self.folder.path.clone();
-        let mut paths = vec![PathBuf::new()];
-        paths.extend(self.folder.path.ancestors().skip(1).map(Path::to_owned));
+        #[cfg(windows)]
+        let paths = std::iter::once(PathBuf::new())
+            .chain(self.folder.path.ancestors().skip(1).map(Path::to_owned))
+            .collect();
+        #[cfg(target_os = "android")]
+        let paths = {
+            self.tree
+                .branches
+                .insert(PathBuf::new(), Some(vec![self.root.clone()]));
+            self.folder
+                .path
+                .ancestors()
+                .take_while(|p| p.starts_with(&self.root))
+                .map(Path::to_owned)
+                .collect()
+        };
         self.expand(paths);
         self.tree.reveal(self.screen, w);
     }
@@ -313,7 +332,11 @@ impl Grid {
                 } else {
                     "▸"
                 };
-                let icon = if *depth == 0 { "🖴" } else { "📁" };
+                let icon = if cfg!(windows) && *depth == 0 {
+                    "🖴"
+                } else {
+                    "📁"
+                };
                 let name = p.file_name().unwrap_or(p.as_os_str()).to_string_lossy();
                 let unit = l.line * 0.75;
                 label(&mut labels, [x, y, unit, l.line], arrow, color);

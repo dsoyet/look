@@ -1,6 +1,7 @@
 use super::*;
 use libloading::Library;
 use std::ffi::c_void;
+#[cfg(windows)]
 use std::os::windows::ffi::OsStrExt;
 type Ptr = *mut c_void;
 const LIMIT: u64 = 64 << 20;
@@ -53,6 +54,9 @@ impl Archive {
         Ok(a)
     }
     fn read(&mut self, want: Option<usize>, j: &Job, comic: bool) -> Result<Option<Vec<u8>>> {
+        #[cfg(target_os = "android")]
+        let lib = unsafe { Library::new("libarchive-jni.so")? };
+        #[cfg(windows)]
         let lib = unsafe { Library::new(std::env::current_exe()?.with_file_name("archive.dll"))? };
         let p = call!(lib,archive_read_new() as ()->Ptr);
         ensure!(!p.is_null(), "Cannot open archive");
@@ -68,8 +72,16 @@ impl Archive {
         call!(lib,archive_read_support_format_rar5(p) as (Ptr)->i32);
         call!(lib,archive_read_support_format_tar(p) as (Ptr)->i32);
         let rc = if let Some(path) = &self.path {
-            let w: Vec<_> = path.as_os_str().encode_wide().chain([0]).collect();
-            call!(lib,archive_read_open_filename_w(p,w.as_ptr(),65536) as (Ptr,*const u16,usize)->i32)
+            #[cfg(windows)]
+            {
+                let w: Vec<_> = path.as_os_str().encode_wide().chain([0]).collect();
+                call!(lib,archive_read_open_filename_w(p,w.as_ptr(),65536) as (Ptr,*const u16,usize)->i32)
+            }
+            #[cfg(target_os = "android")]
+            {
+                let name = std::ffi::CString::new(path.as_os_str().as_encoded_bytes())?;
+                call!(lib,archive_read_open_filename(p,name.as_ptr(),65536) as (Ptr,*const std::ffi::c_char,usize)->i32)
+            }
         } else {
             let b = self.data.as_ref().unwrap();
             call!(lib,archive_read_open_memory(p,b.as_ptr(),b.len()) as (Ptr,*const u8,usize)->i32)
@@ -92,11 +104,19 @@ impl Archive {
             }
             ensure!(matches!(rc, 0 | -20) && !entry.is_null(), "Bad archive");
             let size = call!(lib,archive_entry_size(entry) as (Ptr)->i64).max(0) as u64;
+            #[cfg(target_os = "android")]
+            let name = call!(lib,archive_entry_pathname_utf8(entry) as (Ptr)->*const u8);
+            #[cfg(windows)]
             let name = call!(lib,archive_entry_pathname_w(entry) as (Ptr)->*const u16);
             ensure!(!name.is_null(), "Invalid name");
             let len = (0..32768)
                 .find(|n| unsafe { *name.add(*n) == 0 })
                 .context("Long name")?;
+            #[cfg(target_os = "android")]
+            let path = PathBuf::from(std::str::from_utf8(unsafe {
+                std::slice::from_raw_parts(name, len)
+            })?);
+            #[cfg(windows)]
             let path = PathBuf::from(String::from_utf16_lossy(unsafe {
                 std::slice::from_raw_parts(name, len)
             }));

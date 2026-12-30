@@ -12,7 +12,7 @@ edition = "2024"
 bench = ["gallery/bench"]
 
 [target.'cfg(windows)'.dependencies]
-gallery = { git = "https://github.com/dsoyet/gallery", rev = "63fa898337c25134ae2e3b3305dee0b95dbcbe21", default-features = false, features = ["thumbnails"] }
+gallery = { git = "https://github.com/dsoyet/gallery", rev = "200cf9cde640844c7c55aa14f8e75dd79a26726b", default-features = false, features = ["thumbnails"] }
 wgpu = { version = "31", default-features = false, features = ["std","dx12","wgsl"] }
 winit = "0.30"
 glyphon = { git = "https://github.com/grovesNL/glyphon", rev = "8c1c2abdac42b08a4d835022809cd0be13d7fe06" }

@@ -553,3 +553,25 @@ SPEC.md 记录完整项目规范。
 - 复用 XR 的 Loader、打包、签名与真机流程。提供 task build:xr、install:xr、run:xr、test:xr，分别构建 Release APK、安装、启动和无人值守验收。
 - 在 CS64 和 Quest 3 通过 ADB、Meta VR CLI 验证构建安装启动、FOCUSED、Vulkan GPU 和共享 Look 渲染路径。自动检查 MetaCam 截图中四张图的内容、颜色、顺序和布局，排除黑屏和缺图。日志确认正常双眼渲染且无严重 Vulkan/OpenXR 错误。保存截图、必要日志和结构化结果。Windows Release 构建及现有单元测试须通过。
 - 无需佩戴头显或模拟输入，不修改 Root、休眠、ADB 授权或全局 SDK 配置。不重复 XR M0、M0.1、M1 专项验收，不新增性能、长稳或全功能回归。
+
+## 二十二、Quest 3 共享边界与 M4–M7 验收
+
+本节在 M3 上增量生效。保留历史规范及验收。Windows 继续 Rust、winit、DX12、Gallery 独占与归还 Surface、D3D12VA 零拷贝及原有性能和命令。Quest ARM64 使用 Rust、android-activity、OpenXR、Vulkan。统一 wgpu 31.0.1。xr-runtime 独占初始化、Session、Swapchain、预测时刻追踪、帧循环与提交双眼的职责。Look 和 Gallery 共享该应用唯一的 Device/Queue。跨仓库发布依赖固定到通过验收的 Git 提交。仅隔离平台差异，不引入新 GUI、无关升级或优化。
+
+### M4 控制器与真实文件
+- xr-runtime 按需提供 Touch Aim Pose（LOCAL、预测显示时间）、Trigger、Grip、按钮、Thumbstick。Look 将射线逆变换到固定屏幕，拒绝无效、背向及越界命中，映射至 Canvas 像素并发送已有输入事件。失焦或追踪丢失释放操作。Trigger 打开、按住拖动，Grip + Trigger 多选并保留四角，摇杆滚动与缩放，按钮返回及透明目录树。共享 Grid 的排序、目录导航、2×2、3×3、4×4、缓存与图片交互。保持 Zen Mode。
+- 以应用专属外部文件目录为浏览根，使用标准文件系统和 ADB 部署真实目录、图片与其他样本。无需广泛存储权限或 Root。无人值守用 XR Operator 模拟姿态和输入，交叉核对命中位置、文件路径、上述行为日志和 MetaCam 截图。
+
+### M5 静态预览
+- 同一空间屏幕复用已有解析器、布局、glyphon、GPU Canvas、纹理缓存、模型 WGSL 和二维窗口模式。仅内容改变时更新离屏纹理。覆盖原有图片、文本和代码高亮、Markdown、PDF、Office 文档/表格/幻灯片、ZIP/RAR 和漫画包、三维模型。保持格式边界及文档渲染器。原生依赖限 Android ARM64 并隔离 Windows 接口。每类最小代表样本须有真机实际渲染截图及对应路径。
+
+### M6 普通视频
+- Gallery 独立 Android 后端接收本地文件、共享 GPU、播放时钟与控制，管理 MediaCodec 硬解、PTS 调度、暂停继续及 Seek。Look 负责打开、输入及空间屏幕显示。MediaCodec → AHardwareBuffer → Vulkan → wgpu → OpenXR 直接采样，明确格式、YUV 转换、所有权、同步 Fence 和最终 GPU 使用完成后的释放。禁止软件解码、CPU 像素回读或上传和中间图像复制。无需音频、完整动态缩略图及专项优化。
+- 以设备支持的短样本核对解码器、缓冲区和提交路径日志、实际画面、连续播放及各控制。能力或 HAL 阻塞记录具体原因和最小方案，未经验证不得通过。
+
+### M7 原生双眼 VR180
+- 沿用 Gallery VR180 投影和裁剪，以预测时刻左右眼真实姿态和非对称 FOV 替代鼠标视角，按双目布局分眼采样 M6 同一零拷贝视频。控制器切换窗口与沉浸模式并复用播放控制。先以静态双目图验证映射、裁剪、投影，再用真实 VR180 核对双眼画面、姿态日志和零拷贝。单幅 MetaCam 不证明主观立体感或物理头动。
+
+### 分阶段交付
+- 主 Agent 串行安排 CS64 GUI 与 Quest 真机，使用 ADB、Meta VR CLI、XR Operator 和 MetaCam，无需佩戴。不改 Root、休眠、ADB 授权或全局 SDK。普通 APK 排除测试权限、Operator 及其运行依赖。释放模拟输入和本轮转发、临时配置。留存必要截图、日志、结构化结果并标明缺口。
+- 各涉及仓库执行适用的 Release、单测、Clippy。复核 Windows 受影响 GUI、播放、Surface 交接及短基准首帧、Grid、交互延迟和硬解零拷贝，无明显退化。各阶段必要验收通过后方可合并推送 main。

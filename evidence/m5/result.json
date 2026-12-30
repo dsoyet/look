@@ -1,0 +1,86 @@
+[
+  {
+    "file": "01-image.jpg",
+    "capture": "01-image.png",
+    "kind": "Picture",
+    "labels": "0",
+    "quads": "1"
+  },
+  {
+    "file": "02-notes.txt",
+    "capture": "02-notes.png",
+    "kind": "Document",
+    "labels": "22",
+    "quads": "0"
+  },
+  {
+    "file": "03-scene.rs",
+    "capture": "03-scene.png",
+    "kind": "Document",
+    "labels": "42",
+    "quads": "0"
+  },
+  {
+    "file": "04-guide.md",
+    "capture": "04-guide.png",
+    "kind": "Document",
+    "labels": "2",
+    "quads": "1"
+  },
+  {
+    "file": "05-map.pdf",
+    "capture": "05-map.png",
+    "kind": "Document",
+    "labels": "0",
+    "quads": "1"
+  },
+  {
+    "file": "06-report.docx",
+    "capture": "06-report.png",
+    "kind": "Document",
+    "labels": "2",
+    "quads": "1"
+  },
+  {
+    "file": "07-stages.xlsx",
+    "capture": "07-stages.png",
+    "kind": "Table",
+    "labels": "126",
+    "quads": "210"
+  },
+  {
+    "file": "08-climb.pptx",
+    "capture": "08-climb.png",
+    "kind": "Slides",
+    "labels": "1",
+    "quads": "4"
+  },
+  {
+    "file": "09-archive.zip",
+    "capture": "09-archive.png",
+    "kind": "Archive",
+    "labels": "16",
+    "quads": "1"
+  },
+  {
+    "file": "10-archive.rar",
+    "capture": "10-archive.png",
+    "kind": "Archive",
+    "labels": "8",
+    "quads": "1"
+  },
+  {
+    "file": "11-moon.cbz",
+    "capture": "11-moon.png",
+    "kind": "Document",
+    "labels": "0",
+    "quads": "1"
+  },
+  {
+    "file": "12-peak.obj",
+    "capture": "12-peak.png",
+    "kind": "Model",
+    "labels": "0",
+    "quads": "0"
+  }
+]

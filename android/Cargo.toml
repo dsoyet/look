@@ -5,15 +5,34 @@ edition = "2024"
 publish = false
 
 [lib]
-path = "lib.rs"
+path = "entry.rs"
 crate-type = ["cdylib"]
 
 [target.'cfg(target_os = "android")'.dependencies]
-xr-runtime = { git = "https://github.com/dsoyet/xr", rev = "df5d896d17c87d250a9911489e3f141197b8d3b8" }
+xr-runtime = { git = "https://github.com/dsoyet/xr", rev = "3fab2bace1de2c590c98aa6cf254d45426e0ef1a" }
 wgpu = { version = "=31.0.1", default-features = false, features = ["std", "vulkan", "wgsl"] }
 android_logger = "0.15"
 log = "0.4"
+gallery = { git = "https://github.com/dsoyet/gallery", rev = "200cf9cde640844c7c55aa14f8e75dd79a26726b", default-features = false, features = ["thumbnails"] }
+ndk-sys = { version="0.6", features=["bitmap"] }
+glyphon = { git = "https://github.com/grovesNL/glyphon", rev = "8c1c2abdac42b08a4d835022809cd0be13d7fe06" }
 anyhow = "1"
-bytemuck = "1"
-glam = "0.30"
-image = { version = "0.25", default-features = false, features = ["png"] }
+bytemuck = {version="1", features=["derive"]}
+glam = {version="0.30", features=["bytemuck"]}
+image = { version="0.25", default-features=false, features=["jpeg","png","gif","webp","bmp","tiff","ico"] }
+png = "0.18"
+resvg = "0.45"
+chardetng = "0.1"
+encoding_rs = "0.8"
+syntect = {version="5", default-features=false, features=["default-fancy"]}
+pulldown-cmark = "0.13"
+zip = {version="4",default-features=false,features=["deflate"]}
+roxmltree = "0.21"
+quick-xml = "0.38"
+csv = "1"
+tempfile = "3"
+libloading = "0.8"
+gltf = "1.4"
+tobj = "4"
+base64 = "0.22"
+percent-encoding = "2"

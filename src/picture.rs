@@ -1,8 +1,11 @@
+#[cfg(target_os = "android")]
+use super::preview::native;
 use super::*;
 use image::{
     AnimationDecoder, Frames, ImageReader,
     codecs::{gif::GifDecoder, png::PngDecoder, webp::WebPDecoder},
 };
+#[cfg(windows)]
 use std::ffi::{CString, c_char, c_void};
 fn raw(e: &str) -> bool {
     matches!(
@@ -58,7 +61,10 @@ fn svg(bytes: &[u8], target: Option<View>) -> Result<Pic> {
     use resvg::{tiny_skia, usvg};
     let mut opt = usvg::Options::default();
     opt.image_href_resolver.resolve_string = Box::new(|_, _| None);
+    #[cfg(windows)]
     opt.fontdb_mut().load_system_fonts();
+    #[cfg(target_os = "android")]
+    opt.fontdb_mut().load_fonts_dir("/system/fonts");
     let tree = usvg::Tree::from_data(bytes, &opt)?;
     let size = tree.size();
     let max = 4096. / size.width().max(size.height());
@@ -110,6 +116,7 @@ fn embedded(path: &Path, j: &Job) -> Result<Pic> {
     }
     best.context("Missing JPEG preview")
 }
+#[cfg(windows)]
 unsafe extern "C" {
     fn still(
         p: *const c_char,
@@ -117,6 +124,7 @@ unsafe extern "C" {
         alloc: extern "C" fn(*mut c_void, i32, i32, i32) -> *mut u8,
     ) -> bool;
 }
+#[cfg(windows)]
 fn native(path: &Path) -> Result<Pic> {
     extern "C" fn alloc(ctx: *mut c_void, w: i32, h: i32, a: i32) -> *mut u8 {
         let out = unsafe { &mut *ctx.cast::<(RgbaImage, i32)>() };

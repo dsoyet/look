@@ -1,0 +1,66 @@
+window 2560 1600
+select (14, 14, 1266, 786)
+tree (1125, 151, 1673, 1445)
+selection and tree restored
+image returned
+text returned
+window 2560 1600
+animation (1280, 0, 2560, 800)
+play pause resume return
+window 2560 1600
+trace OK
+baseline grid None
+baseline single None
+baseline multi None
+baseline image None
+baseline text None
+launch 1
+launch 2
+launch 3
+launch 4
+launch 5
+grid 1
+grid 2
+grid 3
+drag
+play
+PASS ui
+us=86053 decoded index=3 sample=0 ext=txt us_decode=8108
+us=86121 decoded index=1 sample=0 ext=mp4 us_decode=8205
+us=91021 decoded index=0 sample=0 ext=jpg us_decode=13110
+us=93695 decoded index=2 sample=0 ext=pdf us_decode=15767
+us=334523 configure
+us=338085 configured
+us=338944 decoded index=6 sample=0 ext=obj us_decode=241
+us=344146 decoded index=4 sample=0 ext=docx us_decode=5457
+us=355140 decoded index=7 sample=0 ext=wav us_decode=16432
+us=362754 tile index=2 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=363690 tile index=0 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=364200 tile index=1 sample=0 fallback=false video=true pts=0 bytes=4550400
+us=383120 tile index=3 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=392323 decoded index=5 sample=0 ext=zip us_decode=53627
+us=401340 decoded index=1 sample=1 ext=mp4 us_decode=18181
+us=401566 decoded index=1 sample=4 ext=mp4 us_decode=18397
+us=402157 decoded index=1 sample=7 ext=mp4 us_decode=18981
+us=403564 tile index=6 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=409956 tile index=4 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=410190 tile index=7 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=411309 tile index=5 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=411988 tile index=1 sample=1 fallback=false video=true pts=0 bytes=4550400
+us=413362 tile index=1 sample=2 fallback=false video=true pts=0 bytes=4550400
+us=413901 tile index=1 sample=3 fallback=false video=true pts=15360 bytes=4550400
+us=414406 tile index=1 sample=4 fallback=false video=true pts=15360 bytes=4550400
+us=414915 tile index=1 sample=5 fallback=false video=true pts=15360 bytes=4550400
+us=416163 tile index=1 sample=6 fallback=false video=true pts=15360 bytes=4550400
+us=416664 tile index=1 sample=7 fallback=false video=true pts=30720 bytes=4550400
+us=417165 tile index=1 sample=8 fallback=false video=true pts=30720 bytes=4550400
+us=417729 tile index=1 sample=9 fallback=false video=true pts=30720 bytes=4550400
+us=2526998 click index=1 sample=3 pts=15360
+format=103 direct_srv=1
+first_us=31107 pts_error_ticks=0 hw=1 audio=0 fps=60.000 size=1920x1080 ring=2
+repeat=0 av_p95_us=-1 upload_bytes=0 gpu_copy_bytes=0 submit_fps=59.847
+us=2954850 video id=1 state=Stopped
+us=2955883 configure
+us=2958886 configured
+us=2958896 restore
+us=3488664 click index=0 sample=0 pts=0

@@ -113,12 +113,28 @@ tasks:
       PYTHONDONTWRITEBYTECODE: '1'
     cmds:
       - uv run --no-project gridbench.py {{.CLI_ARGS}}
+  preview:xr:
+    internal: true
+    status:
+      - test -f target/xr-preview/lib/libpdfium.so
+      - test -f target/xr-preview/jni/arm64-v8a/libarchive-jni.so
+    cmds:
+      - mkdir -p target/xr-preview
+      - curl.exe -fLSs --retry 2 https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8230/pdfium-android-arm64.tgz -o target/xr-preview/pdfium.tgz
+      - curl.exe -fLSs --retry 2 https://repo.maven.apache.org/maven2/me/zhanghai/android/libarchive/library/1.1.7/library-1.1.7.aar -o target/xr-preview/archive.aar
+      - pwsh -NoProfile -Command 'if ((Get-FileHash target/xr-preview/pdfium.tgz).Hash -ne "ED3C3EA004F2EBBA30B1F9F3866A6FDF16895CF2BE135A7D276441E10D07CAE8") { throw "Invalid PDFium" }'
+      - pwsh -NoProfile -Command 'if ((Get-FileHash target/xr-preview/archive.aar).Hash -ne "060587BBEC1B6B79F8B1FD02EEBFBE638174D7889A6C3CFD6CE3F34B5DA4D46B") { throw "Invalid libarchive" }'
+      - tar.exe -xf target/xr-preview/pdfium.tgz -C target/xr-preview lib/libpdfium.so LICENSE licenses
+      - tar.exe -xf target/xr-preview/archive.aar -C target/xr-preview jni/arm64-v8a/libarchive-jni.so
+
   build:xr:
     env:
-      CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android29-clang.cmd'
+      CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android30-clang.cmd'
     cmds:
       - mkdir -p dist/xr/lib/arm64-v8a
       - task: loader
+      - task: preview:xr
+      - cp target/xr-preview/lib/libpdfium.so target/xr-preview/jni/arm64-v8a/libarchive-jni.so dist/xr/lib/arm64-v8a/
       - task: key
       - pwsh -NoProfile -Command 'if ((Get-FileHash dist/loader.aar).Hash -ne "0922D6C2AB25191437CC67658E853ABAE85D4E7E8987730B2F334E8053BA712E") { throw "Invalid loader" }'
       - tar.exe -xf dist/loader.aar -C dist jni/arm64-v8a/libopenxr_loader.so META-INF/LICENSE
@@ -143,3 +159,22 @@ tasks:
       - task: build:xr
       - task: install:xr
       - uv run --no-project android/test.py
+  build:xr-test:
+    cmds:
+      - task: build:xr
+      - mkdir -p dist/operator/lib/arm64-v8a
+      - cp dist/xr/lib/arm64-v8a/*.so dist/operator/lib/arm64-v8a/
+      - pwsh -NoProfile -File android/operator-package.ps1
+      - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest dist/operator/AndroidManifest.xml -o dist/operator/base.apk'
+      - jar uf dist/operator/base.apk -C dist/operator lib -C dist/operator assets -C dist META-INF/LICENSE
+      - '"{{.BT}}/zipalign.exe" -f 4 dist/operator/base.apk dist/operator/aligned.apk'
+      - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/look-test.apk dist/operator/aligned.apk
+  install:xr-test:
+    cmds:
+      - adb install -r dist/look-test.apk
+  test:xr-input:
+    cmds:
+      - task: build:xr-test
+      - task: install:xr-test
+      - uv run --no-project android/preview_fixtures.py target/xr-previews
+      - uv run --no-project python android/operator_test.py

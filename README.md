@@ -147,3 +147,9 @@ On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `
 | `task test:xr` | Build, install, cold start, check focus and stereo logs, compare a MetaCam capture with all four source images, then stop Look. |
 
 Keep `dist/local.p12` for replacement installs. This local test key uses a public password. Exclude it and Android build files from Windows deployments. Test evidence goes to `dist/m3-YYYYMMDD-HHMMSS/`. See the [recorded result](evidence/m3/result.json) and [capture](evidence/m3/grid.png).
+
+## Quest 3 M4–M5
+
+M3 above describes the historical embedded demo. The current ARM64 build (API 30+) browses the NativeActivity external files directory, normally /sdcard/Android/data/com.dsoyet.look/files. Launch once, then push readable files there with adb push. Subdirectories must be traversable by the app. No storage permission is requested. The right Touch ray points at the fixed screen. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
+
+The Android entry shares Viewer, Grid, the Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries. Device image codecs and fonts supplement Rust decoding and glyphon. Use task build:xr, install:xr and run:xr as before. task test:xr expects an empty app files directory and removes only its four smoke fixtures. task test:xr-input uses a separate com.dsoyet.look.test package and its own sample directory, Meta XR Operator 207.0.1, Meta VR CLI and MetaCam. The test APK alone adds the Operator layer, experimental feature and INTERNET. Inspect dist/quest-* for captures and logs.

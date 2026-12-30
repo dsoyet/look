@@ -5,7 +5,7 @@ use super::*;
 #[derive(Default)]
 pub(super) struct Selection {
     marked: Vec<bool>,
-    count: usize,
+    pub(super) count: usize,
     anchor: Option<PathBuf>,
 }
 

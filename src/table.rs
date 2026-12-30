@@ -142,7 +142,18 @@ impl Table {
                 if ext(path) == "csv" {
                     File::open(path)?
                 } else {
-                    tempfile::tempfile()?
+                    #[cfg(windows)]
+                    {
+                        tempfile::tempfile()?
+                    }
+                    #[cfg(target_os = "android")]
+                    {
+                        tempfile::tempfile_in(
+                            preview::TEMP
+                                .get()
+                                .context("Missing application directory")?,
+                        )?
+                    }
                 },
             ),
             written: 0,

@@ -1,0 +1,24 @@
+{
+  "device": "Quest 3",
+  "operator": "Touch right",
+  "hit_cells": [
+    0,
+    0,
+    1,
+    4,
+    0
+  ],
+  "grid": [
+    2,
+    3,
+    4
+  ],
+  "selected": 2,
+  "tree": true,
+  "drag_offset": [
+    "(-33.0,-33.6)",
+    "(-250.6,-148.9)"
+  ],
+  "directory": "4-docs",
+  "entries": 12
+}

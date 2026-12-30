@@ -1,5 +1,4 @@
 use super::*;
-#[cfg(windows)]
 use glyphon::{
     Attrs, Buffer as TextBuffer, Cache, Color as TextColor, Family, FontSystem, Metrics,
     Resolution, Shaping, Style, SwashCache, TextArea, TextAtlas, TextBounds, TextRenderer,
@@ -19,11 +18,9 @@ pub struct Gpu {
     pub device: Device,
     pub queue: Queue,
     target: Target,
-    #[cfg(windows)]
     #[cfg(feature = "bench")]
     pub timing: crate::timing::Timing,
     canvas: Option<Canvas>,
-    #[cfg(windows)]
     pub model_pipeline: std::sync::OnceLock<RenderPipeline>,
 }
 struct Canvas {
@@ -31,17 +28,14 @@ struct Canvas {
     sampler: Sampler,
     white: Pic,
     tiles: HashMap<(usize, u32, u32), (std::sync::Weak<RgbaImage>, BindGroup)>,
-    #[cfg(windows)]
     text: Option<Text>,
 }
-#[cfg(windows)]
 #[derive(Eq, PartialEq, Hash)]
 struct LayoutKey {
     metrics: [u32; 3],
     spans: Vec<Span>,
     wrap: bool,
 }
-#[cfg(windows)]
 struct Text {
     layouts: HashMap<LayoutKey, Arc<TextBuffer>>,
     font: FontSystem,
@@ -53,21 +47,45 @@ struct Text {
 }
 // One text renderer per process. The first decoded scene with labels can
 // scan system fonts while the window thread is still waiting for DX12.
-#[cfg(windows)]
+fn system_fonts() -> FontSystem {
+    #[cfg(windows)]
+    {
+        FontSystem::new()
+    }
+    #[cfg(target_os = "android")]
+    {
+        // fontdb's system font discovery skips Android.
+        let mut db = glyphon::fontdb::Database::new();
+        db.load_fonts_dir("/system/fonts");
+        db.set_sans_serif_family("Roboto");
+        db.set_monospace_family("Droid Sans Mono");
+        FontSystem::new_with_locale_and_db("en-US".into(), db)
+    }
+}
+
 static FONTS: std::sync::LazyLock<Mutex<Option<FontSystem>>> = std::sync::LazyLock::new(|| {
     trace!("font_begin");
-    let font = FontSystem::new();
+    let font = system_fonts();
     trace!("font_end");
     Mutex::new(Some(font))
 });
-#[cfg(windows)]
 pub fn prepare_fonts() {
     std::sync::LazyLock::force(&FONTS);
 }
-#[cfg(windows)]
 impl Text {
     fn new(g: &Gpu) -> Self {
-        let mut font = FONTS.lock().unwrap().take().unwrap_or_else(FontSystem::new);
+        let font = FONTS.lock().unwrap().take().unwrap_or_else(system_fonts);
+        #[cfg(windows)]
+        let mut font = font;
+        #[cfg(target_os = "android")]
+        let mono = font
+            .db()
+            .faces()
+            .find(|f| f.monospaced)
+            .and_then(|f| f.families.first())
+            .map(|(name, _)| name.clone())
+            .unwrap_or_else(|| "Droid Sans Mono".into());
+        #[cfg(windows)]
         let mono = font
             .db()
             .faces()
@@ -75,6 +93,7 @@ impl Text {
             .find(|(s, _)| s.starts_with("Maple Mono"))
             .map(|x| x.0.clone())
             .unwrap_or("Consolas".into());
+        #[cfg(windows)]
         font.db_mut().set_sans_serif_family("Segoe UI");
         trace!("atlas_begin");
         let cache = Cache::new(&g.device);
@@ -98,7 +117,7 @@ impl Text {
             renderer,
         }
     }
-    fn prepare(&mut self, g: &Gpu, v: View, labels: &[crate::Label]) -> bool {
+    fn prepare(&mut self, g: &Gpu, v: View, labels: &[super::Label]) -> bool {
         self.viewport.update(
             &g.queue,
             Resolution {
@@ -282,7 +301,6 @@ impl Canvas {
         Self {
             pipeline: None,
             sampler,
-            #[cfg(windows)]
             text: None,
             white: Arc::new(RgbaImage::from_pixel(1, 1, image::Rgba([255; 4]))),
             tiles: HashMap::new(),
@@ -355,7 +373,6 @@ impl Canvas {
                 }
             }
         }
-        #[cfg(windows)]
         let text = !s.labels.is_empty()
             && self
                 .text
@@ -382,7 +399,6 @@ impl Canvas {
                 start = end;
             }
         }
-        #[cfg(windows)]
         if text && let Some(t) = &mut self.text {
             let _ = t.renderer.render(&t.atlas, &t.viewport, &mut pass);
             t.atlas.trim()
@@ -415,28 +431,23 @@ impl Gpu {
         );
         ensure!(!target.size.contains(&0), "Empty render target");
         Ok(Self {
-            #[cfg(windows)]
             #[cfg(feature = "bench")]
             timing: crate::timing::Timing::new(&device),
             device,
             queue,
             target,
             canvas: None,
-            #[cfg(windows)]
             model_pipeline: Default::default(),
         })
     }
 
-    #[cfg(windows)]
     pub fn target(&self) -> Target {
         self.target
     }
-    #[cfg(windows)]
     pub fn resize(&mut self, size: [u32; 2]) {
         debug_assert!(!size.contains(&0));
         self.target.size = size;
     }
-    #[cfg(windows)]
     pub fn clear(&mut self) {
         if let Some(c) = &mut self.canvas {
             if let Some(t) = &mut c.text {
@@ -469,8 +480,7 @@ impl Gpu {
             })
             .create_view(&Default::default())
     }
-    #[cfg(windows)]
-    pub fn overlay(&mut self, target: &TextureView, v: View, labels: &[crate::Label]) {
+    pub fn overlay(&mut self, target: &TextureView, v: View, labels: &[super::Label]) {
         let mut canvas = self.canvas.take().unwrap_or_else(|| Canvas::new(self));
         let text = canvas.text.get_or_insert_with(|| Text::new(self));
         if text.prepare(self, v, labels) {
@@ -501,7 +511,6 @@ impl Gpu {
         self.canvas = Some(canvas);
     }
 
-    #[cfg(windows)]
     pub fn thumbnail(&mut self, o: Output, [width, height]: [u32; 2]) -> TextureView {
         // An opaque raster already at cell size needs no intermediate render pass.
         if let Output::Scene(Kind::Picture, s) = &o
@@ -523,7 +532,6 @@ impl Gpu {
         self.queue.submit([enc.finish()]);
         target
     }
-    #[cfg(windows)]
     pub fn draw(
         &mut self,
         target: &TextureView,

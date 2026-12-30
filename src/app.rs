@@ -1,8 +1,15 @@
 use super::*;
+#[cfg(any(test, target_os = "android"))]
+#[path = "../android/controls.rs"]
+pub(crate) mod controls;
 use Key::*;
 use gallery::{Player, State};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(
+    target_os = "android",
+    allow(dead_code, reason = "Desktop input variants")
+)]
 pub enum Key {
     Alt,
     Control,
@@ -40,11 +47,19 @@ pub struct Modifiers {
     pub alt: bool,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(
+    target_os = "android",
+    allow(dead_code, reason = "Desktop input variants")
+)]
 pub enum Button {
     Left,
     Right,
     Other,
 }
+#[cfg_attr(
+    target_os = "android",
+    allow(dead_code, reason = "Desktop input variants")
+)]
 pub enum Input {
     Close,
     Drop(PathBuf),
@@ -186,6 +201,7 @@ impl<H: Host> Viewer<H> {
         self.gpu.resize(size);
         self.host.configure(&self.gpu);
     }
+    #[cfg(windows)]
     pub fn finished(&self) -> bool {
         self.closing && self.player.is_none()
     }
@@ -359,6 +375,18 @@ impl<H: Host> Viewer<H> {
                     self.view.page,
                     self.view.y
                 );
+                #[cfg(target_os = "android")]
+                log::info!(
+                    "Preview path={} kind={:?} zoom={} offset=({:.1},{:.1}) page={} labels={} quads={}",
+                    self.path.display(),
+                    self.kind,
+                    self.view.z,
+                    self.view.x,
+                    self.view.y,
+                    self.view.page,
+                    self.scene.labels.len(),
+                    self.scene.quads.len()
+                );
                 self.host
                     .draw(&mut self.gpu, &self.scene, self.model.as_mut(), self.view);
             }
@@ -474,9 +502,12 @@ impl<H: Host> Viewer<H> {
                             p.set_paused(p.state() != State::Paused)
                         } else if self.kind == Kind::Video {
                             self.begin(Duration::ZERO, None)
-                        } else if let Some(j) = &self.job {
-                            j.audio.toggle();
-                            j.signal()
+                        } else {
+                            #[cfg(windows)]
+                            if let Some(j) = &self.job {
+                                j.audio.toggle();
+                                j.signal()
+                            }
                         }
                     }
                     ArrowLeft | ArrowRight if self.kind == Kind::Video => {
@@ -484,6 +515,7 @@ impl<H: Host> Viewer<H> {
                             p.hold(dir, true)
                         }
                     }
+                    #[cfg(windows)]
                     ArrowLeft | ArrowRight if self.kind == Kind::Audio => {
                         if let Some(j) = &self.job {
                             j.audio.seek(dir);
@@ -815,6 +847,10 @@ impl<H: Host> Viewer<H> {
             self.host.request_redraw()
         }
     }
+    #[cfg(target_os = "android")]
+    pub(crate) fn playing(&self) -> bool {
+        self.kind == Kind::Video && !self.browsing()
+    }
     fn browsing(&self) -> bool {
         self.grid.as_ref().is_some_and(|g| g.visible)
     }
@@ -824,6 +860,8 @@ impl<H: Host> Viewer<H> {
         };
         if g.visible {
             if !g.back(&self.host) {
+                // Android owns the activity lifecycle. Back at the root is a no-op.
+                #[cfg(windows)]
                 self.close()
             }
         } else if let Some(p) = &self.player {
