@@ -1,26 +1,42 @@
 use super::*;
+#[path = "captions.rs"]
+mod captions;
+#[cfg(feature = "mobile")]
+#[path = "../mobile/backend.rs"]
+mod mobile;
+#[cfg(not(feature = "mobile"))]
+use app::controls::Controls;
+#[cfg(not(feature = "mobile"))]
 pub(crate) use app::controls::SIZE;
-use app::{Host, Input, Ui, Viewer, controls::Controls};
+use app::{Host, Input, Ui, Viewer};
 use gallery::android::thumbnail::Sampler;
 use sessions::{MediaGate, Playback};
 use std::{
     cell::Cell,
     sync::{atomic::AtomicU64, mpsc},
 };
-use wgpu::{PredefinedColorSpace, TextureFormat, TextureView, TextureViewDescriptor};
+#[cfg(not(feature = "mobile"))]
+use wgpu::TextureViewDescriptor;
+use wgpu::{PredefinedColorSpace, TextureFormat, TextureView};
 
 #[derive(Clone)]
 pub struct Notifier {
     tx: mpsc::Sender<Event>,
+    #[cfg(feature = "mobile")]
+    wake: winit::event_loop::EventLoopProxy<()>,
     pub sampler: std::sync::Weak<Sampler>,
     pub gate: Arc<MediaGate>,
     pub covers: Arc<grid::Covers>,
     pub local: bool,
     pub slot: usize,
+    #[cfg(feature = "mobile")]
+    pub folder: Option<&'static str>,
 }
 impl Notifier {
     pub fn send(&self, event: Event) {
         let _ = self.tx.send(event);
+        #[cfg(feature = "mobile")]
+        let _ = self.wake.send_event(());
     }
 }
 
@@ -34,11 +50,16 @@ pub fn cache_budget() -> u64 {
 }
 
 struct Display {
+    captions: Cell<Option<gallery::captions::Overlay>>,
     video: Cell<Option<(gallery::android::Video, Playback)>>,
     opening: Cell<Option<(Instant, Arc<AtomicU64>)>>,
     extent: [u32; 2],
     target: Option<TextureView>,
     dirty: Cell<bool>,
+    #[cfg(feature = "mobile")]
+    scale: f32,
+    #[cfg(feature = "mobile")]
+    camera: Cell<Option<[f32; 2]>>,
 }
 
 impl Ui for Display {
@@ -46,12 +67,18 @@ impl Ui for Display {
         self.dirty.set(true);
     }
     fn scale_factor(&self) -> f32 {
+        #[cfg(feature = "mobile")]
+        return self.scale;
+        #[cfg(not(feature = "mobile"))]
         1.5
     }
 }
 
 impl Host for Display {
     fn size(&self) -> [u32; 2] {
+        #[cfg(feature = "mobile")]
+        return self.extent;
+        #[cfg(not(feature = "mobile"))]
         SIZE
     }
     fn fullscreen(&self) -> bool {
@@ -88,7 +115,19 @@ impl Host for Display {
         proxy: Notifier,
     ) -> Result<gallery::Player, &'static str> {
         let lease = proxy.gate.claim().ok_or("Video busy")?;
+        #[cfg(not(feature = "mobile"))]
         log::info!("Video open {}", path.display());
+        #[cfg(feature = "mobile")]
+        {
+            let stem = path
+                .file_stem()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .to_ascii_lowercase();
+            let vr = stem.contains("vr180") || stem.contains("180_lr") || stem.contains("180_sbs");
+            self.camera.set(vr.then_some([0.; 2]));
+            log::info!("Video open vr180={vr}");
+        }
         self.opening.set(None);
         let result = if let Some(relative) = source::relative(path) {
             let relative = relative.to_owned();
@@ -120,17 +159,20 @@ impl Host for Display {
             log::error!("Video open failed: {e:#}");
             "Video unavailable"
         })?;
+        self.captions.set(Some(captions::open(path)));
         self.video.set(Some((video, lease)));
         Ok(player)
     }
 }
 
+#[cfg(not(feature = "mobile"))]
 pub struct Browser {
     viewer: Viewer<Display>,
     events: mpsc::Receiver<Event>,
     controls: Controls,
 }
 
+#[cfg(not(feature = "mobile"))]
 pub struct Shared {
     pub canvas: gpu::Gpu,
     pub sampler: Arc<Sampler>,
@@ -138,6 +180,7 @@ pub struct Shared {
     covers: Arc<grid::Covers>,
 }
 
+#[cfg(not(feature = "mobile"))]
 impl Shared {
     pub fn new(runtime: &xr_runtime::Gpu) -> Self {
         let canvas = gpu::Gpu::new(
@@ -159,12 +202,14 @@ impl Shared {
     }
 }
 
+#[cfg(not(feature = "mobile"))]
 impl Drop for Shared {
     fn drop(&mut self) {
         self.sampler.close();
     }
 }
 
+#[cfg(not(feature = "mobile"))]
 impl Browser {
     pub fn new(
         runtime: &xr_runtime::Gpu,
@@ -193,6 +238,7 @@ impl Browser {
             || {
                 let canvas = shared.canvas.clone();
                 let display = Display {
+                    captions: Cell::default(),
                     video: Cell::new(None),
                     opening: Cell::new(None),
                     extent: runtime.extent,
@@ -356,6 +402,7 @@ impl Browser {
         ) {
             log::info!("Video terminal {state:?}");
             *slot = None;
+            self.viewer.host.captions.take();
             self.controls.stereo = false;
             self.viewer.event(Event::Video(state));
         }
@@ -400,6 +447,7 @@ impl Browser {
     }
 }
 
+#[cfg(not(feature = "mobile"))]
 impl Drop for Browser {
     fn drop(&mut self) {
         self.viewer.input(Input::Close);

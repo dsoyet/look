@@ -1,0 +1,76 @@
+{
+  "real_sidecar": {
+    "operator": true,
+    "mode": "window",
+    "stream": {
+      "codec": "c2.qti.avc.decoder",
+      "dimensions": "1920x1080",
+      "hardware": true,
+      "dual_eye": true,
+      "sphere_returned": true,
+      "caption_input": "local SRT",
+      "probe": false,
+      "caption_layouts": 1,
+      "in_cue": 1,
+      "tile_to_first_frame_us": 0,
+      "first_caption_minus_first_frame_us": 0,
+      "paused": true,
+      "paused_draw_samples": 7,
+      "paused_pts_unchanged": true,
+      "resumed": true,
+      "imported": 20,
+      "rendered": 497,
+      "decoded": 31,
+      "dropped": 4,
+      "preroll": 6
+    },
+    "muted_metacam": true,
+    "capture_removed": true,
+    "temporary_package_removed": true,
+    "lock_released": true
+  },
+  "probe": {
+    "operator": true,
+    "caption_input": "in-memory probe only",
+    "streams": [
+      {
+        "codec": "c2.qti.avc.decoder",
+        "dimensions": "1920x1080",
+        "hardware": true,
+        "dual_eye": true,
+        "sphere_returned": true,
+        "requests": 13,
+        "drawn": 13,
+        "caption_layouts": 14,
+        "stereo_layouts": 0,
+        "seek_draws_with_caption_at_same_pts": 13,
+        "paused": true,
+        "resumed": true,
+        "probe": true,
+        "imported": 198,
+        "rendered": 788,
+        "decoded": 405,
+        "dropped": 0
+      },
+      {
+        "codec": "c2.qti.hevc.decoder",
+        "dimensions": "8192x4096",
+        "hardware": true,
+        "dual_eye": true,
+        "sphere_returned": true,
+        "requests": 13,
+        "drawn": 13,
+        "caption_layouts": 14,
+        "stereo_layouts": 13,
+        "seek_draws_with_caption_at_same_pts": 13,
+        "paused": true,
+        "resumed": true,
+        "probe": true,
+        "imported": 240,
+        "rendered": 1109,
+        "decoded": 1162,
+        "dropped": 1
+      }
+    ]
+  }
+}

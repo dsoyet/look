@@ -112,7 +112,7 @@ fn rotation(view: &xr::View) -> Quat {
 
 impl Application for Screen {
     const QUAD_EXTENT: Option<[u32; 2]> = Some(platform::SIZE);
-    const MAX_PANELS: usize = MAX_WINDOWS;
+    const MAX_PANELS: usize = MAX_WINDOWS + 1;
     const ANDROID_VIDEO: bool = true;
     const RIGHT_CONTROLLER: bool = true;
     const HAND_TRACKING: bool = true;
@@ -199,7 +199,9 @@ impl Application for Screen {
                 break;
             }
         }
-        if immersive && video.is_some() {
+        if immersive && let Some(slot) = video {
+            let w = self.windows.slots[slot].as_mut().unwrap();
+            w.content.subtitles(&mut frame, &w.space);
             return;
         }
         let focus = self.windows.focus;
@@ -219,6 +221,10 @@ impl Application for Screen {
             if let Err(e) = self.panel.draw(&mut frame, slot, &w.space, &mut w.content) {
                 log::error!("Panel {slot} draw: {e:#}");
             }
+        }
+        if let Some(slot) = video {
+            let w = self.windows.slots[slot].as_mut().unwrap();
+            w.content.subtitles(&mut frame, &w.space);
         }
     }
 }

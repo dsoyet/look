@@ -7,6 +7,7 @@ if __name__ == "__main__":
 
 import argparse
 import math
+import os
 import re
 import subprocess as sp
 import sys
@@ -126,12 +127,33 @@ def spatial(c, index, files, wait):
     wait("MR requested=false")
 
 
-def playback(c, log, wait, index, stereo):
+def playback(c, log, wait, index, stereo, capture):
     wait(f"Thumbnail show index={index} ", 60)
     start = len(log())
     point(c, index)
     tap(c)
     wait("AHB -> XR x2", 20, start)
+    if capture:
+        if "PLAY_AUDIO: ignore" not in adb(
+            "shell", "cmd", "appops", "get", "com.oculus.metacam", "PLAY_AUDIO"
+        ):
+            raise RuntimeError("Muted MetaCam required")
+        if "Caption source=probe" in log()[start:]:
+            raise RuntimeError("Expected a real sidecar")
+        if "Caption pts_us=" not in log()[start:]:
+            tap(c, "X")
+        wait("Caption pts_us=", 18, start)
+        tap(c)
+        wait("paused=1", 5, start)
+        try:
+            shot("caption")
+        finally:
+            (OUT / "caption.png").unlink(missing_ok=True)
+        tap(c)
+        wait("paused=0", 5, start)
+        tap(c, "B")
+        wait("Sphere rows=", 8, start)
+        return
     time.sleep(1.1)
     if stereo:
         tap(c, "A")
@@ -158,6 +180,11 @@ def playback(c, log, wait, index, stereo):
     data = log()[start:]
     if "hardware=1" not in data or "M21 draw" not in data or "M21 xr" not in data:
         raise RuntimeError("Missing hardware seek evidence")
+    if "Caption source=probe" in data:
+        mode = "true" if stereo else "false"
+        if not re.search(r"Caption pts_us=\d+ stereo=" + mode, data):
+            raise RuntimeError("Missing probe layer in target projection")
+        print("Caption render probe passed, stereo", mode)
     print(
         "Requests / executed / drawn",
         data.count("M21 request"),
@@ -195,6 +222,8 @@ def run(args):
         stream = sp.Popen(
             [
                 "adb",
+                "-s",
+                os.environ["ANDROID_SERIAL"],
                 "logcat",
                 "-v",
                 "epoch",
@@ -250,7 +279,7 @@ def run(args):
                 if not clips:
                     raise RuntimeError("Uncovered: no Movies videos")
                 page = 0
-                for stereo in (False, True):
+                for stereo in ((False,) if args.capture_caption else (False, True)):
                     candidates = [i for i in clips if ("180" in files[i]) == stereo]
                     explicit = args.stereo_index if stereo else args.window_index
                     if explicit is not None:
@@ -266,7 +295,7 @@ def run(args):
                     )
                     turn(c, index // 15 - page)
                     page = index // 15
-                    playback(c, log, wait, index, stereo)
+                    playback(c, log, wait, index, stereo, args.capture_caption and not stereo)
                 for name, pattern in (
                     ("AV1", r": MediaCodec=.*video/av01 "),
                     ("10-bit", r": buffer format=\S+ bits=10 "),
@@ -288,7 +317,7 @@ def run(args):
                 s
                 for s in lines
                 if re.search(
-                    r": (M21 |MediaCodec=|wgpu Vulkan AHB |AV clock_us=|VR180 enabled=|Thumbnail click |seek request|paused=|close imported=|buffer format=|Sphere rows=|Sphere released|Layout |MR requested=|Thumbnail show index=)",
+                    r": (Caption |M21 |MediaCodec=|wgpu Vulkan AHB |AV clock_us=|VR180 enabled=|Thumbnail click |seek request|paused=|close imported=|buffer format=|Sphere rows=|Sphere released|Layout |MR requested=|Thumbnail show index=)",
                     s,
                 )
             ]
@@ -300,6 +329,7 @@ if __name__ == "__quest__":
     parser.add_argument(
         "suite", choices=("hands", "inventory", "smoke", "lock", "spatial", "playback")
     )
+    parser.add_argument("--capture-caption", action="store_true")
     parser.add_argument("--window-index", type=int)
     parser.add_argument("--stereo-index", type=int)
     parser.add_argument("legacy_case", nargs="?")

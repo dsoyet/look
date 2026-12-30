@@ -22,7 +22,7 @@ use desktop as platform;
 mod document;
 mod gpu;
 mod grid;
-#[cfg(any(test, target_os = "android"))]
+#[cfg(any(test, all(target_os = "android", not(feature = "mobile"))))]
 #[path = "../android/hands.rs"]
 mod hands;
 mod layout;
@@ -42,16 +42,20 @@ mod smb;
 #[cfg(target_os = "android")]
 #[path = "../android/source.rs"]
 mod source;
-#[cfg(any(test, target_os = "android"))]
+#[cfg(any(test, all(target_os = "android", not(feature = "mobile"))))]
 #[path = "../android/spatial.rs"]
 mod spatial;
-#[cfg(any(test, target_os = "android"))]
+#[cfg(any(test, all(target_os = "android", not(feature = "mobile"))))]
 #[path = "../android/sphere.rs"]
 mod sphere;
-#[cfg(target_os = "android")]
+#[cfg(all(target_os = "android", not(feature = "mobile")))]
 #[path = "../android/lib.rs"]
 mod xr_backend;
 use scene::*;
+#[cfg(feature = "mobile")]
+use winit::platform::android::activity::AndroidApp;
+#[cfg(all(target_os = "android", not(feature = "mobile")))]
+use xr_runtime::AndroidApp;
 mod model;
 mod pdf;
 mod picture;

@@ -1,5 +1,6 @@
 //! Worker-only synchronous bindings. One signed connection owns all of its handles.
 //! No SMB URLs or native diagnostics cross the credential boundary.
+use super::AndroidApp;
 use std::{
     ffi::{CStr, CString, c_char, c_void},
     hash::{DefaultHasher, Hash, Hasher},
@@ -10,7 +11,6 @@ use std::{
         atomic::{AtomicBool, Ordering},
     },
 };
-use xr_runtime::AndroidApp;
 
 struct Config {
     server: CString,

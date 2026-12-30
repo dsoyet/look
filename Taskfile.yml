@@ -141,28 +141,54 @@ tasks:
     interactive: true
     cmds:
       - uv run android/configure_smb.py {{.CLI_ARGS}}
+  runtime:android:
+    internal: true
+    cmds:
+      - mkdir -p dist/{{.FLAVOR}}/lib/arm64-v8a dist/META-INF
+      - task: preview:xr
+      - task: smb:xr
+      - cp target/smb-android/lib/libsmb2.so dist/{{.FLAVOR}}/lib/arm64-v8a/
+      - cp target/libsmb2/LICENCE-LGPL-2.1.txt dist/META-INF/
+      - mkdir -p dist/{{.FLAVOR}}/dex
+      - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d dist/{{.FLAVOR}}/dex android/SourceConfig.java
+      - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 30 --output dist/{{.FLAVOR}}/dex dist/{{.FLAVOR}}/dex/com/dsoyet/look/SourceConfig.class; exit $LASTEXITCODE'
+      - cp target/xr-preview/lib/libpdfium.so target/xr-preview/jni/arm64-v8a/libarchive-jni.so dist/{{.FLAVOR}}/lib/arm64-v8a/
+      - task: key
+  build:android:
+    env:
+      CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android30-clang.cmd'
+    cmds:
+      - task: runtime:android
+        vars: { FLAVOR: mobile }
+      - cargo build -p look-mobile --release --locked --target aarch64-linux-android
+      - cp target/aarch64-linux-android/release/liblook_mobile.so dist/mobile/lib/arm64-v8a/
+      - task: package:android
+        vars: { SUFFIX: '', PACKAGE_SUFFIX: '' }
+      - task: package:android
+        vars: { SUFFIX: '-test', PACKAGE_SUFFIX: '.test' }
+  package:android:
+    internal: true
+    cmds:
+      - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest mobile/AndroidManifest.xml --rename-manifest-package com.dsoyet.look.mobile{{.PACKAGE_SUFFIX}} -o dist/mobile/base.apk'
+      - jar uf dist/mobile/base.apk -C dist/mobile lib -C dist META-INF/LICENCE-LGPL-2.1.txt -C dist/mobile/dex classes.dex
+      - '"{{.BT}}/zipalign.exe" -f 4 dist/mobile/base.apk dist/mobile/aligned.apk'
+      - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/look-android{{.SUFFIX}}.apk dist/mobile/aligned.apk
+
   build:xr:
     env:
       CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android30-clang.cmd'
     cmds:
       - mkdir -p dist/xr/lib/arm64-v8a dist/META-INF
       - task: loader
-      - task: preview:xr
-      - task: smb:xr
-      - cp target/smb-android/lib/libsmb2.so dist/xr/lib/arm64-v8a/
-      - cp target/libsmb2/LICENCE-LGPL-2.1.txt dist/META-INF/
-      - mkdir -p dist/dex
-      - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d dist/dex android/SourceConfig.java
-      - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 30 --output dist/dex dist/dex/com/dsoyet/look/SourceConfig.class; exit $LASTEXITCODE'
-      - cp target/xr-preview/lib/libpdfium.so target/xr-preview/jni/arm64-v8a/libarchive-jni.so dist/xr/lib/arm64-v8a/
-      - task: key
+      - task: runtime:android
+        vars: { FLAVOR: xr }
       - pwsh -NoProfile -Command 'if ((Get-FileHash dist/loader.aar).Hash -ne "0922D6C2AB25191437CC67658E853ABAE85D4E7E8987730B2F334E8053BA712E") { throw "Invalid loader" }'
       - tar.exe -xf dist/loader.aar -C dist jni/arm64-v8a/libopenxr_loader.so META-INF/LICENSE
       - cp dist/jni/arm64-v8a/libopenxr_loader.so dist/xr/lib/arm64-v8a/
       - cargo build -p look-xr --release --locked --target aarch64-linux-android
       - cp target/aarch64-linux-android/release/liblook_xr.so dist/xr/lib/arm64-v8a/
       - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest android/AndroidManifest.xml -o dist/xr/base.apk'
-      - jar uf dist/xr/base.apk -C dist/xr lib -C dist META-INF/LICENSE -C dist META-INF/LICENCE-LGPL-2.1.txt -C dist/dex classes.dex
+      - jar uf dist/xr/base.apk -C dist/xr lib -C dist META-INF/LICENSE -C dist META-INF/LICENCE-LGPL-2.1.txt -C dist/xr/dex classes.dex
       - '"{{.BT}}/zipalign.exe" -f 4 dist/xr/base.apk dist/xr/aligned.apk'
       - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/look-xr.apk dist/xr/aligned.apk
 
@@ -186,13 +212,16 @@ tasks:
       - mkdir -p dist/operator/lib/arm64-v8a
       - cp dist/xr/lib/arm64-v8a/*.so dist/operator/lib/arm64-v8a/
       - |
-        {{if eq .STEREO "1"}}
+        {{if eq .CAPTIONS "1"}}
+        cargo build -p look-xr --release --locked --target aarch64-linux-android --features caption-test
+        cp target/aarch64-linux-android/release/liblook_xr.so dist/operator/lib/arm64-v8a/
+        {{else if eq .STEREO "1"}}
         cargo build -p look-xr --release --locked --target aarch64-linux-android --features stereo-test
         cp target/aarch64-linux-android/release/liblook_xr.so dist/operator/lib/arm64-v8a/
         {{end}}
       - pwsh -NoProfile -File android/operator-package.ps1
       - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest dist/operator/AndroidManifest.xml -o dist/operator/base.apk'
-      - jar uf dist/operator/base.apk -C dist/operator lib -C dist/operator assets -C dist META-INF/LICENSE -C dist META-INF/LICENCE-LGPL-2.1.txt -C dist/dex classes.dex
+      - jar uf dist/operator/base.apk -C dist/operator lib -C dist/operator assets -C dist META-INF/LICENSE -C dist META-INF/LICENCE-LGPL-2.1.txt -C dist/xr/dex classes.dex
       - '"{{.BT}}/zipalign.exe" -f 4 dist/operator/base.apk dist/operator/aligned.apk'
       - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/look-test.apk dist/operator/aligned.apk
   install:xr-test:
@@ -235,3 +264,45 @@ tasks:
     desc: Check one locked Operator interaction using the built Look Test APK
     cmds:
       - uv run --no-project python android/real_test.py --install-test lock
+
+  install:android:
+    requires: { vars: [DEVICE] }
+    env:
+      LOOK_DEVICE: '{{.DEVICE}}'
+    cmds:
+      - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; & (uv run --no-project python android/quest.py --lock) -Project Look -Device $transport -Action { uv run --no-project python -B android/mobile.py --serial $transport --install }'
+
+  run:android:
+    requires: { vars: [DEVICE] }
+    env:
+      LOOK_DEVICE: '{{.DEVICE}}'
+    cmds:
+      - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; & (uv run --no-project python android/quest.py --lock) -Project Look -Device $transport -Action { uv run --no-project python -B android/mobile.py --serial $transport --launch }'
+
+  test:android:
+    requires: { vars: [DEVICE] }
+    env:
+      LOOK_DEVICE: '{{.DEVICE}}'
+    cmds:
+      - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; & (uv run --no-project python android/quest.py --lock) -Project Look -Device $transport -Action { uv run android/mobile.py --serial $transport }'
+
+  configure:android-smb:
+    interactive: true
+    requires: { vars: [DEVICE] }
+    env:
+      LOOK_DEVICE: '{{.DEVICE}}'
+    cmds:
+      - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; & (uv run --no-project python android/quest.py --lock) -Project Look -Device $transport -Action { uv run android/configure_smb.py --mobile $transport {{.CLI_ARGS}} }'
+  storage:android:
+    requires: { vars: [DEVICE] }
+    env:
+      LOOK_DEVICE: '{{.DEVICE}}'
+    cmds:
+      - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; & (uv run --no-project python android/quest.py --lock) -Project Look -Device $transport -Action { adb -s $transport shell am start -a android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION -d package:com.dsoyet.look.mobile }'
+
+  test:android-install:
+    requires: { vars: [DEVICE] }
+    env:
+      LOOK_DEVICE: '{{.DEVICE}}'
+    cmds:
+      - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; & (uv run --no-project python android/quest.py --lock) -Project Look -Device $transport -Action { uv run --no-project python -B android/mobile.py --serial $transport --check-install }'

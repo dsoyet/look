@@ -1,6 +1,6 @@
 # Look
 
-Look is a read-only, borderless Windows x64 file viewer. It uses DX12 and one wgpu device. Gallery owns presentation exclusively during video playback.
+Look is a read-only file viewer for Windows x64, [Android phones and tablets](#android-phones-and-tablets-m23m24) and Quest 3. All three platforms support [automatic Chinese subtitles](#automatic-chinese-subtitles-m25m26). The borderless Windows app uses DX12 and one wgpu device. Gallery owns presentation exclusively during video playback.
 
 The [Quest 3 app](#quest-3) shares the viewer and Grid, supports Touch and hands in two spatial windows, and plays flat, curved and stereo VR180 video on the OpenXR device.
 
@@ -157,13 +157,16 @@ Grip + a short stick click cycles **Sphere → Quad → Cylinder → Sphere** in
 
 ### Local files and Touch (M4–M5, M19)
 
-On Quest 3, open **All files access** in Android's special app access settings and select **Look**. If the headset menus hide this page, use an authorized ADB connection to open it on the headset. Select the Quest with `ANDROID_SERIAL` if multiple devices are connected.
+On Quest 3, open **All files access** in Android's special app access settings and select **Look**. If the headset menus hide this page, set `$env:ANDROID_SERIAL` to the authorized Quest's ADB ID and open the page in PowerShell under the shared lock.
 
-```sh
-adb shell am start -a android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION -d package:com.dsoyet.look
+```powershell
+$lock = uv run --no-project python android/quest.py --lock
+& $lock -Project Look -Device $env:ANDROID_SERIAL -Action {
+    adb -s $env:ANDROID_SERIAL shell am start -a android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION -d package:com.dsoyet.look
+}
 ```
 
-Choose whether to enable access on the system page. The command only opens settings. Android 11+ grants broad read/write access with [MANAGE_EXTERNAL_STORAGE](https://developer.android.com/training/data-storage/manage-all-files). Look uses it only to list and read shared files, including non-media formats. Android's restrictions on other apps' private directories still apply. Revoke access on the same page. After either change, fully close and relaunch Look (`adb shell am force-stop com.dsoyet.look`, then `task run:xr`).
+Choose whether to enable access on the system page. The command only opens settings. Android 11+ grants broad read/write access with [MANAGE_EXTERNAL_STORAGE](https://developer.android.com/training/data-storage/manage-all-files). Look uses it only to list and read shared files, including non-media formats. Android's restrictions on other apps' private directories still apply. Revoke access on the same page. After either change, fully close Look on the headset and relaunch with `task run:xr`.
 
 Press **A** in Grid to open the transparent tree. Select **sdcard** for `/sdcard/`, including Movies, Download, DCIM, Pictures and custom folders. Open originals in place without importing them. **files** is Look's own directory, normally `/sdcard/Android/data/com.dsoyet.look/files`. It works without a grant. A configured **SMB** folder still opens first. Otherwise Look starts at **sdcard** when available and **files** when unavailable. A second window follows the same local preference.
 
@@ -173,9 +176,9 @@ Only the separate test APK includes the Operator layer. Look shares Viewer, Grid
 
 ### Shared Quest 3 test lock
 
-Set `ANDROID_SERIAL` to the authorized Quest when multiple devices are connected. Existing Android commands use the [XR PowerShell 7.4+ tool](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/quest-test.ps1) automatically. [The launcher](android/quest.py) verifies the pinned SHA-256, preferring a matching sibling XR checkout and otherwise caching the exact GitHub version in `dist/`. This pin is independent of the Rust library.
+Set `ANDROID_SERIAL` to the authorized Quest when multiple devices are connected. Device tasks use the [XR PowerShell 7.4+ tool](https://github.com/dsoyet/xr/blob/5edcca15d619b6a71e313f774531c0a1976318f2/quest-test.ps1) at the same commit as the XR library. [The launcher](android/quest.py) verifies the pinned SHA-256, preferring a matching sibling XR checkout and otherwise caching the exact GitHub version in `dist/`.
 
-Local builds and offline checks can run in parallel. Each device task holds `Global\Quest3-XR-Test` through setup and cleanup. A combined test removes its newly installed Look Test package after checking its identity. Explicit installation and existing profiles remain available for multi-step checks. Use `QUEST3_TEST_TIMEOUT_SECONDS` to change the 300-second wait. On an interrupted run, follow [XR recovery guidance](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/README.md#shared-quest-3-test-lock-on-cs64) before retrying. Keep MetaCam muted.
+Local builds and offline checks can run in parallel. Each Quest task holds `Global\Quest3-XR-Test` through setup and cleanup. Phones and tablets each use `Global\Android-<physical-serial>-Test` across USB and Wi-Fi. A combined test removes its newly installed Look Test package after checking its identity. Explicit installation and existing profiles remain available for multi-step checks. Use `QUEST3_TEST_TIMEOUT_SECONDS` to change the 300-second wait. On an interrupted run, follow [XR recovery guidance](https://github.com/dsoyet/xr/blob/5edcca15d619b6a71e313f774531c0a1976318f2/README.md#shared-quest-3-test-lock-on-cs64) before retrying. Keep MetaCam muted.
 
 ### Video and VR180 (M6–M7)
 
@@ -195,8 +198,8 @@ per video. Tiles switch every three seconds. A folder can mix stills and
 video covers. Selecting a video opens at the PTS of the displayed sample.
 Sampling is silent and yields the single video decoder to playback. Gallery
 scales imported buffers into the Canvas tile cache on the session GPU.
-For a cold start, append `--ez static true` or `--ef interval 1.5` to
-`adb shell am start -W -n com.dsoyet.look/android.app.NativeActivity`.
+For a cold start inside the locked PowerShell action above, append `--ez static true` or `--ef interval 1.5` to
+`adb -s $env:ANDROID_SERIAL shell am start -W -n com.dsoyet.look/android.app.NativeActivity`.
 
 The [Quest 3 measurements](ACCEPTANCE.md#quest-m10) include both 8-bit and
 10-bit buffers. The player handles visible crops, range and matrix selection
@@ -275,3 +278,32 @@ Run on an authorized Quest 3. The launcher selects a single eureka headset or ho
 | `task fixtures:xr-hdr`, `task fixtures:xr-windows` | Same read-only inventory as `fixtures:xr-media`. |
 
 Playback infers candidates from the presence of 180 and 8K in names. To select known real clips append `-- --window-index N --stereo-index M` to the media task. Indices are zero-based positions in the sorted Movies Grid, including folders. The wall test needs a video on the first page. Summaries and numeric traces stay under `dist/quest-*`. Only publish reviewed, anonymous aggregates. See [acceptance](ACCEPTANCE.md) for measured codecs and gaps.
+
+## Android phones and tablets (M23–M24)
+
+Use the same Rust ARM64, Android SDK, NDK, JDK, Task, PowerShell 7 and uv setup as the Quest build. The mobile APK is `dist/look-android.apk`, package `com.dsoyet.look.mobile`. It contains no OpenXR loader or Meta SDK. Build once, then set `$serial` to the authorized phone or tablet's USB or Wi-Fi transport from `adb devices -l`. Use a separate PowerShell process for each device.
+
+```powershell
+task build:android
+$serial = '<phone-or-tablet-adb-id>'
+task install:android DEVICE=$serial
+task run:android DEVICE=$serial
+```
+
+On the two authorized Android 15 HyperOS devices, `install:android` verifies the device and APK manifest, wakes the display, stages a unique temporary APK and runs `pm install -r` via authorized shell Root. It checks the UID's `MANAGE_EXTERNAL_STORAGE` AppOp, granting it only when missing, first via shell and via Root only on failure. Existing data and authorization survive replacement. Look itself runs as an ordinary app. Other devices can use the signed APK directly.
+
+`task storage:android DEVICE=$serial` opens Android's all-files page to review, grant or revoke access. Without permission, browse the app's external files. After granting access, Look starts in Download when available. The tree exposes public storage, app files and any configured share. Use `task configure:android-smb DEVICE=$serial` to provision a separate app-private SMB profile via the existing sealed transfer. Append `-- --forget` to remove that profile. Media access is read-only.
+
+Tap to open, swipe vertically to scroll, pinch to change density or image zoom, and hold to select. Tap with two fingers to toggle the directory tree. System Back dismisses the current view or moves up. In video, tap the centre to pause or resume. The outer 30% on either side steps backward or forward by one minute. Hold a side to scan through keyframes, then release to refine. Hold the centre to switch between flat and VR180, and drag to look around. VR180 and 180_LR / 180_SBS filename hints start in the projected view.
+
+`task test:android-install DEVICE=$serial` installs and upgrades the release and test APKs. It keeps the authorized release installation, checks actual Favorites playback and exit, verifies a temporary test-only data marker across replacement, then removes the test instance. Both packages must have the same signing key as any version being replaced. It refuses to overwrite an existing test installation.
+
+`task test:android DEVICE=$serial` installs a separate signed test package, grants it temporary public access, and drives the existing Favorites and Copy directories in Download. It restores rotation and removes its own test installation. It leaves existing installations alone. The JSON under `dist/` contains status and metrics. The hardware path uses the same MediaCodec, AHardwareBuffer, AAudio and Vulkan YCbCr code as Quest. Unsupported streams fail without CPU video fallback.
+
+## Automatic Chinese subtitles (M25–M26)
+
+Place sidecars next to the video on local storage or in the configured SMB folder. For `clip-2_180_LR.mp4`, use e.g. `clip-2_180_LR.ja.whisperjav.chinese.srt`. Keep the whole stem, including the segment. Case and Unicode canonical differences are accepted. Separate trailing tags with dots, underscores, hyphens or spaces. An independent `chinese` token wins even after `ja`. Next come zh-CN, zh-Hans or chs, then zh-TW, zh-Hant or cht. Unmarked tracks require Chinese language evidence. Japanese originals, other segments and subtrans intermediates are skipped. Within a language rank, the player tries SRT, ASS, SSA and VTT in that order, breaking ties by normalized and original filename.
+
+The player reads SRT, ASS, SSA and WebVTT up to 8 MiB per file, including UTF-8, UTF-16, GBK, GB18030 and Big5. It supports line breaks, overlapping cues and basic text styles. There is no online lookup, embedded or picture subtitle decoding, karaoke or language picker. The text follows the accepted frame PTS during seeks. Windows draws within Gallery's Surface ownership. Phones and tablets overlay the final Surface. Quest uses a retained transparent layer near the bottom of the window or a head-relative stereo-visible quad in VR180.
+
+For a real sidecar on the headset, `task test:xr-media -- --window-index N --capture-caption` limits playback to the selected flat video, requires muted MetaCam and removes its temporary capture immediately. The optional `task build:xr-test CAPTIONS=1` builds an Operator-only text probe in `dist/look-test.apk` for devices without suitable sidecars. It uses synthetic text in memory over real video. Report such runs separately from automatic discovery. The regular Quest Release APK never enables the probe.

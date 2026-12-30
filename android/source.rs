@@ -31,7 +31,7 @@ static STAGING: LazyLock<io::Result<PathBuf>> = LazyLock::new(|| {
     Ok(dir)
 });
 
-pub fn init(app: &xr_runtime::AndroidApp) {
+pub fn check_public(app: &AndroidApp) {
     use jni::{JavaVM, jni_sig, jni_str};
     // NativeActivity owns the VM throughout android_main. API 30 is our minimum.
     let vm = unsafe { JavaVM::from_raw(app.vm_as_ptr().cast()) };
@@ -49,6 +49,10 @@ pub fn init(app: &xr_runtime::AndroidApp) {
         let _ = PUBLIC.set(path);
     }
     log::info!("Public storage available={}", public().is_some());
+}
+
+pub fn init(app: &AndroidApp) {
+    check_public(app);
     if let Some(id) = smb::init(app) {
         let _ = ROOT.set(Path::new("/SMB").join(id).join("SMB"));
     }

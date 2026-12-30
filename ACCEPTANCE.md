@@ -333,3 +333,45 @@ CS64、Quest 3，基线 Look bdf2295 + Gallery e7ed2fc，仅给旧定位路径�
 Windows Release、格式、Clippy、27 项测试通过，Gallery Release、Clippy 和 12 项测试通过，Android ARM64 Release 与 Clippy 通过。现有混合 Grid 短回归 0 回退。D3D12VA 直接 SRV 短播 1080p60 AVC、4K24 AV1 和带 WinMM 音频的 540p30 各 48 帧，重复、丢帧、视频上传和中间复制均为零，音画偏差 P95 5.96 ms。Windows 播放和 Surface 交接实现未改，未重复完整历史交接测试。M13 留在 TODO。
 
 正式 APK 安装后核对设备端 SHA-256 为 370b7edb66fb1ab0c579a35e3efa9b181ed74bb0ff2f9b4cebe24a5c682d1bf9，与本地构建一致。测试包和 Operator 转发已清理，公共存储授权仍为 allow，MetaCam PLAY_AUDIO 仍为 ignore。
+
+## M23–M26 · 2026-12-31
+
+CS64，wgpu 31.0.1。Look 固定 [Gallery 5b66496](https://github.com/dsoyet/gallery/commit/5b66496c96dc5b14d6188e70ba2e9cdf1c44bfe3) 和 [XR 5edcca1](https://github.com/dsoyet/xr/commit/5edcca15d619b6a71e313f774531c0a1976318f2)。Windows Release、Clippy、Look 27 项和 Gallery 17 项测试通过。普通 Android 和 Quest 3 ARM64 Release、Clippy 通过。Quest 构建时 XR 为 a3e3bf2，之后仅更新部署工具、文档及证据，已核对两个版本的运行库源码和依赖一致。Gallery 独立 Android 构建及测试通过，本轮未部署独立应用。M13 保留在 TODO。
+
+### 手机和平板
+
+两台 Android 15 设备分别持有按物理序列号区分的全局锁。只读使用 Download 下 Favorites 的 1080p 普通视频和 Copy 的 4096×2048 VR180 原件。前者配同主干 SRT，后者配真实 WhisperJAV 长后缀中文字幕。下表的字幕计数为落在相应字幕时间窗内的布局事件数 / 全部布局事件数。音画偏差为未暂停时 AAudio 时钟与视频 PTS 绝对差的中位数。
+
+| 设备与脱敏记录 | 竖屏 → 横屏列数 | 普通视频字幕 | VR180 字幕 | 普通视频 / VR180 音画偏差 |
+| --- | --- | --- | --- | --- |
+| [手机 25053RT47C](evidence/m26-phone.json) · Adreno 825 · c2.qti | 2 → 3 | 12/12 | 5/5 | 15.50 / 9.45 ms |
+| [平板 25053RP5CC](evidence/m26-tablet.json) · Mali-G925 · c2.xring | 3 → 4 | 11/11 | 6/6 | 19.63 / 8.54 ms |
+
+两机均出现动态缩略图，长按选择、滑动滚动和旋转后选择保留通过。按索引触发 Grid 点击路径，四次首帧与所选缩略图 PTS 差均为 0 µs。MediaCodec 硬解，经 AHardwareBuffer 在宿主 Vulkan 设备直接采样到 Surface。暂停后旋转均只打开一次视频，恢复时位置未变。横竖屏截图在内存中统计底部黑白边缘，未做 OCR。两机均在 VR180 中拖动视角、连续定位并返回 Grid，普通视频经连续快进到达真实片尾后返回 Grid。定位请求可以合并，记录中的请求数不代表逐个呈现的画面数。
+
+另一个 8192×4096 HEVC60 样本未达到流畅同步播放。手机在 AMediaCodec_configure 返回 -10000，平板可以解码，但该轮音画偏差中位数 224.984 ms，旋转后恢复播放峰值约 608 ms。没有改用软件解码或 CPU 复制视频。
+
+### HyperOS 无人值守部署
+
+两机并行执行独立安装验收，自动亮屏，全程无需人工确认。正式包和独立测试包各自首装并覆盖，8 次 Root 预检均返回 UID 0。检查清单后通过唯一临时路径执行 pm install -r，独立测试包附加 -t。4 次初始授权均由普通 Shell 完成，4 次覆盖检测到已有 UID 授权，跳过写入。Root 授权回退、安装失败及取消清理由离线测试覆盖。
+
+正式应用分别读取 Favorites 并播放已有视频至少 60 帧，退回 Grid 后停止。两台测试包各启动两次，专属标记跨升级保留，检查后清理标记并卸载。重新获取两把锁确认临时 APK 和测试包均无残留，正式包保留 MANAGE_EXTERNAL_STORAGE 的 allow 状态。两机正式包均与 `dist/look-android.apk` 的 SHA-256 `58d244f3f2ea362c33a7f1f9deebdbfa031ba405847a53971678aab2d76b62c7` 一致。详见两机记录中的 `unattended_install`。
+
+### Quest 3
+
+[脱敏记录](evidence/m26-quest.json)分开保存真实 SRT 和内存探针。使用原 Global\Quest3-XR-Test 锁、ADB 安装与 Meta XR Operator。普通窗口真实 SRT 测试中，1080p AVC 硬解并通过 Vulkan AHardwareBuffer 双眼绘制。缩略图、首帧和唯一一次字幕布局的 PTS 相同，位于起播字幕时间窗内。暂停期间 7 个绘制采样保持同一 PTS，继续后前进并返回 3×5 球面墙。共绘制 497 次，解码器报告 4 帧丢弃。静音 MetaCam 截图用后删除，测试包清理和锁释放成功。
+
+未找到匹配的 VR180 外挂字幕。另用独立 Operator 构建在真实 1080p AVC 窗口和 8192×4096 HEVC VR180 上注入内存文字，两片各 13 次定位都记录到与新画面 PTS 一致的字幕层更新，分别丢弃 0 / 1 帧。均完成暂停、继续及返回球面墙。探针仅用于验证 GPU 合成与定位同步，未计入真实字幕自动发现。未进行佩戴者阅读评价。
+
+### Windows
+
+[短基准与交互数据](evidence/m26-windows.json)以 Look 1311657 为基线，同片各运行一次。D3D12VA 直接 SRV、WinMM，视频上传和中间复制均为 0。两组各版本都未丢帧。
+
+| 样本 | 提交帧数，基线 → 当前 | 提交间隔 P95 | 音画偏差 P95 |
+| --- | --- | --- | --- |
+| 6 s VR180，真实 WhisperJAV 长后缀中文字幕 | 354 → 354 | 17.331 → 17.242 ms | 2.133 → 2.113 ms |
+| 3 s，未匹配字幕 | 82 → 81 | 34.997 → 35.595 ms | 2.533 → 3.492 ms |
+
+上述短测包含启动和音频等待，未测长时间稳定性。首句从 2.600 s 开始，首次字幕布局对应 2.6026 s。暂停 1.6 s 后描边采样不变，继续至字幕间隔后消失。双向定位共 7 次，其中 2 次落入字幕区间，均更新布局。播放期间 Gallery 独占 Surface，停止回调后 Look 恢复配置并绘制 Grid。片尾清除用第 210 帧上限触发，Look VR180 和 Gallery 示例强制平面投影在结束后描边计数均归零。
+
+本轮未对在线 SMB 共享的字幕进行端到端实测，也未逐项复测全部文件预览、触摸手势或历史专项。仅保存匿名指标，未上传私人文件名、原始字幕、缩略图或截图。

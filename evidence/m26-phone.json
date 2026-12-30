@@ -1,0 +1,170 @@
+{
+  "grid": {
+    "dynamic": true,
+    "storage": true,
+    "columns": 2,
+    "selected": true,
+    "scroll": true,
+    "grid_changed": true,
+    "selection_retained": true,
+    "rotated_columns": 3
+  },
+  "copy": {
+    "indexed_size": [
+      4096,
+      2048
+    ],
+    "surface": true,
+    "vr180": true,
+    "tile_delta_us": 0,
+    "pts_start": true,
+    "hardware": true,
+    "caption": true,
+    "audio": true,
+    "pause": true,
+    "rotated": true,
+    "outline_edges": [
+      1807,
+      1983
+    ],
+    "visible_in_both_orientations": true,
+    "single_open": true,
+    "resume": true,
+    "pause_retained": true,
+    "captures": true,
+    "scrub": true,
+    "back": true,
+    "seeks": 7,
+    "settled": 2,
+    "captions": 5,
+    "in_cue": 5,
+    "timeline": true,
+    "av_samples": 92,
+    "av_median_us": 9451.5,
+    "av_samples_us": [
+      0,
+      8583,
+      16529,
+      13945,
+      8320,
+      753,
+      14124,
+      15557,
+      11964,
+      3987,
+      13982,
+      7052,
+      15198,
+      16028,
+      12045,
+      12364
+    ],
+    "frames": 1860
+  },
+  "flat": {
+    "surface": true,
+    "vr180": false,
+    "tile_delta_us": 0,
+    "pts_start": true,
+    "hardware": true,
+    "caption": true,
+    "audio": true,
+    "pause": true,
+    "rotated": true,
+    "outline_edges": [
+      3326,
+      4102
+    ],
+    "visible_in_both_orientations": true,
+    "single_open": true,
+    "resume": true,
+    "pause_retained": true,
+    "captures": true,
+    "eos": true,
+    "back": true,
+    "seeks": 29,
+    "settled": 1,
+    "captions": 12,
+    "in_cue": 12,
+    "timeline": true,
+    "av_samples": 57,
+    "av_median_us": 15495,
+    "av_samples_us": [
+      0,
+      12812,
+      8278,
+      4045,
+      5728,
+      5287,
+      4533,
+      9341,
+      0,
+      5020,
+      4842,
+      4670,
+      5375,
+      6725,
+      2887,
+      3321
+    ],
+    "frames": 1800
+  },
+  "model": "25053RT47C",
+  "api": 35,
+  "role": "phone",
+  "codec_family": "c2.qti",
+  "separate_8k_hevc60_observation": {
+    "configured": false,
+    "AMediaCodec_configure": -10000
+  },
+  "unattended_install": {
+    "release": {
+      "first": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1578,
+        "cleaned": true,
+        "storage": "shell"
+      },
+      "replace": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1360,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "public_scan": true,
+      "video_frames_at_least": 60,
+      "exit_to_grid": true,
+      "permission_retained": true,
+      "apk_sha256": "58d244f3f2ea362c33a7f1f9deebdbfa031ba405847a53971678aab2d76b62c7"
+    },
+    "test": {
+      "first": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1519,
+        "cleaned": true,
+        "storage": "shell"
+      },
+      "replace": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1249,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "launches": 2,
+      "preserved": true,
+      "apk_sha256": "3ab252fa07a62c77f82e7233e90b1cf620c1752bfc50469b478bb81bfed7c9c3",
+      "removed": true
+    },
+    "role": "phone",
+    "lock_acquired_utc": "2026-12-30T20:12:07.2501960Z",
+    "lock_released_utc": "2026-12-30T20:12:20.5742990Z",
+    "reacquired": true,
+    "uid_mode_after_cleanup": "allow",
+    "installed_sha256_verified": true,
+    "staging_files_remaining": 0
+  }
+}

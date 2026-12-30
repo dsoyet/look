@@ -23,7 +23,7 @@ def run(*cmd):
 
 
 def adb(*args):
-    return run("adb", *args)
+    return run("adb", "-s", os.environ["ANDROID_SERIAL"], *args)
 
 
 @contextmanager

@@ -769,13 +769,17 @@ dependencies = [
 [[package]]
 name = "gallery"
 version = "0.2.0"
-source = "git+https://github.com/dsoyet/gallery?rev=10765cc4666751cd3827c009a9b5baafb3b3ea41#10765cc4666751cd3827c009a9b5baafb3b3ea41"
+source = "git+https://github.com/dsoyet/gallery?rev=5b66496c96dc5b14d6188e70ba2e9cdf1c44bfe3#5b66496c96dc5b14d6188e70ba2e9cdf1c44bfe3"
 dependencies = [
  "anyhow",
  "ash",
  "bytemuck",
  "cc",
+ "chardetng",
+ "encoding_rs",
+ "glyphon",
  "pollster",
+ "unicode-normalization",
  "wgpu",
  "windows",
  "winit",
@@ -1217,6 +1221,41 @@ dependencies = [
  "glyphon",
  "image",
  "libloading 0.8.9",
+ "percent-encoding",
+ "png 0.18.1",
+ "pollster",
+ "pulldown-cmark",
+ "quick-xml 0.38.4",
+ "resvg",
+ "roxmltree 0.21.3",
+ "syntect",
+ "tempfile",
+ "tobj",
+ "wgpu",
+ "winit",
+ "zip",
+]
+
+[[package]]
+name = "look-mobile"
+version = "0.1.0"
+dependencies = [
+ "android_logger",
+ "anyhow",
+ "base64 0.22.1",
+ "bytemuck",
+ "chardetng",
+ "csv",
+ "encoding_rs",
+ "gallery",
+ "glam",
+ "gltf",
+ "glyphon",
+ "image",
+ "jni",
+ "libloading 0.8.9",
+ "log",
+ "ndk-sys",
  "percent-encoding",
  "png 0.18.1",
  "pollster",
@@ -2821,6 +2860,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3b09c83c3c29d37506a3e260c08c03743a6bb66a9cd432c6934ab501a190571f"
 
 [[package]]
+name = "unicode-normalization"
+version = "0.1.26"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d"
+dependencies = [
+ "tinyvec",
+]
+
+[[package]]
 name = "unicode-properties"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3605,7 +3653,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 [[package]]
 name = "xr-runtime"
 version = "0.1.0"
-source = "git+https://github.com/dsoyet/xr?rev=eb0d57b61a2520b2a01fd1f6486e852eb61a1106#eb0d57b61a2520b2a01fd1f6486e852eb61a1106"
+source = "git+https://github.com/dsoyet/xr?rev=5edcca15d619b6a71e313f774531c0a1976318f2#5edcca15d619b6a71e313f774531c0a1976318f2"
 dependencies = [
  "android-activity",
  "anyhow",

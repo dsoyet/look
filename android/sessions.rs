@@ -1,5 +1,7 @@
 //! Routing and decoder ownership independent of OpenXR handles.
+#[cfg(not(feature = "mobile"))]
 use super::spatial::Spatial;
+#[cfg(not(feature = "mobile"))]
 use glam::{Mat4, Quat, Vec3};
 use std::sync::{
     Arc, Mutex, Weak,
@@ -8,11 +10,13 @@ use std::sync::{
 
 pub const MAX_WINDOWS: usize = 2;
 
+#[cfg(not(feature = "mobile"))]
 pub struct Window<T> {
     pub space: Spatial,
     pub content: T,
 }
 
+#[cfg(not(feature = "mobile"))]
 pub struct Windows<T> {
     pub slots: [Option<Window<T>>; MAX_WINDOWS],
     pub focus: usize,
@@ -20,6 +24,7 @@ pub struct Windows<T> {
     captured: bool,
 }
 
+#[cfg(not(feature = "mobile"))]
 impl<T> Windows<T> {
     pub fn new(limit: usize, anchor: Mat4, first: T) -> Self {
         Self {

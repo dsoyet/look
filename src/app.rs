@@ -1,5 +1,5 @@
 use super::*;
-#[cfg(any(test, target_os = "android"))]
+#[cfg(any(test, all(target_os = "android", not(feature = "mobile"))))]
 #[path = "../android/controls.rs"]
 pub(crate) mod controls;
 use Key::*;
@@ -334,6 +334,15 @@ impl<H: Host> Viewer<H> {
                     width, height, self.view.w, self.view.h
                 );
                 if (width, height) == (self.view.w as u32, self.view.h as u32) {
+                    return;
+                }
+                #[cfg(feature = "mobile")]
+                if self.player.is_some() {
+                    // Reconfigure only the mobile presentation target. Retain
+                    // the decoder, clock, current frame and all control state.
+                    self.gpu.resize([width, height]);
+                    self.view.w = width as f32;
+                    self.view.h = height as f32;
                     return;
                 }
                 if let Some(p) = &self.player {
@@ -856,8 +865,17 @@ impl<H: Host> Viewer<H> {
     pub(crate) fn playing(&self) -> bool {
         self.kind == Kind::Video && !self.browsing()
     }
-    fn browsing(&self) -> bool {
+    pub(super) fn browsing(&self) -> bool {
         self.grid.as_ref().is_some_and(|g| g.visible)
+    }
+    #[cfg(feature = "mobile")]
+    pub(super) fn touch_back(&mut self) {
+        let key = if self.depth > 0 { Backspace } else { Escape };
+        self.input(Input::Key {
+            key,
+            down: true,
+            repeat: false,
+        });
     }
     fn back(&mut self) {
         let Some(g) = &mut self.grid else {
@@ -865,6 +883,8 @@ impl<H: Host> Viewer<H> {
         };
         if g.visible {
             if !g.back(&self.host) {
+                #[cfg(feature = "mobile")]
+                g.up();
                 // Android owns the activity lifecycle. Back at the root is a no-op.
                 #[cfg(windows)]
                 self.close()

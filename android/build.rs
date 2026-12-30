@@ -1,4 +1,7 @@
 fn main() {
+    println!(
+        "cargo::rustc-check-cfg=cfg(feature, values(\"mobile\", \"caption-test\", \"stereo-test\"))"
+    );
     println!("cargo::rustc-check-cfg=cfg(feature, values(\"bench\"))");
     println!(
         "cargo::rustc-link-search=native={}/../target/smb-android/lib",

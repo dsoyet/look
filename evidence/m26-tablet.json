@@ -1,0 +1,171 @@
+{
+  "grid": {
+    "dynamic": true,
+    "storage": true,
+    "columns": 3,
+    "selected": true,
+    "scroll": true,
+    "grid_changed": true,
+    "selection_retained": true,
+    "rotated_columns": 4
+  },
+  "copy": {
+    "indexed_size": [
+      4096,
+      2048
+    ],
+    "surface": true,
+    "vr180": true,
+    "tile_delta_us": 0,
+    "pts_start": true,
+    "hardware": true,
+    "caption": true,
+    "audio": true,
+    "pause": true,
+    "rotated": true,
+    "outline_edges": [
+      3968,
+      6298
+    ],
+    "visible_in_both_orientations": true,
+    "single_open": true,
+    "resume": true,
+    "pause_retained": true,
+    "captures": true,
+    "scrub": true,
+    "back": true,
+    "seeks": 7,
+    "settled": 2,
+    "captions": 6,
+    "in_cue": 6,
+    "timeline": true,
+    "av_samples": 119,
+    "av_median_us": 8537,
+    "av_samples_us": [
+      0,
+      4384,
+      4990,
+      154,
+      7296,
+      12821,
+      5111,
+      5425,
+      24507,
+      12596,
+      282,
+      1615,
+      8173,
+      13753,
+      7458,
+      5816
+    ],
+    "frames": 1980
+  },
+  "flat": {
+    "surface": true,
+    "vr180": false,
+    "tile_delta_us": 0,
+    "pts_start": true,
+    "hardware": true,
+    "caption": true,
+    "audio": true,
+    "pause": true,
+    "rotated": true,
+    "outline_edges": [
+      8134,
+      13045
+    ],
+    "visible_in_both_orientations": true,
+    "single_open": true,
+    "resume": true,
+    "pause_retained": true,
+    "captures": true,
+    "eos": true,
+    "back": true,
+    "seeks": 29,
+    "settled": 1,
+    "captions": 11,
+    "in_cue": 11,
+    "timeline": true,
+    "av_samples": 45,
+    "av_median_us": 19625,
+    "av_samples_us": [
+      0,
+      14541,
+      1212,
+      32449,
+      30591,
+      6095,
+      4736,
+      6045,
+      26908,
+      0,
+      14687,
+      28204,
+      22159,
+      22029,
+      21879,
+      19625
+    ],
+    "frames": 1680
+  },
+  "model": "25053RP5CC",
+  "api": 35,
+  "role": "tablet",
+  "codec_family": "c2.xring",
+  "separate_8k_hevc60_observation": {
+    "configured": true,
+    "av_median_us": 224984,
+    "peak_after_resume_us": 608000
+  },
+  "unattended_install": {
+    "release": {
+      "first": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 1222,
+        "cleaned": true,
+        "storage": "shell"
+      },
+      "replace": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 1014,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "public_scan": true,
+      "video_frames_at_least": 60,
+      "exit_to_grid": true,
+      "permission_retained": true,
+      "apk_sha256": "58d244f3f2ea362c33a7f1f9deebdbfa031ba405847a53971678aab2d76b62c7"
+    },
+    "test": {
+      "first": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 1021,
+        "cleaned": true,
+        "storage": "shell"
+      },
+      "replace": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 950,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "launches": 2,
+      "preserved": true,
+      "apk_sha256": "3ab252fa07a62c77f82e7233e90b1cf620c1752bfc50469b478bb81bfed7c9c3",
+      "removed": true
+    },
+    "role": "tablet",
+    "lock_acquired_utc": "2026-12-30T20:12:07.2534888Z",
+    "lock_released_utc": "2026-12-30T20:12:18.5531989Z",
+    "reacquired": true,
+    "uid_mode_after_cleanup": "allow",
+    "installed_sha256_verified": true,
+    "staging_files_remaining": 0
+  }
+}

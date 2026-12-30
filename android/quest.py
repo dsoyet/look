@@ -8,9 +8,6 @@ from pathlib import Path
 
 def launch():
     """Re-enter this script only in the synchronous worker of the pinned XR tool."""
-    import tempfile
-    import urllib.request
-
     if Path(sys.argv[0]).name not in {
         "quest.py",
         "real_test.py",
@@ -21,7 +18,7 @@ def launch():
             "Fixture-based Quest checks retired. Use task test:xr-media or test:xr-spatial."
         )
     if not os.environ.get("ANDROID_SERIAL"):
-        devices = adb("devices", "-l").splitlines()
+        devices = sp.check_output(["adb", "devices", "-l"], text=True).splitlines()
         matches = [
             row.split()[0]
             for row in devices
@@ -31,27 +28,6 @@ def launch():
             raise RuntimeError("Select one authorized Quest 3 with ANDROID_SERIAL")
         os.environ["ANDROID_SERIAL"] = matches[0]
 
-    rev = "815aa071a15a1db4cf6b16393103cc629efc65bb"
-    sha = "d6a10cb5473ac3f388fe172486af5e5e979903ef5dc459505f09036c7d7ea837"
-    tool = Path("dist") / f"quest-test-{rev}.ps1"
-    for path in (Path("../xr/quest-test.ps1"), tool):
-        if (
-            path.is_file()
-            and hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-            == sha
-        ):
-            tool = path
-            break
-    else:
-        url = f"https://raw.githubusercontent.com/dsoyet/xr/{rev}/quest-test.ps1"
-        with urllib.request.urlopen(url, timeout=20) as response:
-            source = response.read()
-        if hashlib.sha256(source).hexdigest() != sha:
-            raise RuntimeError("XR test tool checksum mismatch")
-        tool.parent.mkdir(exist_ok=True)
-        with tempfile.NamedTemporaryFile(dir=tool.parent, delete=False) as tmp:
-            tmp.write(source)
-        Path(tmp.name).replace(tool)
     worker = "import sys;sys.path[0]='android';from quest import execute;execute()"
     raise SystemExit(
         sp.call(
@@ -59,9 +35,11 @@ def launch():
                 "pwsh",
                 "-NoProfile",
                 "-File",
-                str(tool),
+                str(lock_path()),
                 "-Project",
                 "Look",
+                "-Device",
+                os.environ["ANDROID_SERIAL"],
                 "-Executable",
                 sys.executable,
                 "-c",
@@ -70,6 +48,41 @@ def launch():
             ]
         )
     )
+
+
+def lock_path():
+    return xr_tool("quest-test.ps1")
+
+
+def xr_tool(name):
+    import tempfile
+    import urllib.request
+
+    rev = "5edcca15d619b6a71e313f774531c0a1976318f2"
+    sha = {
+        "quest-test.ps1": "62ef4f2d81568343bf7678a013c60c8221d6a4766a466af9263a8f1322557a0c",
+        "android_install.py": "41bf683ad50cb9d805de9bf529ddb6b297cd8676839cb158c0ef316e9d2ff54e",
+    }[name]
+    tool = Path("dist") / f"{rev}-{name}"
+    for path in (Path("../xr") / name, tool):
+        if (
+            path.is_file()
+            and hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            == sha
+        ):
+            tool = path
+            break
+    else:
+        url = f"https://raw.githubusercontent.com/dsoyet/xr/{rev}/{name}"
+        with urllib.request.urlopen(url, timeout=20) as response:
+            source = response.read()
+        if hashlib.sha256(source).hexdigest() != sha:
+            raise RuntimeError("XR tool checksum mismatch")
+        tool.parent.mkdir(exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=tool.parent, delete=False) as tmp:
+            tmp.write(source)
+        Path(tmp.name).replace(tool)
+    return tool
 
 
 def execute():
@@ -124,7 +137,11 @@ def execute():
 
 def adb(*args):
     return sp.check_output(
-        ["adb", *args], text=True, encoding="utf8", errors="replace", timeout=90
+        ["adb", "-s", os.environ["ANDROID_SERIAL"], *args],
+        text=True,
+        encoding="utf8",
+        errors="replace",
+        timeout=90,
     ).strip()
 
 
@@ -146,7 +163,10 @@ def codecs():
 
 
 if __name__ == "__main__":
-    launch()
+    if sys.argv[1:] == ["--lock"]:
+        print(lock_path())
+    else:
+        launch()
 elif __name__ == "__quest__":
     mode = sys.argv[1]
     if mode == "run":

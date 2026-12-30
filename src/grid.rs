@@ -1,8 +1,11 @@
 use super::layout::{cell_rect, subcell};
 use super::*;
+#[cfg(feature = "mobile")]
+#[path = "../mobile/grid.rs"]
+mod mobile;
 mod selection;
 mod tree;
-#[cfg(target_os = "android")]
+#[cfg(all(target_os = "android", not(feature = "mobile")))]
 pub(crate) mod wall;
 use app::{Modifiers, Ui};
 #[cfg(target_os = "android")]
@@ -28,14 +31,14 @@ pub struct Options {
 }
 impl Options {
     fn count(self) -> usize {
-        #[cfg(target_os = "android")]
+        #[cfg(all(target_os = "android", not(feature = "mobile")))]
         if self.sphere {
             return self.n * sphere::cols(self.n);
         }
         self.n.pow(2)
     }
     fn size(self, screen: [u32; 2], i: usize) -> [u32; 2] {
-        #[cfg(target_os = "android")]
+        #[cfg(all(target_os = "android", not(feature = "mobile")))]
         if self.sphere {
             return [960 / self.n as u32; 2];
         }
@@ -711,7 +714,9 @@ impl Grid {
         }
         #[cfg(target_os = "android")]
         let root = path.clone();
-        #[cfg(target_os = "android")]
+        #[cfg(feature = "mobile")]
+        let path = mobile::initial(&proxy).unwrap_or(path);
+        #[cfg(all(target_os = "android", not(feature = "mobile")))]
         let path = source::root()
             .filter(|_| !proxy.local)
             .or_else(source::public)
@@ -916,7 +921,12 @@ impl Grid {
                     Default::default()
                 };
                 let old = std::mem::replace(&mut self.folder, Folder::empty(id, path));
-                if old.id != 0 && !refresh {
+                let push = old.id != 0 && !refresh;
+                // Leaving a launch folder with Back must not create a loop.
+                #[cfg(feature = "mobile")]
+                let push = push
+                    && (!self.parents.is_empty() || old.path.parent() != Some(&self.folder.path));
+                if push {
                     self.parents.push(old);
                 }
                 self.notice = None;
@@ -1063,7 +1073,7 @@ impl Grid {
             }
             trace!("grid_pipeline");
             self.budget = platform::cache_budget().clamp(128 << 20, 768 << 20);
-            #[cfg(target_os = "android")]
+            #[cfg(all(target_os = "android", not(feature = "mobile")))]
             {
                 self.budget /= super::sessions::MAX_WINDOWS as u64;
             }
@@ -1402,13 +1412,21 @@ impl Grid {
         if n == self.options.n {
             return;
         }
-        self.options.n = n;
-        self.relayout(w);
+        #[cfg(feature = "mobile")]
+        self.columns(n, w);
+        #[cfg(not(feature = "mobile"))]
+        {
+            self.options.n = n;
+            self.relayout(w);
+        }
     }
     fn relayout(&mut self, w: &impl Ui) {
         self.press = None;
         for folder in self.parents.iter_mut().chain([&mut self.folder]) {
-            folder.pos = (folder.anchor / self.options.count()) as f32;
+            #[cfg(not(feature = "mobile"))]
+            {
+                folder.pos = (folder.anchor / self.options.count()) as f32;
+            }
             // A large cover can outlive batches sampled in a smaller layout.
             let stale: Vec<_> = folder
                 .cache
@@ -1431,8 +1449,11 @@ impl Grid {
         w.request_redraw()
     }
     fn navigate(&mut self, p: f32, w: &impl Ui) {
-        let last = self.folder.files.len().saturating_sub(1) / self.count();
-        let next = p.clamp(0., last as f32);
+        #[cfg(not(feature = "mobile"))]
+        let last = (self.folder.files.len().saturating_sub(1) / self.count()) as f32;
+        #[cfg(feature = "mobile")]
+        let last = mobile::limit(self.folder.files.len(), self.options.n);
+        let next = p.clamp(0., last);
         if next == self.folder.pos {
             return;
         }
@@ -1447,6 +1468,10 @@ impl Grid {
     }
     pub fn turn(&mut self, dir: i32, w: &impl Ui) {
         self.press = None;
+        #[cfg(feature = "mobile")]
+        if dir == 0 {
+            return;
+        }
         self.navigate(self.folder.pos.round() + dir as f32, w)
     }
     pub fn leave(&mut self) {
@@ -1464,10 +1489,24 @@ impl Grid {
         }
     }
     fn hit(&self, p: (f32, f32)) -> Option<usize> {
-        #[cfg(target_os = "android")]
+        #[cfg(all(target_os = "android", not(feature = "mobile")))]
         if self.options.sphere {
             return self.wall_cell(p);
         }
+        #[cfg(feature = "mobile")]
+        {
+            // Android permits a resting position between pages.
+            let height = self.screen[1] as f32;
+            let y = p.1 + height * self.folder.pos;
+            let start = (y / height).floor() as usize * self.count();
+            cell_at(
+                self.screen,
+                self.options.n,
+                start..(start + self.count()).min(self.folder.files.len()),
+                (p.0, y % height),
+            )
+        }
+        #[cfg(not(feature = "mobile"))]
         cell_at(self.screen, self.options.n, self.range(), p)
     }
     pub fn click(
