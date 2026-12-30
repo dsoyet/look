@@ -3,6 +3,8 @@ use super::*;
 #[cfg(feature = "mobile")]
 #[path = "../mobile/grid.rs"]
 mod mobile;
+#[cfg(feature = "mobile")]
+pub(super) use mobile::video_error;
 mod selection;
 mod tree;
 #[cfg(all(target_os = "android", not(feature = "mobile")))]
@@ -96,6 +98,23 @@ impl Options {
         Ok(o)
     }
 }
+
+// The paged planner only animates whole pages. A touch scroll can settle
+// between them, with the first and last rows only partly visible.
+#[cfg(any(feature = "mobile", test))]
+fn mobile_plan(pos: f32, n: usize, count: usize, frames: usize, dragging: bool) -> Vec<Key> {
+    let mut keys = plan(pos, n * n, count, frames);
+    if !dragging && pos.fract() != 0. {
+        let top = pos * n as f32;
+        let first = top.floor() as usize * n;
+        let end = ((top.ceil() as usize + n) * n).min(count);
+        for f in (1..frames).step_by(BATCH) {
+            keys.extend((first..end).map(|i| (i, f)));
+        }
+    }
+    keys
+}
+
 fn fallback(path: &Path, dir: bool, v: View) -> Output {
     let mut s = Scene::default();
     let k = (v.h * 0.25).min(v.w * 0.45).min(96.);
@@ -448,7 +467,12 @@ impl Batch {
                 items: VecDeque::new(),
             };
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| child.file(p, 1))).ok()?;
-            child.items.pop_front()
+            let item = child.items.pop_front();
+            #[cfg(feature = "mobile")]
+            if matches!(item, Some(Data::Content(_, true))) {
+                return None;
+            }
+            item
         };
         let mut valid = Vec::new();
         for p in &paths {
@@ -538,7 +562,28 @@ impl Batch {
                         self.items.push_back(p.map_or(Data::Miss, Data::Video));
                     }
                 }
-                Err(e) if !j.stopped() => log::warn!("Thumbnail {}: {e:#}", path.display()),
+                Err(e) if !j.stopped() => {
+                    #[cfg(feature = "mobile")]
+                    {
+                        log::warn!(
+                            "Thumbnail failed index={} sample={first}: {e:#}",
+                            self.key.0
+                        );
+                        if first == 0
+                            && let Some(r) = e.downcast_ref::<gallery::android::DecoderRejected>()
+                        {
+                            let [w, h] = self.size;
+                            let message = format!("Decoder rejected {}×{}", r.width, r.height);
+                            let scene = mobile::video_error(path, View::new(w, h), &message);
+                            self.items.push_back(Data::Content(
+                                Output::Scene(Kind::Document, scene),
+                                true,
+                            ));
+                        }
+                    }
+                    #[cfg(not(feature = "mobile"))]
+                    log::warn!("Thumbnail {}: {e:#}", path.display());
+                }
                 Err(_) => return,
             }
             if first == 0 && matches!(self.items.front(), Some(Data::Miss)) {
@@ -827,12 +872,22 @@ impl Grid {
     }
     fn replan(&mut self) {
         self.wanted = if self.visible {
-            plan(
+            #[cfg(feature = "mobile")]
+            let keys = mobile_plan(
+                self.folder.pos,
+                self.options.n,
+                self.folder.files.len(),
+                self.options.frames,
+                self.press.as_ref().is_some_and(|d| d.moved),
+            );
+            #[cfg(not(feature = "mobile"))]
+            let keys = plan(
                 self.folder.pos,
                 self.count(),
                 self.folder.files.len(),
                 self.options.frames,
-            )
+            );
+            keys
         } else {
             vec![]
         };
@@ -1470,6 +1525,9 @@ impl Grid {
         self.press = None;
         #[cfg(feature = "mobile")]
         if dir == 0 {
+            if self.folder.pos.fract() != 0. {
+                self.replan();
+            }
             return;
         }
         self.navigate(self.folder.pos.round() + dir as f32, w)
@@ -1639,6 +1697,24 @@ impl Drop for Grid {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn touch_scroll_animates_visible_rows_after_release() {
+        let covers = mobile_plan(7.15, 2, 40, PREVIEWS, true);
+        assert!(covers.iter().all(|&(_, f)| f == 0));
+        let settled = mobile_plan(7.15, 2, 40, PREVIEWS, false);
+        assert!(settled.starts_with(&covers));
+        for f in [1, 4, 7] {
+            let rows = settled.iter().filter_map(|&(i, k)| (k == f).then_some(i));
+            assert!(rows.eq(28..34));
+        }
+        assert_eq!(
+            mobile_plan(1., 2, 8, PREVIEWS, false),
+            plan(1., 4, 8, PREVIEWS)
+        );
+        let last = mobile_plan(0.5, 2, 5, PREVIEWS, false);
+        assert!(last.contains(&(4, 1)));
+        assert!(last.iter().all(|&(i, f)| i < 5 && (f == 0 || i >= 2)));
+    }
     #[test]
     fn hit_testing_uses_drawn_edges_and_skips_empty_slots() {
         let hit = |x, y| cell_at([2560, 1600], 3, 9..14, (x, y));

@@ -1,6 +1,23 @@
 //! Adapt the shared paged Grid to continuous touch scrolling.
 use super::*;
 
+pub(crate) fn video_error(path: &Path, view: View, message: &str) -> Scene {
+    let mut scene = unavailable(path, view);
+    let size = (view.w / 25.).min(view.h / 14.).min(42.);
+    let width = (size * message.chars().count() as f32 * 0.53).min(view.w * 0.92);
+    scene.label(
+        [
+            (view.w - width) * 0.5,
+            view.h * 0.14,
+            view.w * 0.96,
+            size * 1.6,
+        ],
+        size,
+        vec![Span::new(message, INK)],
+    );
+    scene
+}
+
 pub(super) fn initial(proxy: &Notifier) -> Option<PathBuf> {
     let downloads = source::public()?.join("Download");
     let path = proxy.folder.map(|name| downloads.join(name));

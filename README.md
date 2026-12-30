@@ -300,6 +300,12 @@ Tap to open, swipe vertically to scroll, pinch to change density or image zoom, 
 
 `task test:android DEVICE=$serial` installs a separate signed test package, grants it temporary public access, and drives the existing Favorites and Copy directories in Download. It restores rotation and removes its own test installation. It leaves existing installations alone. The JSON under `dist/` contains status and metrics. The hardware path uses the same MediaCodec, AHardwareBuffer, AAudio and Vulkan YCbCr code as Quest. Unsupported streams fail without CPU video fallback.
 
+### Redmi Turbo 4 Pro compatibility (M26.1)
+
+After a swipe, visible video tiles can rotate even when the Grid stops between pages. Tap a tile to play from its displayed frame. If MediaCodec rejects configuration, the tile shows “Decoder rejected” with the track dimensions. Tapping it makes a separate playback attempt. Back returns to Grid and other videos can continue loading.
+
+On the tested Snapdragon 8s Gen 4 phone, 4096×2048 AVC60 VR180 worked. The device's HEVC decoders advertised a maximum width of 7680 and rejected the 8192×4096 HEVC60 sample before decoding. This limit is device-specific. A rejected track also can indicate temporary resource pressure. See the [device measurements](evidence/m26-1-redmi.json).
+
 ## Automatic Chinese subtitles (M25–M26)
 
 Place sidecars next to the video on local storage or in the configured SMB folder. For `clip-2_180_LR.mp4`, use e.g. `clip-2_180_LR.ja.whisperjav.chinese.srt`. Keep the whole stem, including the segment. Case and Unicode canonical differences are accepted. Separate trailing tags with dots, underscores, hyphens or spaces. An independent `chinese` token wins even after `ja`. Next come zh-CN, zh-Hans or chs, then zh-TW, zh-Hant or cht. Unmarked tracks require Chinese language evidence. Japanese originals, other segments and subtrans intermediates are skipped. Within a language rank, the player tries SRT, ASS, SSA and VTT in that order, breaking ties by normalized and original filename.

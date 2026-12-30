@@ -994,6 +994,13 @@ impl<H: Host> Viewer<H> {
                     }
                     self.player = Some(p)
                 }
+                #[cfg(feature = "mobile")]
+                Err(message) => {
+                    self.kind = Kind::Document;
+                    self.scene = grid::video_error(&self.path, self.view, message);
+                    self.host.request_redraw();
+                }
+                #[cfg(not(feature = "mobile"))]
                 Err(_) => self.error(),
             }
         } else {

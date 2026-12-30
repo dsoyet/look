@@ -157,6 +157,10 @@ impl Host for Display {
         };
         let (player, video) = result.map_err(|e| {
             log::error!("Video open failed: {e:#}");
+            #[cfg(feature = "mobile")]
+            if e.is::<gallery::android::DecoderRejected>() {
+                return "Hardware decoder rejected this video";
+            }
             "Video unavailable"
         })?;
         self.captions.set(Some(captions::open(path)));

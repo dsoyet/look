@@ -1,0 +1,172 @@
+{
+  "device": {
+    "market_name": "REDMI Turbo 4 Pro",
+    "model": "25053RT47C",
+    "soc": "SM8735",
+    "api": 35
+  },
+  "baseline": {
+    "look": "1745e47",
+    "gallery": "5b66496",
+    "fractional_page": 7.15968,
+    "stationary_seconds": 4.4,
+    "vr180_shown_samples": [
+      0
+    ],
+    "tile_mean_channel_change": 0,
+    "vr180_first_frame_delta_us": 0
+  },
+  "hardware_query": {
+    "api": "MediaCodecList.REGULAR_CODECS, non-alias hardware decoders",
+    "hevc": [
+      "c2.qti.hevc.decoder",
+      "c2.qti.hevc.decoder.low_latency"
+    ],
+    "hevc_main": true,
+    "hevc_main10": true,
+    "hevc_max_width": 7680,
+    "hevc_size_and_rate": [
+      {
+        "width": 4096,
+        "height": 2048,
+        "fps": 60,
+        "supported": true
+      },
+      {
+        "width": 5760,
+        "height": 2880,
+        "fps": 60,
+        "supported": true
+      },
+      {
+        "width": 6144,
+        "height": 3072,
+        "fps": 60,
+        "supported": false,
+        "size_only": true
+      },
+      {
+        "width": 7680,
+        "height": 3840,
+        "fps": 60,
+        "supported": false,
+        "size_only": true
+      },
+      {
+        "width": 8192,
+        "height": 4096,
+        "fps": 60,
+        "supported": false,
+        "size_only": false
+      }
+    ],
+    "indexed_6k_source": false,
+    "main10_playback_tested": false
+  },
+  "gallery": "14071278f3e98dfef627168fdc3a2449c404113f",
+  "streams": [
+    {
+      "mode": "flat",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "mime": "video/avc",
+      "profile": "Main",
+      "decoder": "c2.qti.avc.decoder",
+      "ahb": "0x7fa30c06",
+      "bits": 8,
+      "shown_samples": [
+        0,
+        1
+      ],
+      "tile_mean_channel_change": 55.532,
+      "clicked_sample": 1,
+      "first_frame_delta_us": 0,
+      "surface_frames_at_least": 60
+    },
+    {
+      "mode": "flat",
+      "size": [
+        3840,
+        2160
+      ],
+      "fps": 60,
+      "mime": "video/avc",
+      "profile": "Main",
+      "decoder": "c2.qti.avc.decoder",
+      "ahb": "0x7fa30c06",
+      "bits": 8,
+      "clicked_sample": 0,
+      "first_frame_delta_us": 0,
+      "surface_frames_at_least": 60
+    },
+    {
+      "mode": "VR180",
+      "size": [
+        4096,
+        2048
+      ],
+      "fps": 60,
+      "mime": "video/avc",
+      "profile": "High",
+      "decoder": "c2.qti.avc.decoder",
+      "ahb": "0x7fa30c06",
+      "bits": 8,
+      "fractional_page": 7.15872,
+      "shown_samples": [
+        0,
+        1
+      ],
+      "tile_mean_channel_change": 27.638,
+      "clicked_sample": 1,
+      "first_frame_delta_us": 0,
+      "surface_frames_at_least": 60,
+      "pause_pts_retained": true,
+      "resumed": true,
+      "seek_draw": true,
+      "seek_settled": true,
+      "caption_layouts": 1,
+      "layouts_in_cue": 1,
+      "grid_return": true
+    },
+    {
+      "mode": "VR180",
+      "size": [
+        8192,
+        4096
+      ],
+      "fps": 60,
+      "mime": "video/hevc",
+      "profile": "Main",
+      "input_bits_from_profile": 8,
+      "decoder": "c2.qti.hevc.decoder",
+      "thumbnail_failure": "AMediaCodec_configure",
+      "player_failure": "AMediaCodec_configure",
+      "status": -10000,
+      "decoded": 0,
+      "imported": 0,
+      "rendered": 0,
+      "thumbnail_message_band_bright_pixels": 1697,
+      "player_message_band_bright_pixels": 2417,
+      "cover_retries_after_back": 0,
+      "subsequent_4k_playback": true
+    }
+  ],
+  "method": "Existing local streams. Compare sampled tile regions in memory, RGB mean absolute difference (0-255). Bright pixel counts are auxiliary checks of the two message bands. No OCR or retained screenshots.",
+  "release": {
+    "sha256": "55a6ccad4cbb880745d139102a89df17d332489d248d8725e0f337d5b37b4136",
+    "replaced_m26": true,
+    "installed_digest_matches": true,
+    "install_ms": 1650,
+    "uid_and_first_install_time_retained": true,
+    "storage": "existing",
+    "vr180_first_frame_delta_us": 0,
+    "vr180_surface_frames_at_least": 60,
+    "grid_return": true,
+    "test_package_removed": true,
+    "new_staged_apks_remaining": 0,
+    "phone_lock_released": true
+  }
+}

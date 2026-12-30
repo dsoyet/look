@@ -769,7 +769,7 @@ dependencies = [
 [[package]]
 name = "gallery"
 version = "0.2.0"
-source = "git+https://github.com/dsoyet/gallery?rev=5b66496c96dc5b14d6188e70ba2e9cdf1c44bfe3#5b66496c96dc5b14d6188e70ba2e9cdf1c44bfe3"
+source = "git+https://github.com/dsoyet/gallery?rev=14071278f3e98dfef627168fdc3a2449c404113f#14071278f3e98dfef627168fdc3a2449c404113f"
 dependencies = [
  "anyhow",
  "ash",
