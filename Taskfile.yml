@@ -306,3 +306,13 @@ tasks:
       LOOK_DEVICE: '{{.DEVICE}}'
     cmds:
       - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; & (uv run --no-project python android/quest.py --lock) -Project Look -Device $transport -Action { uv run --no-project python -B android/mobile.py --serial $transport --check-install }'
+
+  research:hevc:
+    desc: Measure HEVC limits on the authorized Redmi only (OVERLAY=1 for reversible XML experiment)
+    preconditions:
+      - test -f dist/look-android-test.apk
+    cmds:
+      - mkdir -p target/hevc
+      - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d target/hevc mobile/HevcProbe.java
+      - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 35 --output target/hevc/probe.jar target/hevc/HevcProbe.class; exit $LASTEXITCODE'
+      - pwsh -NoProfile -Command '& (uv run --no-project python -B android/quest.py --lock) -Project Look -Device 47301e5 -Action { $env:LOOK_HEVC_OWNER=$PID; uv run --no-project python -B android/hevc.py {{if eq .OVERLAY "1"}}--overlay{{end}} }'

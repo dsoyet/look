@@ -1,0 +1,819 @@
+{
+  "phone": "25053RT47C",
+  "soc": "SM8735",
+  "board": "sun",
+  "xml_variant": "_tuna_v0",
+  "selected_xml": "/vendor/etc/media_codecs_tuna_v0_without_dvenc.xml",
+  "original_metadata": [
+    "2192253e796a06fb79fb85ff3e028a2474fcc941c9afd932bf8d0976c2fdf891  /vendor/etc/media_codecs_tuna_v0_without_dvenc.xml",
+    "644:0:0 u:object_r:vendor_configs_file:s0"
+  ],
+  "xml": {
+    "/vendor/etc/media_codecs.xml": {
+      "size": "4096x2176",
+      "block-size": "16x16",
+      "block-count": "36-34816",
+      "blocks-per-second": "3916800",
+      "performance-point-4096x2160": "60",
+      "performance-point-3840x2160": "120",
+      "performance-point-1920x1080": "240"
+    },
+    "/vendor/etc/media_codecs_tuna_v0_without_dvenc.xml": {
+      "size": "7680x7680",
+      "block-size": "16x16",
+      "block-count": "36-129600",
+      "blocks-per-second": "3888000",
+      "performance-point-1920x1088": "240",
+      "performance-point-3840x2160": "120",
+      "performance-point-4096x2160": "60",
+      "performance-point-7680x4320": "30"
+    },
+    "/vendor/etc/media_codecs_sun_vendor.xml": {
+      "size": "8192x8192",
+      "block-size": "16x16",
+      "block-count": "36-138240",
+      "blocks-per-second": "7776000",
+      "performance-point-1920x1080": "480",
+      "performance-point-3840x2160": "240",
+      "performance-point-4096x2160": "120",
+      "performance-point-7680x4320": "60",
+      "performance-point-8192x4320": "48"
+    }
+  },
+  "unreadable": 0,
+  "baseline": {
+    "media_service": {
+      "c2.qti.hevc.decoder": {
+        "block-count-range": "36-129600",
+        "block-size": "16x16",
+        "blocks-per-second-range": "36-3888000",
+        "performance-point-1920x1088-range": "240-240",
+        "performance-point-3840x2160-range": "120-120",
+        "performance-point-4096x2160-range": "60-60",
+        "performance-point-7680x4320-range": "30-30",
+        "size-range": "96x96-7680x7680"
+      },
+      "c2.qti.hevc.decoder.low_latency": {
+        "block-count-range": "36-129600",
+        "block-size": "16x16",
+        "blocks-per-second-range": "36-3888000",
+        "performance-point-1280x720-range": "480-480",
+        "performance-point-1920x1088-range": "240-240",
+        "performance-point-3840x2160-range": "120-120",
+        "performance-point-4096x2160-range": "60-60",
+        "performance-point-7680x4320-range": "30-30",
+        "size-range": "96x96-7680x7680"
+      }
+    },
+    "query": [
+      {
+        "name": "c2.qti.hevc.decoder",
+        "width": [
+          96,
+          7680
+        ],
+        "height": [
+          96,
+          7680
+        ],
+        "alignment": [
+          2,
+          2
+        ],
+        "bitrate": [
+          1,
+          160000000
+        ],
+        "profile_levels": [
+          [
+            1,
+            2097152
+          ],
+          [
+            4,
+            2097152
+          ],
+          [
+            2,
+            2097152
+          ],
+          [
+            4096,
+            2097152
+          ],
+          [
+            8192,
+            2097152
+          ]
+        ],
+        "performance_points": [
+          "PerformancePoint(7680x4320@30)",
+          "PerformancePoint(4096x2160@60)",
+          "PerformancePoint(3840x2160@120)",
+          "PerformancePoint(1920x1088@240)"
+        ],
+        "sizes": [
+          {
+            "width": 4096,
+            "height": 2048,
+            "size_supported": true,
+            "fps": {
+              "30": true,
+              "60": true
+            },
+            "fps_range": [
+              1,
+              118.65234375
+            ]
+          },
+          {
+            "width": 7680,
+            "height": 3840,
+            "size_supported": true,
+            "fps": {
+              "30": true,
+              "60": false
+            },
+            "fps_range": [
+              1,
+              33.75
+            ]
+          },
+          {
+            "width": 7680,
+            "height": 4320,
+            "size_supported": true,
+            "fps": {
+              "30": true,
+              "60": false
+            },
+            "fps_range": [
+              1,
+              30
+            ]
+          },
+          {
+            "width": 8192,
+            "height": 4096,
+            "size_supported": false,
+            "fps": {
+              "30": false,
+              "60": false
+            }
+          },
+          {
+            "width": 8192,
+            "height": 4320,
+            "size_supported": false,
+            "fps": {
+              "30": false,
+              "48": false,
+              "60": false
+            }
+          }
+        ]
+      },
+      {
+        "name": "c2.qti.hevc.decoder.low_latency",
+        "width": [
+          96,
+          7680
+        ],
+        "height": [
+          96,
+          7680
+        ],
+        "alignment": [
+          2,
+          2
+        ],
+        "bitrate": [
+          1,
+          70000000
+        ],
+        "profile_levels": [
+          [
+            1,
+            2097152
+          ],
+          [
+            4,
+            2097152
+          ],
+          [
+            2,
+            2097152
+          ],
+          [
+            4096,
+            2097152
+          ],
+          [
+            8192,
+            2097152
+          ]
+        ],
+        "performance_points": [
+          "PerformancePoint(7680x4320@30)",
+          "PerformancePoint(4096x2160@60)",
+          "PerformancePoint(3840x2160@120)",
+          "PerformancePoint(1920x1088@240)",
+          "PerformancePoint(1280x720@480)"
+        ],
+        "sizes": [
+          {
+            "width": 4096,
+            "height": 2048,
+            "size_supported": true,
+            "fps": {
+              "30": true,
+              "60": true
+            },
+            "fps_range": [
+              1,
+              118.65234375
+            ]
+          },
+          {
+            "width": 7680,
+            "height": 3840,
+            "size_supported": true,
+            "fps": {
+              "30": true,
+              "60": false
+            },
+            "fps_range": [
+              1,
+              33.75
+            ]
+          },
+          {
+            "width": 7680,
+            "height": 4320,
+            "size_supported": true,
+            "fps": {
+              "30": true,
+              "60": false
+            },
+            "fps_range": [
+              1,
+              30
+            ]
+          },
+          {
+            "width": 8192,
+            "height": 4096,
+            "size_supported": false,
+            "fps": {
+              "30": false,
+              "60": false
+            }
+          },
+          {
+            "width": 8192,
+            "height": 4320,
+            "size_supported": false,
+            "fps": {
+              "30": false,
+              "48": false,
+              "60": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "samples": [
+    {
+      "decoder": "c2.qti.hevc.decoder",
+      "hardware": true,
+      "width": 3840,
+      "height": 2160,
+      "profile": 1,
+      "level": 16777216,
+      "fps": 30.0,
+      "clicked_sample": 0,
+      "codec2_config_failed": false,
+      "codec_errors": [],
+      "configuring_error": false,
+      "stage": "presented",
+      "ahb": {
+        "format": "0x7fa30c06",
+        "bits": 8,
+        "width": 3840,
+        "height": 2176
+      },
+      "surface_frames_at_least": 60,
+      "click_delta_us": 0,
+      "vr180": false,
+      "paused": true,
+      "resumed": true,
+      "seek": true,
+      "dynamic_sample": 1,
+      "dynamic_click_delta_us": 0,
+      "input_bits": 8,
+      "depth_source": "hevc_sps_luma",
+      "source_vr180": false
+    },
+    {
+      "decoder": "c2.qti.hevc.decoder",
+      "hardware": true,
+      "width": 8192,
+      "height": 4096,
+      "profile": 1,
+      "level": 4194304,
+      "fps": 60.0,
+      "clicked_sample": 0,
+      "codec2_config_failed": true,
+      "codec_errors": [
+        "0xffffffea/BAD_VALUE"
+      ],
+      "configuring_error": true,
+      "stage": "configure_rejected",
+      "status": -10000,
+      "closed": true,
+      "imported": 0,
+      "rendered": 0,
+      "decoded": 0,
+      "input_bits": 8,
+      "depth_source": "hevc_sps_luma",
+      "source_vr180": true
+    },
+    {
+      "decoder": "c2.qti.hevc.decoder",
+      "hardware": true,
+      "width": 8192,
+      "height": 4096,
+      "profile": 2,
+      "level": 4194304,
+      "fps": 60.0,
+      "clicked_sample": 0,
+      "codec2_config_failed": true,
+      "codec_errors": [
+        "0xffffffea/BAD_VALUE"
+      ],
+      "configuring_error": true,
+      "stage": "configure_rejected",
+      "status": -10000,
+      "closed": true,
+      "imported": 0,
+      "rendered": 0,
+      "decoded": 0,
+      "input_bits": 10,
+      "depth_source": "hevc_sps_luma",
+      "source_vr180": true
+    },
+    {
+      "decoder": "c2.qti.hevc.decoder",
+      "hardware": true,
+      "width": 4096,
+      "height": 2048,
+      "profile": 1,
+      "level": 131072,
+      "fps": 60.0,
+      "clicked_sample": 0,
+      "codec2_config_failed": false,
+      "codec_errors": [],
+      "configuring_error": false,
+      "stage": "presented",
+      "ahb": {
+        "format": "0x7fa30c06",
+        "bits": 8,
+        "width": 4096,
+        "height": 2048
+      },
+      "surface_frames_at_least": 60,
+      "click_delta_us": 0,
+      "vr180": true,
+      "paused": true,
+      "resumed": true,
+      "seek": true,
+      "dynamic_sample": 1,
+      "dynamic_click_delta_us": 0,
+      "input_bits": 8,
+      "depth_source": "hevc_sps_luma",
+      "source_vr180": true
+    }
+  ],
+  "test_sha256": "c929a92e49d4ae21ef5d3f96d0b9b3256e4e8d1e277250f97674145ed18eadc4",
+  "experiment": {
+    "heartbeat_rehearsal": true,
+    "baseline_parser_confirmed": true,
+    "overlay_parser_confirmed": true,
+    "xml": {
+      "size": "8192x8192",
+      "block-size": "16x16",
+      "block-count": "36-138240",
+      "blocks-per-second": "7776000",
+      "performance-point-1920x1088": "240",
+      "performance-point-3840x2160": "120",
+      "performance-point-4096x2160": "60",
+      "performance-point-7680x4320": "60",
+      "performance-point-8192x4320": "48"
+    },
+    "observed": {
+      "media_service": {
+        "c2.qti.hevc.decoder": {
+          "block-count-range": "36-138240",
+          "block-size": "16x16",
+          "blocks-per-second-range": "36-7776000",
+          "performance-point-1920x1088-range": "240-240",
+          "performance-point-3840x2160-range": "120-120",
+          "performance-point-4096x2160-range": "60-60",
+          "performance-point-7680x4320-range": "60-60",
+          "performance-point-8192x4320-range": "48-48",
+          "size-range": "96x96-8192x8192"
+        },
+        "c2.qti.hevc.decoder.low_latency": {
+          "block-count-range": "36-129600",
+          "block-size": "16x16",
+          "blocks-per-second-range": "36-3888000",
+          "performance-point-1280x720-range": "480-480",
+          "performance-point-1920x1088-range": "240-240",
+          "performance-point-3840x2160-range": "120-120",
+          "performance-point-4096x2160-range": "60-60",
+          "performance-point-7680x4320-range": "30-30",
+          "size-range": "96x96-7680x7680"
+        }
+      },
+      "query": [
+        {
+          "name": "c2.qti.hevc.decoder",
+          "width": [
+            96,
+            8192
+          ],
+          "height": [
+            96,
+            8192
+          ],
+          "alignment": [
+            2,
+            2
+          ],
+          "bitrate": [
+            1,
+            160000000
+          ],
+          "profile_levels": [
+            [
+              1,
+              2097152
+            ],
+            [
+              4,
+              2097152
+            ],
+            [
+              2,
+              2097152
+            ],
+            [
+              4096,
+              2097152
+            ],
+            [
+              8192,
+              2097152
+            ]
+          ],
+          "performance_points": [
+            "PerformancePoint(8192x4320@48)",
+            "PerformancePoint(7680x4320@60)",
+            "PerformancePoint(4096x2160@60)",
+            "PerformancePoint(3840x2160@120)",
+            "PerformancePoint(1920x1088@240)"
+          ],
+          "sizes": [
+            {
+              "width": 4096,
+              "height": 2048,
+              "size_supported": true,
+              "fps": {
+                "30": true,
+                "60": true
+              },
+              "fps_range": [
+                1,
+                127.5
+              ]
+            },
+            {
+              "width": 7680,
+              "height": 3840,
+              "size_supported": true,
+              "fps": {
+                "30": true,
+                "60": false
+              },
+              "fps_range": [
+                1,
+                36.266666666666666
+              ]
+            },
+            {
+              "width": 7680,
+              "height": 4320,
+              "size_supported": true,
+              "fps": {
+                "30": true,
+                "60": false
+              },
+              "fps_range": [
+                1,
+                32.237037037037034
+              ]
+            },
+            {
+              "width": 8192,
+              "height": 4096,
+              "size_supported": true,
+              "fps": {
+                "30": true,
+                "60": false
+              },
+              "fps_range": [
+                1,
+                31.875
+              ]
+            },
+            {
+              "width": 8192,
+              "height": 4320,
+              "size_supported": true,
+              "fps": {
+                "30": true,
+                "48": false,
+                "60": false
+              },
+              "fps_range": [
+                1,
+                30.22222222222222
+              ]
+            }
+          ]
+        },
+        {
+          "name": "c2.qti.hevc.decoder.low_latency",
+          "width": [
+            96,
+            7680
+          ],
+          "height": [
+            96,
+            7680
+          ],
+          "alignment": [
+            2,
+            2
+          ],
+          "bitrate": [
+            1,
+            70000000
+          ],
+          "profile_levels": [
+            [
+              1,
+              2097152
+            ],
+            [
+              4,
+              2097152
+            ],
+            [
+              2,
+              2097152
+            ],
+            [
+              4096,
+              2097152
+            ],
+            [
+              8192,
+              2097152
+            ]
+          ],
+          "performance_points": [
+            "PerformancePoint(7680x4320@30)",
+            "PerformancePoint(4096x2160@60)",
+            "PerformancePoint(3840x2160@120)",
+            "PerformancePoint(1920x1088@240)",
+            "PerformancePoint(1280x720@480)"
+          ],
+          "sizes": [
+            {
+              "width": 4096,
+              "height": 2048,
+              "size_supported": true,
+              "fps": {
+                "30": true,
+                "60": true
+              },
+              "fps_range": [
+                1,
+                118.65234375
+              ]
+            },
+            {
+              "width": 7680,
+              "height": 3840,
+              "size_supported": true,
+              "fps": {
+                "30": true,
+                "60": false
+              },
+              "fps_range": [
+                1,
+                33.75
+              ]
+            },
+            {
+              "width": 7680,
+              "height": 4320,
+              "size_supported": true,
+              "fps": {
+                "30": true,
+                "60": false
+              },
+              "fps_range": [
+                1,
+                30
+              ]
+            },
+            {
+              "width": 8192,
+              "height": 4096,
+              "size_supported": false,
+              "fps": {
+                "30": false,
+                "60": false
+              }
+            },
+            {
+              "width": 8192,
+              "height": 4320,
+              "size_supported": false,
+              "fps": {
+                "30": false,
+                "48": false,
+                "60": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "decoder": "c2.qti.hevc.decoder",
+        "hardware": true,
+        "width": 8192,
+        "height": 4096,
+        "profile": 1,
+        "level": 4194304,
+        "fps": 60.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": true,
+        "codec_errors": [
+          "0xffffffea/BAD_VALUE"
+        ],
+        "configuring_error": true,
+        "stage": "configure_rejected",
+        "status": -10000,
+        "closed": true,
+        "imported": 0,
+        "rendered": 0,
+        "decoded": 0,
+        "vendor_width_rejections_in_window": 3,
+        "input_bits": 8,
+        "depth_source": "hevc_sps_luma",
+        "source_vr180": true
+      },
+      {
+        "decoder": "c2.qti.hevc.decoder",
+        "hardware": true,
+        "width": 8192,
+        "height": 4096,
+        "profile": 2,
+        "level": 4194304,
+        "fps": 60.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": true,
+        "codec_errors": [
+          "0xffffffea/BAD_VALUE"
+        ],
+        "configuring_error": true,
+        "stage": "configure_rejected",
+        "status": -10000,
+        "closed": true,
+        "imported": 0,
+        "rendered": 0,
+        "decoded": 0,
+        "vendor_width_rejections_in_window": 3,
+        "input_bits": 10,
+        "depth_source": "hevc_sps_luma",
+        "source_vr180": true
+      },
+      {
+        "decoder": "c2.qti.hevc.decoder",
+        "hardware": true,
+        "width": 4096,
+        "height": 2048,
+        "profile": 1,
+        "level": 131072,
+        "fps": 60.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": false,
+        "codec_errors": [],
+        "configuring_error": false,
+        "stage": "presented",
+        "ahb": {
+          "format": "0x7fa30c06",
+          "bits": 8,
+          "width": 4096,
+          "height": 2048
+        },
+        "surface_frames_at_least": 60,
+        "click_delta_us": 0,
+        "vr180": true,
+        "paused": true,
+        "resumed": true,
+        "seek": true,
+        "dynamic_sample": 1,
+        "dynamic_click_delta_us": 0,
+        "vendor_width_rejections_in_window": 3,
+        "input_bits": 8,
+        "depth_source": "hevc_sps_luma",
+        "source_vr180": true
+      },
+      {
+        "decoder": "c2.qti.hevc.decoder",
+        "hardware": true,
+        "width": 3840,
+        "height": 2160,
+        "profile": 1,
+        "level": 16777216,
+        "fps": 30.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": false,
+        "codec_errors": [],
+        "configuring_error": false,
+        "stage": "presented",
+        "ahb": {
+          "format": "0x7fa30c06",
+          "bits": 8,
+          "width": 3840,
+          "height": 2176
+        },
+        "surface_frames_at_least": 60,
+        "click_delta_us": 0,
+        "vr180": false,
+        "paused": true,
+        "resumed": true,
+        "seek": true,
+        "dynamic_sample": 1,
+        "dynamic_click_delta_us": 0,
+        "vendor_width_rejections_in_window": 0,
+        "input_bits": 8,
+        "depth_source": "hevc_sps_luma",
+        "source_vr180": false
+      }
+    ],
+    "stop": "stop",
+    "original_reloaded": true
+  },
+  "postflight": {
+    "unmounted": true,
+    "metadata_restored": true,
+    "capabilities_restored": true,
+    "control": {
+      "decoder": "c2.qti.hevc.decoder",
+      "hardware": true,
+      "width": 4096,
+      "height": 2048,
+      "profile": 1,
+      "level": 131072,
+      "fps": 60.0,
+      "clicked_sample": 0,
+      "codec2_config_failed": false,
+      "codec_errors": [],
+      "configuring_error": false,
+      "stage": "presented",
+      "ahb": {
+        "format": "0x7fa30c06",
+        "bits": 8,
+        "width": 4096,
+        "height": 2048
+      },
+      "surface_frames_at_least": 60,
+      "click_delta_us": 0,
+      "vr180": true,
+      "vendor_width_rejections_in_window": 1,
+      "input_bits": 8,
+      "depth_source": "hevc_sps_luma",
+      "source_vr180": true
+    }
+  },
+  "test_removed": true,
+  "probe_removed": true
+}
