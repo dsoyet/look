@@ -1,0 +1,54 @@
+12-30 18:35:58.300  3501  3525 I LookXR  : look_xr::shared::grid: Grid static=true interval_ms=3000
+12-30 18:35:58.300  3501  3525 I LookXR  : xr_runtime::runtime: Starting Look
+12-30 18:35:58.483  3501  3525 I LookXR  : xr_runtime::gpu: Android video enabled: AHB, FOREIGN, samplerYcbcrConversion
+12-30 18:35:58.483  3501  3525 I LookXR  : xr_runtime::gpu: wgpu AdapterInfo { name: "Adreno (TM) 740", vendor: 20803, device: 1124403968, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "Qualcomm Technologies Inc. Adreno Vulkan Driver", driver_info: "Driver Build: 3dbacedba8, I13e643cb5c, 1768227585\nDate: 01/12/26\nCompiler Version: E031.50.14.00\nDriver Branch: \n", backend: Vulkan, subgroup_min_size: 64, subgroup_max_size: 128, transient_saves_memory: Some(true), limit_bucket: None }
+12-30 18:35:58.600  3501  3525 I LookXR  : xr_runtime::runtime: Session created
+12-30 18:35:58.618  3501  3525 I LookXR  : xr_runtime::runtime: Stereo swapchain 1680x1760x2
+12-30 18:35:58.620  3501  3525 I LookXR  : xr_runtime::runtime: Session IDLE
+12-30 18:35:58.646  3501  3605 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-30 18:35:58.667  3501  3525 I LookXR  : xr_runtime::runtime: Session READY
+12-30 18:35:58.687  3501  3605 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-30 18:35:58.687  3501  3605 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:35:58.704  3501  3525 I LookXR  : look_xr::shared::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files entries=1
+12-30 18:35:58.710  3501  3605 I GalleryXR: import width=960 height=544 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:35:58.721  3501  3525 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=134217728 frame=0
+12-30 18:35:58.725  3501  3525 I LookXR  : xr_runtime::runtime: Stereo frames=1 elapsed=0.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024225816, y: 0.43952605, z: 0.8965308, w: 0.049623676 }, position: Vector3f { x: 0.031573612, y: -0.0056816507, z: 0.0014053676 } }
+12-30 18:35:58.726  3501  3525 I LookXR  : xr_runtime::runtime: Session SYNCHRONIZED
+12-30 18:35:58.728  3501  3525 I LookXR  : xr_runtime::runtime: Session VISIBLE
+12-30 18:35:58.729  3501  3525 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-30 18:35:58.754  3501  3605 I GalleryXR: thumb close decoded=1 rendered=1
+12-30 18:35:58.761  3501  3525 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=0 pts_us=9000000 size=640x480
+12-30 18:35:58.761  3501  3525 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=9000000
+12-30 18:35:58.761  3501  3525 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=134217728 frame=0
+12-30 18:36:01.209  3501  3525 I LookXR  : xr_runtime::runtime: Stereo frames=180 elapsed=2.48s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024165154, y: 0.43939704, z: 0.896597, w: 0.04959903 }, position: Vector3f { x: 0.03397243, y: -0.0061687455, z: 0.0014820858 } }
+12-30 18:36:03.015  3501  3525 I LookXR  : look_xr::shared::grid: Hit x=404.3 y=240.4 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.mp4 grip=false
+12-30 18:36:03.015  3501  3525 I LookXR  : look_xr::shared::grid: Thumbnail click index=0 sample=0 pts_us=9000000
+12-30 18:36:03.015  3501  3525 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.mp4
+12-30 18:36:03.015  3501  3525 I GalleryXR: open mono_ns=7477579583695
+12-30 18:36:03.034  3501  3525 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-30 18:36:03.052  3501  3525 I GalleryXR: seek request_us=9000000 sync_us=9000000
+12-30 18:36:03.066  3501  3525 I GalleryXR: output android._color-format: int32(0), android._video-scaling: int32(1), android._dataspace: int32(260), color-standard: int32(1), color-range: int32(2), color-transfer: int32(3), sar-height: int32(1), rotation-degrees: int32(0), hdr-static-info: data, sar-width: int32(1), crop: Rect(0, 0, 959, 539), width: int32(960), feature-secure-playback: int32(0), frame-rate: int32(30), height: int32(544), max-height: int32(4320), max-width: int32(8192), mime: string(video/raw), priority: int32(1), color-format: int32(2130708361)}
+12-30 18:36:03.066  3501  3525 I GalleryXR: buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-30 18:36:03.066  3501  3525 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:36:03.086  3501  3525 I GalleryXR: import width=960 height=544 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:36:03.086  3501  3525 I GalleryXR: AImage=1 pts_us=9000000 fence=acquireNextImage crop=0,0 960x540
+12-30 18:36:03.087  3501  3525 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=9000000 predicted_ns=7477651568876 eye_order=-1,-1
+12-30 18:36:03.101  3501  3525 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=9000000
+12-30 18:36:03.113  3501  3525 I GalleryXR: AV clock_us=9000000 pts_us=9000000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=7477665457819 mono_ns=7477673175319
+12-30 18:36:03.130  3501  3525 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-30 18:36:03.213  3501  3525 I GalleryXR: AV clock_us=9035562 pts_us=9033333 paused=0 source=timestamp played=1707 written=10560 xruns=0 predicted_ns=7477818235565 mono_ns=7477775360798
+12-30 18:36:03.320  3501  3525 I GalleryXR: AV clock_us=9128979 pts_us=9100000 paused=0 source=timestamp played=6191 written=16320 xruns=0 predicted_ns=7477929346670 mono_ns=7477884784350
+12-30 18:36:03.432  3501  3525 I GalleryXR: AV clock_us=9240520 pts_us=9233333 paused=0 source=timestamp played=11545 written=22080 xruns=0 predicted_ns=7478040457857 mono_ns=7477996312591
+12-30 18:36:03.546  3501  3525 I GalleryXR: AV clock_us=9354500 pts_us=9333333 paused=0 source=timestamp played=17016 written=27840 xruns=0 predicted_ns=7478151568932 mono_ns=7478110736144
+12-30 18:36:03.684  3501  3525 I GalleryXR: AV clock_us=9491875 pts_us=9466666 paused=0 source=timestamp played=23610 written=33600 xruns=0 predicted_ns=7478262680101 mono_ns=7478248104803
+12-30 18:36:03.778  3501  3525 I LookXR  : xr_runtime::runtime: Stereo frames=360 elapsed=5.05s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024151474, y: 0.43940163, z: 0.8965945, w: 0.049610436 }, position: Vector3f { x: 0.033824302, y: -0.0059796786, z: 0.0014464327 } }
+12-30 18:36:03.794  3501  3525 I GalleryXR: AV clock_us=9600291 pts_us=9600000 paused=0 source=timestamp played=28814 written=39360 xruns=0 predicted_ns=7478373791258 mono_ns=7478356521949
+12-30 18:36:03.906  3501  3525 I GalleryXR: AV clock_us=9711479 pts_us=9700000 paused=0 source=timestamp played=34151 written=45120 xruns=0 predicted_ns=7478484902363 mono_ns=7478467716544
+12-30 18:36:03.931  3501  3525 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=9733333 predicted_ns=7478512680108 eye_order=-1,-1
+12-30 18:36:04.013  3501  3525 I GalleryXR: AV clock_us=9821479 pts_us=9800000 paused=0 source=timestamp played=39431 written=48960 xruns=0 predicted_ns=7478596013502 mono_ns=7478577750461
+12-30 18:36:04.041  3501  3525 I LookXR  : look_xr::shared::app::controls: Back
+12-30 18:36:04.041  3501  3525 I LookXR  : look_xr::shared::platform: Video terminal Stopped
+12-30 18:36:04.046  3501  3525 I GalleryXR: Audio close
+12-30 18:36:04.056  3501  3525 I GalleryXR: close imported=26 rendered=67 decoded=27 dropped=0 preroll=0
+12-30 18:36:04.058  3501  3525 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=9000000
+12-30 18:36:04.059  3501  3525 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=134217728 frame=0

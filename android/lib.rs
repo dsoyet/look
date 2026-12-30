@@ -10,7 +10,44 @@ use wgpu::{
 };
 use xr_runtime::{AndroidApp, Application, Frame, Gpu, openxr as xr};
 
-static ROOT: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+static ROOT: std::sync::OnceLock<(PathBuf, grid::Options)> = std::sync::OnceLock::new();
+
+fn options(app: &AndroidApp) -> jni::errors::Result<grid::Options> {
+    use jni::{JValue, JavaVM, jni_sig, jni_str, objects::JObject};
+    // NativeActivity owns both references throughout android_main.
+    let vm = unsafe { JavaVM::from_raw(app.vm_as_ptr().cast()) };
+    let activity = app.activity_as_ptr().cast();
+    vm.attach_current_thread(|env| -> jni::errors::Result<_> {
+        let activity = unsafe { env.as_cast_raw::<JObject>(&activity)? };
+        let intent = env
+            .call_method(
+                activity,
+                jni_str!("getIntent"),
+                jni_sig!("()Landroid/content/Intent;"),
+                &[],
+            )?
+            .l()?;
+        let key = env.new_string("static")?;
+        let fixed = env
+            .call_method(
+                &intent,
+                jni_str!("getBooleanExtra"),
+                jni_sig!("(Ljava/lang/String;Z)Z"),
+                &[JValue::Object(&key), JValue::Bool(jni::sys::JNI_FALSE)],
+            )?
+            .z()?;
+        let key = env.new_string("interval")?;
+        let interval = env
+            .call_method(
+                &intent,
+                jni_str!("getFloatExtra"),
+                jni_sig!("(Ljava/lang/String;F)F"),
+                &[JValue::Object(&key), JValue::Float(3.)],
+            )?
+            .f()?;
+        Ok(grid::Options::spatial(fixed, interval))
+    })
+}
 
 #[unsafe(no_mangle)]
 fn android_main(app: AndroidApp) {
@@ -27,7 +64,11 @@ fn android_main(app: AndroidApp) {
         log::error!("External storage unavailable");
         return;
     };
-    let _ = ROOT.set(dir);
+    let options = options(&app).unwrap_or_else(|e| {
+        log::warn!("Grid options unavailable: {e}");
+        grid::Options::spatial(false, 3.)
+    });
+    let _ = ROOT.set((dir, options));
     if let Err(err) = xr_runtime::run::<Screen>(app, "Look") {
         log::error!("{err:#}");
     }
@@ -79,7 +120,8 @@ impl Application for Screen {
             multiview_mask: None,
             cache: None,
         });
-        let browser = platform::Browser::new(gpu, ROOT.get().unwrap().clone());
+        let (root, options) = ROOT.get().unwrap();
+        let browser = platform::Browser::new(gpu, root.clone(), *options);
         let texture = browser.texture();
         let sampler = dev.create_sampler(&SamplerDescriptor {
             mag_filter: FilterMode::Linear,

@@ -1,0 +1,885 @@
+{
+  "gallery": "31591e59ad9b47eb5b20d4f52324343f0b647d77",
+  "xr": "cb25255233c37f0f736ffec585d719fc2c42a42d",
+  "wgpu": "31.0.1",
+  "quantiles": [
+    50,
+    95,
+    99
+  ],
+  "application_video_path_per_case": {
+    "method": "audit of MediaCodec surface, AHB import, Vulkan commands and eye targets; driver internals unobserved",
+    "cpu_pixel_readbacks": 0,
+    "cpu_pixel_uploads": 0,
+    "intermediate_gpu_copies": 0
+  },
+  "cases": {
+    "avc": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 506,
+      "vr_video": null,
+      "steady_video": {
+        "frames": 375,
+        "fps": 59.918,
+        "interval_ms": [
+          14.314,
+          28.427,
+          30.444
+        ]
+      },
+      "gpu_imported_bytes": 39936000,
+      "stream": {
+        "codec_name": "h264",
+        "profile": "High",
+        "level": 42,
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "60/1",
+        "duration": "7.000000",
+        "nb_frames": "420"
+      },
+      "codec": "c2.qti.avc.decoder",
+      "ahb": "0x7fa30c06",
+      "bits": 8,
+      "buffer_bytes": 3219456,
+      "first_ms": 127.276,
+      "first_pts_us": 350000,
+      "last_pts_us": 6983000,
+      "decode": {
+        "frames": 399,
+        "fps": 58.88,
+        "interval_ms": [
+          14.357,
+          29.01,
+          31.159
+        ]
+      },
+      "video": {
+        "frames": 399,
+        "fps": 58.976,
+        "interval_ms": [
+          14.363,
+          29.012,
+          31.211
+        ]
+      },
+      "xr": {
+        "frames": 487,
+        "fps": 71.732,
+        "interval_ms": [
+          13.92,
+          16.843,
+          22.045
+        ]
+      },
+      "predicted_video": {
+        "frames": 399,
+        "fps": 58.842,
+        "interval_ms": [
+          13.889,
+          27.778,
+          27.778
+        ]
+      },
+      "vr_draws": 0,
+      "preroll": 21,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 88,
+      "unshown": 0,
+      "pss_kib": 264729,
+      "graphics_kib": 192384,
+      "gpu_mapped_bytes": 516096,
+      "av": {
+        "samples": 60,
+        "signed_ms": [
+          -7.979,
+          -1.041,
+          -0.708
+        ],
+        "abs_ms": [
+          8.166,
+          14.333,
+          15.229
+        ],
+        "drift_ms": -1.062,
+        "max_xruns": 1
+      }
+    },
+    "main": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 506,
+      "vr_video": null,
+      "steady_video": {
+        "frames": 377,
+        "fps": 60.21,
+        "interval_ms": [
+          14.481,
+          28.483,
+          30.352
+        ]
+      },
+      "gpu_imported_bytes": 49307648,
+      "stream": {
+        "codec_name": "hevc",
+        "profile": "Main",
+        "level": 153,
+        "width": 3840,
+        "height": 2160,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "avg_frame_rate": "60/1",
+        "duration": "7.000000",
+        "nb_frames": "420"
+      },
+      "codec": "c2.qti.hevc.decoder",
+      "ahb": "0x7fa30c06",
+      "bits": 8,
+      "buffer_bytes": 12591104,
+      "first_ms": 157.557,
+      "first_pts_us": 350000,
+      "last_pts_us": 6983333,
+      "decode": {
+        "frames": 399,
+        "fps": 58.874,
+        "interval_ms": [
+          14.533,
+          29.027,
+          33.529
+        ]
+      },
+      "video": {
+        "frames": 399,
+        "fps": 59.006,
+        "interval_ms": [
+          14.481,
+          29.032,
+          32.134
+        ]
+      },
+      "xr": {
+        "frames": 485,
+        "fps": 71.464,
+        "interval_ms": [
+          13.959,
+          17.404,
+          27.192
+        ]
+      },
+      "predicted_video": {
+        "frames": 399,
+        "fps": 58.842,
+        "interval_ms": [
+          13.889,
+          27.778,
+          27.778
+        ]
+      },
+      "vr_draws": 0,
+      "preroll": 21,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 86,
+      "unshown": 0,
+      "pss_kib": 279413,
+      "graphics_kib": 201832,
+      "gpu_mapped_bytes": 536576,
+      "av": {
+        "samples": 60,
+        "signed_ms": [
+          -6.854,
+          -0.666,
+          -0.166
+        ],
+        "abs_ms": [
+          6.938,
+          16.271,
+          16.584
+        ],
+        "drift_ms": 1.437,
+        "max_xruns": 1
+      }
+    },
+    "main10": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 654,
+      "vr_video": null,
+      "steady_video": {
+        "frames": 376,
+        "fps": 60.047,
+        "interval_ms": [
+          14.513,
+          28.587,
+          29.884
+        ]
+      },
+      "gpu_imported_bytes": 53534720,
+      "stream": {
+        "codec_name": "hevc",
+        "profile": "Main 10",
+        "level": 153,
+        "width": 3840,
+        "height": 2160,
+        "pix_fmt": "yuv420p10le",
+        "color_space": "bt709",
+        "avg_frame_rate": "60/1",
+        "duration": "7.000000",
+        "nb_frames": "420"
+      },
+      "codec": "c2.qti.hevc.decoder",
+      "ahb": "0x7fa30c09",
+      "bits": 10,
+      "buffer_bytes": 16818176,
+      "first_ms": 156.575,
+      "first_pts_us": 350000,
+      "last_pts_us": 6983333,
+      "decode": {
+        "frames": 399,
+        "fps": 58.874,
+        "interval_ms": [
+          14.561,
+          28.791,
+          30.696
+        ]
+      },
+      "video": {
+        "frames": 399,
+        "fps": 58.996,
+        "interval_ms": [
+          14.54,
+          28.802,
+          30.41
+        ]
+      },
+      "xr": {
+        "frames": 487,
+        "fps": 71.752,
+        "interval_ms": [
+          13.974,
+          16.888,
+          22.316
+        ]
+      },
+      "predicted_video": {
+        "frames": 399,
+        "fps": 58.842,
+        "interval_ms": [
+          13.889,
+          27.778,
+          27.778
+        ]
+      },
+      "vr_draws": 0,
+      "preroll": 21,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 88,
+      "unshown": 0,
+      "pss_kib": 285230,
+      "graphics_kib": 206552,
+      "gpu_mapped_bytes": 585728,
+      "av": {
+        "samples": 60,
+        "signed_ms": [
+          -6.271,
+          -0.354,
+          -0.083
+        ],
+        "abs_ms": [
+          6.354,
+          16.209,
+          16.416
+        ],
+        "drift_ms": 3.771,
+        "max_xruns": 1
+      }
+    },
+    "eight30": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 654,
+      "vr_video": null,
+      "steady_video": {
+        "frames": 159,
+        "fps": 30.055,
+        "interval_ms": [
+          29.14,
+          45.601,
+          48.677
+        ]
+      },
+      "gpu_imported_bytes": 103387136,
+      "stream": {
+        "codec_name": "hevc",
+        "profile": "Main 10",
+        "level": 180,
+        "width": 7680,
+        "height": 4320,
+        "pix_fmt": "yuv420p10le",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
+      },
+      "codec": "c2.qti.hevc.decoder",
+      "ahb": "0x7fa30c09",
+      "bits": 10,
+      "buffer_bytes": 66670592,
+      "first_ms": 255.016,
+      "first_pts_us": 300000,
+      "last_pts_us": 5966666,
+      "decode": {
+        "frames": 171,
+        "fps": 29.451,
+        "interval_ms": [
+          29.361,
+          45.728,
+          51.419
+        ]
+      },
+      "video": {
+        "frames": 171,
+        "fps": 29.44,
+        "interval_ms": [
+          29.367,
+          45.697,
+          51.277
+        ]
+      },
+      "xr": {
+        "frames": 418,
+        "fps": 71.717,
+        "interval_ms": [
+          13.537,
+          19.265,
+          21.053
+        ]
+      },
+      "predicted_video": {
+        "frames": 171,
+        "fps": 29.353,
+        "interval_ms": [
+          27.778,
+          41.667,
+          41.667
+        ]
+      },
+      "vr_draws": 0,
+      "preroll": 9,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 247,
+      "unshown": 0,
+      "pss_kib": 325098,
+      "graphics_kib": 255236,
+      "gpu_mapped_bytes": 585728,
+      "av": {
+        "samples": 52,
+        "signed_ms": [
+          -20.792,
+          -0.542,
+          -0.333
+        ],
+        "abs_ms": [
+          20.833,
+          32.875,
+          33.146
+        ],
+        "drift_ms": -5.875,
+        "max_xruns": 1
+      }
+    },
+    "eight60": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 654,
+      "vr_video": null,
+      "steady_video": {
+        "frames": 377,
+        "fps": 60.205,
+        "interval_ms": [
+          14.309,
+          29.779,
+          31.019
+        ]
+      },
+      "gpu_imported_bytes": 103387136,
+      "stream": {
+        "codec_name": "hevc",
+        "profile": "Main 10",
+        "level": 183,
+        "width": 7680,
+        "height": 4320,
+        "pix_fmt": "yuv420p10le",
+        "avg_frame_rate": "60/1",
+        "duration": "7.000000",
+        "nb_frames": "420"
+      },
+      "codec": "c2.qti.hevc.decoder",
+      "ahb": "0x7fa30c09",
+      "bits": 10,
+      "buffer_bytes": 66670592,
+      "first_ms": 403.762,
+      "first_pts_us": 350000,
+      "last_pts_us": 6983000,
+      "decode": {
+        "frames": 399,
+        "fps": 58.772,
+        "interval_ms": [
+          14.345,
+          30.038,
+          32.195
+        ]
+      },
+      "video": {
+        "frames": 399,
+        "fps": 58.835,
+        "interval_ms": [
+          14.313,
+          29.916,
+          31.164
+        ]
+      },
+      "xr": {
+        "frames": 487,
+        "fps": 71.547,
+        "interval_ms": [
+          13.734,
+          18.28,
+          24.598
+        ]
+      },
+      "predicted_video": {
+        "frames": 399,
+        "fps": 58.721,
+        "interval_ms": [
+          13.889,
+          27.778,
+          27.778
+        ]
+      },
+      "vr_draws": 0,
+      "preroll": 21,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 88,
+      "unshown": 0,
+      "pss_kib": 299189,
+      "graphics_kib": 255532,
+      "gpu_mapped_bytes": 606208,
+      "av": {
+        "samples": 60,
+        "signed_ms": [
+          -7.312,
+          -0.229,
+          -0.062
+        ],
+        "abs_ms": [
+          7.416,
+          15.77,
+          16.104
+        ],
+        "drift_ms": 3.833,
+        "max_xruns": 1
+      }
+    },
+    "av1": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 506,
+      "vr_video": null,
+      "steady_video": {
+        "frames": 375,
+        "fps": 60.054,
+        "interval_ms": [
+          14.197,
+          28.746,
+          30.448
+        ]
+      },
+      "gpu_imported_bytes": 49307648,
+      "stream": {
+        "codec_name": "av1",
+        "profile": "Main",
+        "level": 13,
+        "width": 3840,
+        "height": 2160,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "60/1",
+        "duration": "7.000000",
+        "nb_frames": "420"
+      },
+      "codec": "c2.qti.av1.decoder",
+      "ahb": "0x7fa30c06",
+      "bits": 8,
+      "buffer_bytes": 12591104,
+      "first_ms": 175.149,
+      "first_pts_us": 350000,
+      "last_pts_us": 6983000,
+      "decode": {
+        "frames": 399,
+        "fps": 58.993,
+        "interval_ms": [
+          14.228,
+          29.074,
+          31.808
+        ]
+      },
+      "video": {
+        "frames": 399,
+        "fps": 59.034,
+        "interval_ms": [
+          14.211,
+          29.005,
+          30.658
+        ]
+      },
+      "xr": {
+        "frames": 487,
+        "fps": 71.801,
+        "interval_ms": [
+          13.937,
+          16.984,
+          20.932
+        ]
+      },
+      "predicted_video": {
+        "frames": 399,
+        "fps": 58.963,
+        "interval_ms": [
+          13.889,
+          27.778,
+          27.778
+        ]
+      },
+      "vr_draws": 0,
+      "preroll": 21,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 88,
+      "unshown": 0,
+      "pss_kib": 274524,
+      "graphics_kib": 202424,
+      "gpu_mapped_bytes": 585728,
+      "av": {
+        "samples": 60,
+        "signed_ms": [
+          -8.895,
+          -1.666,
+          -1.333
+        ],
+        "abs_ms": [
+          8.979,
+          15.083,
+          15.916
+        ],
+        "drift_ms": -2.417,
+        "max_xruns": 1
+      }
+    },
+    "av1-10": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 654,
+      "vr_video": null,
+      "steady_video": {
+        "frames": 376,
+        "fps": 60.045,
+        "interval_ms": [
+          14.375,
+          28.773,
+          30.139
+        ]
+      },
+      "gpu_imported_bytes": 53452800,
+      "stream": {
+        "codec_name": "av1",
+        "profile": "Main",
+        "level": 13,
+        "width": 3840,
+        "height": 2160,
+        "pix_fmt": "yuv420p10le",
+        "color_space": "bt709",
+        "avg_frame_rate": "60/1",
+        "duration": "7.000000",
+        "nb_frames": "420"
+      },
+      "codec": "c2.qti.av1.decoder",
+      "ahb": "0x7fa30c09",
+      "bits": 10,
+      "buffer_bytes": 16736256,
+      "first_ms": 156.931,
+      "first_pts_us": 350000,
+      "last_pts_us": 6983333,
+      "decode": {
+        "frames": 399,
+        "fps": 58.887,
+        "interval_ms": [
+          14.421,
+          29.084,
+          32.125
+        ]
+      },
+      "video": {
+        "frames": 399,
+        "fps": 59.001,
+        "interval_ms": [
+          14.369,
+          29.017,
+          30.901
+        ]
+      },
+      "xr": {
+        "frames": 487,
+        "fps": 71.759,
+        "interval_ms": [
+          13.935,
+          16.788,
+          22.365
+        ]
+      },
+      "predicted_video": {
+        "frames": 399,
+        "fps": 58.842,
+        "interval_ms": [
+          13.889,
+          27.778,
+          27.778
+        ]
+      },
+      "vr_draws": 0,
+      "preroll": 21,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 88,
+      "unshown": 0,
+      "pss_kib": 279785,
+      "graphics_kib": 206472,
+      "gpu_mapped_bytes": 585728,
+      "av": {
+        "samples": 60,
+        "signed_ms": [
+          -9.5,
+          -3.0,
+          -2.521
+        ],
+        "abs_ms": [
+          9.645,
+          15.812,
+          16.021
+        ],
+        "drift_ms": -3.626,
+        "max_xruns": 1
+      }
+    },
+    "vr30": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 654,
+      "vr_video": {
+        "frames": 198,
+        "fps": 29.883,
+        "interval_ms": [
+          28.619,
+          44.396,
+          45.356
+        ]
+      },
+      "steady_video": {
+        "frames": 187,
+        "fps": 29.987,
+        "interval_ms": [
+          28.439,
+          44.396,
+          45.202
+        ]
+      },
+      "gpu_imported_bytes": 95977472,
+      "stream": {
+        "codec_name": "hevc",
+        "profile": "Main 10",
+        "level": 180,
+        "width": 7680,
+        "height": 3840,
+        "pix_fmt": "yuv420p10le",
+        "color_space": "bt709",
+        "avg_frame_rate": "30/1",
+        "duration": "7.000000",
+        "nb_frames": "210"
+      },
+      "codec": "c2.qti.hevc.decoder",
+      "ahb": "0x7fa30c09",
+      "bits": 10,
+      "buffer_bytes": 59260928,
+      "first_ms": 270.683,
+      "first_pts_us": 366666,
+      "last_pts_us": 6966666,
+      "decode": {
+        "frames": 199,
+        "fps": 29.535,
+        "interval_ms": [
+          28.619,
+          44.591,
+          52.863
+        ]
+      },
+      "video": {
+        "frames": 199,
+        "fps": 29.471,
+        "interval_ms": [
+          28.619,
+          44.477,
+          45.762
+        ]
+      },
+      "xr": {
+        "frames": 485,
+        "fps": 71.766,
+        "interval_ms": [
+          13.637,
+          17.732,
+          19.497
+        ]
+      },
+      "predicted_video": {
+        "frames": 199,
+        "fps": 29.394,
+        "interval_ms": [
+          27.779,
+          41.67,
+          41.673
+        ]
+      },
+      "vr_draws": 481,
+      "preroll": 11,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 286,
+      "unshown": 0,
+      "pss_kib": 323495,
+      "graphics_kib": 247112,
+      "gpu_mapped_bytes": 516096,
+      "av": {
+        "samples": 60,
+        "signed_ms": [
+          -12.77,
+          -0.582,
+          -0.499
+        ],
+        "abs_ms": [
+          12.77,
+          32.291,
+          32.77
+        ],
+        "drift_ms": 9.0,
+        "max_xruns": 1
+      }
+    },
+    "vr60": {
+      "status": "ended",
+      "missing_source_frames": 0,
+      "external_format": 654,
+      "vr_video": {
+        "frames": 398,
+        "fps": 59.706,
+        "interval_ms": [
+          14.208,
+          28.988,
+          30.553
+        ]
+      },
+      "steady_video": {
+        "frames": 376,
+        "fps": 60.168,
+        "interval_ms": [
+          14.216,
+          28.89,
+          30.418
+        ]
+      },
+      "gpu_imported_bytes": 95977472,
+      "stream": {
+        "codec_name": "hevc",
+        "profile": "Main 10",
+        "level": 183,
+        "width": 7680,
+        "height": 3840,
+        "pix_fmt": "yuv420p10le",
+        "color_space": "bt709",
+        "avg_frame_rate": "60/1",
+        "duration": "7.000000",
+        "nb_frames": "420"
+      },
+      "codec": "c2.qti.hevc.decoder",
+      "ahb": "0x7fa30c09",
+      "bits": 10,
+      "buffer_bytes": 59260928,
+      "first_ms": 318.93,
+      "first_pts_us": 350000,
+      "last_pts_us": 6983333,
+      "decode": {
+        "frames": 399,
+        "fps": 58.882,
+        "interval_ms": [
+          14.271,
+          29.16,
+          35.026
+        ]
+      },
+      "video": {
+        "frames": 399,
+        "fps": 59.006,
+        "interval_ms": [
+          14.208,
+          29.004,
+          30.677
+        ]
+      },
+      "xr": {
+        "frames": 486,
+        "fps": 71.619,
+        "interval_ms": [
+          13.788,
+          17.162,
+          23.215
+        ]
+      },
+      "predicted_video": {
+        "frames": 399,
+        "fps": 58.842,
+        "interval_ms": [
+          13.889,
+          27.778,
+          27.782
+        ]
+      },
+      "vr_draws": 485,
+      "preroll": 21,
+      "scheduler_drops": 0,
+      "duplicate_decoder_pts": 0,
+      "xr_reuses": 87,
+      "unshown": 0,
+      "pss_kib": 328768,
+      "graphics_kib": 247632,
+      "gpu_mapped_bytes": 557056,
+      "av": {
+        "samples": 60,
+        "signed_ms": [
+          -7.541,
+          -0.542,
+          -0.229
+        ],
+        "abs_ms": [
+          7.666,
+          15.666,
+          16.395
+        ],
+        "drift_ms": 1.499,
+        "max_xruns": 1
+      }
+    }
+  }
+}

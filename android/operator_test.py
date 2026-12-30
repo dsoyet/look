@@ -22,7 +22,7 @@ def adb(*args):
 
 
 @contextmanager
-def operator(pkg=PKG):
+def operator(pkg=PKG, extras=()):
     prop = "debug.oculus.experimentalEnabled"
     old = adb("shell", "getprop", prop)
     port = None
@@ -59,7 +59,13 @@ def operator(pkg=PKG):
         adb("shell", "am", "force-stop", pkg)
         print(
             adb(
-                "shell", "am", "start", "-W", "-n", pkg + "/android.app.NativeActivity"
+                "shell",
+                "am",
+                "start",
+                "-W",
+                "-n",
+                pkg + "/android.app.NativeActivity",
+                *extras,
             ),
             flush=True,
         )

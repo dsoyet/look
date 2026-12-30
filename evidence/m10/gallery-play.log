@@ -1,0 +1,46 @@
+task: Task "deps" is up to date
+task: [runtime] mkdir -p target/release
+task: [runtime] pwsh -NoProfile -Command '
+  $ErrorActionPreference = "Stop"
+  foreach ($dll in "avcodec-63","avformat-63","avutil-61","swscale-10","swresample-7") {
+    $src = Get-Item "$env:FFMPEG_DIR/bin/$dll.dll"
+    $dest = "target/release/$dll.dll"
+    if (!(Test-Path $dest) -or (Get-Item $dest).LastWriteTimeUtc -ne $src.LastWriteTimeUtc) {
+      Copy-Item -LiteralPath $src.FullName -Destination $dest -Force
+    }
+  }'
+
+task: [playback] cargo build --locked --release --features bench
+    Finished `release` profile [optimized] target(s) in 0.11s
+task: [playback] pwsh -NoProfile -File bench.ps1 -Frames 120 target/android-fixtures
+round=1 options=[]
+loader_ms=41
+GPU=NVIDIA GeForce RTX 4080 Laptop GPU 2560x1600 Fifo
+tex=1280x800 upload_bytes=4718592 vr=1
+tex=1600x800 upload_bytes=5120000 vr=0
+tex=1600x800 upload_bytes=5120000 vr=0
+tex=1600x800 upload_bytes=5120000 vr=0
+projection_ns=21504
+tex=1600x800 upload_bytes=5120000 vr=0
+tex=320x180 upload_bytes=230400 vr=0
+play_index=0 sample=0
+format=103 direct_srv=1
+space_us=57228
+open_us=520 seek_decode_us=53303 render_us=3190 audio_wait_us=2
+first_us=57013 pts_error_ticks=0 hw=1 audio=0 fps=30.000 size=3840x2160 ring=2
+video=120 redraw=0 view_fps=0.000 peak_acquire_us=60 peak_draw_us=2405
+gpu_draw n=120 p50_us=32 p95_us=376 p99_us=412 max_us=423
+first_ps_invocations=4096000
+peak_position_us=0 peak_refill_us=0
+peak_read_us=4102 peak_decode_us=14577 peak_audio_us=0
+repeat=0 av_p95_us=-1 upload_bytes=0 gpu_copy_bytes=0 submit_fps=29.996
+submitted=120 drops=0 p50=33327 p95=33815 p99=35154 max_late_us=725 wall_us=4027619
+tex=1600x800 upload_bytes=5120000 vr=0
+tex=1280x800 upload_bytes=7372800 vr=1
+tex=3200x1600 upload_bytes=20480000 vr=0
+preview_restored=true
+projection_ns=108544
+wall_ms=5363 peak_ws_MiB=504 peak_vram_MiB=345 cpu_pct=0.49 gpu_3d_pct=0.59 samples=23 decode_pct=4.84 copy_pct=0.06
+restored_ws_MiB=264 restored_vram_MiB=219
+task: [playback] cargo build --locked --release
+    Finished `release` profile [optimized] target(s) in 0.12s

@@ -135,7 +135,7 @@ application Present return. Physical scanout is unmeasured.
 
 ## Quest 3
 
-The M3 Android demo embedded four test PNGs. The [M1 runtime](https://github.com/dsoyet/xr/commit/df5d896d17c87d250a9911489e3f141197b8d3b8) owns the OpenXR session, Vulkan device, queue, stereo swapchain and frame loop. Look decodes the images and draws the 1280×960 grid once using the shared layout, Canvas tile cache and WGSL. Each eye samples that texture using its predicted pose and asymmetric projection. The 2.4 × 1.8 m screen stays in LOCAL space two metres ahead of the initial binocular pose. M4–M7 below supersede the demo.
+The M3 Android demo embedded four test PNGs. The [M1 runtime](https://github.com/dsoyet/xr/commit/df5d896d17c87d250a9911489e3f141197b8d3b8) owns the OpenXR session, Vulkan device, queue, stereo swapchain and frame loop. Look decodes the images and draws the 1280×960 grid once using the shared layout, Canvas tile cache and WGSL. Each eye samples that texture using its predicted pose and asymmetric projection. The 2.4 × 1.8 m screen stays in LOCAL space two metres ahead of the initial binocular pose. M4–M10 below supersede the demo.
 
 On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `aarch64-linux-android`, `ANDROID_HOME` with android-36 and build-tools 36.0.0, and `ANDROID_NDK_HOME` pointing to the NDK. Use one authorized Quest 3 or select it with `ANDROID_SERIAL`. The unattended test also uses uv and Meta VR CLI at `$env:XDG_DATA_HOME/metavr/bin/metavr.exe`.
 
@@ -156,9 +156,9 @@ The Android entry shares Viewer, Grid, the Canvas and static readers with Window
 
 ### Video and VR180 (M6–M7)
 
-Open a local video from Grid. The right Trigger pauses and resumes. Move the stick horizontally to seek in Gallery's one-minute steps to a sync sample. B stops and returns to Grid. Press A to enter side-by-side VR180 with the left eye first, or hold Grip and press A from the window for right-first material. Press A again to return to the window. The user selects the layout. The front direction stays aligned with the initial spatial screen.
+Open a local video from Grid. The right Trigger pauses and resumes. Move the stick horizontally to seek in Gallery's one-minute steps. The decoder prerolls from the preceding sync sample. B stops and returns to Grid. Press A to enter side-by-side VR180 with the left eye first, or hold Grip and press A from the window for right-first material. Press A again to return to the window. The user selects the layout. The front direction stays aligned with the initial spatial screen.
 
-Gallery uses the NDK extractor and a Qualcomm hardware MediaCodec decoder. The Vulkan renderer imports PRIVATE buffers, converts YCbCr in the sampler and draws directly into both OpenXR targets through the shared wgpu encoder. No software fallback, Android audio or animated video thumbnails are provided. The tested inputs are H.264 MP4. Container and codec availability depend on the headset.
+Gallery uses the NDK extractor and a Qualcomm hardware MediaCodec decoder. The Vulkan renderer imports PRIVATE buffers, converts YCbCr in the sampler and draws directly into both OpenXR targets through the shared wgpu encoder. The Quest player requires hardware video decoding. See the measured AVC, HEVC and AV1 combinations below. Container and codec availability depend on the headset.
 
 | Command | Unattended Quest check |
 | --- | --- |
@@ -167,3 +167,35 @@ Gallery uses the NDK extractor and a Qualcomm hardware MediaCodec decoder. The V
 | `task test:xr-video` | Local generated AVC samples, playback controls, VR180, window and swapped eye order |
 
 Use the separate test package only for these checks. Run one at a time. The scripts release simulated devices, remove their ADB forward, restore the prior experimental flag and stop the test activity. The test directory holds reproducible samples. The ordinary APK has neither the Operator layer nor its INTERNET permission.
+
+### Audio, thumbnails and high-resolution playback (M8–M10)
+
+The first audio track uses MediaCodec and AAudio in both the window and VR180.
+The playback clock follows the output timestamp or consumed frames. Silent
+clips and unavailable or exhausted audio use XR frame deltas. Pause holds
+the clock. Seek discards queued PCM and starts from the new video PTS.
+
+The 2×2, 3×3 and 4×4 grids load visible covers first, then up to ten frames
+per video. Tiles switch every three seconds. A folder can mix stills and
+video covers. Selecting a video opens at the PTS of the displayed sample.
+Sampling is silent and yields the single video decoder to playback. Gallery
+scales imported buffers into the Canvas tile cache on the session GPU.
+For a cold start, append `--ez static true` or `--ef interval 1.5` to
+`adb shell am start -W -n com.dsoyet.look/android.app.NativeActivity`.
+
+The [Quest 3 measurements](ACCEPTANCE.md#quest-m10) include both 8-bit and
+10-bit buffers. The player handles visible crops, range and matrix selection
+while sampling the native YCbCr image. The OpenXR eyes remain sRGB. No HDR
+display or tone mapping is provided.
+
+| Task | Purpose |
+| --- | --- |
+| `task codecs:xr` | Query regular hardware decoders, raw Android profile and level constants, color formats and size/rate support into `dist/media/codecs.json`. |
+| `task fixtures:xr-media` | Reuse matching Gallery fixtures from `../gallery/target` or `GALLERY_TARGET`. Generate missing streams on CS64 using the FFmpeg SDK and NVIDIA NVENC, then verify the streams with ffprobe. |
+| `task test:xr-media` | Build and install the Operator package and run M8, M9 and M10 serially. Append `-- m8`, `-- m9`, `-- m10` or a case such as `-- vr60` to select checks. |
+
+Use an empty external files directory in the separate Look Test package.
+Keep the headset connected to one runner. Each case removes the files it
+deployed and restores temporary settings. Captures, logs, timing summaries
+and memory samples are under `dist/quest-*`. The capability probe runs from
+the ADB shell. Neither APK bundles it.

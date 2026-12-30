@@ -1,0 +1,43 @@
+task: Task "deps" is up to date
+task: [runtime] mkdir -p target/release
+task: [runtime] pwsh -NoProfile -Command '
+  $ErrorActionPreference = "Stop"
+  foreach ($dll in "avcodec-63","avformat-63","avutil-61","swscale-10","swresample-7") {
+    $src = Get-Item "$env:FFMPEG_DIR/bin/$dll.dll"
+    $dest = "target/release/$dll.dll"
+    if (!(Test-Path $dest) -or (Get-Item $dest).LastWriteTimeUtc -ne $src.LastWriteTimeUtc) {
+      Copy-Item -LiteralPath $src.FullName -Destination $dest -Force
+    }
+  }'
+
+task: [view] cargo build --locked --release --features bench
+   Compiling gallery v0.2.0 (C:\Users\Share\AppData\Local\Temp\Share\gallery-quest-media)
+    Finished `release` profile [optimized] target(s) in 5.21s
+task: [view] pwsh -NoProfile -File bench.ps1 -Frames -1 target/regvr
+round=1 options=[]
+loader_ms=2310
+GPU=NVIDIA GeForce RTX 4080 Laptop GPU 2560x1600 Fifo
+tex=1280x800 upload_bytes=7372800 vr=1
+projection_ns=20480
+play_index=0 sample=0
+format=103 direct_srv=1
+space_us=53730
+open_us=888 seek_decode_us=45532 render_us=7085 audio_wait_us=2
+first_us=53505 pts_error_ticks=0 hw=1 audio=0 fps=60.000 size=7680x3840 ring=2
+input_events=3000
+video=181 redraw=539 view_fps=239.352 peak_acquire_us=11822 peak_draw_us=2494
+input_present n=718 p50_us=725 p95_us=1301 p99_us=1557 max_us=3566
+view_interval n=717 p50_us=4164 p95_us=4357 p99_us=4650 max_us=12654
+gpu_draw n=720 p50_us=37 p95_us=53 p99_us=59 max_us=102
+first_ps_invocations=4096000
+peak_position_us=0 peak_refill_us=0
+peak_read_us=176 peak_decode_us=8201 peak_audio_us=0
+repeat=0 av_p95_us=-1 upload_bytes=0 gpu_copy_bytes=0 submit_fps=59.952
+submitted=181 drops=0 p50=16666 p95=16927 p99=17816 max_late_us=1201 wall_us=3072423
+tex=2355x1600 upload_bytes=7372800 vr=1
+preview_restored=true
+projection_ns=74752
+wall_ms=6787 peak_ws_MiB=390 peak_vram_MiB=561 cpu_pct=0.38 gpu_3d_pct=1.04 samples=19 decode_pct=26.33 copy_pct=0.36
+restored_ws_MiB=246 restored_vram_MiB=302
+task: [view] cargo build --locked --release
+    Finished `release` profile [optimized] target(s) in 0.16s

@@ -1,0 +1,46 @@
+{
+  "layouts": [
+    "2",
+    "3",
+    "4"
+  ],
+  "samples": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "shown": [
+    "0",
+    "3600000"
+  ],
+  "clicked": [
+    "0",
+    "3600000"
+  ],
+  "first_pts_us": "3600000",
+  "cancels": 4,
+  "decoder_peak": 1,
+  "decoder_balance": 0,
+  "peak_tiles": 106,
+  "peak_bytes": 69676800,
+  "budget": 134217728,
+  "grid2_rgb_mean_abs_diff": {
+    "video": 170.204,
+    "picture": 0.594
+  },
+  "grid3_rgb_mean_abs_diff": {
+    "video": 131.258,
+    "picture": 0.725
+  },
+  "grid4_rgb_mean_abs_diff": {
+    "video": 182.42,
+    "picture": 0.881
+  }
+}

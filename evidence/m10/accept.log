@@ -1,0 +1,28 @@
+Installed 3 packages in 131ms
+window 2560 1600
+select (14, 14, 1266, 786)
+tree (1125, 151, 1673, 1445)
+selection and tree restored
+image returned
+text returned
+window 2560 1600
+animation (1280, 0, 2560, 800)
+play pause resume return
+window 2560 1600
+trace OK
+baseline grid None
+baseline single None
+baseline multi None
+baseline image None
+baseline text None
+Installed 2 packages in 106ms
+launch 1
+launch 2
+launch 3
+launch 4
+launch 5
+grid 1
+grid 2
+grid 3
+drag
+play

@@ -100,3 +100,64 @@ CS64、Quest 3 Adreno 740、Gallery 61ae444、XR cb25255、wgpu 31.0.1。以 tas
 固定依赖后 Look Release、16 项单测、Clippy 及 Android ARM64 Release 和全特性 Clippy 通过。Gallery Release、10 项单测、Clippy、task check:xr 通过。XR 为 Android 专用库，完成 ARM64 workspace Clippy、Release 示例与真机集成，无 Windows 单测。
 
 针对首轮图片拖动差异，使用既有 bench.py 在同一台 CS64 交替运行 c668381 和最终版各 3 次，每次 3 秒。[输入更新到 Present 各分位的三轮中位数](evidence/m7/windows-drag.json)分别为 0.365/0.703/1.122 ms 和 0.348/0.575/1.067 ms。首轮差异未复现。[最终版 1080p60](evidence/m7/windows-play.json) 提交 120 帧，59.978 FPS，P50/P95/P99 为 16.641/17.064/18.218 ms。D3D12VA 直接采样，零上传、零 GPU 复制、零丢帧及重复帧。结合 M4–M5 的 GUI、Surface 和短基准记录，未见明显退化。
+
+## M8 · Quest 原生音频，2026-12-30
+
+CS64 与 Quest 3，Gallery [87e2ae0](https://github.com/dsoyet/gallery/commit/87e2ae0ce61b56dea1a43c63325694d7fe66d5c3) 独立验收，随后集成 [31591e5](https://github.com/dsoyet/gallery/commit/31591e59ad9b47eb5b20d4f52324343f0b647d77) 复核。XR 沿用 cb25255，wgpu 31.0.1。使用[生成脚本](android/media_fixtures.py)制作 30 FPS AVC，每整秒对应约 50 ms 的白色横条和 1 kHz 短音，AAC 48 kHz 双声道。 [窗口](evidence/m8/flat.png)、[Seek 后](evidence/m8/seek.png)、[双眼 VR180](evidence/m8/vr.png)、[无音轨](evidence/m8/silent.png)为 ADB 合成截图，另有[首轮 MetaCam](evidence/m8/metacam.png)。
+
+- [独立验收](evidence/m8/audio.json)中暂停与恢复 PTS 同为 3.200 s，向前跳转后从 65 s 同步帧重启音频。[日志](evidence/m8/audio.log)记录 c2.android.aac.decoder 解码、AAudio 时间戳、写入和播放进度。[AudioFlinger](evidence/m8/flinger.log)确认本进程有活动输出轨。VR180 排空前最后一个采样点报告一次 xrun，576,512 帧全部排空。
+- [集成复测](evidence/m8/integrated-audio.log)以缩略图的实际 3.600 s 起播，暂停和恢复均为 6.733333 s。向后 Seek 重置到零，停止后回到 Grid。该交互段调度器丢弃了 4 帧。VR180 从 0.600 s 开始，547,712 个音频帧全部排空。无音轨样本预滚 8 帧，呈现 142 帧后正常结束。再次确认 [AudioFlinger 活动输出](evidence/m8/integrated-flinger.log)。
+- 以下使用[集成结果](evidence/m8/integrated-audio.json)。按绘制时的视频 PTS 减去 AAudio 播放时间戳推算的媒体位置，仅取 timestamp 样本。漂移取末四分之一与首四分之一的有符号误差中位数之差。未将 XrTime 与单调时钟直接相减。结果覆盖输出通路及调度，未测物理发光与声压时差或主观听感。
+
+| 阶段 | 样本数 | 绝对误差 P50/P95/P99，ms | 漂移，ms |
+| --- | ---: | ---: | ---: |
+| 窗口 | 29 | 12.916 / 30.187 / 32.708 | −1.376 |
+| 恢复 | 19 | 20.771 / 30.854 / 31.146 | +8.813 |
+| Seek 后 | 29 | 14.083 / 27.709 / 29.479 | +5.500 |
+| VR180 | 103 | 14.104 / 25.729 / 27.812 | −2.271 |
+
+## M9 · Quest 动态缩略图，2026-12-30
+
+实际目录含 16 项，含图片、带音轨和静音视频、图文混合的文件夹组合预览。Meta XR Operator 切换布局，用 MetaCam 连续取图。对照首行两个格子内部的平均 RGB 绝对差，范围为 0–255。
+
+| 布局 | 截图 | 视频 | 静态图片 |
+| --- | --- | ---: | ---: |
+| 2×2 | [前](evidence/m9/grid2-a.png) · [后](evidence/m9/grid2-b.png) | 170.204 | 0.594 |
+| 3×3 | [前](evidence/m9/grid3-a.png) · [后](evidence/m9/grid3-b.png) | 131.258 | 0.725 |
+| 4×4 | [前](evidence/m9/grid4-a.png) · [后](evidence/m9/grid4-b.png) | 182.420 | 0.881 |
+
+[日志](evidence/m9/grid.log)中两项可见视频首张于 18:31:32.368、.454 入缓存，首批后续样本于 .931 到达。首个视频十张均已缓存，约三秒切换。4×4 填满后缓存维持 106 项，轮换期间未重新打开解码器。进入子目录时取消两项，滚动另取消两项。文件夹合成含一张视频。静音采样与播放互斥，按打开和关闭记录统计视频解码器峰值 1，停止后为 0。纹理缓存峰值 69,676,800 字节，预算 134,217,728 字节，未计驱动和解码器池。[结构化结果](evidence/m9/grid.json)
+
+[点击](evidence/m9/selected.png)时，显示、选中和首帧均为 3.600 s，从 3 s 同步点预滚 18 帧。[静态模式](evidence/m9/fixed.log)只生成一张，起播于 9 s。[1.5 秒间隔](evidence/m9/rotate.log)点击第三张，显示与起播均为 18 s。[配置验证结果](evidence/m9/options.json)记录实际切换序列。首轮 NDK 缩略图线程报告未附加 JVM，修正后配置复测与[普通 APK](evidence/m9/normal.log)均无此错误。普通包已安装，FOCUSED，十张采样和轮换通过。包内仅 OPENXR、OPENXR_SYSTEM 权限，无 Operator。测试包已卸载，模拟输入、转发、日志级别和实验属性已恢复。
+
+<a id="quest-m10"></a>
+
+## M10 · Quest 硬解能力，2026-12-30
+
+[设备能力查询](evidence/m10/codecs.json)来自 Quest 3 Android 14 API 34，系统构建 52270740038100520。常规 c2.qti.avc.decoder、c2.qti.hevc.decoder、c2.qti.av1.decoder 分别声明 AVC High L6.2、HEVC Main/Main10 High Tier L6.2、AV1 Main 8/10 L6.1，尺寸帧率查询均接受 4K 和 8K 的 30/60 FPS。三个 low_latency 变体均拒绝 8K60。仅下表九项做了播放实验，其他组合不能据此推定。
+
+[样本](evidence/m10/samples.json)为 6–7 秒本地 MP4，复用 Gallery 的 AVC、AV1 8-bit 及两条 8K HEVC 码流，其余在 CS64 生成，均带 AAC。点击默认第一张，按其实际 PTS 播到 EOS。8 位对应 QTI NV12 UBWC 0x7fa30c06、Vulkan external 506；10 位对应 QTI TP10 UBWC 0x7fa30c09、external 654。硬件分配和裁剪分开记录，例如 4K HEVC 从 3840×2176 裁至 3840×2160。四组 HEVC 输出 Android 扩展色彩标准 77，复核后按 [AOSP ColorUtils](https://android.googlesource.com/platform/frameworks/av/+/master/media/module/foundation/ColorUtils.cpp) 分离矩阵系数，再测确认 Vulkan 709、窄范围。10 位精度证据限于解码到 GPU 采样，最终双眼目标是 sRGB。
+
+| 样本与截图 | 首帧 ms | 出队 FPS | 视频 FPS | 稳态 FPS | 视频间隔 P50/P95/P99，ms | XR 复用帧 | 图形/PSS MiB | 音画绝对 P95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [AVC 8 1080p60](evidence/m10/avc.png) | 127.3 | 58.88 | 58.98 | 59.92 | 14.4/29.0/31.2 | 88 | 187.9/258.5 | 14.33 |
+| [HEVC 8 4K60](evidence/m10/main.png) | 157.6 | 58.87 | 59.01 | 60.21 | 14.5/29.0/32.1 | 86 | 197.1/272.9 | 16.27 |
+| [HEVC 10 4K60](evidence/m10/main10.png) | 156.6 | 58.87 | 59.00 | 60.05 | 14.5/28.8/30.4 | 88 | 201.7/278.5 | 16.21 |
+| [HEVC 10 8K30](evidence/m10/eight30.png) | 255.0 | 29.45 | 29.44 | 30.05 | 29.4/45.7/51.3 | 247 | 249.3/317.5 | 32.88 |
+| [HEVC 10 8K60](evidence/m10/eight60.png) | 403.8 | 58.77 | 58.84 | 60.20 | 14.3/29.9/31.2 | 88 | 249.5/292.2 | 15.77 |
+| [AV1 8 4K60](evidence/m10/av1.png) | 175.1 | 58.99 | 59.03 | 60.05 | 14.2/29.0/30.7 | 88 | 197.7/268.1 | 15.08 |
+| [AV1 10 4K60](evidence/m10/av1-10.png) | 156.9 | 58.89 | 59.00 | 60.05 | 14.4/29.0/30.9 | 88 | 201.6/273.2 | 15.81 |
+| [HEVC 10 VR180 8K30](evidence/m10/vr30.png) | 270.7 | 29.54 | 29.47 | 29.99 | 28.6/44.5/45.8 | 286 | 241.3/315.9 | 32.29 |
+| [HEVC 10 VR180 8K60](evidence/m10/vr60.png) | 318.9 | 58.88 | 59.01 | 60.17 | 14.2/29.0/30.7 | 87 | 241.8/321.1 | 15.67 |
+
+- [完整矩阵](evidence/m10/matrix.json)含解码、视频、双眼绘制和预测显示时刻各自的间隔分位。首帧从 Gallery 打开视频到首次双眼命令录制，含预滚。全段 FPS 用首末事件间隔计算，稳态排除前 0.5 s 的音频起播。解码以应用取到非空输出为准。视频以不同 PTS 的双眼绘制为准，XR 重用上一张视频的次数单列，双眼成对计一次，实测 71.46–71.80 Hz。VR180 是 7680×3840 SBS，先以窗口启动，再按 A 进入双眼模式；另列 vr_video 统计沉浸部分。未测物理扫描输出。
+- [各样本日志和内存快照](evidence/m10/)保留播放时的 dumpsys meminfo 与 KGSL。图形为 Graphics 归因，PSS 含共享内存分摊，不应相加。九组均正常结束，源帧计数与出队总数相符，预滚另列，零重复解码 PTS、零调度丢帧、零应呈现而未绘制的帧。根据 [Gallery 导入与绘制路径](https://github.com/dsoyet/gallery/blob/31591e59ad9b47eb5b20d4f52324343f0b647d77/src/xr.c)及日志核对，应用视频像素回读、上传和中间 GPU 复制均为零。未测驱动内部行为。
+- 九组在最后一个 AV 采样点均有一次 xrun，PCM 此时已写完，最终播放数等于写入数。仅验证这些短样本的播放、时间戳和资源释放，未验收主观听感、HDR、任意码率或持续负载。
+
+### CS64 Windows 回归
+
+固定 Gallery 和 XR 提交后，Look 的 Windows Release、16 项测试、Clippy、Android ARM64 Release 和全特性 Clippy 通过。Gallery Windows Release、11 项测试、Clippy 及 task check:xr 通过。未改动 Windows 音频和 D3D12VA 后端。
+
+- [界面回归](evidence/m10/accept.log)与同机历史图片、文本、四格、单选及多选截图逐像素一致。动态视频格发生变化，其余静态格保持不变。点击、暂停、继续及返回通过。[交接记录](evidence/m10/ui.log)含 direct_srv、Stopped、restore、重新配置和恢复 Grid。
+- [既有短基准](evidence/m10/bench.log)五轮 JPEG/MP4/PDF/TXT 首帧中位 302.8/325.9/297.0/311.9 ms，2×2 和 4×4 整页 346.3/358.3 ms。三轮图片拖动到 Present 的分位中位数 0.354/0.591/1.091 ms，M7 为 0.348/0.575/1.067 ms。Grid 首轮汇总 P99 7.403 ms 高于 M5 的 6.359 ms。[同机交替复测](evidence/m10/paired-grid.json)使用原 gridbench.py，动态 2×2 鼠标拖动各 3 秒、每版三轮。1a2a23d 的 P50/P95/P99 中位数 4.167/4.345/7.538 ms，当前版 4.164/4.358/6.375 ms，未复现退化。
+- [1080p60 120 帧](evidence/m10/31-paired-play.json)与 M7 同为 59.978 FPS，P50/P95/P99 为 16.686/17.225/18.140 ms。带音轨的 [30 FPS 样本](evidence/m10/audio.json)音画误差 P95 为 2.438 ms，包括 242 ms 音频启动等待的全段为 28.160 FPS。[Gallery 4K](evidence/m10/gallery-play.log)为 29.996 FPS，[8K VR180](evidence/m10/gallery-vr.log)为 59.952 FPS，均恢复预览。四条播放记录均为硬解直接采样，播放期间无上传、中间复制、丢帧或重复帧。

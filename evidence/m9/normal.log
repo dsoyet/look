@@ -1,0 +1,24 @@
+12-30 18:40:23.219  6543  6626 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:40:23.271  6543  6569 I LookXR  : xr_runtime::runtime: Stereo frames=1 elapsed=0.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024627954, y: 0.43864802, z: 0.8969363, w: 0.049867444 }, position: Vector3f { x: 0.030882686, y: -0.0046986965, z: 0.0035553607 } }
+12-30 18:40:23.277  6543  6569 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-30 18:40:23.327  6543  6626 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:40:23.342  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=0 pts_us=266666 size=640x480
+12-30 18:40:23.342  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=266666
+12-30 18:40:23.438  6543  6625 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:40:23.606  6543  6625 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:40:23.613  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=1 pts_us=766666 size=640x480
+12-30 18:40:23.613  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=2 pts_us=1266666 size=640x480
+12-30 18:40:23.613  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=3 pts_us=1766666 size=640x480
+12-30 18:40:23.624  6543  6626 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:40:23.736  6543  6626 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:40:23.740  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=4 pts_us=2266666 size=640x480
+12-30 18:40:23.740  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=5 pts_us=2766666 size=640x480
+12-30 18:40:23.740  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=6 pts_us=3266666 size=640x480
+12-30 18:40:23.755  6543  6625 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:40:23.883  6543  6625 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:40:23.885  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=7 pts_us=3766666 size=640x480
+12-30 18:40:23.885  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=8 pts_us=4266666 size=640x480
+12-30 18:40:23.885  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=9 pts_us=4766666 size=640x480
+12-30 18:40:25.766  6543  6569 I LookXR  : xr_runtime::runtime: Stereo frames=180 elapsed=2.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.02448976, y: 0.4386099, z: 0.89695805, w: 0.049879678 }, position: Vector3f { x: 0.03325019, y: -0.0048789, z: 0.0039504734 } }
+12-30 18:40:26.626  6543  6569 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=1 pts_us=766666
+12-30 18:40:28.266  6543  6569 I LookXR  : xr_runtime::runtime: Stereo frames=360 elapsed=5.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.02441229, y: 0.4385828, z: 0.89697444, w: 0.049860567 }, position: Vector3f { x: 0.033337153, y: -0.0049570017, z: 0.0039320905 } }

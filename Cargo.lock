@@ -769,7 +769,7 @@ dependencies = [
 [[package]]
 name = "gallery"
 version = "0.2.0"
-source = "git+https://github.com/dsoyet/gallery?rev=61ae44489c2341549a52c4e02f03658cb1aff324#61ae44489c2341549a52c4e02f03658cb1aff324"
+source = "git+https://github.com/dsoyet/gallery?rev=31591e59ad9b47eb5b20d4f52324343f0b647d77#31591e59ad9b47eb5b20d4f52324343f0b647d77"
 dependencies = [
  "anyhow",
  "ash",
@@ -1248,6 +1248,7 @@ dependencies = [
  "gltf",
  "glyphon",
  "image",
+ "jni",
  "libloading 0.8.9",
  "log",
  "ndk-sys",

@@ -1,0 +1,989 @@
+12-30 18:31:31.998 30348 30372 I LookXR  : look_xr::shared::grid: Grid static=false interval_ms=3000
+12-30 18:31:31.998 30348 30372 I LookXR  : xr_runtime::runtime: Starting Look
+12-30 18:31:32.120 30348 30372 I LookXR  : xr_runtime::gpu: Android video enabled: AHB, FOREIGN, samplerYcbcrConversion
+12-30 18:31:32.120 30348 30372 I LookXR  : xr_runtime::gpu: wgpu AdapterInfo { name: "Adreno (TM) 740", vendor: 20803, device: 1124403968, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "Qualcomm Technologies Inc. Adreno Vulkan Driver", driver_info: "Driver Build: 3dbacedba8, I13e643cb5c, 1768227585\nDate: 01/12/26\nCompiler Version: E031.50.14.00\nDriver Branch: \n", backend: Vulkan, subgroup_min_size: 64, subgroup_max_size: 128, transient_saves_memory: Some(true), limit_bucket: None }
+12-30 18:31:32.195 30348 30372 I LookXR  : xr_runtime::runtime: Session created
+12-30 18:31:32.215 30348 30372 I LookXR  : xr_runtime::runtime: Stereo swapchain 1680x1760x2
+12-30 18:31:32.216 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:32.218 30348 30372 I LookXR  : xr_runtime::runtime: Session IDLE
+12-30 18:31:32.239 30348 30372 I LookXR  : xr_runtime::runtime: Session READY
+12-30 18:31:32.252 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-30 18:31:32.292 30348 30372 I LookXR  : look_xr::shared::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files entries=16
+12-30 18:31:32.311 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=134217728 frame=0
+12-30 18:31:32.316 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=1 elapsed=0.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024467185, y: 0.43987828, z: 0.8963268, w: 0.050067574 }, position: Vector3f { x: 0.030894294, y: 0.0037046087, z: 0.0038738495 } }
+12-30 18:31:32.318 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-30 18:31:32.318 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:32.319 30348 30372 I LookXR  : xr_runtime::runtime: Session SYNCHRONIZED
+12-30 18:31:32.323 30348 30372 I LookXR  : xr_runtime::runtime: Session VISIBLE
+12-30 18:31:32.323 30348 30372 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-30 18:31:32.340 30348 30439 I GalleryXR: import width=960 height=544 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:32.363 30348 30439 I GalleryXR: thumb close decoded=19 rendered=1
+12-30 18:31:32.364 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:32.368 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=0 pts_us=3600000 size=640x480
+12-30 18:31:32.368 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=3600000
+12-30 18:31:32.369 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=134217728 frame=0
+12-30 18:31:32.382 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:32.414 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:32.414 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:32.431 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:32.453 30348 30440 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:32.453 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:32.454 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=0 pts_us=266666 size=640x480
+12-30 18:31:32.454 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=0 pts_us=266666
+12-30 18:31:32.454 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=3 selected=0 tree=false cached=3 bytes=3686400 budget=134217728 frame=0
+12-30 18:31:32.469 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=3 selected=0 tree=false cached=4 bytes=4915200 budget=134217728 frame=0
+12-30 18:31:32.470 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:32.510 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:32.510 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:32.530 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:32.572 30348 30439 I GalleryXR: thumb close decoded=20 rendered=1
+12-30 18:31:32.572 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:32.580 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail mosaic index=3 videos=1
+12-30 18:31:32.608 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=5 bytes=6144000 budget=134217728 frame=0
+12-30 18:31:32.614 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:32.640 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:32.640 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:32.658 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:32.674 30348 30440 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:32.675 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:32.677 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=0 pts_us=266666 size=640x480
+12-30 18:31:32.677 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=6 bytes=7372800 budget=134217728 frame=0
+12-30 18:31:32.692 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=7 bytes=8601600 budget=134217728 frame=0
+12-30 18:31:32.692 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:32.723 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:32.723 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:32.740 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:32.761 30348 30439 I GalleryXR: thumb close decoded=19 rendered=1
+12-30 18:31:32.789 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=0 pts_us=600000 size=640x480
+12-30 18:31:32.790 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:32.790 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=8 bytes=9830400 budget=134217728 frame=0
+12-30 18:31:32.806 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-30 18:31:32.848 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-30 18:31:32.848 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:32.865 30348 30440 I GalleryXR: import width=960 height=544 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:32.927 30348 30440 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:32.928 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:32.931 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=1 pts_us=10800000 size=640x480
+12-30 18:31:32.931 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=2 pts_us=18000000 size=640x480
+12-30 18:31:32.931 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=3 pts_us=25200000 size=640x480
+12-30 18:31:32.932 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=11 bytes=13516800 budget=134217728 frame=0
+12-30 18:31:32.944 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:32.978 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:32.978 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:32.997 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:33.051 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:33.052 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:33.056 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=1 pts_us=766666 size=640x480
+12-30 18:31:33.056 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=2 pts_us=1266666 size=640x480
+12-30 18:31:33.056 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=3 pts_us=1766666 size=640x480
+12-30 18:31:33.057 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=14 bytes=17203200 budget=134217728 frame=0
+12-30 18:31:33.069 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-30 18:31:33.097 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-30 18:31:33.097 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:33.114 30348 30440 I GalleryXR: import width=960 height=544 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:33.201 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:33.202 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:33.204 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=4 pts_us=32400000 size=640x480
+12-30 18:31:33.204 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=5 pts_us=39600000 size=640x480
+12-30 18:31:33.204 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=6 pts_us=46800000 size=640x480
+12-30 18:31:33.205 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=17 bytes=20889600 budget=134217728 frame=0
+12-30 18:31:33.224 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:33.248 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:33.248 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:33.265 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:33.325 30348 30439 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:31:33.326 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:33.330 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=4 pts_us=2266666 size=640x480
+12-30 18:31:33.330 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=5 pts_us=2766666 size=640x480
+12-30 18:31:33.330 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=6 pts_us=3266666 size=640x480
+12-30 18:31:33.330 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=20 bytes=24576000 budget=134217728 frame=0
+12-30 18:31:33.341 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-30 18:31:33.358 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-30 18:31:33.358 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:33.375 30348 30440 I GalleryXR: import width=960 height=544 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:33.452 30348 30440 I GalleryXR: thumb close decoded=21 rendered=3
+12-30 18:31:33.452 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:33.454 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=7 pts_us=54000000 size=640x480
+12-30 18:31:33.454 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=8 pts_us=61200000 size=640x480
+12-30 18:31:33.454 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=9 pts_us=68400000 size=640x480
+12-30 18:31:33.455 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=23 bytes=28262400 budget=134217728 frame=0
+12-30 18:31:33.469 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:33.500 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:33.500 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:33.516 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:33.575 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:33.578 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=7 pts_us=3766666 size=640x480
+12-30 18:31:33.578 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=8 pts_us=4266666 size=640x480
+12-30 18:31:33.578 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=9 pts_us=4766666 size=640x480
+12-30 18:31:33.579 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=26 bytes=31948800 budget=134217728 frame=0
+12-30 18:31:34.552 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=266666
+12-30 18:31:34.552 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=0 pts_us=600000
+12-30 18:31:34.552 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:34.552 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=8 selected=0 tree=false cached=26 bytes=31948800 budget=134217728 frame=0
+12-30 18:31:34.569 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:34.599 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:34.599 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:34.615 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:34.631 30348 30440 I GalleryXR: thumb close decoded=19 rendered=1
+12-30 18:31:34.632 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:34.635 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=0 pts_us=600000 size=427x320
+12-30 18:31:34.635 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=0 pts_us=600000
+12-30 18:31:34.636 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=27 bytes=32495360 budget=134217728 frame=0
+12-30 18:31:34.649 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:34.655 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=28 bytes=33040640 budget=134217728 frame=0
+12-30 18:31:34.670 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:34.670 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:34.686 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:34.701 30348 30439 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:34.701 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:34.704 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=0 pts_us=266666 size=427x320
+12-30 18:31:34.705 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=29 bytes=33587200 budget=134217728 frame=0
+12-30 18:31:34.717 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:34.738 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:34.738 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:34.754 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:34.770 30348 30440 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:34.770 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:34.774 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=0 pts_us=266666 size=427x320
+12-30 18:31:34.775 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=30 bytes=34133760 budget=134217728 frame=0
+12-30 18:31:34.788 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:34.789 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=31 bytes=34679040 budget=134217728 frame=0
+12-30 18:31:34.816 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=180 elapsed=2.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024507657, y: 0.4398308, z: 0.8963495, w: 0.05005786 }, position: Vector3f { x: 0.032658555, y: 0.0038014355, z: 0.004084242 } }
+12-30 18:31:34.817 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:34.817 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:34.833 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:34.854 30348 30439 I GalleryXR: thumb close decoded=19 rendered=1
+12-30 18:31:34.855 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:34.858 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=0 pts_us=600000 size=427x320
+12-30 18:31:34.859 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=32 bytes=35225600 budget=134217728 frame=0
+12-30 18:31:34.872 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:34.899 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:34.899 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:34.916 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:34.938 30348 30440 I GalleryXR: thumb close decoded=19 rendered=1
+12-30 18:31:34.938 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:34.941 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=0 pts_us=600000 size=427x320
+12-30 18:31:34.942 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=33 bytes=35772160 budget=134217728 frame=0
+12-30 18:31:34.958 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:34.977 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:34.977 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:34.993 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.006 30348 30439 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:35.011 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=0 pts_us=266666 size=427x320
+12-30 18:31:35.011 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.012 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=34 bytes=36318720 budget=134217728 frame=0
+12-30 18:31:35.025 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=0 pts_us=266666
+12-30 18:31:35.025 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=0 pts_us=266666
+12-30 18:31:35.025 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=0 pts_us=600000
+12-30 18:31:35.025 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=0 pts_us=600000
+12-30 18:31:35.025 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=0 pts_us=266666
+12-30 18:31:35.025 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=34 bytes=36318720 budget=134217728 frame=0
+12-30 18:31:35.028 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:35.042 30348 30440 I GalleryXR: thumb close decoded=0 rendered=0
+12-30 18:31:35.052 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.069 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:35.098 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:35.098 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:35.114 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.174 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:35.174 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.178 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=1 pts_us=766666 size=320x240
+12-30 18:31:35.178 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=2 pts_us=1266666 size=320x240
+12-30 18:31:35.178 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=3 pts_us=1766666 size=320x240
+12-30 18:31:35.178 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=37 bytes=37240320 budget=134217728 frame=0
+12-30 18:31:35.191 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:35.226 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:35.226 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:35.241 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.285 30348 30439 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:35.285 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.289 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=1 pts_us=1800000 size=320x240
+12-30 18:31:35.289 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=2 pts_us=3000000 size=320x240
+12-30 18:31:35.289 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=3 pts_us=4200000 size=320x240
+12-30 18:31:35.289 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=40 bytes=38161920 budget=134217728 frame=0
+12-30 18:31:35.303 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:35.335 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:35.335 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:35.351 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.396 30348 30440 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:35.396 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.400 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=1 pts_us=1800000 size=320x240
+12-30 18:31:35.400 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=2 pts_us=3000000 size=320x240
+12-30 18:31:35.400 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=3 pts_us=4200000 size=320x240
+12-30 18:31:35.401 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=43 bytes=39083520 budget=134217728 frame=0
+12-30 18:31:35.417 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:35.447 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:35.447 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:35.464 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.521 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:35.522 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.525 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=1 pts_us=766666 size=320x240
+12-30 18:31:35.525 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=2 pts_us=1266666 size=320x240
+12-30 18:31:35.525 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=3 pts_us=1766666 size=320x240
+12-30 18:31:35.525 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=46 bytes=40005120 budget=134217728 frame=0
+12-30 18:31:35.537 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:35.569 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:35.569 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:35.585 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.646 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:35.646 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.650 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=1 pts_us=766666 size=320x240
+12-30 18:31:35.650 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=47 bytes=40312320 budget=134217728 frame=0
+12-30 18:31:35.662 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:35.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=2 pts_us=1266666 size=320x240
+12-30 18:31:35.664 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=48 bytes=40619520 budget=134217728 frame=0
+12-30 18:31:35.677 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=3 pts_us=1766666 size=320x240
+12-30 18:31:35.678 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=49 bytes=40926720 budget=134217728 frame=0
+12-30 18:31:35.695 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:35.695 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:35.712 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.733 30348 30372 I LookXR  : look_xr::shared::grid: Hit x=1204.3 y=120.2 index=3 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/03-folder grip=false
+12-30 18:31:35.747 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=14 sample=1
+12-30 18:31:35.747 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=12 sample=1
+12-30 18:31:35.747 30348 30372 I LookXR  : look_xr::shared::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/03-folder entries=2
+12-30 18:31:35.748 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/03-folder n=4 page=0 visible=0 selected=0 tree=false cached=0 bytes=40926720 budget=134217728 frame=0
+12-30 18:31:35.757 30348 30439 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:35.762 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.775 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/03-folder n=4 page=0 visible=1 selected=0 tree=false cached=1 bytes=41233920 budget=134217728 frame=0
+12-30 18:31:35.776 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:35.797 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:35.797 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:35.814 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.831 30348 30440 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:35.844 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=0 pts_us=266666 size=320x240
+12-30 18:31:35.844 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=266666
+12-30 18:31:35.845 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.845 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/03-folder n=4 page=0 visible=2 selected=0 tree=false cached=2 bytes=41541120 budget=134217728 frame=0
+12-30 18:31:35.863 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:35.896 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:35.896 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:35.912 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:35.966 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:35.967 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:35.969 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=1 pts_us=766666 size=320x240
+12-30 18:31:35.970 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=2 pts_us=1266666 size=320x240
+12-30 18:31:35.970 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=3 pts_us=1766666 size=320x240
+12-30 18:31:35.970 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/03-folder n=4 page=0 visible=2 selected=0 tree=false cached=5 bytes=42462720 budget=134217728 frame=0
+12-30 18:31:35.987 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:36.013 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:36.013 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:36.030 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:36.090 30348 30440 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:31:36.091 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:36.094 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=4 pts_us=2266666 size=320x240
+12-30 18:31:36.095 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=5 pts_us=2766666 size=320x240
+12-30 18:31:36.095 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=6 pts_us=3266666 size=320x240
+12-30 18:31:36.095 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/03-folder n=4 page=0 visible=2 selected=0 tree=false cached=8 bytes=43384320 budget=134217728 frame=0
+12-30 18:31:36.113 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:36.146 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:36.146 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:36.162 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:36.215 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:36.220 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=7 pts_us=3766666 size=320x240
+12-30 18:31:36.220 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=8 pts_us=4266666 size=320x240
+12-30 18:31:36.220 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=9 pts_us=4766666 size=320x240
+12-30 18:31:36.220 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/03-folder n=4 page=0 visible=2 selected=0 tree=false cached=11 bytes=44305920 budget=134217728 frame=0
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::app::controls: Back
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=3600000
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=0 pts_us=266666
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=266666
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=0 pts_us=600000
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=0 pts_us=600000
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=0 pts_us=266666
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=0 pts_us=266666
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=0 pts_us=600000
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=0 pts_us=600000
+12-30 18:31:36.664 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=0 pts_us=266666
+12-30 18:31:36.665 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:36.665 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=49 bytes=40926720 budget=134217728 frame=0
+12-30 18:31:36.683 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:36.715 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:36.715 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:36.731 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:36.772 30348 30440 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:36.772 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:36.775 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=1 pts_us=1800000 size=320x240
+12-30 18:31:36.775 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=2 pts_us=3000000 size=320x240
+12-30 18:31:36.775 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=3 pts_us=4200000 size=320x240
+12-30 18:31:36.776 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=52 bytes=41848320 budget=134217728 frame=0
+12-30 18:31:36.793 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:36.825 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:36.825 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:36.841 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:36.883 30348 30439 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:36.884 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:36.886 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=1 pts_us=1800000 size=320x240
+12-30 18:31:36.886 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=2 pts_us=3000000 size=320x240
+12-30 18:31:36.886 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=3 pts_us=4200000 size=320x240
+12-30 18:31:36.887 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=55 bytes=42769920 budget=134217728 frame=0
+12-30 18:31:36.900 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:36.932 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:36.932 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:36.948 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.007 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:37.007 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.012 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=1 pts_us=766666 size=320x240
+12-30 18:31:37.012 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=2 pts_us=1266666 size=320x240
+12-30 18:31:37.012 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=3 pts_us=1766666 size=320x240
+12-30 18:31:37.012 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=58 bytes=43691520 budget=134217728 frame=0
+12-30 18:31:37.026 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:37.048 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:37.048 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:37.064 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.119 30348 30439 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:31:37.119 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.123 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=4 pts_us=2266666 size=320x240
+12-30 18:31:37.123 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=5 pts_us=2766666 size=320x240
+12-30 18:31:37.123 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=6 pts_us=3266666 size=320x240
+12-30 18:31:37.123 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=61 bytes=44613120 budget=134217728 frame=0
+12-30 18:31:37.136 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:37.161 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:37.161 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:37.177 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.274 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:37.274 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.275 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=4 pts_us=5400000 size=320x240
+12-30 18:31:37.275 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=5 pts_us=6600000 size=320x240
+12-30 18:31:37.276 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=6 pts_us=7800000 size=320x240
+12-30 18:31:37.276 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=64 bytes=45534720 budget=134217728 frame=0
+12-30 18:31:37.293 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:37.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=360 elapsed=5.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024607077, y: 0.43983635, z: 0.89634323, w: 0.050071314 }, position: Vector3f { x: 0.032332968, y: 0.0036648351, z: 0.004342804 } }
+12-30 18:31:37.321 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:37.321 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:37.338 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.452 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:37.452 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.456 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=4 pts_us=5400000 size=320x240
+12-30 18:31:37.456 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=5 pts_us=6600000 size=320x240
+12-30 18:31:37.456 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=6 pts_us=7800000 size=320x240
+12-30 18:31:37.457 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=67 bytes=46456320 budget=134217728 frame=0
+12-30 18:31:37.469 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:37.491 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:37.491 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:37.508 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.562 30348 30440 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:31:37.563 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.567 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=4 pts_us=2266666 size=320x240
+12-30 18:31:37.567 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=5 pts_us=2766666 size=320x240
+12-30 18:31:37.567 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=6 pts_us=3266666 size=320x240
+12-30 18:31:37.568 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=70 bytes=47377920 budget=134217728 frame=0
+12-30 18:31:37.579 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:37.599 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:37.599 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:37.609 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=47377920 budget=134217728 frame=0
+12-30 18:31:37.616 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.629 30348 30439 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:37.637 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.653 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:37.687 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:37.687 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:37.703 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.756 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:37.756 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.760 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=1 pts_us=766666 size=427x320
+12-30 18:31:37.760 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=2 pts_us=1266666 size=427x320
+12-30 18:31:37.760 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=3 pts_us=1766666 size=427x320
+12-30 18:31:37.761 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=48096000 budget=134217728 frame=0
+12-30 18:31:37.771 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:37.806 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:37.806 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:37.822 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.867 30348 30440 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:37.868 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.871 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=1 pts_us=1800000 size=427x320
+12-30 18:31:37.871 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=2 pts_us=3000000 size=427x320
+12-30 18:31:37.872 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=3 pts_us=4200000 size=427x320
+12-30 18:31:37.872 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=48814080 budget=134217728 frame=0
+12-30 18:31:37.882 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:37.914 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:37.914 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:37.929 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:37.979 30348 30439 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:37.979 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:37.983 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=1 pts_us=1800000 size=427x320
+12-30 18:31:37.983 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=2 pts_us=3000000 size=427x320
+12-30 18:31:37.983 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=3 pts_us=4200000 size=427x320
+12-30 18:31:37.984 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=49532160 budget=134217728 frame=0
+12-30 18:31:37.998 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:38.019 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:38.020 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:38.037 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:38.080 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=49532160 budget=134217728 frame=0
+12-30 18:31:38.090 30348 30440 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:31:38.552 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=266666
+12-30 18:31:38.552 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=0 pts_us=600000
+12-30 18:31:38.553 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:38.553 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=1 visible=4 selected=0 tree=false cached=70 bytes=49532160 budget=134217728 frame=0
+12-30 18:31:38.572 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:38.602 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:38.602 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:38.618 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:38.631 30348 30440 I GalleryXR: thumb close decoded=19 rendered=1
+12-30 18:31:38.631 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:38.636 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=0 pts_us=600000 size=640x480
+12-30 18:31:38.637 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=1 visible=4 selected=0 tree=false cached=70 bytes=50214400 budget=134217728 frame=0
+12-30 18:31:38.645 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:38.651 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=1 visible=4 selected=0 tree=false cached=70 bytes=50897920 budget=134217728 frame=0
+12-30 18:31:38.663 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:38.663 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:38.679 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:38.701 30348 30439 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:38.702 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:38.705 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=0 pts_us=266666 size=640x480
+12-30 18:31:38.706 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=1 visible=4 selected=0 tree=false cached=70 bytes=51580160 budget=134217728 frame=0
+12-30 18:31:38.719 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:38.738 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:38.738 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:38.755 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:38.770 30348 30440 I GalleryXR: thumb close decoded=9 rendered=1
+12-30 18:31:38.775 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=0 pts_us=266666 size=640x480
+12-30 18:31:38.776 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:38.776 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=1 visible=4 selected=0 tree=false cached=70 bytes=52262400 budget=134217728 frame=0
+12-30 18:31:38.792 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:31:38.822 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:31:38.822 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:38.838 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:38.895 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:31:38.896 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:31:38.900 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=1 pts_us=766666 size=640x480
+12-30 18:31:38.900 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=2 pts_us=1266666 size=640x480
+12-30 18:31:38.900 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=3 pts_us=1766666 size=640x480
+12-30 18:31:38.901 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=1 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=0
+12-30 18:31:38.911 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:31:38.942 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:31:38.942 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:31:38.959 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:31:38.997 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=6 sample=1
+12-30 18:31:38.997 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=5 sample=4
+12-30 18:31:38.997 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=3600000
+12-30 18:31:38.997 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=0 pts_us=266666
+12-30 18:31:38.998 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=0
+12-30 18:31:39.012 30348 30440 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:31:39.678 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=1 pts_us=10800000
+12-30 18:31:39.678 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=1 pts_us=766666
+12-30 18:31:39.679 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=1
+12-30 18:31:39.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=540 elapsed=7.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024608284, y: 0.43975613, z: 0.89638454, w: 0.050037898 }, position: Vector3f { x: 0.032530807, y: 0.0035358607, z: 0.004407513 } }
+12-30 18:31:42.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=720 elapsed=10.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024615526, y: 0.43982938, z: 0.89635044, w: 0.050001793 }, position: Vector3f { x: 0.0324064, y: 0.0034987014, z: 0.00428893 } }
+12-30 18:31:42.678 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=2 pts_us=18000000
+12-30 18:31:42.679 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=2 pts_us=1266666
+12-30 18:31:42.679 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=2
+12-30 18:31:44.819 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=900 elapsed=12.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024543151, y: 0.439723, z: 0.89640933, w: 0.049916126 }, position: Vector3f { x: 0.032777928, y: 0.003273487, z: 0.0037684608 } }
+12-30 18:31:45.692 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=3 pts_us=25200000
+12-30 18:31:45.692 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=3 pts_us=1766666
+12-30 18:31:45.693 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=3
+12-30 18:31:47.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=1080 elapsed=15.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024532914, y: 0.439772, z: 0.89638275, w: 0.049967147 }, position: Vector3f { x: 0.032855086, y: 0.003333855, z: 0.0040267636 } }
+12-30 18:31:48.692 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=4 pts_us=32400000
+12-30 18:31:48.692 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=4 pts_us=2266666
+12-30 18:31:48.693 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=4
+12-30 18:31:49.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=1260 elapsed=17.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024410993, y: 0.43976012, z: 0.89639646, w: 0.049886197 }, position: Vector3f { x: 0.032996543, y: 0.0032517083, z: 0.00397717 } }
+12-30 18:31:51.706 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=5 pts_us=39600000
+12-30 18:31:51.706 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=5 pts_us=2766666
+12-30 18:31:51.707 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=5
+12-30 18:31:52.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=1440 elapsed=20.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024485037, y: 0.43978772, z: 0.89638335, w: 0.04983972 }, position: Vector3f { x: 0.03288648, y: 0.0032951857, z: 0.003872795 } }
+12-30 18:31:54.706 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=6 pts_us=46800000
+12-30 18:31:54.706 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=6 pts_us=3266666
+12-30 18:31:54.707 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=6
+12-30 18:31:54.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=1620 elapsed=22.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024577215, y: 0.4398582, z: 0.89634943, w: 0.049784534 }, position: Vector3f { x: 0.032498475, y: 0.0030339316, z: 0.0033666743 } }
+12-30 18:31:57.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=1800 elapsed=25.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024502039, y: 0.43980905, z: 0.8963721, w: 0.049848787 }, position: Vector3f { x: 0.032820236, y: 0.0030653332, z: 0.0040601944 } }
+12-30 18:31:57.720 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=7 pts_us=54000000
+12-30 18:31:57.720 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=7 pts_us=3766666
+12-30 18:31:57.721 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=7
+12-30 18:31:59.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=1980 elapsed=27.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024616107, y: 0.43987286, z: 0.89633894, w: 0.0498238 }, position: Vector3f { x: 0.032323867, y: 0.0034508826, z: 0.004322037 } }
+12-30 18:32:00.734 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=8 pts_us=61200000
+12-30 18:32:00.734 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=8 pts_us=4266666
+12-30 18:32:00.735 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=8
+12-30 18:32:02.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=2160 elapsed=30.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024563104, y: 0.4398858, z: 0.8963382, w: 0.049750082 }, position: Vector3f { x: 0.032474287, y: 0.003613632, z: 0.00432719 } }
+12-30 18:32:03.748 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=9 pts_us=68400000
+12-30 18:32:03.748 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=9 pts_us=4766666
+12-30 18:32:03.749 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=9
+12-30 18:32:04.819 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=2340 elapsed=32.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024531275, y: 0.43991035, z: 0.8963262, w: 0.049763247 }, position: Vector3f { x: 0.03267921, y: 0.0039390353, z: 0.0047495714 } }
+12-30 18:32:06.762 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=3600000
+12-30 18:32:06.762 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=0 pts_us=266666
+12-30 18:32:06.762 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=0
+12-30 18:32:07.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=2520 elapsed=35.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024546564, y: 0.4399113, z: 0.8963287, w: 0.049703233 }, position: Vector3f { x: 0.03269837, y: 0.0038339735, z: 0.00476688 } }
+12-30 18:32:08.179 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=266666
+12-30 18:32:08.179 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=0 pts_us=600000
+12-30 18:32:08.179 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=0 pts_us=600000
+12-30 18:32:08.179 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:08.179 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=0
+12-30 18:32:08.195 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:08.228 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:08.228 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:08.245 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:08.284 30348 30440 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:32:08.285 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:08.289 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=1 pts_us=1800000 size=427x320
+12-30 18:32:08.290 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=2 pts_us=3000000 size=427x320
+12-30 18:32:08.290 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=3 pts_us=4200000 size=427x320
+12-30 18:32:08.290 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=0
+12-30 18:32:08.300 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:08.331 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:08.331 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:08.348 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:08.808 30348 30439 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:32:08.808 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:08.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=1 pts_us=1800000 size=427x320
+12-30 18:32:08.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=2 pts_us=3000000 size=427x320
+12-30 18:32:08.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=3 pts_us=4200000 size=427x320
+12-30 18:32:08.818 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=54309120 budget=134217728 frame=0
+12-30 18:32:08.823 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:08.842 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:08.842 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:08.858 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:08.910 30348 30440 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:32:08.911 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:08.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=4 pts_us=2266666 size=427x320
+12-30 18:32:08.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=5 pts_us=2766666 size=427x320
+12-30 18:32:08.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=6 pts_us=3266666 size=427x320
+12-30 18:32:08.916 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=55027200 budget=134217728 frame=0
+12-30 18:32:08.926 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:08.953 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:08.953 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:08.969 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:09.065 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:09.065 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:09.068 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=4 pts_us=5400000 size=427x320
+12-30 18:32:09.068 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=5 pts_us=6600000 size=427x320
+12-30 18:32:09.068 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=6 pts_us=7800000 size=427x320
+12-30 18:32:09.069 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=55745280 budget=134217728 frame=0
+12-30 18:32:09.081 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:09.106 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:09.106 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:09.124 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:09.245 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:09.245 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:09.248 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=4 pts_us=5400000 size=427x320
+12-30 18:32:09.248 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=5 pts_us=6600000 size=427x320
+12-30 18:32:09.248 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=6 pts_us=7800000 size=427x320
+12-30 18:32:09.249 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=70 bytes=56463360 budget=134217728 frame=0
+12-30 18:32:09.260 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:09.292 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:09.292 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:09.308 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:09.368 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:09.369 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:09.373 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=7 pts_us=3766666 size=427x320
+12-30 18:32:09.373 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=8 pts_us=4266666 size=427x320
+12-30 18:32:09.373 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=5 sample=9 pts_us=4766666 size=427x320
+12-30 18:32:09.374 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=73 bytes=58103040 budget=134217728 frame=0
+12-30 18:32:09.383 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:09.396 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:09.396 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:09.418 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:09.495 30348 30440 I GalleryXR: thumb close decoded=21 rendered=3
+12-30 18:32:09.496 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:09.498 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=7 pts_us=9000000 size=427x320
+12-30 18:32:09.498 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=8 pts_us=10200000 size=427x320
+12-30 18:32:09.498 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=6 sample=9 pts_us=11400000 size=427x320
+12-30 18:32:09.499 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=76 bytes=59742720 budget=134217728 frame=0
+12-30 18:32:09.511 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:09.525 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:09.525 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:09.542 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:09.620 30348 30439 I GalleryXR: thumb close decoded=21 rendered=3
+12-30 18:32:09.623 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=7 pts_us=9000000 size=427x320
+12-30 18:32:09.623 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=8 pts_us=10200000 size=427x320
+12-30 18:32:09.623 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=8 sample=9 pts_us=11400000 size=427x320
+12-30 18:32:09.624 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=0
+12-30 18:32:09.762 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=1 pts_us=10800000
+12-30 18:32:09.762 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=1 pts_us=766666
+12-30 18:32:09.762 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=1 pts_us=766666
+12-30 18:32:09.762 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=1 pts_us=1800000
+12-30 18:32:09.762 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=1 pts_us=1800000
+12-30 18:32:09.763 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:09.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=2700 elapsed=37.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024779648, y: 0.4399908, z: 0.89627993, w: 0.04976269 }, position: Vector3f { x: 0.032092825, y: 0.0043268823, z: 0.004895448 } }
+12-30 18:32:12.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=2880 elapsed=40.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.02497086, y: 0.4400921, z: 0.896228, w: 0.04970687 }, position: Vector3f { x: 0.03169992, y: 0.0042731427, z: 0.005039642 } }
+12-30 18:32:12.776 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=2 pts_us=18000000
+12-30 18:32:12.776 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=2 pts_us=1266666
+12-30 18:32:12.776 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=2 pts_us=1266666
+12-30 18:32:12.776 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=2 pts_us=3000000
+12-30 18:32:12.776 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=2 pts_us=3000000
+12-30 18:32:12.776 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=2
+12-30 18:32:14.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=3060 elapsed=42.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024911553, y: 0.4400704, z: 0.8962381, w: 0.049747653 }, position: Vector3f { x: 0.031850956, y: 0.004509302, z: 0.005152251 } }
+12-30 18:32:15.789 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=3 pts_us=25200000
+12-30 18:32:15.789 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=3 pts_us=1766666
+12-30 18:32:15.789 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=3 pts_us=1766666
+12-30 18:32:15.789 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=3 pts_us=4200000
+12-30 18:32:15.790 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=3 pts_us=4200000
+12-30 18:32:15.790 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=3
+12-30 18:32:17.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=3240 elapsed=45.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024796575, y: 0.44007745, z: 0.8962418, w: 0.049677216 }, position: Vector3f { x: 0.032289665, y: 0.0043689534, z: 0.0052938173 } }
+12-30 18:32:18.790 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=4 pts_us=32400000
+12-30 18:32:18.790 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=4 pts_us=2266666
+12-30 18:32:18.790 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=4 pts_us=2266666
+12-30 18:32:18.790 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=4 pts_us=5400000
+12-30 18:32:18.790 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=4 pts_us=5400000
+12-30 18:32:18.790 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=4
+12-30 18:32:19.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=3420 elapsed=47.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024755463, y: 0.44014907, z: 0.8962093, w: 0.04964871 }, position: Vector3f { x: 0.032363128, y: 0.004566161, z: 0.005226928 } }
+12-30 18:32:21.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=5 pts_us=39600000
+12-30 18:32:21.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=5 pts_us=2766666
+12-30 18:32:21.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=5 pts_us=2766666
+12-30 18:32:21.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=5 pts_us=6600000
+12-30 18:32:21.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=5 pts_us=6600000
+12-30 18:32:21.804 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=5
+12-30 18:32:22.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=3600 elapsed=50.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024672538, y: 0.4400964, z: 0.89623886, w: 0.04962284 }, position: Vector3f { x: 0.032611243, y: 0.004343117, z: 0.0051814085 } }
+12-30 18:32:24.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=6 pts_us=46800000
+12-30 18:32:24.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=6 pts_us=3266666
+12-30 18:32:24.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=6 pts_us=3266666
+12-30 18:32:24.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=6 pts_us=7800000
+12-30 18:32:24.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=6 pts_us=7800000
+12-30 18:32:24.804 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=6
+12-30 18:32:24.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=3780 elapsed=52.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.02475053, y: 0.44009054, z: 0.8962396, w: 0.049623378 }, position: Vector3f { x: 0.032319948, y: 0.0042266115, z: 0.005421466 } }
+12-30 18:32:27.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=3960 elapsed=55.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.02472493, y: 0.4400728, z: 0.89625514, w: 0.049510784 }, position: Vector3f { x: 0.032645747, y: 0.0040062396, z: 0.0052803913 } }
+12-30 18:32:27.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=7 pts_us=54000000
+12-30 18:32:27.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=7 pts_us=3766666
+12-30 18:32:27.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=7 pts_us=3766666
+12-30 18:32:27.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=7 pts_us=9000000
+12-30 18:32:27.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=7 pts_us=9000000
+12-30 18:32:27.818 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=7
+12-30 18:32:29.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=4140 elapsed=57.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024701327, y: 0.44008762, z: 0.8962475, w: 0.049529992 }, position: Vector3f { x: 0.03265889, y: 0.004061624, z: 0.005482356 } }
+12-30 18:32:30.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=8 pts_us=61200000
+12-30 18:32:30.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=8 pts_us=4266666
+12-30 18:32:30.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=8 pts_us=4266666
+12-30 18:32:30.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=8 pts_us=10200000
+12-30 18:32:30.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=8 pts_us=10200000
+12-30 18:32:30.832 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=8
+12-30 18:32:32.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=4320 elapsed=60.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.02468349, y: 0.44015247, z: 0.89621896, w: 0.04947813 }, position: Vector3f { x: 0.032735996, y: 0.00409627, z: 0.0051116413 } }
+12-30 18:32:33.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=9 pts_us=68400000
+12-30 18:32:33.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=9 pts_us=4766666
+12-30 18:32:33.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=9 pts_us=4766666
+12-30 18:32:33.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=9 pts_us=11400000
+12-30 18:32:33.831 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=9 pts_us=11400000
+12-30 18:32:33.832 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=9
+12-30 18:32:34.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=4500 elapsed=62.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024659738, y: 0.44013786, z: 0.8962259, w: 0.049493827 }, position: Vector3f { x: 0.032998197, y: 0.0040381635, z: 0.005161592 } }
+12-30 18:32:36.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=3600000
+12-30 18:32:36.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=0 pts_us=266666
+12-30 18:32:36.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=266666
+12-30 18:32:36.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=0 pts_us=600000
+12-30 18:32:36.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=0 pts_us=600000
+12-30 18:32:36.846 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=0
+12-30 18:32:37.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=4680 elapsed=65.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024786398, y: 0.4400825, z: 0.8962547, w: 0.04940279 }, position: Vector3f { x: 0.032735467, y: 0.003975681, z: 0.004980335 } }
+12-30 18:32:39.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=4860 elapsed=67.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.0246872, y: 0.44003382, z: 0.8962782, w: 0.04945954 }, position: Vector3f { x: 0.033019222, y: 0.0035210785, z: 0.0045567714 } }
+12-30 18:32:39.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=1 pts_us=10800000
+12-30 18:32:39.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=1 pts_us=766666
+12-30 18:32:39.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=1 pts_us=766666
+12-30 18:32:39.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=1 pts_us=1800000
+12-30 18:32:39.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=1 pts_us=1800000
+12-30 18:32:39.846 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=9 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:40.081 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=1 pts_us=766666
+12-30 18:32:40.081 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=1 pts_us=766666
+12-30 18:32:40.081 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=1 pts_us=1800000
+12-30 18:32:40.081 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=1 pts_us=1800000
+12-30 18:32:40.081 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=1 pts_us=766666
+12-30 18:32:40.082 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:40.082 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:40.098 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:40.133 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:40.133 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:40.150 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:40.216 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:40.217 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:40.220 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=1 pts_us=766666 size=320x240
+12-30 18:32:40.220 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=2 pts_us=1266666 size=320x240
+12-30 18:32:40.220 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=3 pts_us=1766666 size=320x240
+12-30 18:32:40.221 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:40.232 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:40.263 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:40.263 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:40.280 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:40.340 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:40.340 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:40.345 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=1 pts_us=766666 size=320x240
+12-30 18:32:40.345 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=2 pts_us=1266666 size=320x240
+12-30 18:32:40.345 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=3 pts_us=1766666 size=320x240
+12-30 18:32:40.345 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:40.356 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:40.387 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:40.387 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:40.404 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:40.452 30348 30440 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:32:40.452 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:40.456 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=1 pts_us=1800000 size=320x240
+12-30 18:32:40.456 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=2 pts_us=3000000 size=320x240
+12-30 18:32:40.456 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=3 pts_us=4200000 size=320x240
+12-30 18:32:40.457 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:40.468 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:40.502 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:40.502 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:40.519 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:40.563 30348 30439 I GalleryXR: thumb close decoded=33 rendered=3
+12-30 18:32:40.564 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:40.567 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=1 pts_us=1800000 size=320x240
+12-30 18:32:40.567 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=2 pts_us=3000000 size=320x240
+12-30 18:32:40.567 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=3 pts_us=4200000 size=320x240
+12-30 18:32:40.568 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:40.578 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:40.609 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:40.609 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:40.625 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:40.688 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:40.689 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:40.692 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=1 pts_us=766666 size=320x240
+12-30 18:32:40.692 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=2 pts_us=1266666 size=320x240
+12-30 18:32:40.692 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=3 pts_us=1766666 size=320x240
+12-30 18:32:40.693 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:40.703 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:40.724 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:40.724 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:40.740 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:40.799 30348 30439 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:32:40.800 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:40.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=4 pts_us=2266666 size=320x240
+12-30 18:32:40.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=5 pts_us=2766666 size=320x240
+12-30 18:32:40.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=6 pts_us=3266666 size=320x240
+12-30 18:32:40.804 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=79 bytes=61382400 budget=134217728 frame=1
+12-30 18:32:40.813 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:40.834 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:40.834 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:40.850 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:40.910 30348 30440 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:32:40.911 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:40.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=4 pts_us=2266666 size=320x240
+12-30 18:32:40.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=5 pts_us=2766666 size=320x240
+12-30 18:32:40.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=6 pts_us=3266666 size=320x240
+12-30 18:32:40.915 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=82 bytes=62304000 budget=134217728 frame=1
+12-30 18:32:40.925 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:40.950 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:40.950 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:40.967 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:41.078 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:41.079 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:41.081 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=4 pts_us=5400000 size=320x240
+12-30 18:32:41.081 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=5 pts_us=6600000 size=320x240
+12-30 18:32:41.081 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=6 pts_us=7800000 size=320x240
+12-30 18:32:41.082 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=85 bytes=63225600 budget=134217728 frame=1
+12-30 18:32:41.093 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:41.120 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:41.120 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:41.136 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:41.231 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:41.232 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:41.234 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=4 pts_us=5400000 size=320x240
+12-30 18:32:41.234 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=5 pts_us=6600000 size=320x240
+12-30 18:32:41.234 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=6 pts_us=7800000 size=320x240
+12-30 18:32:41.235 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=88 bytes=64147200 budget=134217728 frame=1
+12-30 18:32:41.245 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:41.264 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:41.264 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:41.282 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:41.341 30348 30439 I GalleryXR: thumb close decoded=42 rendered=3
+12-30 18:32:41.342 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:41.345 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=4 pts_us=2266666 size=320x240
+12-30 18:32:41.345 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=5 pts_us=2766666 size=320x240
+12-30 18:32:41.345 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=6 pts_us=3266666 size=320x240
+12-30 18:32:41.346 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=91 bytes=65068800 budget=134217728 frame=1
+12-30 18:32:41.358 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:41.391 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:41.391 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:41.408 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:41.468 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:41.468 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:41.470 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=7 pts_us=3766666 size=320x240
+12-30 18:32:41.470 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=8 pts_us=4266666 size=320x240
+12-30 18:32:41.470 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=9 sample=9 pts_us=4766666 size=320x240
+12-30 18:32:41.471 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=94 bytes=65990400 budget=134217728 frame=1
+12-30 18:32:41.482 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:41.519 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:41.519 30348 30439 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:41.535 30348 30439 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:41.591 30348 30439 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:41.592 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:41.595 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=7 pts_us=3766666 size=320x240
+12-30 18:32:41.595 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=8 pts_us=4266666 size=320x240
+12-30 18:32:41.595 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=11 sample=9 pts_us=4766666 size=320x240
+12-30 18:32:41.596 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=97 bytes=66912000 budget=134217728 frame=1
+12-30 18:32:41.607 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:41.620 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:41.620 30348 30440 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:41.636 30348 30440 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:41.689 30348 30440 I GalleryXR: thumb close decoded=21 rendered=3
+12-30 18:32:41.690 30348 30439 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:41.693 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=7 pts_us=9000000 size=320x240
+12-30 18:32:41.693 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=8 pts_us=10200000 size=320x240
+12-30 18:32:41.693 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=12 sample=9 pts_us=11400000 size=320x240
+12-30 18:32:41.693 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=100 bytes=67833600 budget=134217728 frame=1
+12-30 18:32:41.705 30348 30439 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-30 18:32:41.719 30348 30439 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-30 18:32:41.719 30348 30439 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:41.736 30348 30439 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:41.815 30348 30439 I GalleryXR: thumb close decoded=21 rendered=3
+12-30 18:32:41.815 30348 30440 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:32:41.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=7 pts_us=9000000 size=320x240
+12-30 18:32:41.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=8 pts_us=10200000 size=320x240
+12-30 18:32:41.817 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=14 sample=9 pts_us=11400000 size=320x240
+12-30 18:32:41.818 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=103 bytes=68755200 budget=134217728 frame=1
+12-30 18:32:41.831 30348 30440 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000 profile=8 level=256 fps=30.000
+12-30 18:32:41.863 30348 30440 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=640 height=368 stride=640 bytes=385024 standard=3 range=2
+12-30 18:32:41.863 30348 30440 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:32:41.880 30348 30440 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:32:41.937 30348 30440 I GalleryXR: thumb close decoded=57 rendered=3
+12-30 18:32:41.943 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=7 pts_us=3766666 size=320x240
+12-30 18:32:41.943 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=8 pts_us=4266666 size=320x240
+12-30 18:32:41.943 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail index=15 sample=9 pts_us=4766666 size=320x240
+12-30 18:32:41.943 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=1
+12-30 18:32:42.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=5040 elapsed=70.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024742246, y: 0.44010326, z: 0.896242, w: 0.049468845 }, position: Vector3f { x: 0.0328811, y: 0.0037122844, z: 0.0047669965 } }
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=2 pts_us=18000000
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=2 pts_us=1266666
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=2 pts_us=1266666
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=2 pts_us=3000000
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=2 pts_us=3000000
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=2 pts_us=1266666
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=2 pts_us=1266666
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=2 pts_us=3000000
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=2 pts_us=3000000
+12-30 18:32:42.845 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=2 pts_us=1266666
+12-30 18:32:42.846 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=2
+12-30 18:32:44.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=5220 elapsed=72.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024674729, y: 0.4400969, z: 0.8962449, w: 0.049506508 }, position: Vector3f { x: 0.0331571, y: 0.0039580185, z: 0.0047261743 } }
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=3 pts_us=25200000
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=3 pts_us=1766666
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=3 pts_us=1766666
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=3 pts_us=4200000
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=3 pts_us=4200000
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=3 pts_us=1766666
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=3 pts_us=1766666
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=3 pts_us=4200000
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=3 pts_us=4200000
+12-30 18:32:45.859 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=3 pts_us=1766666
+12-30 18:32:45.860 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=3
+12-30 18:32:47.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=5400 elapsed=75.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024703354, y: 0.44004464, z: 0.8962715, w: 0.049474187 }, position: Vector3f { x: 0.033000376, y: 0.0034770798, z: 0.004636733 } }
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=4 pts_us=32400000
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=4 pts_us=2266666
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=4 pts_us=2266666
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=4 pts_us=5400000
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=4 pts_us=5400000
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=4 pts_us=2266666
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=4 pts_us=2266666
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=4 pts_us=5400000
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=4 pts_us=5400000
+12-30 18:32:48.873 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=4 pts_us=2266666
+12-30 18:32:48.874 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=4
+12-30 18:32:49.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=5580 elapsed=77.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024744064, y: 0.44007373, z: 0.8962553, w: 0.049488887 }, position: Vector3f { x: 0.033143103, y: 0.0035028765, z: 0.0049087317 } }
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=5 pts_us=39600000
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=5 pts_us=2766666
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=5 pts_us=2766666
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=5 pts_us=6600000
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=5 pts_us=6600000
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=5 pts_us=2766666
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=5 pts_us=2766666
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=5 pts_us=6600000
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=5 pts_us=6600000
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=5 pts_us=2766666
+12-30 18:32:51.887 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=5
+12-30 18:32:52.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=5760 elapsed=80.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024730235, y: 0.44007716, z: 0.8962533, w: 0.049502455 }, position: Vector3f { x: 0.032975096, y: 0.0034211033, z: 0.004539495 } }
+12-30 18:32:54.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=5940 elapsed=82.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024671972, y: 0.44006416, z: 0.8962627, w: 0.049477436 }, position: Vector3f { x: 0.033096068, y: 0.003291333, z: 0.0045800614 } }
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=6 pts_us=46800000
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=6 pts_us=3266666
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=6 pts_us=3266666
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=6 pts_us=7800000
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=6 pts_us=7800000
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=6 pts_us=3266666
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=6 pts_us=3266666
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=6 pts_us=7800000
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=6 pts_us=7800000
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=6 pts_us=3266666
+12-30 18:32:54.901 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=6
+12-30 18:32:57.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=6120 elapsed=85.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024620533, y: 0.4400253, z: 0.89628583, w: 0.049430102 }, position: Vector3f { x: 0.033204027, y: 0.0032289554, z: 0.0046547977 } }
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=7 pts_us=54000000
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=7 pts_us=3766666
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=7 pts_us=3766666
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=7 pts_us=9000000
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=7 pts_us=9000000
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=7 pts_us=3766666
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=7 pts_us=3766666
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=7 pts_us=9000000
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=7 pts_us=9000000
+12-30 18:32:57.901 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=7 pts_us=3766666
+12-30 18:32:57.902 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=7
+12-30 18:32:59.818 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=6300 elapsed=87.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024710149, y: 0.44005772, z: 0.89626664, w: 0.04944402 }, position: Vector3f { x: 0.032962047, y: 0.0032101122, z: 0.0044824644 } }
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=8 pts_us=61200000
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=8 pts_us=4266666
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=8 pts_us=4266666
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=8 pts_us=10200000
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=8 pts_us=10200000
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=8 pts_us=4266666
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=8 pts_us=4266666
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=8 pts_us=10200000
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=8 pts_us=10200000
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=8 pts_us=4266666
+12-30 18:33:00.915 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=8
+12-30 18:33:02.319 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=6480 elapsed=90.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024620518, y: 0.44000858, z: 0.89629406, w: 0.0494299 }, position: Vector3f { x: 0.03341881, y: 0.0029145982, z: 0.004285117 } }
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=9 pts_us=68400000
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=9 pts_us=4766666
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=9 pts_us=4766666
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=9 pts_us=11400000
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=9 pts_us=11400000
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=9 pts_us=4766666
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=9 pts_us=4766666
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=9 pts_us=11400000
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=9 pts_us=11400000
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=9 pts_us=4766666
+12-30 18:33:03.929 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=9
+12-30 18:33:04.819 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=6660 elapsed=92.50s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024644375, y: 0.44000143, z: 0.8962977, w: 0.049416415 }, position: Vector3f { x: 0.033382706, y: 0.0028503248, z: 0.004458897 } }
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=3600000
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=0 pts_us=266666
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=266666
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=0 pts_us=600000
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=0 pts_us=600000
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=0 pts_us=266666
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=0 pts_us=266666
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=0 pts_us=600000
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=0 pts_us=600000
+12-30 18:33:06.942 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=0 pts_us=266666
+12-30 18:33:06.943 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=0
+12-30 18:33:07.318 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=6840 elapsed=95.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024664015, y: 0.440034, z: 0.8962801, w: 0.0494335 }, position: Vector3f { x: 0.033356924, y: 0.0027455413, z: 0.0042948853 } }
+12-30 18:33:08.290 30348 30372 I LookXR  : look_xr::shared::grid: Hit x=242.9 y=119.8 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/00.mp4 grip=false
+12-30 18:33:08.290 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail click index=0 sample=0 pts_us=3600000
+12-30 18:33:08.290 30348 30372 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/00.mp4
+12-30 18:33:08.290 30348 30372 I GalleryXR: open mono_ns=7302854386706
+12-30 18:33:08.309 30348 30372 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-30 18:33:08.327 30348 30372 I GalleryXR: seek request_us=3600000 sync_us=3000000
+12-30 18:33:08.341 30348 30372 I GalleryXR: output android._color-format: int32(0), android._video-scaling: int32(1), android._dataspace: int32(260), color-standard: int32(1), color-range: int32(2), color-transfer: int32(3), sar-height: int32(1), rotation-degrees: int32(0), hdr-static-info: data, sar-width: int32(1), crop: Rect(0, 0, 959, 539), width: int32(960), feature-secure-playback: int32(0), frame-rate: int32(30), height: int32(544), max-height: int32(4320), max-width: int32(8192), mime: string(video/raw), priority: int32(1), color-format: int32(2130708361)}
+12-30 18:33:08.391 30348 30372 I GalleryXR: buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-30 18:33:08.391 30348 30372 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:33:08.407 30348 30372 I GalleryXR: import width=960 height=544 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:33:08.408 30348 30372 I GalleryXR: AImage=1 pts_us=3600000 fence=acquireNextImage crop=0,0 960x540
+12-30 18:33:08.408 30348 30372 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=3600000 predicted_ns=7302981358297 eye_order=-1,-1
+12-30 18:33:08.421 30348 30372 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=3600000
+12-30 18:33:08.429 30348 30372 I GalleryXR: AV clock_us=3600000 pts_us=3600000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=7302995247246 mono_ns=7302991347813
+12-30 18:33:08.442 30348 30372 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-30 18:33:08.529 30348 30372 I GalleryXR: AV clock_us=3600000 pts_us=3600000 paused=0 source=priming played=0 written=4800 xruns=0 predicted_ns=7303134136133 mono_ns=7303093963605
+12-30 18:33:08.645 30348 30372 I GalleryXR: AV clock_us=3640166 pts_us=3633333 paused=0 source=timestamp played=1928 written=8640 xruns=0 predicted_ns=7303245247206 mono_ns=7303206438564
+12-30 18:33:08.748 30348 30372 I GalleryXR: AV clock_us=3698312 pts_us=3666666 paused=0 source=timestamp played=4719 written=14400 xruns=0 predicted_ns=7303356360549 mono_ns=7303312542637
+12-30 18:33:08.878 30348 30372 I GalleryXR: AV clock_us=3828583 pts_us=3800000 paused=0 source=timestamp played=10972 written=22080 xruns=0 predicted_ns=7303467471687 mono_ns=7303442816192
+12-30 18:33:08.997 30348 30372 I GalleryXR: AV clock_us=3947541 pts_us=3933333 paused=0 source=timestamp played=16682 written=27840 xruns=0 predicted_ns=7303578582791 mono_ns=7303561832401
+12-30 18:33:09.108 30348 30372 I GalleryXR: AV clock_us=4058437 pts_us=4033333 paused=0 source=timestamp played=22005 written=31680 xruns=0 predicted_ns=7303689693952 mono_ns=7303672736839
+12-30 18:33:09.222 30348 30372 I GalleryXR: AV clock_us=4169604 pts_us=4166666 paused=0 source=timestamp played=27341 written=37440 xruns=0 predicted_ns=7303800805053 mono_ns=7303783905965
+12-30 18:33:09.246 30348 30372 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=4166666 predicted_ns=7303828582852 eye_order=-1,-1
+12-30 18:33:09.331 30348 30372 I GalleryXR: AV clock_us=4281062 pts_us=4266666 paused=0 source=timestamp played=32691 written=43200 xruns=0 predicted_ns=7303911916123 mono_ns=7303895273216
+12-30 18:33:09.443 30348 30372 I GalleryXR: AV clock_us=4393250 pts_us=4366666 paused=0 source=timestamp played=38076 written=48960 xruns=0 predicted_ns=7304023027315 mono_ns=7304007505362
+12-30 18:33:09.555 30348 30372 I GalleryXR: AV clock_us=4503750 pts_us=4500000 paused=0 source=timestamp played=43380 written=52800 xruns=0 predicted_ns=7304134138403 mono_ns=7304117982144
+12-30 18:33:09.622 30348 30372 I GalleryXR: AImage=30 pts_us=4566666 fence=acquireNextImage crop=0,0 960x540
+12-30 18:33:09.665 30348 30372 I GalleryXR: AV clock_us=4614375 pts_us=4600000 paused=0 source=timestamp played=48690 written=58560 xruns=0 predicted_ns=7304245249647 mono_ns=7304228644968
+12-30 18:33:09.777 30348 30372 I GalleryXR: AV clock_us=4727583 pts_us=4700000 paused=0 source=timestamp played=54124 written=64320 xruns=0 predicted_ns=7304356360664 mono_ns=7304341810708
+12-30 18:33:09.873 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=7020 elapsed=97.56s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024708882, y: 0.44000864, z: 0.89629114, w: 0.049437694 }, position: Vector3f { x: 0.033161666, y: 0.0025872907, z: 0.003992945 } }
+12-30 18:33:09.887 30348 30372 I GalleryXR: AV clock_us=4836500 pts_us=4833333 paused=0 source=timestamp played=59352 written=70080 xruns=0 predicted_ns=7304467471838 mono_ns=7304450746969
+12-30 18:33:09.998 30348 30372 I GalleryXR: AV clock_us=4948104 pts_us=4933333 paused=0 source=timestamp played=64709 written=75840 xruns=0 predicted_ns=7304578582943 mono_ns=7304562325886
+12-30 18:33:10.081 30348 30372 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=120 PTS=5000000 predicted_ns=7304661916285 eye_order=-1,-1
+12-30 18:33:10.109 30348 30372 I GalleryXR: AV clock_us=5059375 pts_us=5033333 paused=0 source=timestamp played=70050 written=79680 xruns=0 predicted_ns=7304689694100 mono_ns=7304673586210
+12-30 18:33:10.223 30348 30372 I GalleryXR: AV clock_us=5170833 pts_us=5166666 paused=0 source=timestamp played=75400 written=85440 xruns=0 predicted_ns=7304800805205 mono_ns=7304785150127
+12-30 18:33:10.333 30348 30372 I GalleryXR: AV clock_us=5282875 pts_us=5266666 paused=0 source=timestamp played=80778 written=91200 xruns=0 predicted_ns=7304911916292 mono_ns=7304897085659
+12-30 18:33:10.442 30348 30372 I GalleryXR: AV clock_us=5391916 pts_us=5366666 paused=0 source=timestamp played=86012 written=96960 xruns=0 predicted_ns=7305023027466 mono_ns=7305006197910
+12-30 18:33:10.553 30348 30372 I GalleryXR: AV clock_us=5502333 pts_us=5500000 paused=0 source=timestamp played=91312 written=100800 xruns=0 predicted_ns=7305134138555 mono_ns=7305116543390
+12-30 18:33:10.622 30348 30372 I GalleryXR: AImage=60 pts_us=5566666 fence=acquireNextImage crop=0,0 960x540
+12-30 18:33:10.665 30348 30372 I GalleryXR: AV clock_us=5614625 pts_us=5600000 paused=0 source=timestamp played=96702 written=106560 xruns=0 predicted_ns=7305245249732 mono_ns=7305228830484
+12-30 18:33:10.776 30348 30372 I GalleryXR: AV clock_us=5726333 pts_us=5700000 paused=0 source=timestamp played=102064 written=112320 xruns=0 predicted_ns=7305356362988 mono_ns=7305340518516
+12-30 18:33:10.789 30348 30372 I LookXR  : look_xr::shared::app::controls: Back
+12-30 18:33:10.789 30348 30372 I LookXR  : look_xr::shared::platform: Video terminal Stopped
+12-30 18:33:10.793 30348 30372 I GalleryXR: Audio close
+12-30 18:33:10.803 30348 30372 I GalleryXR: close imported=64 rendered=170 decoded=83 dropped=0 preroll=18
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=3600000
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=0 pts_us=266666
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=266666
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=6 sample=0 pts_us=600000
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=8 sample=0 pts_us=600000
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=9 sample=0 pts_us=266666
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=11 sample=0 pts_us=266666
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=12 sample=0 pts_us=600000
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=14 sample=0 pts_us=600000
+12-30 18:33:10.804 30348 30372 I LookXR  : look_xr::shared::grid: Thumbnail show index=15 sample=0 pts_us=266666
+12-30 18:33:10.805 30348 30372 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=16 selected=0 tree=false cached=106 bytes=69676800 budget=134217728 frame=0
+12-30 18:33:12.373 30348 30372 I LookXR  : xr_runtime::runtime: Stereo frames=7200 elapsed=100.06s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024628416, y: 0.44000512, z: 0.89629334, w: 0.04946737 }, position: Vector3f { x: 0.033515375, y: 0.002775172, z: 0.0041009765 } }

@@ -3,10 +3,12 @@ use super::*;
 mod selection;
 mod tree;
 use app::{Modifiers, Ui};
+#[cfg(target_os = "android")]
+use gallery::android::thumbnail::Picture;
 #[cfg(windows)]
-use gallery::schedule::PREVIEWS;
+use gallery::thumbnails::Picture;
 use gallery::{
-    schedule::{BATCH, plan},
+    schedule::{BATCH, PREVIEWS, plan},
     thumbnails::{self, Renderer, Tile},
 };
 use std::{
@@ -22,11 +24,16 @@ pub struct Options {
 }
 impl Options {
     #[cfg(target_os = "android")]
-    pub fn spatial() -> Self {
+    pub fn spatial(fixed: bool, seconds: f32) -> Self {
+        let interval = Duration::try_from_secs_f32(seconds)
+            .ok()
+            .filter(|d| !d.is_zero() && Instant::now().checked_add(*d).is_some())
+            .unwrap_or(Duration::from_secs(3));
+        log::info!("Grid static={fixed} interval_ms={}", interval.as_millis());
         Self {
             n: 2,
-            frames: 1,
-            interval: Duration::from_secs(3),
+            frames: if fixed { 1 } else { PREVIEWS },
+            interval,
         }
     }
     #[cfg(windows)]
@@ -229,12 +236,20 @@ impl Cached {
     }
 }
 enum Data {
-    #[cfg(windows)]
-    Video(thumbnails::Picture),
+    Video(Picture),
     Content(Output, bool),
     Mosaic(PathBuf, Vec<Data>),
     Miss,
 }
+
+#[cfg(target_os = "android")]
+fn video_tile(r: &Renderer, picture: &Picture) -> Tile {
+    let t = picture.view.texture();
+    let mut tile = r.tile(&picture.view, [t.width(), t.height()]);
+    tile.pts = picture.pts_us;
+    tile
+}
+
 struct Batch {
     job: Arc<Job>,
     key: Key,
@@ -256,6 +271,8 @@ fn mosaic(
         let tile = match part {
             #[cfg(windows)]
             Data::Video(p) => r.upload(&p),
+            #[cfg(target_os = "android")]
+            Data::Video(p) => video_tile(r, &p),
             Data::Content(o, false) => r.tile(&g.thumbnail(o, extent), extent),
             _ => unreachable!(),
         };
@@ -382,8 +399,6 @@ impl Batch {
         let j = &self.job;
         #[cfg(windows)]
         let e = ext(path);
-        #[cfg(target_os = "android")]
-        let _ = frames;
         let known = video(path);
         if self.key.1 == 0
             && !known
@@ -392,6 +407,37 @@ impl Batch {
             self.items.push_back(Data::Content(o, false));
             #[cfg(windows)]
             return;
+        }
+        #[cfg(target_os = "android")]
+        if known
+            && !j.stopped()
+            && let Some(sampler) = j.proxy.sampler.upgrade()
+        {
+            let first = self.key.1;
+            // Media NDK needs a JNIEnv on the decoding thread. Reuse the
+            // NativeActivity VM and detach automatically when the worker exits.
+            let samples = jni::JavaVM::singleton()
+                .map_err(anyhow::Error::from)
+                .and_then(|vm| {
+                    vm.attach_current_thread(|_| {
+                        sampler.sample(path, first, frames, self.size, &j.stop)
+                    })
+                });
+            match samples {
+                Ok(samples) => {
+                    for p in samples {
+                        self.items.push_back(p.map_or(Data::Miss, Data::Video));
+                    }
+                }
+                Err(e) if !j.stopped() => log::warn!("Thumbnail {}: {e:#}", path.display()),
+                Err(_) => return,
+            }
+            if first == 0 && matches!(self.items.front(), Some(Data::Miss)) {
+                self.items.clear();
+            } else if first != 0 {
+                // A failed batch must also become complete to avoid a retry loop.
+                self.items.resize_with(BATCH, || Data::Miss);
+            }
         }
         #[cfg(windows)]
         if !j.stopped() && (known || thumbnails::video_header(path)) {
@@ -644,6 +690,10 @@ impl Grid {
         };
         for (k, j) in &self.active {
             if !self.wanted.contains(k) {
+                #[cfg(target_os = "android")]
+                if !j.stopped() {
+                    log::info!("Thumbnail cancel index={} sample={}", k.0, k.1);
+                }
                 j.cancel()
             }
         }
@@ -658,6 +708,10 @@ impl Grid {
         }
         for &key @ (i, f) in &self.wanted {
             if self.active.len() >= self.workers {
+                break;
+            }
+            #[cfg(target_os = "android")]
+            if f != 0 && self.active.keys().any(|k| k.1 == 0) {
                 break;
             }
             let size = self.size(i);
@@ -781,14 +835,16 @@ impl Grid {
             w.request_redraw()
         }
     }
-    fn trim(&mut self) {
-        let mut used: u64 = self
-            .parents
+    fn cache_bytes(&self) -> u64 {
+        self.parents
             .iter()
             .chain([&self.folder])
             .flat_map(|f| f.cache.values())
             .map(|c| c.tile.bytes)
-            .sum();
+            .sum()
+    }
+    fn trim(&mut self) {
+        let mut used = self.cache_bytes();
         if used <= self.budget {
             return;
         }
@@ -864,9 +920,18 @@ impl Grid {
             let renderer = self.renderer.as_mut().unwrap();
             let size = b.size;
             let item = b.items.pop_front().unwrap();
+            #[cfg(target_os = "android")]
+            if let Data::Mosaic(_, parts) = &item {
+                log::info!(
+                    "Thumbnail mosaic index={i} videos={}",
+                    parts.iter().filter(|p| matches!(p, Data::Video(_))).count()
+                );
+            }
             bytes += match &item {
                 #[cfg(windows)]
                 Data::Video(p) => p.upload_bytes(),
+                #[cfg(target_os = "android")]
+                Data::Video(_) => 0,
                 Data::Content(Output::Scene(_, s), _) => s
                     .quads
                     .iter()
@@ -878,9 +943,11 @@ impl Grid {
                 Data::Miss => 0,
             };
             let c = match item {
-                #[cfg(windows)]
                 Data::Video(p) => Some(Cached {
+                    #[cfg(windows)]
                     tile: renderer.upload(&p),
+                    #[cfg(target_os = "android")]
+                    tile: video_tile(renderer, &p),
                     video: true,
                     failed: false,
                     retry: None,
@@ -919,6 +986,15 @@ impl Grid {
                 Data::Miss => None,
             };
             if let Some(c) = c {
+                #[cfg(target_os = "android")]
+                if c.video {
+                    log::info!(
+                        "Thumbnail index={i} sample={index} pts_us={} size={}x{}",
+                        c.tile.pts,
+                        size[0],
+                        size[1]
+                    );
+                }
                 trace!(
                     "tile index={i} sample={index} fallback={} video={} pts={} bytes={}",
                     c.failed, c.video, c.tile.pts, c.tile.bytes
@@ -942,6 +1018,8 @@ impl Grid {
     }
     pub fn draw(&mut self, g: &mut gpu::Gpu, view: &wgpu::TextureView, w: &impl Ui) {
         let mut enc = g.device.create_command_encoder(&Default::default());
+        #[cfg(target_os = "android")]
+        let previous = self.shown.clone();
         self.shown.clear();
         let mut animated = false;
         for i in self.range() {
@@ -954,6 +1032,13 @@ impl Grid {
                     if self.folder.cache.contains_key(&(i, self.frame)) {
                         f = self.frame
                     }
+                }
+                #[cfg(target_os = "android")]
+                if c.video && previous.get(&i) != Some(&f) {
+                    log::info!(
+                        "Thumbnail show index={i} sample={f} pts_us={}",
+                        self.folder.cache[&(i, f)].tile.pts
+                    );
                 }
                 self.shown.insert(i, f);
             }
@@ -986,13 +1071,17 @@ impl Grid {
     pub fn presented(&self, w: &impl Ui) {
         #[cfg(target_os = "android")]
         log::info!(
-            "Grid path={} n={} page={} visible={} selected={} tree={}",
+            "Grid path={} n={} page={} visible={} selected={} tree={} cached={} bytes={} budget={} frame={}",
             self.folder.path.display(),
             self.options.n,
             self.folder.pos,
             self.shown.len(),
             self.selection.count,
-            self.tree_open()
+            self.tree_open(),
+            self.folder.cache.len(),
+            self.cache_bytes(),
+            self.budget,
+            self.frame
         );
         trace!(
             "grid page={} visible={} total={} frame={} cached={} idle={}",
@@ -1189,7 +1278,11 @@ impl Grid {
         let f = *self.shown.get(&i)?;
         let c = self.folder.cache.get(&(i, f))?;
         #[cfg(target_os = "android")]
-        let start = video(&path).then_some(gallery::Start::At(Duration::ZERO));
+        let start = video(&path).then(|| {
+            let pts = c.tile.pts.max(0);
+            log::info!("Thumbnail click index={i} sample={f} pts_us={pts}");
+            gallery::Start::At(Duration::from_micros(pts as u64))
+        });
         #[cfg(windows)]
         let start = c.video.then_some(gallery::Start::Frame {
             pts: c.tile.pts,

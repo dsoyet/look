@@ -1,0 +1,334 @@
+12-30 18:29:27.258 29202 29223 I LookXR  : xr_runtime::runtime: Starting Look
+12-30 18:29:27.376 29202 29223 I LookXR  : xr_runtime::gpu: Android video enabled: AHB, FOREIGN, samplerYcbcrConversion
+12-30 18:29:27.377 29202 29223 I LookXR  : xr_runtime::gpu: wgpu AdapterInfo { name: "Adreno (TM) 740", vendor: 20803, device: 1124403968, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "Qualcomm Technologies Inc. Adreno Vulkan Driver", driver_info: "Driver Build: 3dbacedba8, I13e643cb5c, 1768227585\nDate: 01/12/26\nCompiler Version: E031.50.14.00\nDriver Branch: \n", backend: Vulkan, subgroup_min_size: 64, subgroup_max_size: 128, transient_saves_memory: Some(true), limit_bucket: None }
+12-30 18:29:27.447 29202 29223 I LookXR  : xr_runtime::runtime: Session created
+12-30 18:29:27.463 29202 29223 I LookXR  : xr_runtime::runtime: Stereo swapchain 1680x1760x2
+12-30 18:29:27.465 29202 29223 I LookXR  : xr_runtime::runtime: Session IDLE
+12-30 18:29:27.505 29202 29223 I LookXR  : xr_runtime::runtime: Session READY
+12-30 18:29:27.536 29202 29223 I LookXR  : look_xr::shared::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files entries=3
+12-30 18:29:27.577 29202 29223 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=2 selected=0 tree=false
+12-30 18:29:27.581 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=1 elapsed=0.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024200246, y: 0.4383328, z: 0.8971233, w: 0.049482815 }, position: Vector3f { x: 0.032358762, y: -0.00021407893, z: 0.0053772563 } }
+12-30 18:29:27.583 29202 29223 I LookXR  : xr_runtime::runtime: Session SYNCHRONIZED
+12-30 18:29:27.585 29202 29223 I LookXR  : xr_runtime::runtime: Session VISIBLE
+12-30 18:29:27.585 29202 29223 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-30 18:29:27.587 29202 29223 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=3 selected=0 tree=false
+12-30 18:29:29.949 29202 29223 I LookXR  : look_xr::shared::grid: Hit x=404.3 y=240.3 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.mp4 grip=false
+12-30 18:29:29.949 29202 29223 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.mp4
+12-30 18:29:29.968 29202 29223 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000
+12-30 18:29:30.013 29202 29223 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:29:30.038 29202 29223 I GalleryXR: import width=960 height=544 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:29:30.038 29202 29223 I GalleryXR: AImage=1 pts_us=0 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:30.038 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=0 predicted_ns=7084600544843 eye_order=-1,-1
+12-30 18:29:30.053 29202 29223 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=0
+12-30 18:29:30.065 29202 29223 I GalleryXR: AV clock_us=0 pts_us=0 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=7084628322531 mono_ns=7084624663768
+12-30 18:29:30.080 29202 29223 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-30 18:29:30.161 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=180 elapsed=2.58s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024204955, y: 0.4382721, z: 0.8971542, w: 0.04945621 }, position: Vector3f { x: 0.03421487, y: -0.0005241907, z: 0.00522408 } }
+12-30 18:29:30.175 29202 29223 I GalleryXR: AV clock_us=71437 pts_us=66666 paused=0 source=timestamp played=3429 written=14400 xruns=0 predicted_ns=7084781103592 mono_ns=7084739077425
+12-30 18:29:30.286 29202 29223 I GalleryXR: AV clock_us=180270 pts_us=166666 paused=0 source=timestamp played=8653 written=18240 xruns=0 predicted_ns=7084892223360 mono_ns=7084850419155
+12-30 18:29:30.397 29202 29223 I GalleryXR: AV clock_us=290958 pts_us=266666 paused=0 source=timestamp played=13966 written=24000 xruns=0 predicted_ns=7085003338838 mono_ns=7084961152448
+12-30 18:29:30.508 29202 29223 I GalleryXR: AV clock_us=402416 pts_us=400000 paused=0 source=timestamp played=19316 written=29760 xruns=0 predicted_ns=7085114451091 mono_ns=7085072586209
+12-30 18:29:30.644 29202 29223 I GalleryXR: AV clock_us=537750 pts_us=533333 paused=0 source=timestamp played=25812 written=35520 xruns=0 predicted_ns=7085225564295 mono_ns=7085207932160
+12-30 18:29:30.759 29202 29223 I GalleryXR: AV clock_us=651458 pts_us=633333 paused=0 source=timestamp played=31270 written=41280 xruns=0 predicted_ns=7085336675470 mono_ns=7085321608733
+12-30 18:29:30.865 29202 29223 I GalleryXR: AV clock_us=759083 pts_us=733333 paused=0 source=timestamp played=36436 written=47040 xruns=0 predicted_ns=7085447786575 mono_ns=7085429220046
+12-30 18:29:30.894 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=766666 predicted_ns=7085475564320 eye_order=-1,-1
+12-30 18:29:30.978 29202 29223 I GalleryXR: AV clock_us=872041 pts_us=866666 paused=0 source=timestamp played=41858 written=52800 xruns=0 predicted_ns=7085558897661 mono_ns=7085542166672
+12-30 18:29:31.084 29202 29223 I GalleryXR: AImage=30 pts_us=966666 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:31.088 29202 29223 I GalleryXR: AV clock_us=982104 pts_us=966666 paused=0 source=timestamp played=47141 written=56640 xruns=0 predicted_ns=7085670008853 mono_ns=7085652252777
+12-30 18:29:31.199 29202 29223 I GalleryXR: AV clock_us=1093520 pts_us=1066666 paused=0 source=timestamp played=52489 written=62400 xruns=0 predicted_ns=7085781119924 mono_ns=7085763654819
+12-30 18:29:31.310 29202 29223 I GalleryXR: AV clock_us=1204083 pts_us=1200000 paused=0 source=timestamp played=57796 written=68160 xruns=0 predicted_ns=7085892231098 mono_ns=7085874223007
+12-30 18:29:31.421 29202 29223 I GalleryXR: AV clock_us=1315687 pts_us=1300000 paused=0 source=timestamp played=63153 written=73920 xruns=0 predicted_ns=7086003342203 mono_ns=7085985817550
+12-30 18:29:31.533 29202 29223 I GalleryXR: AV clock_us=1427437 pts_us=1400000 paused=0 source=timestamp played=68517 written=79680 xruns=0 predicted_ns=7086114454436 mono_ns=7086097563342
+12-30 18:29:31.646 29202 29223 I GalleryXR: AV clock_us=1538020 pts_us=1533333 paused=0 source=timestamp played=73825 written=83520 xruns=0 predicted_ns=7086225565541 mono_ns=7086208146791
+12-30 18:29:31.727 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=120 PTS=1600000 predicted_ns=7086308898883 eye_order=-1,-1
+12-30 18:29:31.756 29202 29223 I GalleryXR: AV clock_us=1649791 pts_us=1633333 paused=0 source=timestamp played=79190 written=89280 xruns=0 predicted_ns=7086336676609 mono_ns=7086319920552
+12-30 18:29:31.866 29202 29223 I GalleryXR: AV clock_us=1759958 pts_us=1733333 paused=0 source=timestamp played=84478 written=95040 xruns=0 predicted_ns=7086447787855 mono_ns=7086430079469
+12-30 18:29:31.979 29202 29223 I GalleryXR: AV clock_us=1872395 pts_us=1866666 paused=0 source=timestamp played=89875 written=100800 xruns=0 predicted_ns=7086558898959 mono_ns=7086542534949
+12-30 18:29:32.075 29202 29223 I GalleryXR: AImage=60 pts_us=1966666 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:32.089 29202 29223 I GalleryXR: AV clock_us=1983041 pts_us=1966666 paused=0 source=timestamp played=95186 written=104640 xruns=0 predicted_ns=7086670010065 mono_ns=7086653174752
+12-30 18:29:32.200 29202 29223 I GalleryXR: AV clock_us=2094208 pts_us=2066666 paused=0 source=timestamp played=100522 written=110400 xruns=0 predicted_ns=7086781121221 mono_ns=7086764341117
+12-30 18:29:32.313 29202 29223 I GalleryXR: AV clock_us=2207208 pts_us=2200000 paused=0 source=timestamp played=105946 written=116160 xruns=0 predicted_ns=7086892232326 mono_ns=7086877330086
+12-30 18:29:32.424 29202 29223 I GalleryXR: AV clock_us=2316229 pts_us=2300000 paused=0 source=timestamp played=111179 written=121920 xruns=0 predicted_ns=7087003343431 mono_ns=7086986408951
+12-30 18:29:32.532 29202 29223 I GalleryXR: AV clock_us=2426145 pts_us=2400000 paused=0 source=timestamp played=116455 written=127680 xruns=0 predicted_ns=7087114454517 mono_ns=7087096254014
+12-30 18:29:32.561 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=180 PTS=2433333 predicted_ns=7087142230196 eye_order=-1,-1
+12-30 18:29:32.645 29202 29223 I GalleryXR: AV clock_us=2538583 pts_us=2533333 paused=0 source=timestamp played=121852 written=131520 xruns=0 predicted_ns=7087225563537 mono_ns=7087208689859
+12-30 18:29:32.687 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=360 elapsed=5.11s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024216816, y: 0.43831006, z: 0.89713395, w: 0.04948347 }, position: Vector3f { x: 0.034296647, y: -0.00032460038, z: 0.005055936 } }
+12-30 18:29:32.755 29202 29223 I GalleryXR: AV clock_us=2649666 pts_us=2633333 paused=0 source=timestamp played=127184 written=137280 xruns=0 predicted_ns=7087336674626 mono_ns=7087319825860
+12-30 18:29:32.867 29202 29223 I GalleryXR: AV clock_us=2761395 pts_us=2733333 paused=0 source=timestamp played=132547 written=143040 xruns=0 predicted_ns=7087447785799 mono_ns=7087431513944
+12-30 18:29:32.979 29202 29223 I GalleryXR: AV clock_us=2872895 pts_us=2866666 paused=0 source=timestamp played=137899 written=148800 xruns=0 predicted_ns=7087558896887 mono_ns=7087543010726
+12-30 18:29:33.077 29202 29223 I GalleryXR: AImage=90 pts_us=2966666 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:33.090 29202 29223 I GalleryXR: AV clock_us=2984104 pts_us=2966666 paused=0 source=timestamp played=143237 written=152640 xruns=0 predicted_ns=7087670008079 mono_ns=7087654222039
+12-30 18:29:33.201 29202 29223 I GalleryXR: AV clock_us=3095041 pts_us=3066666 paused=0 source=timestamp played=148562 written=158400 xruns=0 predicted_ns=7087781119184 mono_ns=7087765140852
+12-30 18:29:33.314 29202 29223 I GalleryXR: AV clock_us=3205937 pts_us=3200000 paused=0 source=timestamp played=153885 written=164160 xruns=0 predicted_ns=7087892230254 mono_ns=7087876070394
+12-30 18:29:33.340 29202 29223 I GalleryXR: paused=1 position_us=3200000
+12-30 18:29:33.340 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7087920008086 mono_ns=7087904427532
+12-30 18:29:33.395 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=240 PTS=3200000 predicted_ns=7087975563664 eye_order=-1,-1
+12-30 18:29:33.451 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088031119243 mono_ns=7088015414054
+12-30 18:29:33.562 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088142230347 mono_ns=7088126654846
+12-30 18:29:33.673 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088253341435 mono_ns=7088237767305
+12-30 18:29:33.784 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088364452609 mono_ns=7088348842212
+12-30 18:29:33.895 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088475563714 mono_ns=7088459869879
+12-30 18:29:34.007 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088586674923 mono_ns=7088571076453
+12-30 18:29:34.118 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088697785976 mono_ns=7088682158339
+12-30 18:29:34.229 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=300 PTS=3200000 predicted_ns=7088808897133 eye_order=-1,-1
+12-30 18:29:34.229 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088808897133 mono_ns=7088793136683
+12-30 18:29:34.340 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7088920008238 mono_ns=7088904328830
+12-30 18:29:34.451 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7089031119307 mono_ns=7089015361549
+12-30 18:29:34.562 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=1 source=paused played=154566 written=164160 xruns=0 predicted_ns=7089142230499 mono_ns=7089126643748
+12-30 18:29:34.606 29202 29223 I GalleryXR: paused=0 position_us=3200000
+12-30 18:29:34.606 29202 29223 I GalleryXR: AV clock_us=3220125 pts_us=3200000 paused=0 source=priming played=154566 written=168000 xruns=0 predicted_ns=7089183897240 mono_ns=7089169003700
+12-30 18:29:34.714 29202 29223 I GalleryXR: AV clock_us=3436687 pts_us=3433333 paused=0 source=timestamp played=164961 written=173760 xruns=0 predicted_ns=7089295008258 mono_ns=7089278883607
+12-30 18:29:34.827 29202 29223 I GalleryXR: AV clock_us=3520104 pts_us=3500000 paused=0 source=timestamp played=168965 written=179520 xruns=0 predicted_ns=7089406119432 mono_ns=7089390269972
+12-30 18:29:34.937 29202 29223 I GalleryXR: AV clock_us=3631333 pts_us=3600000 paused=0 source=timestamp played=174304 written=185280 xruns=0 predicted_ns=7089517230537 mono_ns=7089501458108
+12-30 18:29:35.049 29202 29223 I GalleryXR: AV clock_us=3742187 pts_us=3733333 paused=0 source=timestamp played=179625 written=189120 xruns=0 predicted_ns=7089628341694 mono_ns=7089612319161
+12-30 18:29:35.063 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=360 PTS=3733333 predicted_ns=7089642230532 eye_order=-1,-1
+12-30 18:29:35.158 29202 29223 I GalleryXR: AV clock_us=3852604 pts_us=3833333 paused=0 source=timestamp played=184925 written=194880 xruns=0 predicted_ns=7089739452798 mono_ns=7089722729172
+12-30 18:29:35.188 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=540 elapsed=7.61s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024253994, y: 0.43839562, z: 0.89709014, w: 0.049502477 }, position: Vector3f { x: 0.03422064, y: -0.00020051072, z: 0.005085823 } }
+12-30 18:29:35.271 29202 29223 I GalleryXR: AV clock_us=3965312 pts_us=3933333 paused=0 source=timestamp played=190335 written=200640 xruns=0 predicted_ns=7089850563887 mono_ns=7089835450121
+12-30 18:29:35.285 29202 29223 I GalleryXR: AImage=120 pts_us=3966666 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:35.381 29202 29223 I GalleryXR: AV clock_us=4074520 pts_us=4066666 paused=0 source=timestamp played=195577 written=206400 xruns=0 predicted_ns=7089961675060 mono_ns=7089944679142
+12-30 18:29:35.492 29202 29223 I GalleryXR: AV clock_us=4186729 pts_us=4166666 paused=0 source=timestamp played=200963 written=212160 xruns=0 predicted_ns=7090072786130 mono_ns=7090056864153
+12-30 18:29:35.603 29202 29223 I GalleryXR: AV clock_us=4297541 pts_us=4266666 paused=0 source=timestamp played=206282 written=216000 xruns=0 predicted_ns=7090183895167 mono_ns=7090167677810
+12-30 18:29:35.717 29202 29223 I GalleryXR: AV clock_us=4409104 pts_us=4400000 paused=0 source=timestamp played=211637 written=221760 xruns=0 predicted_ns=7090295006271 mono_ns=7090279240634
+12-30 18:29:35.829 29202 29223 I GalleryXR: AV clock_us=4521562 pts_us=4500000 paused=0 source=timestamp played=217035 written=227520 xruns=0 predicted_ns=7090406117429 mono_ns=7090391706166
+12-30 18:29:35.896 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=420 PTS=4566666 predicted_ns=7090475561862 eye_order=-1,-1
+12-30 18:29:35.936 29202 29223 I GalleryXR: AV clock_us=4630166 pts_us=4600000 paused=0 source=timestamp played=222248 written=233280 xruns=0 predicted_ns=7090517228604 mono_ns=7090500278885
+12-30 18:29:36.048 29202 29223 I GalleryXR: AV clock_us=4742083 pts_us=4733333 paused=0 source=timestamp played=227620 written=237120 xruns=0 predicted_ns=7090628339621 mono_ns=7090612306031
+12-30 18:29:36.157 29202 29223 I GalleryXR: AV clock_us=4851687 pts_us=4833333 paused=0 source=timestamp played=232881 written=242880 xruns=0 predicted_ns=7090739450795 mono_ns=7090721901407
+12-30 18:29:36.271 29202 29223 I GalleryXR: AV clock_us=4965666 pts_us=4933333 paused=0 source=timestamp played=238352 written=248640 xruns=0 predicted_ns=7090850561883 mono_ns=7090835885116
+12-30 18:29:36.284 29202 29223 I GalleryXR: AImage=150 pts_us=4966666 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:36.382 29202 29223 I GalleryXR: AV clock_us=5074645 pts_us=5066666 paused=0 source=timestamp played=243583 written=254400 xruns=0 predicted_ns=7090961673057 mono_ns=7090945338877
+12-30 18:29:36.493 29202 29223 I GalleryXR: AV clock_us=5186395 pts_us=5166666 paused=0 source=timestamp played=248947 written=260160 xruns=0 predicted_ns=7091072784145 mono_ns=7091057107951
+12-30 18:29:36.605 29202 29223 I GalleryXR: AV clock_us=5297020 pts_us=5266666 paused=0 source=timestamp played=254257 written=264000 xruns=0 predicted_ns=7091183895318 mono_ns=7091167716712
+12-30 18:29:36.714 29202 29223 I GalleryXR: AV clock_us=5407125 pts_us=5400000 paused=0 source=timestamp played=259542 written=269760 xruns=0 predicted_ns=7091295006423 mono_ns=7091277843650
+12-30 18:29:36.727 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=480 PTS=5400000 predicted_ns=7091308895331 eye_order=-1,-1
+12-30 18:29:36.770 29202 29223 I GalleryXR: Audio reset
+12-30 18:29:36.776 29202 29223 I GalleryXR: seek request_us=65433333 sync_us=65000000
+12-30 18:29:36.824 29202 29223 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=65000000
+12-30 18:29:36.833 29202 29223 I GalleryXR: AV clock_us=65000000 pts_us=65000000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=7091392228673 mono_ns=7091394348713
+12-30 18:29:36.846 29202 29223 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-30 18:29:36.944 29202 29223 I GalleryXR: AV clock_us=65035541 pts_us=65033333 paused=0 source=timestamp played=1706 written=10560 xruns=0 predicted_ns=7091531117593 mono_ns=7091508458777
+12-30 18:29:37.055 29202 29223 I GalleryXR: AV clock_us=65108541 pts_us=65100000 paused=0 source=timestamp played=5210 written=16320 xruns=0 predicted_ns=7091642228697 mono_ns=7091618780350
+12-30 18:29:37.166 29202 29223 I GalleryXR: AV clock_us=65220437 pts_us=65200000 paused=0 source=timestamp played=10581 written=20160 xruns=0 predicted_ns=7091753339924 mono_ns=7091730645622
+12-30 18:29:37.278 29202 29223 I GalleryXR: AV clock_us=65332375 pts_us=65300000 paused=0 source=timestamp played=15954 written=25920 xruns=0 predicted_ns=7091864450959 mono_ns=7091842663966
+12-30 18:29:37.395 29202 29223 I GalleryXR: AV clock_us=65449479 pts_us=65433333 paused=0 source=timestamp played=21575 written=31680 xruns=0 predicted_ns=7091975562047 mono_ns=7091959702832
+12-30 18:29:37.450 29202 29223 I GalleryXR: AImage=180 pts_us=65500000 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:37.508 29202 29223 I GalleryXR: AV clock_us=65561291 pts_us=65533333 paused=0 source=timestamp played=26942 written=37440 xruns=0 predicted_ns=7092086673221 mono_ns=7092072005812
+12-30 18:29:37.589 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=540 PTS=65633333 predicted_ns=7092170006562 eye_order=-1,-1
+12-30 18:29:37.619 29202 29223 I GalleryXR: AV clock_us=65671020 pts_us=65666666 paused=0 source=timestamp played=32209 written=43200 xruns=0 predicted_ns=7092197784309 mono_ns=7092181739469
+12-30 18:29:37.715 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=720 elapsed=10.13s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024272025, y: 0.4384016, z: 0.897089, w: 0.049460202 }, position: Vector3f { x: 0.03408324, y: -0.00022081914, z: 0.0051324624 } }
+12-30 18:29:37.730 29202 29223 I GalleryXR: AV clock_us=65782083 pts_us=65766666 paused=0 source=timestamp played=37540 written=47040 xruns=0 predicted_ns=7092308893329 mono_ns=7092292836303
+12-30 18:29:37.841 29202 29223 I GalleryXR: AV clock_us=65893166 pts_us=65866666 paused=0 source=timestamp played=42872 written=52800 xruns=0 predicted_ns=7092420004450 mono_ns=7092403879491
+12-30 18:29:37.951 29202 29223 I GalleryXR: AV clock_us=66004020 pts_us=66000000 paused=0 source=timestamp played=48193 written=58560 xruns=0 predicted_ns=7092531115591 mono_ns=7092514748721
+12-30 18:29:38.062 29202 29223 I GalleryXR: AV clock_us=66115395 pts_us=66100000 paused=0 source=timestamp played=53539 written=64320 xruns=0 predicted_ns=7092642226695 mono_ns=7092626095451
+12-30 18:29:38.173 29202 29223 I GalleryXR: AV clock_us=66227250 pts_us=66200000 paused=0 source=timestamp played=58908 written=70080 xruns=0 predicted_ns=7092753337834 mono_ns=7092737460358
+12-30 18:29:38.284 29202 29223 I GalleryXR: AV clock_us=66337375 pts_us=66333333 paused=0 source=timestamp played=64194 written=73920 xruns=0 predicted_ns=7092864448957 mono_ns=7092847599952
+12-30 18:29:38.394 29202 29223 I GalleryXR: AV clock_us=66448166 pts_us=66433333 paused=0 source=timestamp played=69512 written=79680 xruns=0 predicted_ns=7092975560044 mono_ns=7092958400796
+12-30 18:29:38.425 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=600 PTS=66466666 predicted_ns=7093003337881 eye_order=-1,-1
+12-30 18:29:38.450 29202 29223 I GalleryXR: AImage=210 pts_us=66500000 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:38.508 29202 29223 I GalleryXR: AV clock_us=66562166 pts_us=66533333 paused=0 source=timestamp played=74984 written=85440 xruns=0 predicted_ns=7093086671219 mono_ns=7093072403933
+12-30 18:29:38.618 29202 29223 I GalleryXR: AV clock_us=66671500 pts_us=66666666 paused=0 source=timestamp played=80232 written=91200 xruns=0 predicted_ns=7093197782375 mono_ns=7093181748162
+12-30 18:29:38.730 29202 29223 I GalleryXR: AV clock_us=66782729 pts_us=66766666 paused=0 source=timestamp played=85571 written=95040 xruns=0 predicted_ns=7093308895635 mono_ns=7093292956975
+12-30 18:29:38.841 29202 29223 I GalleryXR: AV clock_us=66893979 pts_us=66866666 paused=0 source=timestamp played=90911 written=100800 xruns=0 predicted_ns=7093420006739 mono_ns=7093404129018
+12-30 18:29:38.950 29202 29223 I GalleryXR: AV clock_us=67004145 pts_us=67000000 paused=0 source=timestamp played=96199 written=106560 xruns=0 predicted_ns=7093531117896 mono_ns=7093514361268
+12-30 18:29:39.061 29202 29223 I GalleryXR: AV clock_us=67115354 pts_us=67100000 paused=0 source=timestamp played=101537 written=112320 xruns=0 predicted_ns=7093642229071 mono_ns=7093625621957
+12-30 18:29:39.173 29202 29223 I GalleryXR: AV clock_us=67227375 pts_us=67200000 paused=0 source=timestamp played=106914 written=118080 xruns=0 predicted_ns=7093753340157 mono_ns=7093737588530
+12-30 18:29:39.256 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=660 PTS=67300000 predicted_ns=7093836673430 eye_order=-1,-1
+12-30 18:29:39.283 29202 29223 I GalleryXR: AV clock_us=67337354 pts_us=67333333 paused=0 source=timestamp played=112193 written=121920 xruns=0 predicted_ns=7093864451194 mono_ns=7093847554791
+12-30 18:29:39.397 29202 29223 I GalleryXR: AV clock_us=67450854 pts_us=67433333 paused=0 source=timestamp played=117641 written=127680 xruns=0 predicted_ns=7093975562283 mono_ns=7093961015740
+12-30 18:29:39.450 29202 29223 I GalleryXR: AImage=240 pts_us=67500000 fence=acquireNextImage crop=0,0 960x540
+12-30 18:29:39.507 29202 29223 I GalleryXR: AV clock_us=67561312 pts_us=67533333 paused=0 source=timestamp played=122943 written=133440 xruns=0 predicted_ns=7094086673455 mono_ns=7094071471532
+12-30 18:29:39.618 29202 29223 I GalleryXR: AV clock_us=67671729 pts_us=67666666 paused=0 source=timestamp played=128243 written=139200 xruns=0 predicted_ns=7094197784647 mono_ns=7094181949720
+12-30 18:29:39.730 29202 29223 I GalleryXR: AV clock_us=67782583 pts_us=67766666 paused=0 source=timestamp played=133564 written=143040 xruns=0 predicted_ns=7094308897945 mono_ns=7094292793169
+12-30 18:29:39.840 29202 29223 I GalleryXR: AV clock_us=67893812 pts_us=67866666 paused=0 source=timestamp played=138903 written=148800 xruns=0 predicted_ns=7094420009064 mono_ns=7094403982607
+12-30 18:29:39.951 29202 29223 I GalleryXR: AV clock_us=68004833 pts_us=68000000 paused=0 source=timestamp played=144232 written=154560 xruns=0 predicted_ns=7094531120133 mono_ns=7094515012253
+12-30 18:29:40.062 29202 29223 I GalleryXR: AV clock_us=68116333 pts_us=68100000 paused=0 source=timestamp played=149584 written=160320 xruns=0 predicted_ns=7094642231239 mono_ns=7094626490546
+12-30 18:29:40.092 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=720 PTS=68133333 predicted_ns=7094670009054 eye_order=-1,-1
+12-30 18:29:40.117 29202 29223 I LookXR  : look_xr::shared::app::controls: Back
+12-30 18:29:40.117 29202 29223 I LookXR  : look_xr::shared::platform: Video terminal Stopped
+12-30 18:29:40.121 29202 29223 I GalleryXR: Audio close
+12-30 18:29:40.131 29202 29223 I GalleryXR: close imported=259 rendered=721
+12-30 18:29:40.134 29202 29223 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=3 selected=0 tree=false
+12-30 18:29:40.213 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=900 elapsed=12.63s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024241894, y: 0.4383129, z: 0.89713347, w: 0.049454734 }, position: Vector3f { x: 0.03436608, y: -0.00043877144, z: 0.005065534 } }
+12-30 18:29:41.437 29202 29223 I LookXR  : look_xr::shared::grid: Hit x=1044.5 y=240.2 index=1 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/1.mp4 grip=false
+12-30 18:29:41.437 29202 29223 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/1.mp4
+12-30 18:29:41.452 29202 29223 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000
+12-30 18:29:41.487 29202 29223 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:29:41.508 29202 29223 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:29:41.508 29202 29223 I GalleryXR: AImage=1 pts_us=0 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:41.508 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=0 predicted_ns=7096072766610 eye_order=-1,-1
+12-30 18:29:41.522 29202 29223 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=0
+12-30 18:29:41.530 29202 29223 I GalleryXR: AV clock_us=0 pts_us=0 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=7096086655471 mono_ns=7096092145067
+12-30 18:29:41.537 29202 29223 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-30 18:29:41.621 29202 29223 I GalleryXR: AV clock_us=36958 pts_us=33333 paused=0 source=timestamp played=1774 written=8640 xruns=0 predicted_ns=7096225542248 mono_ns=7096185821170
+12-30 18:29:41.732 29202 29223 I GalleryXR: AV clock_us=66458 pts_us=33333 paused=0 source=timestamp played=3190 written=14400 xruns=0 predicted_ns=7096336659787 mono_ns=7096296678889
+12-30 18:29:41.760 29202 29223 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-30 18:29:41.841 29202 29223 I GalleryXR: AV clock_us=174562 pts_us=166666 paused=0 source=timestamp played=8379 written=18240 xruns=0 predicted_ns=7096447777437 mono_ns=7096404791452
+12-30 18:29:41.968 29202 29223 I GalleryXR: AV clock_us=301416 pts_us=300000 paused=0 source=timestamp played=14468 written=24000 xruns=0 predicted_ns=7096558892866 mono_ns=7096531634225
+12-30 18:29:42.087 29202 29223 I GalleryXR: AV clock_us=421312 pts_us=400000 paused=0 source=timestamp played=20223 written=29760 xruns=0 predicted_ns=7096670005065 mono_ns=7096651573716
+12-30 18:29:42.201 29202 29223 I GalleryXR: AV clock_us=533937 pts_us=533333 paused=0 source=timestamp played=25629 written=35520 xruns=0 predicted_ns=7096781117300 mono_ns=7096764147061
+12-30 18:29:42.308 29202 29223 I GalleryXR: AV clock_us=642166 pts_us=633333 paused=0 source=timestamp played=30824 written=41280 xruns=0 predicted_ns=7096892228405 mono_ns=7096872363895
+12-30 18:29:42.337 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=666666 predicted_ns=7096920006151 eye_order=0,1
+12-30 18:29:42.418 29202 29223 I GalleryXR: AV clock_us=752625 pts_us=733333 paused=0 source=timestamp played=36126 written=47040 xruns=0 predicted_ns=7097003339492 mono_ns=7096982839426
+12-30 18:29:42.531 29202 29223 I GalleryXR: AV clock_us=865562 pts_us=833333 paused=0 source=timestamp played=41547 written=52800 xruns=0 predicted_ns=7097114450667 mono_ns=7097095773188
+12-30 18:29:42.642 29202 29223 I GalleryXR: AImage=30 pts_us=966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:42.643 29202 29223 I GalleryXR: AV clock_us=976083 pts_us=966666 paused=0 source=timestamp played=46852 written=56640 xruns=0 predicted_ns=7097225561754 mono_ns=7097206313719
+12-30 18:29:42.754 29202 29223 I GalleryXR: AV clock_us=1087729 pts_us=1066666 paused=0 source=timestamp played=52211 written=62400 xruns=0 predicted_ns=7097336672928 mono_ns=7097317961439
+12-30 18:29:42.768 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=1080 elapsed=15.19s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024321854, y: 0.4383496, z: 0.8971128, w: 0.04946564 }, position: Vector3f { x: 0.033921655, y: -0.00034927856, z: 0.0051906127 } }
+12-30 18:29:42.863 29202 29223 I GalleryXR: AV clock_us=1197416 pts_us=1166666 paused=0 source=timestamp played=57476 written=68160 xruns=0 predicted_ns=7097447784102 mono_ns=7097427621398
+12-30 18:29:42.976 29202 29223 I GalleryXR: AV clock_us=1310020 pts_us=1300000 paused=0 source=timestamp played=62881 written=73920 xruns=0 predicted_ns=7097558895120 mono_ns=7097540231357
+12-30 18:29:43.088 29202 29223 I GalleryXR: AV clock_us=1421645 pts_us=1400000 paused=0 source=timestamp played=68239 written=77760 xruns=0 predicted_ns=7097670007371 mono_ns=7097651870587
+12-30 18:29:43.171 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=120 PTS=1500000 predicted_ns=7097753340713 eye_order=0,1
+12-30 18:29:43.198 29202 29223 I GalleryXR: AV clock_us=1531979 pts_us=1500000 paused=0 source=timestamp played=73535 written=83520 xruns=0 predicted_ns=7097781118528 mono_ns=7097762197421
+12-30 18:29:43.309 29202 29223 I GalleryXR: AV clock_us=1642270 pts_us=1633333 paused=0 source=timestamp played=78829 written=89280 xruns=0 predicted_ns=7097892229632 mono_ns=7097872479515
+12-30 18:29:43.422 29202 29223 I GalleryXR: AV clock_us=1755812 pts_us=1733333 paused=0 source=timestamp played=84279 written=95040 xruns=0 predicted_ns=7098003340721 mono_ns=7097986000880
+12-30 18:29:43.532 29202 29223 I GalleryXR: AV clock_us=1866125 pts_us=1833333 paused=0 source=timestamp played=89574 written=100800 xruns=0 predicted_ns=7098114451894 mono_ns=7098096342350
+12-30 18:29:43.643 29202 29223 I GalleryXR: AImage=60 pts_us=1966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:43.643 29202 29223 I GalleryXR: AV clock_us=1976937 pts_us=1966666 paused=0 source=timestamp played=94893 written=104640 xruns=0 predicted_ns=7098225564043 mono_ns=7098207159652
+12-30 18:29:43.754 29202 29223 I GalleryXR: AV clock_us=2088666 pts_us=2066666 paused=0 source=timestamp played=100256 written=110400 xruns=0 predicted_ns=7098336669850 mono_ns=7098318877997
+12-30 18:29:43.869 29202 29223 I GalleryXR: AV clock_us=2201062 pts_us=2200000 paused=0 source=timestamp played=105651 written=116160 xruns=0 predicted_ns=7098447785263 mono_ns=7098431278373
+12-30 18:29:43.979 29202 29223 I GalleryXR: AV clock_us=2311083 pts_us=2300000 paused=0 source=timestamp played=110932 written=121920 xruns=0 predicted_ns=7098558866260 mono_ns=7098541365988
+12-30 18:29:44.004 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=180 PTS=2333333 predicted_ns=7098586635421 eye_order=0,1
+12-30 18:29:44.086 29202 29223 I GalleryXR: AV clock_us=2420562 pts_us=2400000 paused=0 source=timestamp played=116187 written=125760 xruns=0 predicted_ns=7098669961206 mono_ns=7098650743707
+12-30 18:29:44.201 29202 29223 I GalleryXR: AV clock_us=2533645 pts_us=2533333 paused=0 source=timestamp played=121615 written=131520 xruns=0 predicted_ns=7098781069009 mono_ns=7098763812989
+12-30 18:29:44.310 29202 29223 I GalleryXR: AV clock_us=2642833 pts_us=2633333 paused=0 source=timestamp played=126856 written=137280 xruns=0 predicted_ns=7098892182394 mono_ns=7098873041229
+12-30 18:29:44.419 29202 29223 I GalleryXR: AV clock_us=2753145 pts_us=2733333 paused=0 source=timestamp played=132151 written=143040 xruns=0 predicted_ns=7099003299959 mono_ns=7098983335615
+12-30 18:29:44.531 29202 29223 I GalleryXR: AV clock_us=2865708 pts_us=2833333 paused=0 source=timestamp played=137554 written=148800 xruns=0 predicted_ns=7099114421888 mono_ns=7099095865939
+12-30 18:29:44.642 29202 29223 I GalleryXR: AImage=90 pts_us=2966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:44.642 29202 29223 I GalleryXR: AV clock_us=2975729 pts_us=2966666 paused=0 source=timestamp played=142835 written=152640 xruns=0 predicted_ns=7099225545867 mono_ns=7099205904492
+12-30 18:29:44.754 29202 29223 I GalleryXR: AV clock_us=3088041 pts_us=3066666 paused=0 source=timestamp played=148226 written=158400 xruns=0 predicted_ns=7099336668923 mono_ns=7099318208305
+12-30 18:29:44.837 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=240 PTS=3166666 predicted_ns=7099420006594 eye_order=0,1
+12-30 18:29:44.866 29202 29223 I GalleryXR: AV clock_us=3200145 pts_us=3200000 paused=0 source=timestamp played=153607 written=164160 xruns=0 predicted_ns=7099447785345 mono_ns=7099430317222
+12-30 18:29:44.978 29202 29223 I GalleryXR: AV clock_us=3310833 pts_us=3300000 paused=0 source=timestamp played=158920 written=169920 xruns=0 predicted_ns=7099558899734 mono_ns=7099541014525
+12-30 18:29:45.088 29202 29223 I GalleryXR: AV clock_us=3421562 pts_us=3400000 paused=0 source=timestamp played=164235 written=173760 xruns=0 predicted_ns=7099670011915 mono_ns=7099651767817
+12-30 18:29:45.198 29202 29223 I GalleryXR: AV clock_us=3532604 pts_us=3500000 paused=0 source=timestamp played=169565 written=179520 xruns=0 predicted_ns=7099781124149 mono_ns=7099762761735
+12-30 18:29:45.271 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=1260 elapsed=17.69s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024311244, y: 0.4384281, z: 0.89707434, w: 0.04947187 }, position: Vector3f { x: 0.034220297, y: -5.2207382e-5, z: 0.0054520853 } }
+12-30 18:29:45.309 29202 29223 I GalleryXR: AV clock_us=3643458 pts_us=3633333 paused=0 source=timestamp played=174886 written=185280 xruns=0 predicted_ns=7099892235342 mono_ns=7099873623933
+12-30 18:29:45.422 29202 29223 I GalleryXR: AV clock_us=3754916 pts_us=3733333 paused=0 source=timestamp played=180236 written=191040 xruns=0 predicted_ns=7100003346429 mono_ns=7099985124934
+12-30 18:29:45.532 29202 29223 I GalleryXR: AV clock_us=3866062 pts_us=3833333 paused=0 source=timestamp played=185571 written=196800 xruns=0 predicted_ns=7100114455362 mono_ns=7100096242289
+12-30 18:29:45.643 29202 29223 I GalleryXR: AImage=120 pts_us=3966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:45.643 29202 29223 I GalleryXR: AV clock_us=3976354 pts_us=3966666 paused=0 source=timestamp played=190865 written=200640 xruns=0 predicted_ns=7100225566466 mono_ns=7100206619591
+12-30 18:29:45.672 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=300 PTS=4000000 predicted_ns=7100253344211 eye_order=0,1
+12-30 18:29:45.754 29202 29223 I GalleryXR: AV clock_us=4087916 pts_us=4066666 paused=0 source=timestamp played=196220 written=206400 xruns=0 predicted_ns=7100336677676 mono_ns=7100318126269
+12-30 18:29:45.867 29202 29223 I GalleryXR: AV clock_us=4200312 pts_us=4200000 paused=0 source=timestamp played=201615 written=212160 xruns=0 predicted_ns=7100447788798 mono_ns=7100430534093
+12-30 18:29:45.977 29202 29223 I GalleryXR: AV clock_us=4310812 pts_us=4300000 paused=0 source=timestamp played=206919 written=217920 xruns=0 predicted_ns=7100558899886 mono_ns=7100541097385
+12-30 18:29:46.087 29202 29223 I GalleryXR: AV clock_us=4421583 pts_us=4400000 paused=0 source=timestamp played=212236 written=221760 xruns=0 predicted_ns=7100670012209 mono_ns=7100651830104
+12-30 18:29:46.200 29202 29223 I GalleryXR: AV clock_us=4532791 pts_us=4500000 paused=0 source=timestamp played=217574 written=227520 xruns=0 predicted_ns=7100781123223 mono_ns=7100763039699
+12-30 18:29:46.313 29202 29223 I GalleryXR: AV clock_us=4645020 pts_us=4633333 paused=0 source=timestamp played=222961 written=233280 xruns=0 predicted_ns=7100892234398 mono_ns=7100875744293
+12-30 18:29:46.421 29202 29223 I GalleryXR: AV clock_us=4754020 pts_us=4733333 paused=0 source=timestamp played=228193 written=239040 xruns=0 predicted_ns=7101003345503 mono_ns=7100984716127
+12-30 18:29:46.505 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=360 PTS=4833333 predicted_ns=7101086678827 eye_order=0,1
+12-30 18:29:46.532 29202 29223 I GalleryXR: AV clock_us=4865916 pts_us=4833333 paused=0 source=timestamp played=233564 written=244800 xruns=0 predicted_ns=7101114456641 mono_ns=7101096356919
+12-30 18:29:46.644 29202 29223 I GalleryXR: AImage=150 pts_us=4966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:46.644 29202 29223 I GalleryXR: AV clock_us=4976958 pts_us=4966666 paused=0 source=timestamp played=238894 written=248640 xruns=0 predicted_ns=7101225567764 mono_ns=7101207655056
+12-30 18:29:46.754 29202 29223 I GalleryXR: AV clock_us=5087875 pts_us=5066666 paused=0 source=timestamp played=244218 written=254400 xruns=0 predicted_ns=7101336678851 mono_ns=7101318582358
+12-30 18:29:46.864 29202 29223 I GalleryXR: AV clock_us=5198000 pts_us=5166666 paused=0 source=timestamp played=249504 written=260160 xruns=0 predicted_ns=7101447779254 mono_ns=7101428189869
+12-30 18:29:46.976 29202 29223 I GalleryXR: AV clock_us=5309416 pts_us=5300000 paused=0 source=timestamp played=254852 written=265920 xruns=0 predicted_ns=7101558875243 mono_ns=7101539776182
+12-30 18:29:47.087 29202 29223 I GalleryXR: AV clock_us=5421333 pts_us=5400000 paused=0 source=timestamp played=260224 written=269760 xruns=0 predicted_ns=7101669971338 mono_ns=7101651560360
+12-30 18:29:47.199 29202 29223 I GalleryXR: AV clock_us=5532895 pts_us=5500000 paused=0 source=timestamp played=265579 written=275520 xruns=0 predicted_ns=7101781071622 mono_ns=7101763063809
+12-30 18:29:47.311 29202 29223 I GalleryXR: AV clock_us=5644375 pts_us=5633333 paused=0 source=timestamp played=270930 written=281280 xruns=0 predicted_ns=7101892181770 mono_ns=7101874585018
+12-30 18:29:47.338 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=420 PTS=5666666 predicted_ns=7101919959533 eye_order=0,1
+12-30 18:29:47.423 29202 29223 I GalleryXR: AV clock_us=5755104 pts_us=5733333 paused=0 source=timestamp played=276245 written=287040 xruns=0 predicted_ns=7102003293950 mono_ns=7101985323987
+12-30 18:29:47.532 29202 29223 I GalleryXR: AV clock_us=5866395 pts_us=5833333 paused=0 source=timestamp played=281587 written=292800 xruns=0 predicted_ns=7102114410493 mono_ns=7102096599571
+12-30 18:29:47.643 29202 29223 I GalleryXR: AImage=180 pts_us=5966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:47.643 29202 29223 I GalleryXR: AV clock_us=5977041 pts_us=5966666 paused=0 source=timestamp played=286898 written=296640 xruns=0 predicted_ns=7102225532334 mono_ns=7102207267082
+12-30 18:29:47.755 29202 29223 I GalleryXR: AV clock_us=6088708 pts_us=6066666 paused=0 source=timestamp played=292258 written=302400 xruns=0 predicted_ns=7102336653151 mono_ns=7102318924645
+12-30 18:29:47.768 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=1440 elapsed=20.19s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.02432473, y: 0.43839672, z: 0.897089, w: 0.04947558 }, position: Vector3f { x: 0.03400726, y: -4.6288827e-5, z: 0.0055800052 } }
+12-30 18:29:47.864 29202 29223 I GalleryXR: AV clock_us=6198270 pts_us=6166666 paused=0 source=timestamp played=297517 written=308160 xruns=0 predicted_ns=7102447776175 mono_ns=7102428458250
+12-30 18:29:47.976 29202 29223 I GalleryXR: AV clock_us=6309895 pts_us=6300000 paused=0 source=timestamp played=302875 written=313920 xruns=0 predicted_ns=7102558894872 mono_ns=7102540259876
+12-30 18:29:48.088 29202 29223 I GalleryXR: AV clock_us=6421791 pts_us=6400000 paused=0 source=timestamp played=308246 written=317760 xruns=0 predicted_ns=7102670010355 mono_ns=7102652020304
+12-30 18:29:48.171 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=480 PTS=6500000 predicted_ns=7102753344705 eye_order=0,1
+12-30 18:29:48.198 29202 29223 I GalleryXR: AV clock_us=6532604 pts_us=6500000 paused=0 source=timestamp played=313565 written=323520 xruns=0 predicted_ns=7102781123547 mono_ns=7102762827033
+12-30 18:29:48.311 29202 29223 I GalleryXR: AV clock_us=6644104 pts_us=6633333 paused=0 source=timestamp played=318917 written=329280 xruns=0 predicted_ns=7102892235779 mono_ns=7102874316472
+12-30 18:29:48.422 29202 29223 I GalleryXR: AV clock_us=6755708 pts_us=6733333 paused=0 source=timestamp played=324274 written=335040 xruns=0 predicted_ns=7103003346884 mono_ns=7102985919451
+12-30 18:29:48.532 29202 29223 I GalleryXR: AV clock_us=6866458 pts_us=6833333 paused=0 source=timestamp played=329590 written=340800 xruns=0 predicted_ns=7103114457971 mono_ns=7103096648265
+12-30 18:29:48.643 29202 29223 I GalleryXR: AImage=210 pts_us=6966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:48.643 29202 29223 I GalleryXR: AV clock_us=6977104 pts_us=6966666 paused=0 source=timestamp played=334901 written=344640 xruns=0 predicted_ns=7103225569146 mono_ns=7103207300619
+12-30 18:29:48.754 29202 29223 I GalleryXR: AV clock_us=7087729 pts_us=7066666 paused=0 source=timestamp played=340211 written=350400 xruns=0 predicted_ns=7103336682385 mono_ns=7103317935526
+12-30 18:29:48.865 29202 29223 I GalleryXR: AV clock_us=7199354 pts_us=7166666 paused=0 source=timestamp played=345569 written=356160 xruns=0 predicted_ns=7103447793561 mono_ns=7103429575329
+12-30 18:29:48.978 29202 29223 I GalleryXR: AV clock_us=7311208 pts_us=7300000 paused=0 source=timestamp played=350938 written=361920 xruns=0 predicted_ns=7103558904648 mono_ns=7103541619976
+12-30 18:29:49.005 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=540 PTS=7333333 predicted_ns=7103586682484 eye_order=0,1
+12-30 18:29:49.088 29202 29223 I GalleryXR: AV clock_us=7421854 pts_us=7400000 paused=0 source=timestamp played=356249 written=365760 xruns=0 predicted_ns=7103670015823 mono_ns=7103652106184
+12-30 18:29:49.198 29202 29223 I GalleryXR: AV clock_us=7532750 pts_us=7500000 paused=0 source=timestamp played=361572 written=371520 xruns=0 predicted_ns=7103781126928 mono_ns=7103762964268
+12-30 18:29:49.312 29202 29223 I GalleryXR: AV clock_us=7645062 pts_us=7633333 paused=0 source=timestamp played=366963 written=377280 xruns=0 predicted_ns=7103892239161 mono_ns=7103875736311
+12-30 18:29:49.423 29202 29223 I GalleryXR: AV clock_us=7755437 pts_us=7733333 paused=0 source=timestamp played=372261 written=383040 xruns=0 predicted_ns=7104003350266 mono_ns=7103986154291
+12-30 18:29:49.532 29202 29223 I GalleryXR: AV clock_us=7865729 pts_us=7833333 paused=0 source=timestamp played=377555 written=388800 xruns=0 predicted_ns=7104114461352 mono_ns=7104096424875
+12-30 18:29:49.643 29202 29223 I GalleryXR: AImage=240 pts_us=7966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:49.643 29202 29223 I GalleryXR: AV clock_us=7976958 pts_us=7966666 paused=0 source=timestamp played=382894 written=392640 xruns=0 predicted_ns=7104225572527 mono_ns=7104207234677
+12-30 18:29:49.757 29202 29223 I GalleryXR: AV clock_us=8090645 pts_us=8066666 paused=0 source=timestamp played=388351 written=398400 xruns=0 predicted_ns=7104336683614 mono_ns=7104320907918
+12-30 18:29:49.838 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=600 PTS=8166666 predicted_ns=7104420016956 eye_order=0,1
+12-30 18:29:49.867 29202 29223 I GalleryXR: AV clock_us=8200854 pts_us=8200000 paused=0 source=timestamp played=393641 written=404160 xruns=0 predicted_ns=7104447794789 mono_ns=7104431048554
+12-30 18:29:49.976 29202 29223 I GalleryXR: AV clock_us=8309979 pts_us=8300000 paused=0 source=timestamp played=398879 written=409920 xruns=0 predicted_ns=7104558905894 mono_ns=7104540185127
+12-30 18:29:50.088 29202 29223 I GalleryXR: AV clock_us=8422020 pts_us=8400000 paused=0 source=timestamp played=404257 written=413760 xruns=0 predicted_ns=7104670003048 mono_ns=7104652204201
+12-30 18:29:50.199 29202 29223 I GalleryXR: AV clock_us=8532979 pts_us=8500000 paused=0 source=timestamp played=409583 written=419520 xruns=0 predicted_ns=7104781096920 mono_ns=7104763141347
+12-30 18:29:50.270 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=1620 elapsed=22.69s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.02439265, y: 0.43851468, z: 0.8970295, w: 0.049476385 }, position: Vector3f { x: 0.033807285, y: 0.00032707397, z: 0.005277371 } }
+12-30 18:29:50.311 29202 29223 I GalleryXR: AV clock_us=8644395 pts_us=8633333 paused=0 source=timestamp played=414931 written=425280 xruns=0 predicted_ns=7104892197305 mono_ns=7104874626775
+12-30 18:29:50.423 29202 29223 I GalleryXR: AV clock_us=8755166 pts_us=8733333 paused=0 source=timestamp played=420248 written=431040 xruns=0 predicted_ns=7105003301929 mono_ns=7104985391474
+12-30 18:29:50.533 29202 29223 I GalleryXR: AV clock_us=8866812 pts_us=8866666 paused=0 source=timestamp played=425607 written=436800 xruns=0 predicted_ns=7105114413034 mono_ns=7105097019141
+12-30 18:29:50.643 29202 29223 I GalleryXR: AImage=270 pts_us=8966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:50.643 29202 29223 I GalleryXR: AV clock_us=8976270 pts_us=8966666 paused=0 source=timestamp played=430861 written=440640 xruns=0 predicted_ns=7105225524261 mono_ns=7105206489048
+12-30 18:29:50.671 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=660 PTS=9000000 predicted_ns=7105253302042 eye_order=0,1
+12-30 18:29:50.754 29202 29223 I GalleryXR: AV clock_us=9088625 pts_us=9066666 paused=0 source=timestamp played=436254 written=446400 xruns=0 predicted_ns=7105336646136 mono_ns=7105318841976
+12-30 18:29:50.865 29202 29223 I GalleryXR: AV clock_us=9199333 pts_us=9166666 paused=0 source=timestamp played=441568 written=452160 xruns=0 predicted_ns=7105447771245 mono_ns=7105429539122
+12-30 18:29:50.978 29202 29223 I GalleryXR: AV clock_us=9311041 pts_us=9300000 paused=0 source=timestamp played=446930 written=457920 xruns=0 predicted_ns=7105558897430 mono_ns=7105541569394
+12-30 18:29:51.087 29202 29223 I GalleryXR: AV clock_us=9421666 pts_us=9400000 paused=0 source=timestamp played=452240 written=461760 xruns=0 predicted_ns=7105670017204 mono_ns=7105651894873
+12-30 18:29:51.198 29202 29223 I GalleryXR: AV clock_us=9532145 pts_us=9500000 paused=0 source=timestamp played=457543 written=467520 xruns=0 predicted_ns=7105781132617 mono_ns=7105762888739
+12-30 18:29:51.313 29202 29223 I GalleryXR: AV clock_us=9646000 pts_us=9633333 paused=0 source=timestamp played=463008 written=473280 xruns=0 predicted_ns=7105892244786 mono_ns=7105876705937
+12-30 18:29:51.422 29202 29223 I GalleryXR: AV clock_us=9755458 pts_us=9733333 paused=0 source=timestamp played=468262 written=479040 xruns=0 predicted_ns=7106003357051 mono_ns=7105986133292
+12-30 18:29:51.506 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=720 PTS=9833333 predicted_ns=7106086691522 eye_order=0,1
+12-30 18:29:51.532 29202 29223 I GalleryXR: AV clock_us=9865416 pts_us=9833333 paused=0 source=timestamp played=473540 written=484800 xruns=0 predicted_ns=7106114469198 mono_ns=7106096102834
+12-30 18:29:51.643 29202 29223 I GalleryXR: AImage=300 pts_us=9966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:51.644 29202 29223 I GalleryXR: AV clock_us=9976708 pts_us=9966666 paused=0 source=timestamp played=478882 written=488640 xruns=0 predicted_ns=7106225580373 mono_ns=7106207391231
+12-30 18:29:51.757 29202 29223 I GalleryXR: AV clock_us=10090895 pts_us=10066666 paused=0 source=timestamp played=484363 written=494400 xruns=0 predicted_ns=7106336691478 mono_ns=7106321091138
+12-30 18:29:51.867 29202 29223 I GalleryXR: AV clock_us=10201041 pts_us=10200000 paused=0 source=timestamp played=489650 written=500160 xruns=0 predicted_ns=7106447802616 mono_ns=7106431257711
+12-30 18:29:51.977 29202 29223 I GalleryXR: AV clock_us=10310312 pts_us=10300000 paused=0 source=timestamp played=494895 written=505920 xruns=0 predicted_ns=7106558913739 mono_ns=7106540670118
+12-30 18:29:52.090 29202 29223 I GalleryXR: AV clock_us=10422125 pts_us=10400000 paused=0 source=timestamp played=500262 written=509760 xruns=0 predicted_ns=7106670024826 mono_ns=7106652349244
+12-30 18:29:52.198 29202 29223 I GalleryXR: AV clock_us=10531854 pts_us=10500000 paused=0 source=timestamp played=505529 written=515520 xruns=0 predicted_ns=7106781136001 mono_ns=7106762062171
+12-30 18:29:52.309 29202 29223 I GalleryXR: AV clock_us=10642500 pts_us=10633333 paused=0 source=timestamp played=510840 written=521280 xruns=0 predicted_ns=7106892247088 mono_ns=7106872703641
+12-30 18:29:52.337 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=780 PTS=10666666 predicted_ns=7106920024903 eye_order=0,1
+12-30 18:29:52.421 29202 29223 I GalleryXR: AV clock_us=10754937 pts_us=10733333 paused=0 source=timestamp played=516237 written=527040 xruns=0 predicted_ns=7107003359408 mono_ns=7106985155371
+12-30 18:29:52.531 29202 29223 I GalleryXR: AV clock_us=10865312 pts_us=10833333 paused=0 source=timestamp played=521535 written=532800 xruns=0 predicted_ns=7107114470425 mono_ns=7107095511840
+12-30 18:29:52.643 29202 29223 I GalleryXR: AImage=330 pts_us=10966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:52.643 29202 29223 I GalleryXR: AV clock_us=10976937 pts_us=10966666 paused=0 source=timestamp played=526893 written=536640 xruns=0 predicted_ns=7107225581599 mono_ns=7107207169351
+12-30 18:29:52.754 29202 29223 I GalleryXR: AV clock_us=11088229 pts_us=11066666 paused=0 source=timestamp played=532235 written=542400 xruns=0 predicted_ns=7107336692704 mono_ns=7107318437227
+12-30 18:29:52.768 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=1800 elapsed=25.19s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024302348, y: 0.43861943, z: 0.8969753, w: 0.049575023 }, position: Vector3f { x: 0.034053314, y: 0.0007923653, z: 0.0054399176 } }
+12-30 18:29:52.867 29202 29223 I GalleryXR: AV clock_us=11201125 pts_us=11200000 paused=0 source=timestamp played=537654 written=548160 xruns=0 predicted_ns=7107447803844 mono_ns=7107431310155
+12-30 18:29:52.978 29202 29223 I GalleryXR: AV clock_us=11310666 pts_us=11300000 paused=0 source=timestamp played=542912 written=553920 xruns=0 predicted_ns=7107558914966 mono_ns=7107540890478
+12-30 18:29:53.088 29202 29223 I GalleryXR: AV clock_us=11421625 pts_us=11400000 paused=0 source=timestamp played=548238 written=557760 xruns=0 predicted_ns=7107670020670 mono_ns=7107651846739
+12-30 18:29:53.171 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=840 PTS=11500000 predicted_ns=7107753347547 eye_order=0,1
+12-30 18:29:53.200 29202 29223 I GalleryXR: AV clock_us=11533416 pts_us=11533333 paused=0 source=timestamp played=553604 written=563520 xruns=0 predicted_ns=7107781121072 mono_ns=7107764144146
+12-30 18:29:53.310 29202 29223 I GalleryXR: AV clock_us=11643875 pts_us=11633333 paused=0 source=timestamp played=558906 written=569280 xruns=0 predicted_ns=7107892216002 mono_ns=7107874116449
+12-30 18:29:53.421 29202 29223 I GalleryXR: AV clock_us=11755354 pts_us=11733333 paused=0 source=timestamp played=564257 written=575040 xruns=0 predicted_ns=7108003317482 mono_ns=7107985522241
+12-30 18:29:53.532 29202 29223 I GalleryXR: AV clock_us=11865875 pts_us=11833333 paused=0 source=timestamp played=569562 written=576512 xruns=0 predicted_ns=7108114419972 mono_ns=7108096073658
+12-30 18:29:53.644 29202 29223 I GalleryXR: AImage=360 pts_us=11966666 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:29:53.644 29202 29223 I GalleryXR: AV clock_us=11975958 pts_us=11966666 paused=0 source=timestamp played=574846 written=576512 xruns=1 predicted_ns=7108225527965 mono_ns=7108207674763
+12-30 18:29:53.685 29202 29223 I GalleryXR: Audio drained played=576512 written=576512
+12-30 18:29:53.688 29202 29223 I LookXR  : look_xr::shared::platform: Video terminal Ended
+12-30 18:29:53.688 29202 29223 I GalleryXR: Audio close
+12-30 18:29:53.699 29202 29223 I GalleryXR: close imported=360 rendered=876
+12-30 18:29:53.701 29202 29223 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=3 selected=0 tree=false
+12-30 18:29:55.271 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=1980 elapsed=27.69s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024265885, y: 0.43852744, z: 0.89702487, w: 0.049509123 }, position: Vector3f { x: 0.03397893, y: 0.0006421129, z: 0.0059341923 } }
+12-30 18:29:57.562 29202 29223 I LookXR  : look_xr::shared::grid: Hit x=404.5 y=719.5 index=2 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/2.mp4 grip=false
+12-30 18:29:57.562 29202 29223 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/2.mp4
+12-30 18:29:57.578 29202 29223 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 640x360 duration_us=5000000
+12-30 18:29:57.592 29202 29223 I GalleryXR: Audio absent
+12-30 18:29:57.592 29202 29223 I GalleryXR: Audio close
+12-30 18:29:57.612 29202 29223 I GalleryXR: AHB format=0 external=506 model=3 range=1 chroma=1,1 flags=8ff881
+12-30 18:29:57.627 29202 29223 I GalleryXR: import width=640 height=368 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:29:57.628 29202 29223 I GalleryXR: AImage=1 pts_us=0 fence=acquireNextImage crop=0,0 640x360
+12-30 18:29:57.628 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=0 predicted_ns=7112197788386 eye_order=-1,-1
+12-30 18:29:57.789 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=2160 elapsed=30.21s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024326295, y: 0.438565, z: 0.89700663, w: 0.049478963 }, position: Vector3f { x: 0.033658933, y: 0.00044563948, z: 0.0062814923 } }
+12-30 18:29:58.436 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=800000 predicted_ns=7113017254563 eye_order=-1,-1
+12-30 18:29:58.590 29202 29223 I GalleryXR: AImage=30 pts_us=966666 fence=acquireNextImage crop=0,0 640x360
+12-30 18:29:59.269 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=120 PTS=1633333 predicted_ns=7113850589108 eye_order=-1,-1
+12-30 18:29:59.589 29202 29223 I GalleryXR: AImage=60 pts_us=1966666 fence=acquireNextImage crop=0,0 640x360
+12-30 18:30:00.104 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=180 PTS=2466666 predicted_ns=7114683922503 eye_order=-1,-1
+12-30 18:30:00.299 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=2340 elapsed=32.72s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024338722, y: 0.43854675, z: 0.8970134, w: 0.049511462 }, position: Vector3f { x: 0.033931717, y: 0.0006572034, z: 0.0059240013 } }
+12-30 18:30:00.590 29202 29223 I GalleryXR: AImage=90 pts_us=2966666 fence=acquireNextImage crop=0,0 640x360
+12-30 18:30:00.939 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=240 PTS=3300000 predicted_ns=7115517258056 eye_order=-1,-1
+12-30 18:30:01.590 29202 29223 I GalleryXR: AImage=120 pts_us=3966666 fence=acquireNextImage crop=0,0 640x360
+12-30 18:30:01.769 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=300 PTS=4133333 predicted_ns=7116350593680 eye_order=-1,-1
+12-30 18:30:02.590 29202 29223 I GalleryXR: AImage=150 pts_us=4966666 fence=acquireNextImage crop=0,0 640x360
+12-30 18:30:02.604 29202 29223 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=360 PTS=4966666 predicted_ns=7117183927149 eye_order=-1,-1
+12-30 18:30:02.617 29202 29223 I LookXR  : look_xr::shared::platform: Video terminal Ended
+12-30 18:30:02.628 29202 29223 I GalleryXR: close imported=150 rendered=360
+12-30 18:30:02.632 29202 29223 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=3 selected=0 tree=false
+12-30 18:30:02.798 29202 29223 I LookXR  : xr_runtime::runtime: Stereo frames=2520 elapsed=35.22s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024307773, y: 0.438536, z: 0.8970235, w: 0.049437836 }, position: Vector3f { x: 0.0341455, y: 0.0007335725, z: 0.006537677 } }

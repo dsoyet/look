@@ -1,0 +1,1065 @@
+12-30 18:33:42.371   465   615 I LookXR  : look_xr::shared::grid: Grid static=false interval_ms=3000
+12-30 18:33:42.371   465   615 I LookXR  : xr_runtime::runtime: Starting Look
+12-30 18:33:42.566   465   615 I LookXR  : xr_runtime::gpu: Android video enabled: AHB, FOREIGN, samplerYcbcrConversion
+12-30 18:33:42.566   465   615 I LookXR  : xr_runtime::gpu: wgpu AdapterInfo { name: "Adreno (TM) 740", vendor: 20803, device: 1124403968, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "Qualcomm Technologies Inc. Adreno Vulkan Driver", driver_info: "Driver Build: 3dbacedba8, I13e643cb5c, 1768227585\nDate: 01/12/26\nCompiler Version: E031.50.14.00\nDriver Branch: \n", backend: Vulkan, subgroup_min_size: 64, subgroup_max_size: 128, transient_saves_memory: Some(true), limit_bucket: None }
+12-30 18:33:42.661   465   615 I LookXR  : xr_runtime::runtime: Session created
+12-30 18:33:42.681   465   615 I LookXR  : xr_runtime::runtime: Stereo swapchain 1680x1760x2
+12-30 18:33:42.685   465   615 I LookXR  : xr_runtime::runtime: Session IDLE
+12-30 18:33:42.688   465   697 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:33:42.707   465   615 I LookXR  : xr_runtime::runtime: Session READY
+12-30 18:33:42.736   465   697 I GalleryXR: thumb MediaCodec=c2.qti.av1.decoder hardware=1 video/av01 3840x2160 duration_us=7000000 profile=2 level=8192 fps=60.000
+12-30 18:33:42.761   465   615 I LookXR  : look_xr::shared::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files entries=1
+12-30 18:33:42.784   465   615 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=134217728 frame=0
+12-30 18:33:42.789   465   615 I LookXR  : xr_runtime::runtime: Stereo frames=1 elapsed=0.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024365336, y: 0.43995875, z: 0.8963447, w: 0.049080983 }, position: Vector3f { x: 0.031853005, y: -0.002763973, z: 0.0032517102 } }
+12-30 18:33:42.792   465   615 I LookXR  : xr_runtime::runtime: Session SYNCHRONIZED
+12-30 18:33:42.805   465   615 I LookXR  : xr_runtime::runtime: Session VISIBLE
+12-30 18:33:42.805   465   615 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-30 18:33:42.876   465   697 I GalleryXR: thumb buffer format=0x7fa30c09 bits=10 width=3840 height=2160 stride=3840 bytes=16736256 standard=1 range=2
+12-30 18:33:42.876   465   697 I GalleryXR: AHB format=0 external=654 model=2 range=1 chroma=1,1 flags=808ff003
+12-30 18:33:42.895   465   697 I GalleryXR: import width=3840 height=2160 layers=1 format=7fa30c09 usage=10000030410300
+12-30 18:33:42.941   465   697 I GalleryXR: thumb close decoded=22 rendered=1
+12-30 18:33:42.946   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=0 pts_us=350000 size=640x480
+12-30 18:33:42.946   465   615 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=350000
+12-30 18:33:42.947   465   615 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=134217728 frame=0
+12-30 18:33:42.947   465   698 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:33:42.973   465   698 I GalleryXR: thumb MediaCodec=c2.qti.av1.decoder hardware=1 video/av01 3840x2160 duration_us=7000000 profile=2 level=8192 fps=60.000
+12-30 18:33:43.005   465   698 I GalleryXR: thumb buffer format=0x7fa30c09 bits=10 width=3840 height=2160 stride=3840 bytes=16736256 standard=1 range=2
+12-30 18:33:43.005   465   698 I GalleryXR: AHB format=0 external=654 model=2 range=1 chroma=1,1 flags=808ff003
+12-30 18:33:43.024   465   698 I GalleryXR: import width=3840 height=2160 layers=1 format=7fa30c09 usage=10000030410300
+12-30 18:33:43.346   465   698 I GalleryXR: thumb close decoded=78 rendered=3
+12-30 18:33:43.346   465   697 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:33:43.357   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=1 pts_us=1050000 size=640x480
+12-30 18:33:43.357   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=2 pts_us=1750000 size=640x480
+12-30 18:33:43.357   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=3 pts_us=2450000 size=640x480
+12-30 18:33:43.358   465   615 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=4 bytes=4915200 budget=134217728 frame=0
+12-30 18:33:43.369   465   697 I GalleryXR: thumb MediaCodec=c2.qti.av1.decoder hardware=1 video/av01 3840x2160 duration_us=7000000 profile=2 level=8192 fps=60.000
+12-30 18:33:43.430   465   697 I GalleryXR: thumb buffer format=0x7fa30c09 bits=10 width=3840 height=2160 stride=3840 bytes=16736256 standard=1 range=2
+12-30 18:33:43.430   465   697 I GalleryXR: AHB format=0 external=654 model=2 range=1 chroma=1,1 flags=808ff003
+12-30 18:33:43.449   465   697 I GalleryXR: import width=3840 height=2160 layers=1 format=7fa30c09 usage=10000030410300
+12-30 18:33:43.792   465   697 I GalleryXR: thumb close decoded=96 rendered=3
+12-30 18:33:43.792   465   698 E NdkJavaVMHelper: Failed to get JNIEnv for JavaVM: 0xb400007eda871540
+12-30 18:33:43.802   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=4 pts_us=3150000 size=640x480
+12-30 18:33:43.802   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=5 pts_us=3850000 size=640x480
+12-30 18:33:43.802   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=6 pts_us=4550000 size=640x480
+12-30 18:33:43.803   465   615 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=7 bytes=8601600 budget=134217728 frame=0
+12-30 18:33:43.820   465   698 I GalleryXR: thumb MediaCodec=c2.qti.av1.decoder hardware=1 video/av01 3840x2160 duration_us=7000000 profile=2 level=8192 fps=60.000
+12-30 18:33:43.904   465   698 I GalleryXR: thumb buffer format=0x7fa30c09 bits=10 width=3840 height=2160 stride=3840 bytes=16736256 standard=1 range=2
+12-30 18:33:43.904   465   698 I GalleryXR: AHB format=0 external=654 model=2 range=1 chroma=1,1 flags=808ff003
+12-30 18:33:43.925   465   698 I GalleryXR: import width=3840 height=2160 layers=1 format=7fa30c09 usage=10000030410300
+12-30 18:33:44.304   465   698 I GalleryXR: thumb close decoded=114 rendered=3
+12-30 18:33:44.315   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=7 pts_us=5250000 size=640x480
+12-30 18:33:44.315   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=8 pts_us=5950000 size=640x480
+12-30 18:33:44.315   465   615 I LookXR  : look_xr::shared::grid: Thumbnail index=0 sample=9 pts_us=6650000 size=640x480
+12-30 18:33:44.315   465   615 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=10 bytes=12288000 budget=134217728 frame=0
+12-30 18:33:45.053   465   615 I LookXR  : look_xr::shared::grid: Hit x=404.5 y=240.1 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/av1-10.mp4 grip=false
+12-30 18:33:45.053   465   615 I LookXR  : look_xr::shared::grid: Thumbnail click index=0 sample=0 pts_us=350000
+12-30 18:33:45.053   465   615 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/av1-10.mp4
+12-30 18:33:45.054   465   615 I GalleryXR: open mono_ns=7339618204743
+12-30 18:33:45.071   465   615 I GalleryXR: MediaCodec=c2.qti.av1.decoder hardware=1 video/av01 3840x2160 duration_us=7000000 profile=2 level=8192 fps=60.000
+12-30 18:33:45.087   465   615 I GalleryXR: seek request_us=350000 sync_us=0
+12-30 18:33:45.105   465   615 I GalleryXR: output android._color-format: int32(0), android._video-scaling: int32(1), android._dataspace: int32(260), color-standard: int32(1), color-range: int32(2), color-transfer: int32(3), sar-height: int32(1), rotation-degrees: int32(0), hdr-static-info: data, sar-width: int32(1), crop: Rect(0, 0, 3839, 2159), width: int32(3840), feature-secure-playback: int32(0), frame-rate: int32(60), hdr10-plus-info: data, height: int32(2160), max-height: int32(4320), max-width: int32(8192), mime: string(video/raw), priority: int32(1), color-format: int32(2130708361)}
+12-30 18:33:45.105   465   615 I GalleryXR: decode pts_us=0 mono_ns=7339669358707
+12-30 18:33:45.105   465   615 I GalleryXR: decode pts_us=16666 mono_ns=7339669400477
+12-30 18:33:45.105   465   615 I GalleryXR: decode pts_us=33333 mono_ns=7339669528030
+12-30 18:33:45.114   465   615 I GalleryXR: decode pts_us=50000 mono_ns=7339678825583
+12-30 18:33:45.114   465   615 I GalleryXR: decode pts_us=66666 mono_ns=7339679027822
+12-30 18:33:45.115   465   615 I GalleryXR: decode pts_us=83333 mono_ns=7339679167926
+12-30 18:33:45.129   465   615 I GalleryXR: decode pts_us=100000 mono_ns=7339694010011
+12-30 18:33:45.129   465   615 I GalleryXR: decode pts_us=116666 mono_ns=7339694158865
+12-30 18:33:45.130   465   615 I GalleryXR: decode pts_us=133333 mono_ns=7339694318240
+12-30 18:33:45.130   465   615 I GalleryXR: decode pts_us=150000 mono_ns=7339694488397
+12-30 18:33:45.130   465   615 I GalleryXR: decode pts_us=166666 mono_ns=7339694687615
+12-30 18:33:45.141   465   615 I GalleryXR: decode pts_us=183333 mono_ns=7339705672200
+12-30 18:33:45.141   465   615 I GalleryXR: decode pts_us=200000 mono_ns=7339705834544
+12-30 18:33:45.156   465   615 I GalleryXR: decode pts_us=216666 mono_ns=7339720254962
+12-30 18:33:45.156   465   615 I GalleryXR: decode pts_us=233333 mono_ns=7339720433191
+12-30 18:33:45.156   465   615 I GalleryXR: decode pts_us=250000 mono_ns=7339720553503
+12-30 18:33:45.168   465   615 I GalleryXR: decode pts_us=266666 mono_ns=7339733041213
+12-30 18:33:45.169   465   615 I GalleryXR: decode pts_us=283333 mono_ns=7339733180744
+12-30 18:33:45.169   465   615 I GalleryXR: decode pts_us=300000 mono_ns=7339733343244
+12-30 18:33:45.183   465   615 I GalleryXR: decode pts_us=316666 mono_ns=7339747503871
+12-30 18:33:45.183   465   615 I GalleryXR: decode pts_us=333333 mono_ns=7339747703610
+12-30 18:33:45.183   465   615 I GalleryXR: decode pts_us=350000 mono_ns=7339747887829
+12-30 18:33:45.184   465   615 I GalleryXR: buffer format=0x7fa30c09 bits=10 width=3840 height=2160 stride=3840 bytes=16736256 standard=1 range=2
+12-30 18:33:45.184   465   615 I GalleryXR: AHB format=0 external=654 model=2 range=1 chroma=1,1 flags=808ff003
+12-30 18:33:45.210   465   615 I GalleryXR: import width=3840 height=2160 layers=1 format=7fa30c09 usage=10000030410300
+12-30 18:33:45.210   465   615 I GalleryXR: AImage=1 pts_us=350000 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:45.210   465   615 I GalleryXR: draw pts_us=350000 predicted_ns=7339773282582 mono_ns=7339775135540 eye=-1 clock_us=-1
+12-30 18:33:45.210   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=350000 predicted_ns=7339773282582 eye_order=-1,-1
+12-30 18:33:45.230   465   615 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=350000
+12-30 18:33:45.237   465   615 I GalleryXR: decode pts_us=366666 mono_ns=7339801590855
+12-30 18:33:45.237   465   615 I GalleryXR: draw pts_us=350000 predicted_ns=7339801060265 mono_ns=7339801862314 eye=-1 clock_us=350000
+12-30 18:33:45.237   465   615 I GalleryXR: AV clock_us=350000 pts_us=350000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=7339801060265 mono_ns=7339800284709
+12-30 18:33:45.254   465   615 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-30 18:33:45.256   465   615 I GalleryXR: draw pts_us=350000 predicted_ns=7339828838099 mono_ns=7339820822055 eye=-1 clock_us=350000
+12-30 18:33:45.259   465   615 I GalleryXR: draw pts_us=350000 predicted_ns=7339856615862 mono_ns=7339823930337 eye=-1 clock_us=350000
+12-30 18:33:45.266   465   615 I GalleryXR: draw pts_us=350000 predicted_ns=7339870504752 mono_ns=7339830406743 eye=-1 clock_us=350000
+12-30 18:33:45.274   465   615 I GalleryXR: draw pts_us=350000 predicted_ns=7339884393644 mono_ns=7339838283151 eye=-1 clock_us=356270
+12-30 18:33:45.292   465   615 I GalleryXR: decode pts_us=383333 mono_ns=7339857139819
+12-30 18:33:45.293   465   615 I GalleryXR: draw pts_us=366666 predicted_ns=7339898282552 mono_ns=7339857446121 eye=-1 clock_us=370541
+12-30 18:33:45.310   465   615 I GalleryXR: decode pts_us=400000 mono_ns=7339874343050
+12-30 18:33:45.310   465   615 I GalleryXR: draw pts_us=383333 predicted_ns=7339912171376 mono_ns=7339874727581 eye=-1 clock_us=388541
+12-30 18:33:45.318   465   615 I GalleryXR: draw pts_us=383333 predicted_ns=7339926060315 mono_ns=7339882862790 eye=-1 clock_us=388541
+12-30 18:33:45.330   465   615 I GalleryXR: draw pts_us=383333 predicted_ns=7339939949223 mono_ns=7339894313625 eye=-1 clock_us=388541
+12-30 18:33:45.330   465   615 I GalleryXR: AV clock_us=388541 pts_us=383333 paused=0 source=timestamp played=1850 written=10560 xruns=0 predicted_ns=7339939949223 mono_ns=7339894195031
+12-30 18:33:45.347   465   615 I GalleryXR: draw pts_us=383333 predicted_ns=7339953838047 mono_ns=7339912115606 eye=-1 clock_us=388541
+12-30 18:33:45.348   465   615 I LookXR  : xr_runtime::runtime: Stereo frames=180 elapsed=2.56s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024172366, y: 0.43994007, z: 0.89635766, w: 0.049106136 }, position: Vector3f { x: 0.034479734, y: -0.0031022741, z: 0.0036453477 } }
+12-30 18:33:45.362   465   615 I GalleryXR: draw pts_us=383333 predicted_ns=7339967726986 mono_ns=7339926617691 eye=-1 clock_us=397395
+12-30 18:33:45.378   465   615 I GalleryXR: decode pts_us=416666 mono_ns=7339943136182
+12-30 18:33:45.379   465   615 I GalleryXR: draw pts_us=400000 predicted_ns=7339981615893 mono_ns=7339943533890 eye=-1 clock_us=411250
+12-30 18:33:45.392   465   615 I GalleryXR: decode pts_us=433333 mono_ns=7339956334360
+12-30 18:33:45.392   465   615 I GalleryXR: draw pts_us=416666 predicted_ns=7339995504718 mono_ns=7339956640610 eye=-1 clock_us=425562
+12-30 18:33:45.406   465   615 I GalleryXR: decode pts_us=450000 mono_ns=7339970521757
+12-30 18:33:45.406   465   615 I GalleryXR: draw pts_us=433333 predicted_ns=7340009393657 mono_ns=7339970863112 eye=-1 clock_us=438375
+12-30 18:33:45.416   465   615 I GalleryXR: decode pts_us=466666 mono_ns=7339981142592
+12-30 18:33:45.417   465   615 I GalleryXR: draw pts_us=450000 predicted_ns=7340023282564 mono_ns=7339981440404 eye=-1 clock_us=450854
+12-30 18:33:45.428   465   615 I GalleryXR: draw pts_us=450000 predicted_ns=7340037171389 mono_ns=7339992424312 eye=-1 clock_us=463125
+12-30 18:33:45.446   465   615 I GalleryXR: decode pts_us=483333 mono_ns=7340010257334
+12-30 18:33:45.446   465   615 I GalleryXR: draw pts_us=466666 predicted_ns=7340051060328 mono_ns=7340010624053 eye=-1 clock_us=479104
+12-30 18:33:45.446   465   615 I GalleryXR: AV clock_us=479104 pts_us=466666 paused=0 source=timestamp played=6197 written=16320 xruns=0 predicted_ns=7340051060328 mono_ns=7340008257490
+12-30 18:33:45.461   465   615 I GalleryXR: decode pts_us=500000 mono_ns=7340025501607
+12-30 18:33:45.461   465   615 I GalleryXR: draw pts_us=483333 predicted_ns=7340064949235 mono_ns=7340025869888 eye=-1 clock_us=494041
+12-30 18:33:45.473   465   615 I GalleryXR: decode pts_us=516666 mono_ns=7340037339160
+12-30 18:33:45.473   465   615 I GalleryXR: draw pts_us=500000 predicted_ns=7340078838060 mono_ns=7340037713170 eye=-1 clock_us=507270
+12-30 18:33:45.487   465   615 I GalleryXR: decode pts_us=533333 mono_ns=7340051233328
+12-30 18:33:45.487   465   615 I GalleryXR: draw pts_us=516666 predicted_ns=7340092726998 mono_ns=7340051530203 eye=-1 clock_us=521208
+12-30 18:33:45.501   465   615 I GalleryXR: decode pts_us=550000 mono_ns=7340065361871
+12-30 18:33:45.501   465   615 I GalleryXR: draw pts_us=533333 predicted_ns=7340106615906 mono_ns=7340065706559 eye=-1 clock_us=535000
+12-30 18:33:45.513   465   615 I GalleryXR: draw pts_us=533333 predicted_ns=7340120504814 mono_ns=7340077412185 eye=-1 clock_us=548104
+12-30 18:33:45.528   465   615 I GalleryXR: decode pts_us=566666 mono_ns=7340092461770
+12-30 18:33:45.528   465   615 I GalleryXR: draw pts_us=550000 predicted_ns=7340134393639 mono_ns=7340092812915 eye=-1 clock_us=562354
+12-30 18:33:45.543   465   615 I GalleryXR: decode pts_us=583333 mono_ns=7340107848646
+12-30 18:33:45.543   465   615 I GalleryXR: draw pts_us=566666 predicted_ns=7340148282577 mono_ns=7340108142032 eye=-1 clock_us=577791
+12-30 18:33:45.556   465   615 I GalleryXR: decode pts_us=600000 mono_ns=7340120494064
+12-30 18:33:45.556   465   615 I GalleryXR: draw pts_us=583333 predicted_ns=7340162171484 mono_ns=7340120813543 eye=-1 clock_us=590854
+12-30 18:33:45.556   465   615 I GalleryXR: AV clock_us=590854 pts_us=583333 paused=0 source=timestamp played=11561 written=22080 xruns=0 predicted_ns=7340162171484 mono_ns=7340119993908
+12-30 18:33:45.572   465   615 I GalleryXR: decode pts_us=616666 mono_ns=7340136278180
+12-30 18:33:45.572   465   615 I GalleryXR: draw pts_us=600000 predicted_ns=7340176060309 mono_ns=7340136600576 eye=-1 clock_us=604708
+12-30 18:33:45.584   465   615 I GalleryXR: decode pts_us=633333 mono_ns=7340149034848
+12-30 18:33:45.585   465   615 I GalleryXR: draw pts_us=616666 predicted_ns=7340189949248 mono_ns=7340149425629 eye=-1 clock_us=619354
+12-30 18:33:45.597   465   615 I GalleryXR: draw pts_us=616666 predicted_ns=7340203838156 mono_ns=7340161380787 eye=-1 clock_us=632145
+12-30 18:33:45.612   465   615 I GalleryXR: decode pts_us=650000 mono_ns=7340176645320
+12-30 18:33:45.612   465   615 I GalleryXR: draw pts_us=633333 predicted_ns=7340217726980 mono_ns=7340176939851 eye=-1 clock_us=646145
+12-30 18:33:45.626   465   615 I GalleryXR: decode pts_us=666666 mono_ns=7340190256206
+12-30 18:33:45.626   465   615 I GalleryXR: draw pts_us=650000 predicted_ns=7340231616001 mono_ns=7340190568238 eye=-1 clock_us=660395
+12-30 18:33:45.639   465   615 I GalleryXR: decode pts_us=683333 mono_ns=7340203683812
+12-30 18:33:45.639   465   615 I GalleryXR: draw pts_us=666666 predicted_ns=7340245504795 mono_ns=7340204015531 eye=-1 clock_us=673875
+12-30 18:33:45.653   465   615 I GalleryXR: decode pts_us=700000 mono_ns=7340217678865
+12-30 18:33:45.653   465   615 I GalleryXR: draw pts_us=683333 predicted_ns=7340259393650 mono_ns=7340217969334 eye=-1 clock_us=687958
+12-30 18:33:45.669   465   615 I GalleryXR: decode pts_us=716666 mono_ns=7340233800534
+12-30 18:33:45.669   465   615 I GalleryXR: draw pts_us=700000 predicted_ns=7340273282589 mono_ns=7340234139961 eye=-1 clock_us=702562
+12-30 18:33:45.670   465   615 I GalleryXR: AV clock_us=702562 pts_us=700000 paused=0 source=timestamp played=16923 written=27840 xruns=0 predicted_ns=7340273282589 mono_ns=7340231853554
+12-30 18:33:45.697   465   615 I GalleryXR: decode pts_us=733333 mono_ns=7340261899859
+12-30 18:33:45.698   465   615 I GalleryXR: draw pts_us=716666 predicted_ns=7340287171497 mono_ns=7340262211891 eye=-1 clock_us=730291
+12-30 18:33:45.711   465   615 I GalleryXR: decode pts_us=750000 mono_ns=7340275178923
+12-30 18:33:45.711   465   615 I GalleryXR: draw pts_us=733333 predicted_ns=7340301060368 mono_ns=7340275492621 eye=-1 clock_us=745250
+12-30 18:33:45.727   465   615 I GalleryXR: decode pts_us=766666 mono_ns=7340291950539
+12-30 18:33:45.728   465   615 I GalleryXR: draw pts_us=750000 predicted_ns=7340314949276 mono_ns=7340292280175 eye=-1 clock_us=761729
+12-30 18:33:45.744   465   615 I GalleryXR: decode pts_us=783333 mono_ns=7340308303406
+12-30 18:33:45.744   465   615 I GalleryXR: draw pts_us=766666 predicted_ns=7340328838149 mono_ns=7340308599968 eye=-1 clock_us=777979
+12-30 18:33:45.758   465   615 I GalleryXR: decode pts_us=800000 mono_ns=7340323139449
+12-30 18:33:45.759   465   615 I GalleryXR: draw pts_us=783333 predicted_ns=7340342727056 mono_ns=7340323470022 eye=-1 clock_us=793479
+12-30 18:33:45.774   465   615 I GalleryXR: decode pts_us=816666 mono_ns=7340338873044
+12-30 18:33:45.775   465   615 I GalleryXR: draw pts_us=800000 predicted_ns=7340356615894 mono_ns=7340339196221 eye=-1 clock_us=808437
+12-30 18:33:45.789   465   615 I GalleryXR: decode pts_us=833333 mono_ns=7340353257525
+12-30 18:33:45.789   465   615 I GalleryXR: draw pts_us=816666 predicted_ns=7340370504820 mono_ns=7340353583566 eye=-1 clock_us=823562
+12-30 18:33:45.803   465   615 I GalleryXR: AImage=30 pts_us=833333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:45.805   465   615 I GalleryXR: decode pts_us=850000 mono_ns=7340369929089
+12-30 18:33:45.806   465   615 I GalleryXR: draw pts_us=833333 predicted_ns=7340384393728 mono_ns=7340370293204 eye=-1 clock_us=838541
+12-30 18:33:45.806   465   615 I GalleryXR: AV clock_us=838541 pts_us=833333 paused=0 source=timestamp played=23450 written=33600 xruns=0 predicted_ns=7340384393728 mono_ns=7340367778568
+12-30 18:33:45.816   465   615 I GalleryXR: decode pts_us=866666 mono_ns=7340380762059
+12-30 18:33:45.816   465   615 I GalleryXR: draw pts_us=850000 predicted_ns=7340398282564 mono_ns=7340381105600 eye=-1 clock_us=851062
+12-30 18:33:45.830   465   615 I GalleryXR: draw pts_us=850000 predicted_ns=7340412171494 mono_ns=7340394623466 eye=-1 clock_us=865250
+12-30 18:33:45.845   465   615 I GalleryXR: decode pts_us=883333 mono_ns=7340409845812
+12-30 18:33:45.845   465   615 I GalleryXR: draw pts_us=866666 predicted_ns=7340426060398 mono_ns=7340410157374 eye=-1 clock_us=879166
+12-30 18:33:45.858   465   615 I GalleryXR: decode pts_us=900000 mono_ns=7340422818105
+12-30 18:33:45.858   465   615 I GalleryXR: draw pts_us=883333 predicted_ns=7340439949235 mono_ns=7340423149615 eye=-1 clock_us=893041
+12-30 18:33:45.872   465   615 I GalleryXR: decode pts_us=916666 mono_ns=7340436369825
+12-30 18:33:45.872   465   615 I GalleryXR: draw pts_us=900000 predicted_ns=7340453838161 mono_ns=7340436684356 eye=-1 clock_us=906625
+12-30 18:33:45.886   465   615 I GalleryXR: decode pts_us=933333 mono_ns=7340450507639
+12-30 18:33:45.886   465   615 I GalleryXR: draw pts_us=916666 predicted_ns=7340467727069 mono_ns=7340450862118 eye=-1 clock_us=920770
+12-30 18:33:45.901   465   615 I GalleryXR: decode pts_us=950000 mono_ns=7340466024932
+12-30 18:33:45.902   465   615 I GalleryXR: draw pts_us=933333 predicted_ns=7340481616047 mono_ns=7340466371338 eye=-1 clock_us=934979
+12-30 18:33:45.916   465   615 I GalleryXR: decode pts_us=966666 mono_ns=7340480555819
+12-30 18:33:45.916   465   615 I GalleryXR: draw pts_us=950000 predicted_ns=7340495504797 mono_ns=7340480883892 eye=-1 clock_us=950354
+12-30 18:33:45.916   465   615 I GalleryXR: AV clock_us=950354 pts_us=950000 paused=0 source=timestamp played=28817 written=39360 xruns=0 predicted_ns=7340495504797 mono_ns=7340479612225
+12-30 18:33:45.926   465   615 I GalleryXR: draw pts_us=950000 predicted_ns=7340509393740 mono_ns=7340490541913 eye=-1 clock_us=961145
+12-30 18:33:45.942   465   615 I GalleryXR: decode pts_us=983333 mono_ns=7340507060457
+12-30 18:33:45.943   465   615 I GalleryXR: draw pts_us=966666 predicted_ns=7340523282647 mono_ns=7340507418686 eye=-1 clock_us=975479
+12-30 18:33:45.954   465   615 I GalleryXR: decode pts_us=1000000 mono_ns=7340518846031
+12-30 18:33:45.955   465   615 I GalleryXR: draw pts_us=983333 predicted_ns=7340537171485 mono_ns=7340519246708 eye=-1 clock_us=988979
+12-30 18:33:45.967   465   615 I GalleryXR: decode pts_us=1016666 mono_ns=7340531946709
+12-30 18:33:45.968   465   615 I GalleryXR: draw pts_us=1000000 predicted_ns=7340551060411 mono_ns=7340532326657 eye=-1 clock_us=1002125
+12-30 18:33:45.983   465   615 I GalleryXR: decode pts_us=1033333 mono_ns=7340548078534
+12-30 18:33:45.984   465   615 I GalleryXR: draw pts_us=1016666 predicted_ns=7340564949318 mono_ns=7340548395721 eye=-1 clock_us=1017833
+12-30 18:33:45.997   465   615 I GalleryXR: draw pts_us=1016666 predicted_ns=7340578838156 mono_ns=7340561166504 eye=-1 clock_us=1031791
+12-30 18:33:46.011   465   615 I GalleryXR: decode pts_us=1050000 mono_ns=7340575853328
+12-30 18:33:46.012   465   615 I GalleryXR: draw pts_us=1033333 predicted_ns=7340592727081 mono_ns=7340576224734 eye=-1 clock_us=1045187
+12-30 18:33:46.024   465   615 I GalleryXR: decode pts_us=1066666 mono_ns=7340589087809
+12-30 18:33:46.025   465   615 I GalleryXR: draw pts_us=1050000 predicted_ns=7340606615989 mono_ns=7340589565725 eye=-1 clock_us=1059333
+12-30 18:33:46.025   465   615 I GalleryXR: AV clock_us=1059333 pts_us=1050000 paused=0 source=timestamp played=34048 written=45120 xruns=0 predicted_ns=7340606615989 mono_ns=7340588557809
+12-30 18:33:46.040   465   615 I GalleryXR: decode pts_us=1083333 mono_ns=7340604344581
+12-30 18:33:46.040   465   615 I GalleryXR: draw pts_us=1066666 predicted_ns=7340620504896 mono_ns=7340604666300 eye=-1 clock_us=1074104
+12-30 18:33:46.052   465   615 I GalleryXR: decode pts_us=1100000 mono_ns=7340616835624
+12-30 18:33:46.053   465   615 I GalleryXR: draw pts_us=1083333 predicted_ns=7340634393734 mono_ns=7340617183853 eye=-1 clock_us=1087020
+12-30 18:33:46.053   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=1083333 predicted_ns=7340634393734 eye_order=-1,-1
+12-30 18:33:46.065   465   615 I GalleryXR: decode pts_us=1116666 mono_ns=7340630005990
+12-30 18:33:46.066   465   615 I GalleryXR: draw pts_us=1100000 predicted_ns=7340648282660 mono_ns=7340630361094 eye=-1 clock_us=1100166
+12-30 18:33:46.080   465   615 I GalleryXR: draw pts_us=1100000 predicted_ns=7340662171498 mono_ns=7340644377085 eye=-1 clock_us=1115020
+12-30 18:33:46.095   465   615 I GalleryXR: decode pts_us=1133333 mono_ns=7340659837191
+12-30 18:33:46.096   465   615 I GalleryXR: draw pts_us=1116666 predicted_ns=7340676060493 mono_ns=7340660264899 eye=-1 clock_us=1128770
+12-30 18:33:46.111   465   615 I GalleryXR: decode pts_us=1150000 mono_ns=7340675390890
+12-30 18:33:46.111   465   615 I GalleryXR: draw pts_us=1133333 predicted_ns=7340689949313 mono_ns=7340675757609 eye=-1 clock_us=1143937
+12-30 18:33:46.133   465   615 I GalleryXR: decode pts_us=1166666 mono_ns=7340697738809
+12-30 18:33:46.133   465   615 I GalleryXR: decode pts_us=1183333 mono_ns=7340697813340
+12-30 18:33:46.133   465   615 I GalleryXR: draw pts_us=1150000 predicted_ns=7340703838168 mono_ns=7340698122507 eye=-1 clock_us=1167541
+12-30 18:33:46.135   465   615 I GalleryXR: draw pts_us=1166666 predicted_ns=7340717727110 mono_ns=7340699998393 eye=-1 clock_us=1170083
+12-30 18:33:46.135   465   615 I GalleryXR: AV clock_us=1170083 pts_us=1166666 paused=0 source=timestamp played=39364 written=48960 xruns=0 predicted_ns=7340717727110 mono_ns=7340699316205
+12-30 18:33:46.147   465   615 I GalleryXR: draw pts_us=1166666 predicted_ns=7340731616001 mono_ns=7340711804383 eye=-1 clock_us=1182416
+12-30 18:33:46.163   465   615 I GalleryXR: decode pts_us=1200000 mono_ns=7340728060375
+12-30 18:33:46.164   465   615 I GalleryXR: draw pts_us=1183333 predicted_ns=7340745502687 mono_ns=7340728407510 eye=-1 clock_us=1197437
+12-30 18:33:46.177   465   615 I GalleryXR: decode pts_us=1216666 mono_ns=7340741429803
+12-30 18:33:46.177   465   615 I GalleryXR: draw pts_us=1200000 predicted_ns=7340759391610 mono_ns=7340741810168 eye=-1 clock_us=1211604
+12-30 18:33:46.190   465   615 I GalleryXR: decode pts_us=1233333 mono_ns=7340755114648
+12-30 18:33:46.191   465   615 I GalleryXR: draw pts_us=1216666 predicted_ns=7340773280517 mono_ns=7340755432825 eye=-1 clock_us=1224916
+12-30 18:33:46.205   465   615 I GalleryXR: decode pts_us=1250000 mono_ns=7340769546316
+12-30 18:33:46.205   465   615 I GalleryXR: draw pts_us=1233333 predicted_ns=7340787169355 mono_ns=7340769877254 eye=-1 clock_us=1239020
+12-30 18:33:46.218   465   615 I GalleryXR: decode pts_us=1266666 mono_ns=7340782283088
+12-30 18:33:46.218   465   615 I GalleryXR: draw pts_us=1250000 predicted_ns=7340801058281 mono_ns=7340782663818 eye=-1 clock_us=1252562
+12-30 18:33:46.231   465   615 I GalleryXR: draw pts_us=1250000 predicted_ns=7340814947258 mono_ns=7340795818454 eye=-1 clock_us=1266375
+12-30 18:33:46.249   465   615 I GalleryXR: decode pts_us=1283333 mono_ns=7340813175435
+12-30 18:33:46.249   465   615 I GalleryXR: draw pts_us=1266666 predicted_ns=7340828836077 mono_ns=7340813423300 eye=-1 clock_us=1281750
+12-30 18:33:46.249   465   615 I GalleryXR: AV clock_us=1281750 pts_us=1266666 paused=0 source=timestamp played=44724 written=54720 xruns=0 predicted_ns=7340828836077 mono_ns=7340811102102
+12-30 18:33:46.260   465   615 I GalleryXR: decode pts_us=1300000 mono_ns=7340824484863
+12-30 18:33:46.260   465   615 I GalleryXR: draw pts_us=1283333 predicted_ns=7340842724933 mono_ns=7340824731322 eye=-1 clock_us=1294875
+12-30 18:33:46.273   465   615 I GalleryXR: decode pts_us=1316666 mono_ns=7340838132677
+12-30 18:33:46.274   465   615 I GalleryXR: draw pts_us=1300000 predicted_ns=7340856613859 mono_ns=7340838402781 eye=-1 clock_us=1308562
+12-30 18:33:46.288   465   615 I GalleryXR: decode pts_us=1333333 mono_ns=7340852278720
+12-30 18:33:46.288   465   615 I GalleryXR: draw pts_us=1316666 predicted_ns=7340870502836 mono_ns=7340852525595 eye=-1 clock_us=1322666
+12-30 18:33:46.302   465   615 I GalleryXR: AImage=60 pts_us=1333333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:46.303   465   615 I GalleryXR: decode pts_us=1350000 mono_ns=7340867855493
+12-30 18:33:46.303   465   615 I GalleryXR: draw pts_us=1333333 predicted_ns=7340884391589 mono_ns=7340868118097 eye=-1 clock_us=1337083
+12-30 18:33:46.318   465   615 I GalleryXR: decode pts_us=1366666 mono_ns=7340882321692
+12-30 18:33:46.318   465   615 I GalleryXR: draw pts_us=1350000 predicted_ns=7340898280529 mono_ns=7340882651796 eye=-1 clock_us=1352270
+12-30 18:33:46.328   465   615 I GalleryXR: draw pts_us=1350000 predicted_ns=7340912169437 mono_ns=7340892652526 eye=-1 clock_us=1363250
+12-30 18:33:46.343   465   615 I GalleryXR: decode pts_us=1383333 mono_ns=7340907221590
+12-30 18:33:46.343   465   615 I GalleryXR: draw pts_us=1366666 predicted_ns=7340926058275 mono_ns=7340907545861 eye=-1 clock_us=1376791
+12-30 18:33:46.355   465   615 I GalleryXR: decode pts_us=1400000 mono_ns=7340920061383
+12-30 18:33:46.356   465   615 I GalleryXR: draw pts_us=1383333 predicted_ns=7340939947201 mono_ns=7340920364769 eye=-1 clock_us=1390270
+12-30 18:33:46.356   465   615 I GalleryXR: AV clock_us=1390270 pts_us=1383333 paused=0 source=timestamp played=49933 written=60480 xruns=0 predicted_ns=7340939947201 mono_ns=7340919528623
+12-30 18:33:46.370   465   615 I GalleryXR: decode pts_us=1416666 mono_ns=7340934564458
+12-30 18:33:46.370   465   615 I GalleryXR: draw pts_us=1400000 predicted_ns=7340953836109 mono_ns=7340934898937 eye=-1 clock_us=1404750
+12-30 18:33:46.388   465   615 I GalleryXR: decode pts_us=1433333 mono_ns=7340952257376
+12-30 18:33:46.388   465   615 I GalleryXR: draw pts_us=1416666 predicted_ns=7340967724946 mono_ns=7340952577012 eye=-1 clock_us=1420104
+12-30 18:33:46.402   465   615 I GalleryXR: decode pts_us=1450000 mono_ns=7340966367013
+12-30 18:33:46.402   465   615 I GalleryXR: draw pts_us=1433333 predicted_ns=7340981613872 mono_ns=7340966687273 eye=-1 clock_us=1435895
+12-30 18:33:46.412   465   615 I GalleryXR: draw pts_us=1433333 predicted_ns=7340995502779 mono_ns=7340976855556 eye=-1 clock_us=1447500
+12-30 18:33:46.425   465   615 I GalleryXR: decode pts_us=1466666 mono_ns=7340990098838
+12-30 18:33:46.426   465   615 I GalleryXR: draw pts_us=1450000 predicted_ns=7341009391687 mono_ns=7340990447588 eye=-1 clock_us=1459500
+12-30 18:33:46.438   465   615 I GalleryXR: decode pts_us=1483333 mono_ns=7341003066860
+12-30 18:33:46.439   465   615 I GalleryXR: draw pts_us=1466666 predicted_ns=7341023280524 mono_ns=7341003407694 eye=-1 clock_us=1473145
+12-30 18:33:46.453   465   615 I GalleryXR: decode pts_us=1500000 mono_ns=7341017655820
+12-30 18:33:46.453   465   615 I GalleryXR: draw pts_us=1483333 predicted_ns=7341037169450 mono_ns=7341017976185 eye=-1 clock_us=1487833
+12-30 18:33:46.468   465   615 I GalleryXR: decode pts_us=1516666 mono_ns=7341032886290
+12-30 18:33:46.469   465   615 I GalleryXR: draw pts_us=1500000 predicted_ns=7341051058287 mono_ns=7341033192176 eye=-1 clock_us=1503000
+12-30 18:33:46.469   465   615 I GalleryXR: AV clock_us=1503000 pts_us=1500000 paused=0 source=timestamp played=55344 written=66240 xruns=0 predicted_ns=7341051058287 mono_ns=7341032239051
+12-30 18:33:46.483   465   615 I GalleryXR: decode pts_us=1533333 mono_ns=7341047623167
+12-30 18:33:46.483   465   615 I GalleryXR: draw pts_us=1516666 predicted_ns=7341064947213 mono_ns=7341048066240 eye=-1 clock_us=1516979
+12-30 18:33:46.495   465   615 I GalleryXR: draw pts_us=1516666 predicted_ns=7341078836121 mono_ns=7341059888533 eye=-1 clock_us=1530520
+12-30 18:33:46.511   465   615 I GalleryXR: decode pts_us=1550000 mono_ns=7341076115774
+12-30 18:33:46.512   465   615 I GalleryXR: draw pts_us=1533333 predicted_ns=7341092724958 mono_ns=7341076453326 eye=-1 clock_us=1543895
+12-30 18:33:46.524   465   615 I GalleryXR: decode pts_us=1566666 mono_ns=7341088928744
+12-30 18:33:46.525   465   615 I GalleryXR: draw pts_us=1550000 predicted_ns=7341106613954 mono_ns=7341089241973 eye=-1 clock_us=1559187
+12-30 18:33:46.536   465   615 I GalleryXR: decode pts_us=1583333 mono_ns=7341100351349
+12-30 18:33:46.536   465   615 I GalleryXR: draw pts_us=1566666 predicted_ns=7341120502774 mono_ns=7341100636714 eye=-1 clock_us=1570250
+12-30 18:33:46.550   465   615 I GalleryXR: decode pts_us=1600000 mono_ns=7341115109267
+12-30 18:33:46.551   465   615 I GalleryXR: draw pts_us=1583333 predicted_ns=7341134391629 mono_ns=7341115419319 eye=-1 clock_us=1585020
+12-30 18:33:46.564   465   615 I GalleryXR: draw pts_us=1583333 predicted_ns=7341148280625 mono_ns=7341129052185 eye=-1 clock_us=1599750
+12-30 18:33:46.579   465   615 I GalleryXR: decode pts_us=1616666 mono_ns=7341144059270
+12-30 18:33:46.580   465   615 I GalleryXR: draw pts_us=1600000 predicted_ns=7341162169445 mono_ns=7341144430364 eye=-1 clock_us=1613583
+12-30 18:33:46.580   465   615 I GalleryXR: AV clock_us=1613583 pts_us=1600000 paused=0 source=timestamp played=60652 written=70080 xruns=0 predicted_ns=7341162169445 mono_ns=7341142765885
+12-30 18:33:46.594   465   615 I GalleryXR: decode pts_us=1633333 mono_ns=7341158816563
+12-30 18:33:46.594   465   615 I GalleryXR: draw pts_us=1616666 predicted_ns=7341176058300 mono_ns=7341159123595 eye=-1 clock_us=1629187
+12-30 18:33:46.607   465   615 I GalleryXR: decode pts_us=1650000 mono_ns=7341172145575
+12-30 18:33:46.608   465   615 I GalleryXR: draw pts_us=1633333 predicted_ns=7341189947226 mono_ns=7341172474690 eye=-1 clock_us=1642541
+12-30 18:33:46.623   465   615 I GalleryXR: decode pts_us=1666666 mono_ns=7341187190316
+12-30 18:33:46.623   465   615 I GalleryXR: draw pts_us=1650000 predicted_ns=7341203836133 mono_ns=7341187485056 eye=-1 clock_us=1657145
+12-30 18:33:46.641   465   615 I GalleryXR: decode pts_us=1683333 mono_ns=7341205589745
+12-30 18:33:46.642   465   615 I GalleryXR: draw pts_us=1666666 predicted_ns=7341217725111 mono_ns=7341206160631 eye=-1 clock_us=1672895
+12-30 18:33:46.650   465   615 I GalleryXR: decode pts_us=1700000 mono_ns=7341214677715
+12-30 18:33:46.650   465   615 I GalleryXR: draw pts_us=1683333 predicted_ns=7341231613861 mono_ns=7341214992558 eye=-1 clock_us=1684375
+12-30 18:33:46.663   465   615 I GalleryXR: draw pts_us=1683333 predicted_ns=7341245502874 mono_ns=7341227933237 eye=-1 clock_us=1698645
+12-30 18:33:46.677   465   615 I GalleryXR: decode pts_us=1716666 mono_ns=7341241909280
+12-30 18:33:46.678   465   615 I GalleryXR: draw pts_us=1700000 predicted_ns=7341259391694 mono_ns=7341242243238 eye=-1 clock_us=1712229
+12-30 18:33:46.692   465   615 I GalleryXR: decode pts_us=1733333 mono_ns=7341256640792
+12-30 18:33:46.692   465   615 I GalleryXR: draw pts_us=1716666 predicted_ns=7341273280549 mono_ns=7341256988084 eye=-1 clock_us=1726916
+12-30 18:33:46.692   465   615 I GalleryXR: AV clock_us=1726916 pts_us=1716666 paused=0 source=timestamp played=66092 written=75840 xruns=0 predicted_ns=7341273280549 mono_ns=7341256085115
+12-30 18:33:46.706   465   615 I GalleryXR: decode pts_us=1750000 mono_ns=7341270606314
+12-30 18:33:46.706   465   615 I GalleryXR: draw pts_us=1733333 predicted_ns=7341287169545 mono_ns=7341270948189 eye=-1 clock_us=1740979
+12-30 18:33:46.721   465   615 I GalleryXR: decode pts_us=1766666 mono_ns=7341286049909
+12-30 18:33:46.722   465   615 I GalleryXR: draw pts_us=1750000 predicted_ns=7341301058364 mono_ns=7341286349961 eye=-1 clock_us=1756333
+12-30 18:33:46.734   465   615 I GalleryXR: decode pts_us=1783333 mono_ns=7341298558869
+12-30 18:33:46.734   465   615 I GalleryXR: draw pts_us=1766666 predicted_ns=7341314947220 mono_ns=7341298844025 eye=-1 clock_us=1768166
+12-30 18:33:46.746   465   615 I GalleryXR: draw pts_us=1766666 predicted_ns=7341328836146 mono_ns=7341310515953 eye=-1 clock_us=1781208
+12-30 18:33:46.763   465   615 I GalleryXR: decode pts_us=1800000 mono_ns=7341327216840
+12-30 18:33:46.763   465   615 I GalleryXR: draw pts_us=1783333 predicted_ns=7341342725053 mono_ns=7341327569913 eye=-1 clock_us=1795395
+12-30 18:33:46.775   465   615 I GalleryXR: decode pts_us=1816666 mono_ns=7341339899081
+12-30 18:33:46.776   465   615 I GalleryXR: draw pts_us=1800000 predicted_ns=7341356613891 mono_ns=7341340200644 eye=-1 clock_us=1810187
+12-30 18:33:46.788   465   615 I GalleryXR: decode pts_us=1833333 mono_ns=7341352781322
+12-30 18:33:46.788   465   615 I GalleryXR: draw pts_us=1816666 predicted_ns=7341370502817 mono_ns=7341353117728 eye=-1 clock_us=1822687
+12-30 18:33:46.802   465   615 I GalleryXR: AImage=90 pts_us=1833333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:46.802   465   615 I GalleryXR: decode pts_us=1850000 mono_ns=7341367019813
+12-30 18:33:46.803   465   615 I GalleryXR: draw pts_us=1833333 predicted_ns=7341384391724 mono_ns=7341367321115 eye=-1 clock_us=1837333
+12-30 18:33:46.803   465   615 I GalleryXR: AV clock_us=1837333 pts_us=1833333 paused=0 source=timestamp played=71392 written=81600 xruns=0 predicted_ns=7341384391724 mono_ns=7341366512521
+12-30 18:33:46.816   465   615 I GalleryXR: decode pts_us=1866666 mono_ns=7341380850283
+12-30 18:33:46.817   465   615 I GalleryXR: draw pts_us=1850000 predicted_ns=7341398280562 mono_ns=7341381275283 eye=-1 clock_us=1851083
+12-30 18:33:46.830   465   615 I GalleryXR: draw pts_us=1850000 predicted_ns=7341412169487 mono_ns=7341394850441 eye=-1 clock_us=1865375
+12-30 18:33:46.847   465   615 I GalleryXR: decode pts_us=1883333 mono_ns=7341411853047
+12-30 18:33:46.848   465   615 I GalleryXR: draw pts_us=1866666 predicted_ns=7341426058395 mono_ns=7341412176641 eye=-1 clock_us=1880791
+12-30 18:33:46.858   465   615 I GalleryXR: decode pts_us=1900000 mono_ns=7341423114246
+12-30 18:33:46.859   465   615 I GalleryXR: draw pts_us=1883333 predicted_ns=7341439947232 mono_ns=7341423376433 eye=-1 clock_us=1892937
+12-30 18:33:46.874   465   615 I GalleryXR: decode pts_us=1916666 mono_ns=7341438737581
+12-30 18:33:46.874   465   615 I GalleryXR: draw pts_us=1900000 predicted_ns=7341453836158 mono_ns=7341439064716 eye=-1 clock_us=1907375
+12-30 18:33:46.886   465   615 I GalleryXR: decode pts_us=1933333 mono_ns=7341450701176
+12-30 18:33:46.886   465   615 I GalleryXR: draw pts_us=1916666 predicted_ns=7341467725066 mono_ns=7341451011384 eye=-1 clock_us=1921062
+12-30 18:33:46.886   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=120 PTS=1916666 predicted_ns=7341467725066 eye_order=-1,-1
+12-30 18:33:46.899   465   615 I GalleryXR: decode pts_us=1950000 mono_ns=7341463478729
+12-30 18:33:46.899   465   615 I GalleryXR: draw pts_us=1933333 predicted_ns=7341481613903 mono_ns=7341463737896 eye=-1 clock_us=1933645
+12-30 18:33:46.914   465   615 I GalleryXR: draw pts_us=1933333 predicted_ns=7341495502829 mono_ns=7341478264720 eye=-1 clock_us=1948958
+12-30 18:33:46.914   465   615 I GalleryXR: AV clock_us=1948958 pts_us=1933333 paused=0 source=timestamp played=76750 written=87360 xruns=0 predicted_ns=7341495502829 mono_ns=7341478160397
+12-30 18:33:46.929   465   615 I GalleryXR: decode pts_us=1966666 mono_ns=7341493312378
+12-30 18:33:46.929   465   615 I GalleryXR: draw pts_us=1950000 predicted_ns=7341509391737 mono_ns=7341493618940 eye=-1 clock_us=1962791
+12-30 18:33:46.942   465   615 I GalleryXR: decode pts_us=1983333 mono_ns=7341506638629
+12-30 18:33:46.942   465   615 I GalleryXR: draw pts_us=1966666 predicted_ns=7341523280574 mono_ns=7341506942744 eye=-1 clock_us=1976937
+12-30 18:33:46.957   465   615 I GalleryXR: decode pts_us=2000000 mono_ns=7341521871183
+12-30 18:33:46.958   465   615 I GalleryXR: draw pts_us=1983333 predicted_ns=7341537169500 mono_ns=7341522166808 eye=-1 clock_us=1992250
+12-30 18:33:46.970   465   615 I GalleryXR: decode pts_us=2016666 mono_ns=7341534456028
+12-30 18:33:46.970   465   615 I GalleryXR: draw pts_us=2000000 predicted_ns=7341551058408 mono_ns=7341534828788 eye=-1 clock_us=2004270
+12-30 18:33:46.983   465   615 I GalleryXR: decode pts_us=2033333 mono_ns=7341548000404
+12-30 18:33:46.984   465   615 I GalleryXR: draw pts_us=2016666 predicted_ns=7341564947315 mono_ns=7341548370665 eye=-1 clock_us=2017041
+12-30 18:33:46.996   465   615 I GalleryXR: draw pts_us=2016666 predicted_ns=7341578836153 mono_ns=7341560805249 eye=-1 clock_us=2031166
+12-30 18:33:47.010   465   615 I GalleryXR: decode pts_us=2050000 mono_ns=7341574483167
+12-30 18:33:47.010   465   615 I GalleryXR: draw pts_us=2033333 predicted_ns=7341592725079 mono_ns=7341574741136 eye=-1 clock_us=2044229
+12-30 18:33:47.024   465   615 I GalleryXR: decode pts_us=2066666 mono_ns=7341588587023
+12-30 18:33:47.024   465   615 I GalleryXR: draw pts_us=2050000 predicted_ns=7341606613986 mono_ns=7341588859575 eye=-1 clock_us=2059020
+12-30 18:33:47.024   465   615 I GalleryXR: AV clock_us=2059020 pts_us=2050000 paused=0 source=timestamp played=82033 written=93120 xruns=0 predicted_ns=7341606613986 mono_ns=7341588197023
+12-30 18:33:47.042   465   615 I GalleryXR: decode pts_us=2083333 mono_ns=7341606174889
+12-30 18:33:47.042   465   615 I GalleryXR: draw pts_us=2066666 predicted_ns=7341620502823 mono_ns=7341606512129 eye=-1 clock_us=2076250
+12-30 18:33:47.054   465   615 I GalleryXR: decode pts_us=2100000 mono_ns=7341618487390
+12-30 18:33:47.054   465   615 I GalleryXR: draw pts_us=2083333 predicted_ns=7341634391749 mono_ns=7341618754474 eye=-1 clock_us=2087604
+12-30 18:33:47.064   465   615 I GalleryXR: draw pts_us=2083333 predicted_ns=7341648280726 mono_ns=7341629011923 eye=-1 clock_us=2099770
+12-30 18:33:47.080   465   615 I GalleryXR: decode pts_us=2116666 mono_ns=7341644456299
+12-30 18:33:47.080   465   615 I GalleryXR: draw pts_us=2100000 predicted_ns=7341662169479 mono_ns=7341644711143 eye=-1 clock_us=2114416
+12-30 18:33:47.095   465   615 I GalleryXR: decode pts_us=2133333 mono_ns=7341659851561
+12-30 18:33:47.096   465   615 I GalleryXR: draw pts_us=2116666 predicted_ns=7341676058420 mono_ns=7341660364217 eye=-1 clock_us=2129812
+12-30 18:33:47.109   465   615 I GalleryXR: decode pts_us=2150000 mono_ns=7341673214010
+12-30 18:33:47.109   465   615 I GalleryXR: draw pts_us=2133333 predicted_ns=7341689947398 mono_ns=7341673474792 eye=-1 clock_us=2143666
+12-30 18:33:47.122   465   615 I GalleryXR: decode pts_us=2166666 mono_ns=7341686675105
+12-30 18:33:47.122   465   615 I GalleryXR: draw pts_us=2150000 predicted_ns=7341703836147 mono_ns=7341686900001 eye=-1 clock_us=2156916
+12-30 18:33:47.137   465   615 I GalleryXR: decode pts_us=2183333 mono_ns=7341701190367
+12-30 18:33:47.137   465   615 I GalleryXR: draw pts_us=2166666 predicted_ns=7341717725091 mono_ns=7341701445159 eye=-1 clock_us=2171104
+12-30 18:33:47.137   465   615 I GalleryXR: AV clock_us=2171104 pts_us=2166666 paused=0 source=timestamp played=87413 written=96960 xruns=0 predicted_ns=7341717725091 mono_ns=7341700266982
+12-30 18:33:47.150   465   615 I GalleryXR: decode pts_us=2200000 mono_ns=7341714817660
+12-30 18:33:47.150   465   615 I GalleryXR: draw pts_us=2183333 predicted_ns=7341731613998 mono_ns=7341715055681 eye=-1 clock_us=2185229
+12-30 18:33:47.164   465   615 I GalleryXR: draw pts_us=2183333 predicted_ns=7341745502836 mono_ns=7341728782714 eye=-1 clock_us=2199479
+12-30 18:33:47.180   465   615 I GalleryXR: decode pts_us=2216666 mono_ns=7341744495528
+12-30 18:33:47.180   465   615 I GalleryXR: draw pts_us=2200000 predicted_ns=7341759391831 mono_ns=7341744760372 eye=-1 clock_us=2213000
+12-30 18:33:47.192   465   615 I GalleryXR: decode pts_us=2233333 mono_ns=7341756454227
+12-30 18:33:47.192   465   615 I GalleryXR: draw pts_us=2216666 predicted_ns=7341773280651 mono_ns=7341756704123 eye=-1 clock_us=2226937
+12-30 18:33:47.204   465   615 I GalleryXR: decode pts_us=2250000 mono_ns=7341768986155
+12-30 18:33:47.205   465   615 I GalleryXR: draw pts_us=2233333 predicted_ns=7341787169506 mono_ns=7341769254801 eye=-1 clock_us=2239375
+12-30 18:33:47.220   465   615 I GalleryXR: decode pts_us=2266666 mono_ns=7341784213084
+12-30 18:33:47.220   465   615 I GalleryXR: draw pts_us=2250000 predicted_ns=7341801058435 mono_ns=7341784444959 eye=-1 clock_us=2254666
+12-30 18:33:47.236   465   615 I GalleryXR: decode pts_us=2283333 mono_ns=7341800891315
+12-30 18:33:47.236   465   615 I GalleryXR: draw pts_us=2266666 predicted_ns=7341814947340 mono_ns=7341801131106 eye=-1 clock_us=2269979
+12-30 18:33:47.247   465   615 I GalleryXR: draw pts_us=2266666 predicted_ns=7341828836178 mono_ns=7341811656055 eye=-1 clock_us=2282416
+12-30 18:33:47.247   465   615 I GalleryXR: AV clock_us=2282416 pts_us=2266666 paused=0 source=timestamp played=92756 written=102720 xruns=0 predicted_ns=7341828836178 mono_ns=7341811576212
+12-30 18:33:47.260   465   615 I GalleryXR: decode pts_us=2300000 mono_ns=7341824745796
+12-30 18:33:47.260   465   615 I GalleryXR: draw pts_us=2283333 predicted_ns=7341842725103 mono_ns=7341824996317 eye=-1 clock_us=2294687
+12-30 18:33:47.274   465   615 I GalleryXR: decode pts_us=2316666 mono_ns=7341838910485
+12-30 18:33:47.274   465   615 I GalleryXR: draw pts_us=2300000 predicted_ns=7341856614011 mono_ns=7341839163402 eye=-1 clock_us=2308395
+12-30 18:33:47.288   465   615 I GalleryXR: decode pts_us=2333333 mono_ns=7341852828455
+12-30 18:33:47.289   465   615 I GalleryXR: draw pts_us=2316666 predicted_ns=7341870502849 mono_ns=7341853184601 eye=-1 clock_us=2323270
+12-30 18:33:47.302   465   615 I GalleryXR: AImage=120 pts_us=2333333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:47.302   465   615 I GalleryXR: decode pts_us=2350000 mono_ns=7341866935176
+12-30 18:33:47.302   465   615 I GalleryXR: draw pts_us=2333333 predicted_ns=7341884391844 mono_ns=7341867152207 eye=-1 clock_us=2337416
+12-30 18:33:47.318   465   615 I GalleryXR: decode pts_us=2366666 mono_ns=7341882511375
+12-30 18:33:47.318   465   615 I GalleryXR: draw pts_us=2350000 predicted_ns=7341898280663 mono_ns=7341882784969 eye=-1 clock_us=2351708
+12-30 18:33:47.330   465   615 I GalleryXR: draw pts_us=2350000 predicted_ns=7341912169659 mono_ns=7341894980803 eye=-1 clock_us=2365729
+12-30 18:33:47.344   465   615 I GalleryXR: decode pts_us=2383333 mono_ns=7341908992471
+12-30 18:33:47.345   465   615 I GalleryXR: draw pts_us=2366666 predicted_ns=7341926058408 mono_ns=7341909241482 eye=-1 clock_us=2378770
+12-30 18:33:47.358   465   615 I GalleryXR: decode pts_us=2400000 mono_ns=7341923142160
+12-30 18:33:47.359   465   615 I GalleryXR: draw pts_us=2383333 predicted_ns=7341939947422 mono_ns=7341923381275 eye=-1 clock_us=2393645
+12-30 18:33:47.359   465   615 I GalleryXR: AV clock_us=2393645 pts_us=2383333 paused=0 source=timestamp played=98095 written=108480 xruns=0 predicted_ns=7341939947422 mono_ns=7341922781431
+12-30 18:33:47.372   465   615 I GalleryXR: decode pts_us=2416666 mono_ns=7341936276485
+12-30 18:33:47.372   465   615 I GalleryXR: draw pts_us=2400000 predicted_ns=7341953836242 mono_ns=7341936521328 eye=-1 clock_us=2406770
+12-30 18:33:47.386   465   615 I GalleryXR: decode pts_us=2433333 mono_ns=7341950397528
+12-30 18:33:47.386   465   615 I GalleryXR: draw pts_us=2416666 predicted_ns=7341967725098 mono_ns=7341950643309 eye=-1 clock_us=2420791
+12-30 18:33:47.401   465   615 I GalleryXR: decode pts_us=2450000 mono_ns=7341965429404
+12-30 18:33:47.401   465   615 I GalleryXR: draw pts_us=2433333 predicted_ns=7341981614023 mono_ns=7341965779040 eye=-1 clock_us=2435416
+12-30 18:33:47.414   465   615 I GalleryXR: draw pts_us=2433333 predicted_ns=7341995502931 mono_ns=7341978871957 eye=-1 clock_us=2449562
+12-30 18:33:47.429   465   615 I GalleryXR: decode pts_us=2466666 mono_ns=7341994113209
+12-30 18:33:47.430   465   615 I GalleryXR: draw pts_us=2450000 predicted_ns=7342009391838 mono_ns=7341994356282 eye=-1 clock_us=2462791
+12-30 18:33:47.443   465   615 I GalleryXR: decode pts_us=2483333 mono_ns=7342007578835
+12-30 18:33:47.443   465   615 I GalleryXR: draw pts_us=2466666 predicted_ns=7342023280746 mono_ns=7342007798106 eye=-1 clock_us=2477750
+12-30 18:33:47.454   465   615 I GalleryXR: decode pts_us=2500000 mono_ns=7342019004566
+12-30 18:33:47.455   465   615 I GalleryXR: draw pts_us=2483333 predicted_ns=7342037169583 mono_ns=7342019234201 eye=-1 clock_us=2489437
+12-30 18:33:47.469   465   615 I GalleryXR: decode pts_us=2516666 mono_ns=7342033886078
+12-30 18:33:47.469   465   615 I GalleryXR: draw pts_us=2500000 predicted_ns=7342051058439 mono_ns=7342034143005 eye=-1 clock_us=2504104
+12-30 18:33:47.470   465   615 I GalleryXR: AV clock_us=2504104 pts_us=2500000 paused=0 source=timestamp played=103397 written=114240 xruns=0 predicted_ns=7342051058439 mono_ns=7342033243369
+12-30 18:33:47.483   465   615 I GalleryXR: decode pts_us=2533333 mono_ns=7342047793058
+12-30 18:33:47.483   465   615 I GalleryXR: draw pts_us=2516666 predicted_ns=7342064947365 mono_ns=7342048019881 eye=-1 clock_us=2517833
+12-30 18:33:47.497   465   615 I GalleryXR: draw pts_us=2516666 predicted_ns=7342078836343 mono_ns=7342061439570 eye=-1 clock_us=2532208
+12-30 18:33:47.512   465   615 I GalleryXR: decode pts_us=2550000 mono_ns=7342076313634
+12-30 18:33:47.512   465   615 I GalleryXR: draw pts_us=2533333 predicted_ns=7342092725092 mono_ns=7342076564519 eye=-1 clock_us=2546458
+12-30 18:33:47.525   465   615 I GalleryXR: decode pts_us=2566666 mono_ns=7342089935927
+12-30 18:33:47.525   465   615 I GalleryXR: draw pts_us=2550000 predicted_ns=7342106614106 mono_ns=7342090156135 eye=-1 clock_us=2560145
+12-30 18:33:47.539   465   615 I GalleryXR: decode pts_us=2583333 mono_ns=7342103482230
+12-30 18:33:47.539   465   615 I GalleryXR: draw pts_us=2566666 predicted_ns=7342120502925 mono_ns=7342103717387 eye=-1 clock_us=2573937
+12-30 18:33:47.553   465   615 I GalleryXR: decode pts_us=2600000 mono_ns=7342117945826
+12-30 18:33:47.554   465   615 I GalleryXR: draw pts_us=2583333 predicted_ns=7342134391781 mono_ns=7342118173638 eye=-1 clock_us=2588229
+12-30 18:33:47.579   465   615 I GalleryXR: decode pts_us=2616666 mono_ns=7342143510724
+12-30 18:33:47.579   465   615 I GalleryXR: draw pts_us=2600000 predicted_ns=7342148280706 mono_ns=7342143891505 eye=-1 clock_us=2612312
+12-30 18:33:47.581   465   615 I GalleryXR: draw pts_us=2600000 predicted_ns=7342162169568 mono_ns=7342145434995 eye=-1 clock_us=2616145
+12-30 18:33:47.581   465   615 I GalleryXR: AV clock_us=2616145 pts_us=2600000 paused=0 source=timestamp played=108775 written=120000 xruns=0 predicted_ns=7342162169568 mono_ns=7342145346349
+12-30 18:33:47.594   465   615 I GalleryXR: decode pts_us=2633333 mono_ns=7342158230413
+12-30 18:33:47.594   465   615 I GalleryXR: draw pts_us=2616666 predicted_ns=7342176058452 mono_ns=7342158468069 eye=-1 clock_us=2628666
+12-30 18:33:47.608   465   615 I GalleryXR: decode pts_us=2650000 mono_ns=7342172549685
+12-30 18:33:47.608   465   615 I GalleryXR: draw pts_us=2633333 predicted_ns=7342189947377 mono_ns=7342172812602 eye=-1 clock_us=2642520
+12-30 18:33:47.622   465   615 I GalleryXR: decode pts_us=2666666 mono_ns=7342186971614
+12-30 18:33:47.623   465   615 I GalleryXR: draw pts_us=2650000 predicted_ns=7342203836355 mono_ns=7342187314270 eye=-1 clock_us=2657270
+12-30 18:33:47.637   465   615 I GalleryXR: decode pts_us=2683333 mono_ns=7342202024480
+12-30 18:33:47.638   465   615 I GalleryXR: draw pts_us=2666666 predicted_ns=7342217725104 mono_ns=7342202253907 eye=-1 clock_us=2671833
+12-30 18:33:47.650   465   615 I GalleryXR: decode pts_us=2700000 mono_ns=7342214445262
+12-30 18:33:47.650   465   615 I GalleryXR: draw pts_us=2683333 predicted_ns=7342231614048 mono_ns=7342214673127 eye=-1 clock_us=2683770
+12-30 18:33:47.662   465   615 I GalleryXR: draw pts_us=2683333 predicted_ns=7342245503026 mono_ns=7342227098493 eye=-1 clock_us=2697854
+12-30 18:33:47.676   465   615 I GalleryXR: decode pts_us=2716666 mono_ns=7342240732140
+12-30 18:33:47.676   465   615 I GalleryXR: draw pts_us=2700000 predicted_ns=7342259391775 mono_ns=7342240985213 eye=-1 clock_us=2711229
+12-30 18:33:47.691   465   615 I GalleryXR: decode pts_us=2733333 mono_ns=7342255721516
+12-30 18:33:47.691   465   615 I GalleryXR: draw pts_us=2716666 predicted_ns=7342273280719 mono_ns=7342255971048 eye=-1 clock_us=2726166
+12-30 18:33:47.691   465   615 I GalleryXR: AV clock_us=2726166 pts_us=2716666 paused=0 source=timestamp played=114056 written=123840 xruns=0 predicted_ns=7342273280719 mono_ns=7342255323443
+12-30 18:33:47.705   465   615 I GalleryXR: decode pts_us=2750000 mono_ns=7342269823861
+12-30 18:33:47.705   465   615 I GalleryXR: draw pts_us=2733333 predicted_ns=7342287169627 mono_ns=7342270053132 eye=-1 clock_us=2740375
+12-30 18:33:47.719   465   615 I GalleryXR: decode pts_us=2766666 mono_ns=7342283489019
+12-30 18:33:47.719   465   615 I GalleryXR: draw pts_us=2750000 predicted_ns=7342301058535 mono_ns=7342283724123 eye=-1 clock_us=2754020
+12-30 18:33:47.719   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=180 PTS=2750000 predicted_ns=7342301058535 eye_order=-1,-1
+12-30 18:33:47.733   465   615 I GalleryXR: decode pts_us=2783333 mono_ns=7342297760010
+12-30 18:33:47.733   465   615 I GalleryXR: draw pts_us=2766666 predicted_ns=7342314947372 mono_ns=7342297987979 eye=-1 clock_us=2767812
+12-30 18:33:47.747   465   615 I GalleryXR: draw pts_us=2766666 predicted_ns=7342328836297 mono_ns=7342311265272 eye=-1 clock_us=2782041
+12-30 18:33:47.763   465   615 I GalleryXR: decode pts_us=2800000 mono_ns=7342327556576
+12-30 18:33:47.763   465   615 I GalleryXR: draw pts_us=2783333 predicted_ns=7342342725204 mono_ns=7342327800951 eye=-1 clock_us=2797270
+12-30 18:33:47.774   465   615 I GalleryXR: decode pts_us=2816666 mono_ns=7342339010900
+12-30 18:33:47.775   465   615 I GalleryXR: draw pts_us=2800000 predicted_ns=7342356614045 mono_ns=7342339311681 eye=-1 clock_us=2809416
+12-30 18:33:47.789   465   615 I GalleryXR: decode pts_us=2833333 mono_ns=7342353288349
+12-30 18:33:47.789   465   615 I GalleryXR: draw pts_us=2816666 predicted_ns=7342370502968 mono_ns=7342353652255 eye=-1 clock_us=2823625
+12-30 18:33:47.802   465   615 I GalleryXR: AImage=150 pts_us=2833333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:47.802   465   615 I GalleryXR: decode pts_us=2850000 mono_ns=7342367119496
+12-30 18:33:47.803   465   615 I GalleryXR: draw pts_us=2833333 predicted_ns=7342384391876 mono_ns=7342367419965 eye=-1 clock_us=2837291
+12-30 18:33:47.803   465   615 I GalleryXR: AV clock_us=2837291 pts_us=2833333 paused=0 source=timestamp played=119390 written=129600 xruns=0 predicted_ns=7342384391876 mono_ns=7342366439288
+12-30 18:33:47.816   465   615 I GalleryXR: decode pts_us=2866666 mono_ns=7342381125383
+12-30 18:33:47.817   465   615 I GalleryXR: draw pts_us=2850000 predicted_ns=7342398280783 mono_ns=7342381463456 eye=-1 clock_us=2850750
+12-30 18:33:47.830   465   615 I GalleryXR: draw pts_us=2850000 predicted_ns=7342412169621 mono_ns=7342394488093 eye=-1 clock_us=2865125
+12-30 18:33:47.845   465   615 I GalleryXR: decode pts_us=2883333 mono_ns=7342409729344
+12-30 18:33:47.845   465   615 I GalleryXR: draw pts_us=2866666 predicted_ns=7342426058546 mono_ns=7342410099292 eye=-1 clock_us=2878083
+12-30 18:33:47.858   465   615 I GalleryXR: decode pts_us=2900000 mono_ns=7342422363616
+12-30 18:33:47.858   465   615 I GalleryXR: draw pts_us=2883333 predicted_ns=7342439947384 mono_ns=7342422715283 eye=-1 clock_us=2892583
+12-30 18:33:47.871   465   615 I GalleryXR: decode pts_us=2916666 mono_ns=7342435384451
+12-30 18:33:47.871   465   615 I GalleryXR: draw pts_us=2900000 predicted_ns=7342453836310 mono_ns=7342435772472 eye=-1 clock_us=2905083
+12-30 18:33:47.872   465   615 I LookXR  : xr_runtime::runtime: Stereo frames=360 elapsed=5.08s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024164319, y: 0.4399382, z: 0.89635664, w: 0.049146116 }, position: Vector3f { x: 0.03445013, y: -0.0031440502, z: 0.0034568713 } }
+12-30 18:33:47.887   465   615 I GalleryXR: decode pts_us=2933333 mono_ns=7342451205338
+12-30 18:33:47.887   465   615 I GalleryXR: draw pts_us=2916666 predicted_ns=7342467725217 mono_ns=7342451567421 eye=-1 clock_us=2921395
+12-30 18:33:47.899   465   615 I GalleryXR: decode pts_us=2950000 mono_ns=7342463327370
+12-30 18:33:47.899   465   615 I GalleryXR: draw pts_us=2933333 predicted_ns=7342481614055 mono_ns=7342463688256 eye=-1 clock_us=2933479
+12-30 18:33:47.912   465   615 I GalleryXR: draw pts_us=2933333 predicted_ns=7342495502981 mono_ns=7342476458830 eye=-1 clock_us=2947125
+12-30 18:33:47.912   465   615 I GalleryXR: AV clock_us=2947125 pts_us=2933333 paused=0 source=timestamp played=124662 written=135360 xruns=0 predicted_ns=7342495502981 mono_ns=7342476310080
+12-30 18:33:47.928   465   615 I GalleryXR: decode pts_us=2966666 mono_ns=7342492494300
+12-30 18:33:47.928   465   615 I GalleryXR: draw pts_us=2950000 predicted_ns=7342509391888 mono_ns=7342492897946 eye=-1 clock_us=2961812
+12-30 18:33:47.942   465   615 I GalleryXR: decode pts_us=2983333 mono_ns=7342506498729
+12-30 18:33:47.942   465   615 I GalleryXR: draw pts_us=2966666 predicted_ns=7342523280726 mono_ns=7342506846385 eye=-1 clock_us=2976416
+12-30 18:33:47.957   465   615 I GalleryXR: decode pts_us=3000000 mono_ns=7342522127324
+12-30 18:33:47.958   465   615 I GalleryXR: draw pts_us=2983333 predicted_ns=7342537169651 mono_ns=7342522514303 eye=-1 clock_us=2990645
+12-30 18:33:47.968   465   615 I GalleryXR: decode pts_us=3016666 mono_ns=7342532876752
+12-30 18:33:47.969   465   615 I GalleryXR: draw pts_us=3000000 predicted_ns=7342551058631 mono_ns=7342533249617 eye=-1 clock_us=3003062
+12-30 18:33:47.983   465   615 I GalleryXR: decode pts_us=3033333 mono_ns=7342547297952
+12-30 18:33:47.983   465   615 I GalleryXR: draw pts_us=3016666 predicted_ns=7342564947379 mono_ns=7342547618316 eye=-1 clock_us=3017250
+12-30 18:33:47.996   465   615 I GalleryXR: draw pts_us=3016666 predicted_ns=7342578836323 mono_ns=7342560619776 eye=-1 clock_us=3031291
+12-30 18:33:48.011   465   615 I GalleryXR: decode pts_us=3050000 mono_ns=7342575183579
+12-30 18:33:48.011   465   615 I GalleryXR: draw pts_us=3033333 predicted_ns=7342592725230 mono_ns=7342575558996 eye=-1 clock_us=3044854
+12-30 18:33:48.025   465   615 I GalleryXR: decode pts_us=3066666 mono_ns=7342589819154
+12-30 18:33:48.026   465   615 I GalleryXR: draw pts_us=3050000 predicted_ns=7342606614138 mono_ns=7342590178685 eye=-1 clock_us=3060083
+12-30 18:33:48.026   465   615 I GalleryXR: AV clock_us=3060083 pts_us=3050000 paused=0 source=timestamp played=130084 written=141120 xruns=0 predicted_ns=7342606614138 mono_ns=7342589225456
+12-30 18:33:48.040   465   615 I GalleryXR: decode pts_us=3083333 mono_ns=7342604900197
+12-30 18:33:48.041   465   615 I GalleryXR: draw pts_us=3066666 predicted_ns=7342620502975 mono_ns=7342605232384 eye=-1 clock_us=3074854
+12-30 18:33:48.053   465   615 I GalleryXR: decode pts_us=3100000 mono_ns=7342617618011
+12-30 18:33:48.053   465   615 I GalleryXR: draw pts_us=3083333 predicted_ns=7342634391971 mono_ns=7342617955615 eye=-1 clock_us=3087541
+12-30 18:33:48.067   465   615 I GalleryXR: decode pts_us=3116666 mono_ns=7342631217127
+12-30 18:33:48.067   465   615 I GalleryXR: draw pts_us=3100000 predicted_ns=7342648280790 mono_ns=7342631588481 eye=-1 clock_us=3100937
+12-30 18:33:48.080   465   615 I GalleryXR: draw pts_us=3100000 predicted_ns=7342662169646 mono_ns=7342644574107 eye=-1 clock_us=3115250
+12-30 18:33:48.096   465   615 I GalleryXR: decode pts_us=3133333 mono_ns=7342660350671
+12-30 18:33:48.096   465   615 I GalleryXR: draw pts_us=3116666 predicted_ns=7342676058571 mono_ns=7342660728380 eye=-1 clock_us=3128750
+12-30 18:33:48.108   465   615 I GalleryXR: decode pts_us=3150000 mono_ns=7342672821089
+12-30 18:33:48.109   465   615 I GalleryXR: draw pts_us=3133333 predicted_ns=7342689947482 mono_ns=7342673189787 eye=-1 clock_us=3143020
+12-30 18:33:48.121   465   615 I GalleryXR: decode pts_us=3166666 mono_ns=7342685425830
+12-30 18:33:48.121   465   615 I GalleryXR: draw pts_us=3150000 predicted_ns=7342703836387 mono_ns=7342685763382 eye=-1 clock_us=3155750
+12-30 18:33:48.136   465   615 I GalleryXR: decode pts_us=3183333 mono_ns=7342700787498
+12-30 18:33:48.136   465   615 I GalleryXR: draw pts_us=3166666 predicted_ns=7342717725225 mono_ns=7342701135936 eye=-1 clock_us=3170687
+12-30 18:33:48.136   465   615 I GalleryXR: AV clock_us=3170687 pts_us=3166666 paused=0 source=timestamp played=135393 written=144960 xruns=0 predicted_ns=7342717725225 mono_ns=7342699888488
+12-30 18:33:48.151   465   615 I GalleryXR: decode pts_us=3200000 mono_ns=7342715861823
+12-30 18:33:48.152   465   615 I GalleryXR: draw pts_us=3183333 predicted_ns=7342731614150 mono_ns=7342716303593 eye=-1 clock_us=3185500
+12-30 18:33:48.166   465   615 I GalleryXR: decode pts_us=3216666 mono_ns=7342730231251
+12-30 18:33:48.166   465   615 I GalleryXR: draw pts_us=3200000 predicted_ns=7342745502987 mono_ns=7342730501407 eye=-1 clock_us=3200166
+12-30 18:33:48.177   465   615 I GalleryXR: draw pts_us=3200000 predicted_ns=7342759391913 mono_ns=7342741417502 eye=-1 clock_us=3212104
+12-30 18:33:48.192   465   615 I GalleryXR: decode pts_us=3233333 mono_ns=7342756168493
+12-30 18:33:48.192   465   615 I GalleryXR: draw pts_us=3216666 predicted_ns=7342773280821 mono_ns=7342756466775 eye=-1 clock_us=3225895
+12-30 18:33:48.204   465   615 I GalleryXR: decode pts_us=3250000 mono_ns=7342769062870
+12-30 18:33:48.205   465   615 I GalleryXR: draw pts_us=3233333 predicted_ns=7342787169658 mono_ns=7342769371307 eye=-1 clock_us=3239416
+12-30 18:33:48.220   465   615 I GalleryXR: decode pts_us=3266666 mono_ns=7342784853600
+12-30 18:33:48.220   465   615 I GalleryXR: draw pts_us=3250000 predicted_ns=7342801058584 mono_ns=7342785152923 eye=-1 clock_us=3253854
+12-30 18:33:48.233   465   615 I GalleryXR: decode pts_us=3283333 mono_ns=7342797750216
+12-30 18:33:48.233   465   615 I GalleryXR: draw pts_us=3266666 predicted_ns=7342814947492 mono_ns=7342798061883 eye=-1 clock_us=3268125
+12-30 18:33:48.247   465   615 I GalleryXR: draw pts_us=3266666 predicted_ns=7342828836399 mono_ns=7342811970218 eye=-1 clock_us=3282687
+12-30 18:33:48.247   465   615 I GalleryXR: AV clock_us=3282687 pts_us=3266666 paused=0 source=timestamp played=140769 written=150720 xruns=0 predicted_ns=7342828836399 mono_ns=7342811833238
+12-30 18:33:48.262   465   615 I GalleryXR: decode pts_us=3300000 mono_ns=7342826849646
+12-30 18:33:48.263   465   615 I GalleryXR: draw pts_us=3283333 predicted_ns=7342842725237 mono_ns=7342827175688 eye=-1 clock_us=3296479
+12-30 18:33:48.275   465   615 I GalleryXR: decode pts_us=3316666 mono_ns=7342839739960
+12-30 18:33:48.275   465   615 I GalleryXR: draw pts_us=3300000 predicted_ns=7342856614163 mono_ns=7342840080897 eye=-1 clock_us=3310020
+12-30 18:33:48.288   465   615 I GalleryXR: decode pts_us=3333333 mono_ns=7342853122097
+12-30 18:33:48.289   465   615 I GalleryXR: draw pts_us=3316666 predicted_ns=7342870503000 mono_ns=7342853455430 eye=-1 clock_us=3323479
+12-30 18:33:48.303   465   615 I GalleryXR: AImage=180 pts_us=3333333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:48.303   465   615 I GalleryXR: decode pts_us=3350000 mono_ns=7342868082202
+12-30 18:33:48.304   465   615 I GalleryXR: draw pts_us=3333333 predicted_ns=7342884391926 mono_ns=7342868389859 eye=-1 clock_us=3338291
+12-30 18:33:48.319   465   615 I GalleryXR: decode pts_us=3366666 mono_ns=7342883188766
+12-30 18:33:48.319   465   615 I GalleryXR: draw pts_us=3350000 predicted_ns=7342898280833 mono_ns=7342883415850 eye=-1 clock_us=3352937
+12-30 18:33:48.330   465   615 I GalleryXR: draw pts_us=3350000 predicted_ns=7342912169671 mono_ns=7342894694861 eye=-1 clock_us=3365416
+12-30 18:33:48.345   465   615 I GalleryXR: decode pts_us=3383333 mono_ns=7342909336425
+12-30 18:33:48.345   465   615 I GalleryXR: draw pts_us=3366666 predicted_ns=7342926058596 mono_ns=7342909683873 eye=-1 clock_us=3379104
+12-30 18:33:48.357   465   615 I GalleryXR: decode pts_us=3400000 mono_ns=7342922158822
+12-30 18:33:48.358   465   615 I GalleryXR: draw pts_us=3383333 predicted_ns=7342939947504 mono_ns=7342922410385 eye=-1 clock_us=3392625
+12-30 18:33:48.358   465   615 I GalleryXR: AV clock_us=3392625 pts_us=3383333 paused=0 source=timestamp played=146046 written=156480 xruns=0 predicted_ns=7342939947504 mono_ns=7342921780385
+12-30 18:33:48.371   465   615 I GalleryXR: decode pts_us=3416666 mono_ns=7342936116480
+12-30 18:33:48.372   465   615 I GalleryXR: draw pts_us=3400000 predicted_ns=7342953836481 mono_ns=7342936345126 eye=-1 clock_us=3406645
+12-30 18:33:48.386   465   615 I GalleryXR: decode pts_us=3433333 mono_ns=7342950674919
+12-30 18:33:48.386   465   615 I GalleryXR: draw pts_us=3416666 predicted_ns=7342967725234 mono_ns=7342950977211 eye=-1 clock_us=3420916
+12-30 18:33:48.403   465   615 I GalleryXR: decode pts_us=3450000 mono_ns=7342967165598
+12-30 18:33:48.403   465   615 I GalleryXR: draw pts_us=3433333 predicted_ns=7342981614175 mono_ns=7342967481900 eye=-1 clock_us=3435562
+12-30 18:33:48.414   465   615 I GalleryXR: draw pts_us=3433333 predicted_ns=7342995503082 mono_ns=7342978371484 eye=-1 clock_us=3449041
+12-30 18:33:48.429   465   615 I GalleryXR: decode pts_us=3466666 mono_ns=7342993593829
+12-30 18:33:48.429   465   615 I GalleryXR: draw pts_us=3450000 predicted_ns=7343009391920 mono_ns=7342993916434 eye=-1 clock_us=3463187
+12-30 18:33:48.443   465   615 I GalleryXR: decode pts_us=3483333 mono_ns=7343008124195
+12-30 18:33:48.444   465   615 I GalleryXR: draw pts_us=3466666 predicted_ns=7343023280846 mono_ns=7343008449716 eye=-1 clock_us=3478416
+12-30 18:33:48.455   465   615 I GalleryXR: decode pts_us=3500000 mono_ns=7343019918988
+12-30 18:33:48.456   465   615 I GalleryXR: draw pts_us=3483333 predicted_ns=7343037169753 mono_ns=7343020216488 eye=-1 clock_us=3490291
+12-30 18:33:48.469   465   615 I GalleryXR: decode pts_us=3516666 mono_ns=7343033629250
+12-30 18:33:48.469   465   615 I GalleryXR: draw pts_us=3500000 predicted_ns=7343051058591 mono_ns=7343033963573 eye=-1 clock_us=3504000
+12-30 18:33:48.469   465   615 I GalleryXR: AV clock_us=3504000 pts_us=3500000 paused=0 source=timestamp played=151392 written=162240 xruns=0 predicted_ns=7343051058591 mono_ns=7343033173208
+12-30 18:33:48.484   465   615 I GalleryXR: decode pts_us=3533333 mono_ns=7343048947064
+12-30 18:33:48.485   465   615 I GalleryXR: draw pts_us=3516666 predicted_ns=7343064947517 mono_ns=7343049240397 eye=-1 clock_us=3518708
+12-30 18:33:48.497   465   615 I GalleryXR: draw pts_us=3516666 predicted_ns=7343078836424 mono_ns=7343061672170 eye=-1 clock_us=3532395
+12-30 18:33:48.513   465   615 I GalleryXR: decode pts_us=3550000 mono_ns=7343077940504
+12-30 18:33:48.514   465   615 I GalleryXR: draw pts_us=3533333 predicted_ns=7343092725262 mono_ns=7343078257484 eye=-1 clock_us=3546437
+12-30 18:33:48.526   465   615 I GalleryXR: decode pts_us=3566666 mono_ns=7343090591704
+12-30 18:33:48.526   465   615 I GalleryXR: draw pts_us=3550000 predicted_ns=7343106614188 mono_ns=7343090893683 eye=-1 clock_us=3560916
+12-30 18:33:48.540   465   615 I GalleryXR: decode pts_us=3583333 mono_ns=7343105020768
+12-30 18:33:48.541   465   615 I GalleryXR: draw pts_us=3566666 predicted_ns=7343120503094 mono_ns=7343105325247 eye=-1 clock_us=3575020
+12-30 18:33:48.555   465   615 I GalleryXR: decode pts_us=3600000 mono_ns=7343119789571
+12-30 18:33:48.555   465   615 I GalleryXR: draw pts_us=3583333 predicted_ns=7343134391932 mono_ns=7343120086342 eye=-1 clock_us=3589708
+12-30 18:33:48.555   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=240 PTS=3583333 predicted_ns=7343134391932 eye_order=-1,-1
+12-30 18:33:48.567   465   615 I GalleryXR: decode pts_us=3616666 mono_ns=7343131795197
+12-30 18:33:48.567   465   615 I GalleryXR: draw pts_us=3600000 predicted_ns=7343148280858 mono_ns=7343132098687 eye=-1 clock_us=3601812
+12-30 18:33:48.581   465   615 I GalleryXR: draw pts_us=3600000 predicted_ns=7343162169766 mono_ns=7343145222386 eye=-1 clock_us=3615937
+12-30 18:33:48.581   465   615 I GalleryXR: AV clock_us=3615937 pts_us=3600000 paused=0 source=timestamp played=156765 written=168000 xruns=0 predicted_ns=7343162169766 mono_ns=7343145100355
+12-30 18:33:48.595   465   615 I GalleryXR: decode pts_us=3633333 mono_ns=7343160036919
+12-30 18:33:48.596   465   615 I GalleryXR: draw pts_us=3616666 predicted_ns=7343176058603 mono_ns=7343160344054 eye=-1 clock_us=3629666
+12-30 18:33:48.610   465   615 I GalleryXR: decode pts_us=3650000 mono_ns=7343174189785
+12-30 18:33:48.610   465   615 I GalleryXR: draw pts_us=3633333 predicted_ns=7343189947529 mono_ns=7343174474525 eye=-1 clock_us=3644125
+12-30 18:33:48.623   465   615 I GalleryXR: decode pts_us=3666666 mono_ns=7343187212755
+12-30 18:33:48.623   465   615 I GalleryXR: draw pts_us=3650000 predicted_ns=7343203836437 mono_ns=7343187552599 eye=-1 clock_us=3657604
+12-30 18:33:48.640   465   615 I GalleryXR: decode pts_us=3683333 mono_ns=7343204251350
+12-30 18:33:48.640   465   615 I GalleryXR: draw pts_us=3666666 predicted_ns=7343217725274 mono_ns=7343204601819 eye=-1 clock_us=3672354
+12-30 18:33:48.651   465   615 I GalleryXR: decode pts_us=3700000 mono_ns=7343215503591
+12-30 18:33:48.651   465   615 I GalleryXR: draw pts_us=3683333 predicted_ns=7343231614200 mono_ns=7343215803956 eye=-1 clock_us=3685229
+12-30 18:33:48.664   465   615 I GalleryXR: draw pts_us=3683333 predicted_ns=7343245503107 mono_ns=7343228755832 eye=-1 clock_us=3699416
+12-30 18:33:48.678   465   615 I GalleryXR: decode pts_us=3716666 mono_ns=7343242505521
+12-30 18:33:48.678   465   615 I GalleryXR: draw pts_us=3700000 predicted_ns=7343259391945 mono_ns=7343242870938 eye=-1 clock_us=3712791
+12-30 18:33:48.692   465   615 I GalleryXR: decode pts_us=3733333 mono_ns=7343257088751
+12-30 18:33:48.693   465   615 I GalleryXR: draw pts_us=3716666 predicted_ns=7343273280870 mono_ns=7343257418387 eye=-1 clock_us=3727354
+12-30 18:33:48.693   465   615 I GalleryXR: AV clock_us=3727354 pts_us=3716666 paused=0 source=timestamp played=162113 written=171840 xruns=0 predicted_ns=7343273280870 mono_ns=7343256560210
+12-30 18:33:48.707   465   615 I GalleryXR: decode pts_us=3750000 mono_ns=7343271189742
+12-30 18:33:48.707   465   615 I GalleryXR: draw pts_us=3733333 predicted_ns=7343287169778 mono_ns=7343271562347 eye=-1 clock_us=3741437
+12-30 18:33:48.722   465   615 I GalleryXR: decode pts_us=3766666 mono_ns=7343286386098
+12-30 18:33:48.722   465   615 I GalleryXR: draw pts_us=3750000 predicted_ns=7343301058616 mono_ns=7343286728129 eye=-1 clock_us=3756666
+12-30 18:33:48.734   465   615 I GalleryXR: decode pts_us=3783333 mono_ns=7343298804849
+12-30 18:33:48.734   465   615 I GalleryXR: draw pts_us=3766666 predicted_ns=7343314947542 mono_ns=7343299112141 eye=-1 clock_us=3768416
+12-30 18:33:48.747   465   615 I GalleryXR: draw pts_us=3766666 predicted_ns=7343328836449 mono_ns=7343311900267 eye=-1 clock_us=3782583
+12-30 18:33:48.763   465   615 I GalleryXR: decode pts_us=3800000 mono_ns=7343327759696
+12-30 18:33:48.763   465   615 I GalleryXR: draw pts_us=3783333 predicted_ns=7343342725356 mono_ns=7343328152821 eye=-1 clock_us=3796000
+12-30 18:33:48.776   465   615 I GalleryXR: decode pts_us=3816666 mono_ns=7343340561520
+12-30 18:33:48.776   465   615 I GalleryXR: draw pts_us=3800000 predicted_ns=7343356614197 mono_ns=7343340926416 eye=-1 clock_us=3810750
+12-30 18:33:48.791   465   615 I GalleryXR: decode pts_us=3833333 mono_ns=7343355404022
+12-30 18:33:48.791   465   615 I GalleryXR: draw pts_us=3816666 predicted_ns=7343370503120 mono_ns=7343355816782 eye=-1 clock_us=3825000
+12-30 18:33:48.803   465   615 I GalleryXR: AImage=210 pts_us=3833333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:48.803   465   615 I GalleryXR: decode pts_us=3850000 mono_ns=7343368117408
+12-30 18:33:48.804   465   615 I GalleryXR: draw pts_us=3833333 predicted_ns=7343384392028 mono_ns=7343368517148 eye=-1 clock_us=3838125
+12-30 18:33:48.804   465   615 I GalleryXR: AV clock_us=3838125 pts_us=3833333 paused=0 source=timestamp played=167430 written=177600 xruns=0 predicted_ns=7343384392028 mono_ns=7343367332773
+12-30 18:33:48.816   465   615 I GalleryXR: decode pts_us=3866666 mono_ns=7343380767826
+12-30 18:33:48.816   465   615 I GalleryXR: draw pts_us=3850000 predicted_ns=7343398280865 mono_ns=7343381149493 eye=-1 clock_us=3850958
+12-30 18:33:48.830   465   615 I GalleryXR: draw pts_us=3850000 predicted_ns=7343412169791 mono_ns=7343395099182 eye=-1 clock_us=3865750
+12-30 18:33:48.857   465   615 I GalleryXR: decode pts_us=3883333 mono_ns=7343421448612
+12-30 18:33:48.857   465   615 I GalleryXR: decode pts_us=3900000 mono_ns=7343421529705
+12-30 18:33:48.857   465   615 I GalleryXR: draw pts_us=3866666 predicted_ns=7343426058698 mono_ns=7343421898768 eye=-1 clock_us=3890437
+12-30 18:33:48.859   465   615 I GalleryXR: draw pts_us=3883333 predicted_ns=7343439947571 mono_ns=7343423869601 eye=-1 clock_us=3893979
+12-30 18:33:48.872   465   615 I GalleryXR: decode pts_us=3916666 mono_ns=7343436926842
+12-30 18:33:48.873   465   615 I GalleryXR: draw pts_us=3900000 predicted_ns=7343453836462 mono_ns=7343437278926 eye=-1 clock_us=3907145
+12-30 18:33:48.888   465   615 I GalleryXR: decode pts_us=3933333 mono_ns=7343452261740
+12-30 18:33:48.888   465   615 I GalleryXR: draw pts_us=3916666 predicted_ns=7343467725439 mono_ns=7343452676375 eye=-1 clock_us=3920791
+12-30 18:33:48.900   465   615 I GalleryXR: decode pts_us=3950000 mono_ns=7343464396897
+12-30 18:33:48.900   465   615 I GalleryXR: draw pts_us=3933333 predicted_ns=7343481614189 mono_ns=7343464753720 eye=-1 clock_us=3934125
+12-30 18:33:48.912   465   615 I GalleryXR: draw pts_us=3933333 predicted_ns=7343495503133 mono_ns=7343476501950 eye=-1 clock_us=3947187
+12-30 18:33:48.912   465   615 I GalleryXR: AV clock_us=3947187 pts_us=3933333 paused=0 source=timestamp played=172665 written=183360 xruns=0 predicted_ns=7343495503133 mono_ns=7343476345284
+12-30 18:33:48.927   465   615 I GalleryXR: decode pts_us=3966666 mono_ns=7343491942837
+12-30 18:33:48.928   465   615 I GalleryXR: draw pts_us=3950000 predicted_ns=7343509392040 mono_ns=7343492312108 eye=-1 clock_us=3961375
+12-30 18:33:48.942   465   615 I GalleryXR: decode pts_us=3983333 mono_ns=7343506231276
+12-30 18:33:48.942   465   615 I GalleryXR: draw pts_us=3966666 predicted_ns=7343523280947 mono_ns=7343506598776 eye=-1 clock_us=3976354
+12-30 18:33:48.957   465   615 I GalleryXR: decode pts_us=4000000 mono_ns=7343521458570
+12-30 18:33:48.957   465   615 I GalleryXR: draw pts_us=3983333 predicted_ns=7343537169785 mono_ns=7343521876174 eye=-1 clock_us=3991687
+12-30 18:33:48.969   465   615 I GalleryXR: decode pts_us=4016666 mono_ns=7343533560446
+12-30 18:33:48.969   465   615 I GalleryXR: draw pts_us=4000000 predicted_ns=7343551058710 mono_ns=7343533900029 eye=-1 clock_us=4003354
+12-30 18:33:48.983   465   615 I GalleryXR: decode pts_us=4033333 mono_ns=7343548078572
+12-30 18:33:48.984   465   615 I GalleryXR: draw pts_us=4016666 predicted_ns=7343564947548 mono_ns=7343548437322 eye=-1 clock_us=4017541
+12-30 18:33:48.996   465   615 I GalleryXR: draw pts_us=4016666 predicted_ns=7343578836473 mono_ns=7343560389771 eye=-1 clock_us=4031041
+12-30 18:33:49.010   465   615 I GalleryXR: decode pts_us=4050000 mono_ns=7343574522429
+12-30 18:33:49.010   465   615 I GalleryXR: draw pts_us=4033333 predicted_ns=7343592725381 mono_ns=7343574885919 eye=-1 clock_us=4044229
+12-30 18:33:49.024   465   615 I GalleryXR: decode pts_us=4066666 mono_ns=7343588261076
+12-30 18:33:49.024   465   615 I GalleryXR: draw pts_us=4050000 predicted_ns=7343606614219 mono_ns=7343588620139 eye=-1 clock_us=4058562
+12-30 18:33:49.024   465   615 I GalleryXR: AV clock_us=4058562 pts_us=4050000 paused=0 source=timestamp played=178011 written=189120 xruns=0 predicted_ns=7343606614219 mono_ns=7343587744514
+12-30 18:33:49.040   465   615 I GalleryXR: decode pts_us=4083333 mono_ns=7343604453838
+12-30 18:33:49.040   465   615 I GalleryXR: draw pts_us=4066666 predicted_ns=7343620503145 mono_ns=7343604817067 eye=-1 clock_us=4074645
+12-30 18:33:49.053   465   615 I GalleryXR: decode pts_us=4100000 mono_ns=7343618062850
+12-30 18:33:49.054   465   615 I GalleryXR: draw pts_us=4083333 predicted_ns=7343634392052 mono_ns=7343618421965 eye=-1 clock_us=4086520
+12-30 18:33:49.064   465   615 I GalleryXR: draw pts_us=4083333 predicted_ns=7343648280890 mono_ns=7343628507174 eye=-1 clock_us=4099187
+12-30 18:33:49.079   465   615 I GalleryXR: decode pts_us=4116666 mono_ns=7343643424936
+12-30 18:33:49.079   465   615 I GalleryXR: draw pts_us=4100000 predicted_ns=7343662169815 mono_ns=7343643875196 eye=-1 clock_us=4112937
+12-30 18:33:49.094   465   615 I GalleryXR: decode pts_us=4133333 mono_ns=7343658326916
+12-30 18:33:49.094   465   615 I GalleryXR: draw pts_us=4116666 predicted_ns=7343676058723 mono_ns=7343658658062 eye=-1 clock_us=4128541
+12-30 18:33:49.108   465   615 I GalleryXR: decode pts_us=4150000 mono_ns=7343672760876
+12-30 18:33:49.108   465   615 I GalleryXR: draw pts_us=4133333 predicted_ns=7343689947631 mono_ns=7343673125355 eye=-1 clock_us=4142229
+12-30 18:33:49.121   465   615 I GalleryXR: decode pts_us=4166666 mono_ns=7343685999419
+12-30 18:33:49.122   465   615 I GalleryXR: draw pts_us=4150000 predicted_ns=7343703836538 mono_ns=7343686381815 eye=-1 clock_us=4156250
+12-30 18:33:49.135   465   615 I GalleryXR: decode pts_us=4183333 mono_ns=7343699553639
+12-30 18:33:49.135   465   615 I GalleryXR: draw pts_us=4166666 predicted_ns=7343717725376 mono_ns=7343699891139 eye=-1 clock_us=4169187
+12-30 18:33:49.135   465   615 I GalleryXR: AV clock_us=4169187 pts_us=4166666 paused=0 source=timestamp played=183321 written=192960 xruns=0 predicted_ns=7343717725376 mono_ns=7343698369941
+12-30 18:33:49.151   465   615 I GalleryXR: decode pts_us=4200000 mono_ns=7343716140724
+12-30 18:33:49.152   465   615 I GalleryXR: draw pts_us=4183333 predicted_ns=7343731614302 mono_ns=7343716537860 eye=-1 clock_us=4184250
+12-30 18:33:49.164   465   615 I GalleryXR: draw pts_us=4183333 predicted_ns=7343745503139 mono_ns=7343728455673 eye=-1 clock_us=4199125
+12-30 18:33:49.175   465   615 I GalleryXR: decode pts_us=4216666 mono_ns=7343740033643
+12-30 18:33:49.176   465   615 I GalleryXR: draw pts_us=4200000 predicted_ns=7343759392065 mono_ns=7343740394320 eye=-1 clock_us=4209687
+12-30 18:33:49.191   465   615 I GalleryXR: decode pts_us=4233333 mono_ns=7343755217239
+12-30 18:33:49.191   465   615 I GalleryXR: draw pts_us=4216666 predicted_ns=7343773280973 mono_ns=7343755614582 eye=-1 clock_us=4224979
+12-30 18:33:49.204   465   615 I GalleryXR: decode pts_us=4250000 mono_ns=7343768814427
+12-30 18:33:49.205   465   615 I GalleryXR: draw pts_us=4233333 predicted_ns=7343787169810 mono_ns=7343769222188 eye=-1 clock_us=4238937
+12-30 18:33:49.218   465   615 I GalleryXR: decode pts_us=4266666 mono_ns=7343782844377
+12-30 18:33:49.219   465   615 I GalleryXR: draw pts_us=4250000 predicted_ns=7343801058735 mono_ns=7343783210523 eye=-1 clock_us=4252645
+12-30 18:33:49.233   465   615 I GalleryXR: decode pts_us=4283333 mono_ns=7343797995264
+12-30 18:33:49.234   465   615 I GalleryXR: draw pts_us=4266666 predicted_ns=7343814947646 mono_ns=7343798350628 eye=-1 clock_us=4267520
+12-30 18:33:49.246   465   615 I GalleryXR: draw pts_us=4266666 predicted_ns=7343828836481 mono_ns=7343810159744 eye=-1 clock_us=4280812
+12-30 18:33:49.246   465   615 I GalleryXR: AV clock_us=4280812 pts_us=4266666 paused=0 source=timestamp played=188679 written=198720 xruns=0 predicted_ns=7343828836481 mono_ns=7343810020473
+12-30 18:33:49.260   465   615 I GalleryXR: decode pts_us=4300000 mono_ns=7343824196412
+12-30 18:33:49.260   465   615 I GalleryXR: draw pts_us=4283333 predicted_ns=7343842725407 mono_ns=7343824535683 eye=-1 clock_us=4294145
+12-30 18:33:49.274   465   615 I GalleryXR: decode pts_us=4316666 mono_ns=7343838239747
+12-30 18:33:49.274   465   615 I GalleryXR: draw pts_us=4300000 predicted_ns=7343856614314 mono_ns=7343838557559 eye=-1 clock_us=4308250
+12-30 18:33:49.289   465   615 I GalleryXR: decode pts_us=4333333 mono_ns=7343853692457
+12-30 18:33:49.289   465   615 I GalleryXR: draw pts_us=4316666 predicted_ns=7343870503151 mono_ns=7343854012040 eye=-1 clock_us=4324062
+12-30 18:33:49.302   465   615 I GalleryXR: AImage=240 pts_us=4333333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:49.304   465   615 I GalleryXR: decode pts_us=4350000 mono_ns=7343868462614
+12-30 18:33:49.304   465   615 I GalleryXR: draw pts_us=4333333 predicted_ns=7343884392080 mono_ns=7343868856260 eye=-1 clock_us=4336958
+12-30 18:33:49.316   465   615 I GalleryXR: decode pts_us=4366666 mono_ns=7343881008553
+12-30 18:33:49.317   465   615 I GalleryXR: draw pts_us=4350000 predicted_ns=7343898280985 mono_ns=7343881376157 eye=-1 clock_us=4350854
+12-30 18:33:49.328   465   615 I GalleryXR: draw pts_us=4350000 predicted_ns=7343912169822 mono_ns=7343893083607 eye=-1 clock_us=4363770
+12-30 18:33:49.345   465   615 I GalleryXR: decode pts_us=4383333 mono_ns=7343909574598
+12-30 18:33:49.345   465   615 I GalleryXR: draw pts_us=4366666 predicted_ns=7343926058751 mono_ns=7343909899858 eye=-1 clock_us=4379208
+12-30 18:33:49.359   465   615 I GalleryXR: decode pts_us=4400000 mono_ns=7343923856474
+12-30 18:33:49.360   465   615 I GalleryXR: draw pts_us=4383333 predicted_ns=7343939947656 mono_ns=7343924177360 eye=-1 clock_us=4394270
+12-30 18:33:49.360   465   615 I GalleryXR: AV clock_us=4394270 pts_us=4383333 paused=0 source=timestamp played=194125 written=204480 xruns=0 predicted_ns=7343939947656 mono_ns=7343923473141
+12-30 18:33:49.372   465   615 I GalleryXR: decode pts_us=4416666 mono_ns=7343936296475
+12-30 18:33:49.372   465   615 I GalleryXR: draw pts_us=4400000 predicted_ns=7343953836493 mono_ns=7343936558611 eye=-1 clock_us=4406666
+12-30 18:33:49.386   465   615 I GalleryXR: decode pts_us=4433333 mono_ns=7343950465175
+12-30 18:33:49.386   465   615 I GalleryXR: draw pts_us=4416666 predicted_ns=7343967725489 mono_ns=7343950829289 eye=-1 clock_us=4420708
+12-30 18:33:49.386   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=300 PTS=4416666 predicted_ns=7343967725489 eye_order=-1,-1
+12-30 18:33:49.401   465   615 I GalleryXR: decode pts_us=4450000 mono_ns=7343965264968
+12-30 18:33:49.401   465   615 I GalleryXR: draw pts_us=4433333 predicted_ns=7343981614309 mono_ns=7343965517832 eye=-1 clock_us=4435229
+12-30 18:33:49.414   465   615 I GalleryXR: draw pts_us=4433333 predicted_ns=7343995503164 mono_ns=7343978162677 eye=-1 clock_us=4448875
+12-30 18:33:49.430   465   615 I GalleryXR: decode pts_us=4466666 mono_ns=7343994440335
+12-30 18:33:49.430   465   615 I GalleryXR: draw pts_us=4450000 predicted_ns=7344009392090 mono_ns=7343994708825 eye=-1 clock_us=4463208
+12-30 18:33:49.442   465   615 I GalleryXR: decode pts_us=4483333 mono_ns=7344006469451
+12-30 18:33:49.442   465   615 I GalleryXR: draw pts_us=4466666 predicted_ns=7344023280998 mono_ns=7344006725753 eye=-1 clock_us=4476895
+12-30 18:33:49.454   465   615 I GalleryXR: decode pts_us=4500000 mono_ns=7344019117057
+12-30 18:33:49.455   465   615 I GalleryXR: draw pts_us=4483333 predicted_ns=7344037169905 mono_ns=7344019443307 eye=-1 clock_us=4489604
+12-30 18:33:49.470   465   615 I GalleryXR: decode pts_us=4516666 mono_ns=7344034578673
+12-30 18:33:49.470   465   615 I GalleryXR: draw pts_us=4500000 predicted_ns=7344051058742 mono_ns=7344034831121 eye=-1 clock_us=4505020
+12-30 18:33:49.470   465   615 I GalleryXR: AV clock_us=4505020 pts_us=4500000 paused=0 source=timestamp played=199441 written=210240 xruns=0 predicted_ns=7344051058742 mono_ns=7344034196277
+12-30 18:33:49.485   465   615 I GalleryXR: decode pts_us=4533333 mono_ns=7344049361539
+12-30 18:33:49.485   465   615 I GalleryXR: draw pts_us=4516666 predicted_ns=7344064947668 mono_ns=7344049614299 eye=-1 clock_us=4519770
+12-30 18:33:49.497   465   615 I GalleryXR: draw pts_us=4516666 predicted_ns=7344078836576 mono_ns=7344062042165 eye=-1 clock_us=4532750
+12-30 18:33:49.512   465   615 I GalleryXR: decode pts_us=4550000 mono_ns=7344076823260
+12-30 18:33:49.512   465   615 I GalleryXR: draw pts_us=4533333 predicted_ns=7344092725413 mono_ns=7344077111958 eye=-1 clock_us=4546291
+12-30 18:33:49.525   465   615 I GalleryXR: decode pts_us=4566666 mono_ns=7344089858522
+12-30 18:33:49.525   465   615 I GalleryXR: draw pts_us=4550000 predicted_ns=7344106614339 mono_ns=7344090129303 eye=-1 clock_us=4559979
+12-30 18:33:49.539   465   615 I GalleryXR: decode pts_us=4583333 mono_ns=7344103316752
+12-30 18:33:49.539   465   615 I GalleryXR: draw pts_us=4566666 predicted_ns=7344120503246 mono_ns=7344103583992 eye=-1 clock_us=4573458
+12-30 18:33:49.554   465   615 I GalleryXR: decode pts_us=4600000 mono_ns=7344118488837
+12-30 18:33:49.554   465   615 I GalleryXR: draw pts_us=4583333 predicted_ns=7344134392087 mono_ns=7344118757900 eye=-1 clock_us=4588479
+12-30 18:33:49.570   465   615 I GalleryXR: decode pts_us=4616666 mono_ns=7344135131547
+12-30 18:33:49.571   465   615 I GalleryXR: draw pts_us=4600000 predicted_ns=7344148281010 mono_ns=7344135465714 eye=-1 clock_us=4603875
+12-30 18:33:49.580   465   615 I GalleryXR: draw pts_us=4600000 predicted_ns=7344162169918 mono_ns=7344145101080 eye=-1 clock_us=4615812
+12-30 18:33:49.580   465   615 I GalleryXR: AV clock_us=4615812 pts_us=4600000 paused=0 source=timestamp played=204759 written=216000 xruns=0 predicted_ns=7344162169918 mono_ns=7344144981027
+12-30 18:33:49.595   465   615 I GalleryXR: decode pts_us=4633333 mono_ns=7344159507800
+12-30 18:33:49.595   465   615 I GalleryXR: draw pts_us=4616666 predicted_ns=7344176058755 mono_ns=7344159832748 eye=-1 clock_us=4629375
+12-30 18:33:49.609   465   615 I GalleryXR: decode pts_us=4650000 mono_ns=7344174071395
+12-30 18:33:49.610   465   615 I GalleryXR: draw pts_us=4633333 predicted_ns=7344189947681 mono_ns=7344174361551 eye=-1 clock_us=4644000
+12-30 18:33:49.623   465   615 I GalleryXR: decode pts_us=4666666 mono_ns=7344187323167
+12-30 18:33:49.623   465   615 I GalleryXR: draw pts_us=4650000 predicted_ns=7344203836588 mono_ns=7344187653219 eye=-1 clock_us=4657708
+12-30 18:33:49.637   465   615 I GalleryXR: decode pts_us=4683333 mono_ns=7344201586085
+12-30 18:33:49.637   465   615 I GalleryXR: draw pts_us=4666666 predicted_ns=7344217725426 mono_ns=7344201900460 eye=-1 clock_us=4671291
+12-30 18:33:49.652   465   615 I GalleryXR: decode pts_us=4700000 mono_ns=7344216656035
+12-30 18:33:49.652   465   615 I GalleryXR: draw pts_us=4683333 predicted_ns=7344231614351 mono_ns=7344216981868 eye=-1 clock_us=4685229
+12-30 18:33:49.664   465   615 I GalleryXR: draw pts_us=4683333 predicted_ns=7344245503259 mono_ns=7344228363015 eye=-1 clock_us=4699083
+12-30 18:33:49.679   465   615 I GalleryXR: decode pts_us=4716666 mono_ns=7344244060360
+12-30 18:33:49.680   465   615 I GalleryXR: draw pts_us=4700000 predicted_ns=7344259392097 mono_ns=7344244413642 eye=-1 clock_us=4714375
+12-30 18:33:49.692   465   615 I GalleryXR: decode pts_us=4733333 mono_ns=7344257154372
+12-30 18:33:49.693   465   615 I GalleryXR: draw pts_us=4716666 predicted_ns=7344273281023 mono_ns=7344257474320 eye=-1 clock_us=4727437
+12-30 18:33:49.693   465   615 I GalleryXR: AV clock_us=4727437 pts_us=4716666 paused=0 source=timestamp played=210117 written=219840 xruns=0 predicted_ns=7344273281023 mono_ns=7344256609424
+12-30 18:33:49.705   465   615 I GalleryXR: decode pts_us=4750000 mono_ns=7344269574529
+12-30 18:33:49.705   465   615 I GalleryXR: draw pts_us=4733333 predicted_ns=7344287169930 mono_ns=7344269892290 eye=-1 clock_us=4739937
+12-30 18:33:49.720   465   615 I GalleryXR: decode pts_us=4766666 mono_ns=7344284296718
+12-30 18:33:49.720   465   615 I GalleryXR: draw pts_us=4750000 predicted_ns=7344301058768 mono_ns=7344284636927 eye=-1 clock_us=4754687
+12-30 18:33:49.734   465   615 I GalleryXR: decode pts_us=4783333 mono_ns=7344299108230
+12-30 18:33:49.735   465   615 I GalleryXR: draw pts_us=4766666 predicted_ns=7344314947763 mono_ns=7344299477918 eye=-1 clock_us=4768687
+12-30 18:33:49.748   465   615 I GalleryXR: draw pts_us=4766666 predicted_ns=7344328836583 mono_ns=7344312355732 eye=-1 clock_us=4783083
+12-30 18:33:49.762   465   615 I GalleryXR: decode pts_us=4800000 mono_ns=7344326684691
+12-30 18:33:49.762   465   615 I GalleryXR: draw pts_us=4783333 predicted_ns=7344342725438 mono_ns=7344326990993 eye=-1 clock_us=4795979
+12-30 18:33:49.776   465   615 I GalleryXR: decode pts_us=4816666 mono_ns=7344340262557
+12-30 18:33:49.776   465   615 I GalleryXR: draw pts_us=4800000 predicted_ns=7344356614364 mono_ns=7344340560630 eye=-1 clock_us=4810666
+12-30 18:33:49.789   465   615 I GalleryXR: decode pts_us=4833333 mono_ns=7344353952819
+12-30 18:33:49.790   465   615 I GalleryXR: draw pts_us=4816666 predicted_ns=7344370503272 mono_ns=7344354267090 eye=-1 clock_us=4823916
+12-30 18:33:49.805   465   615 I GalleryXR: AImage=270 pts_us=4833333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:49.805   465   615 I GalleryXR: decode pts_us=4850000 mono_ns=7344369407144
+12-30 18:33:49.805   465   615 I GalleryXR: draw pts_us=4833333 predicted_ns=7344384392179 mono_ns=7344369789227 eye=-1 clock_us=4839625
+12-30 18:33:49.805   465   615 I GalleryXR: AV clock_us=4839625 pts_us=4833333 paused=0 source=timestamp played=215502 written=225600 xruns=0 predicted_ns=7344384392179 mono_ns=7344368805164
+12-30 18:33:49.817   465   615 I GalleryXR: decode pts_us=4866666 mono_ns=7344381324072
+12-30 18:33:49.817   465   615 I GalleryXR: draw pts_us=4850000 predicted_ns=7344398281017 mono_ns=7344381622561 eye=-1 clock_us=4851645
+12-30 18:33:49.830   465   615 I GalleryXR: draw pts_us=4850000 predicted_ns=7344412169942 mono_ns=7344394431261 eye=-1 clock_us=4865125
+12-30 18:33:49.847   465   615 I GalleryXR: decode pts_us=4883333 mono_ns=7344411443189
+12-30 18:33:49.847   465   615 I GalleryXR: draw pts_us=4866666 predicted_ns=7344426058850 mono_ns=7344411761106 eye=-1 clock_us=4879770
+12-30 18:33:49.859   465   615 I GalleryXR: decode pts_us=4900000 mono_ns=7344424106628
+12-30 18:33:49.860   465   615 I GalleryXR: draw pts_us=4883333 predicted_ns=7344439947687 mono_ns=7344424419649 eye=-1 clock_us=4894020
+12-30 18:33:49.874   465   615 I GalleryXR: decode pts_us=4916666 mono_ns=7344438676317
+12-30 18:33:49.874   465   615 I GalleryXR: draw pts_us=4900000 predicted_ns=7344453836683 mono_ns=7344438976317 eye=-1 clock_us=4908208
+12-30 18:33:49.888   465   615 I GalleryXR: decode pts_us=4933333 mono_ns=7344452546371
+12-30 18:33:49.888   465   615 I GalleryXR: draw pts_us=4916666 predicted_ns=7344467725503 mono_ns=7344452903194 eye=-1 clock_us=4922875
+12-30 18:33:49.901   465   615 I GalleryXR: decode pts_us=4950000 mono_ns=7344465247153
+12-30 18:33:49.901   465   615 I GalleryXR: draw pts_us=4933333 predicted_ns=7344481614358 mono_ns=7344465599966 eye=-1 clock_us=4935062
+12-30 18:33:49.913   465   615 I GalleryXR: draw pts_us=4933333 predicted_ns=7344495503284 mono_ns=7344477406008 eye=-1 clock_us=4948083
+12-30 18:33:49.913   465   615 I GalleryXR: AV clock_us=4948083 pts_us=4933333 paused=0 source=timestamp played=220708 written=231360 xruns=0 predicted_ns=7344495503284 mono_ns=7344477254863
+12-30 18:33:49.928   465   615 I GalleryXR: decode pts_us=4966666 mono_ns=7344492841062
+12-30 18:33:49.929   465   615 I GalleryXR: draw pts_us=4950000 predicted_ns=7344509392191 mono_ns=7344493219708 eye=-1 clock_us=4962229
+12-30 18:33:49.942   465   615 I GalleryXR: decode pts_us=4983333 mono_ns=7344506371532
+12-30 18:33:49.942   465   615 I GalleryXR: draw pts_us=4966666 predicted_ns=7344523281029 mono_ns=7344506778616 eye=-1 clock_us=4976500
+12-30 18:33:49.955   465   615 I GalleryXR: decode pts_us=5000000 mono_ns=7344519902679
+12-30 18:33:49.956   465   615 I GalleryXR: draw pts_us=4983333 predicted_ns=7344537169954 mono_ns=7344520406169 eye=-1 clock_us=4989979
+12-30 18:33:49.971   465   615 I GalleryXR: decode pts_us=5016666 mono_ns=7344535538827
+12-30 18:33:49.971   465   615 I GalleryXR: draw pts_us=5000000 predicted_ns=7344551058862 mono_ns=7344535891848 eye=-1 clock_us=5004104
+12-30 18:33:49.984   465   615 I GalleryXR: decode pts_us=5033333 mono_ns=7344549070599
+12-30 18:33:49.985   465   615 I GalleryXR: draw pts_us=5016666 predicted_ns=7344564947770 mono_ns=7344549486120 eye=-1 clock_us=5018541
+12-30 18:33:49.997   465   615 I GalleryXR: draw pts_us=5016666 predicted_ns=7344578836608 mono_ns=7344561993986 eye=-1 clock_us=5032645
+12-30 18:33:50.011   465   615 I GalleryXR: decode pts_us=5050000 mono_ns=7344575483206
+12-30 18:33:50.011   465   615 I GalleryXR: draw pts_us=5033333 predicted_ns=7344592725534 mono_ns=7344575898466 eye=-1 clock_us=5045104
+12-30 18:33:50.025   465   615 I GalleryXR: decode pts_us=5066666 mono_ns=7344589371020
+12-30 18:33:50.025   465   615 I GalleryXR: draw pts_us=5050000 predicted_ns=7344606614371 mono_ns=7344589740447 eye=-1 clock_us=5059645
+12-30 18:33:50.025   465   615 I GalleryXR: AV clock_us=5059645 pts_us=5050000 paused=0 source=timestamp played=226063 written=237120 xruns=0 predicted_ns=7344606614371 mono_ns=7344588821853
+12-30 18:33:50.038   465   615 I GalleryXR: decode pts_us=5083333 mono_ns=7344603156646
+12-30 18:33:50.039   465   615 I GalleryXR: draw pts_us=5066666 predicted_ns=7344620503297 mono_ns=7344603558677 eye=-1 clock_us=5073458
+12-30 18:33:50.053   465   615 I GalleryXR: decode pts_us=5100000 mono_ns=7344617523783
+12-30 18:33:50.053   465   615 I GalleryXR: draw pts_us=5083333 predicted_ns=7344634392204 mono_ns=7344617751387 eye=-1 clock_us=5087583
+12-30 18:33:50.068   465   615 I GalleryXR: decode pts_us=5116666 mono_ns=7344632203316
+12-30 18:33:50.068   465   615 I GalleryXR: draw pts_us=5100000 predicted_ns=7344648281041 mono_ns=7344632520139 eye=-1 clock_us=5102104
+12-30 18:33:50.081   465   615 I GalleryXR: draw pts_us=5100000 predicted_ns=7344662169967 mono_ns=7344645212952 eye=-1 clock_us=5115875
+12-30 18:33:50.096   465   615 I GalleryXR: decode pts_us=5133333 mono_ns=7344660778787
+12-30 18:33:50.096   465   615 I GalleryXR: draw pts_us=5116666 predicted_ns=7344676058875 mono_ns=7344661131391 eye=-1 clock_us=5129250
+12-30 18:33:50.108   465   615 I GalleryXR: decode pts_us=5150000 mono_ns=7344673137486
+12-30 18:33:50.109   465   615 I GalleryXR: draw pts_us=5133333 predicted_ns=7344689947712 mono_ns=7344673506966 eye=-1 clock_us=5143416
+12-30 18:33:50.123   465   615 I GalleryXR: decode pts_us=5166666 mono_ns=7344687316498
+12-30 18:33:50.123   465   615 I GalleryXR: draw pts_us=5150000 predicted_ns=7344703836638 mono_ns=7344687627019 eye=-1 clock_us=5157687
+12-30 18:33:50.136   465   615 I GalleryXR: decode pts_us=5183333 mono_ns=7344700680927
+12-30 18:33:50.136   465   615 I GalleryXR: draw pts_us=5166666 predicted_ns=7344717725546 mono_ns=7344700957281 eye=-1 clock_us=5170979
+12-30 18:33:50.136   465   615 I GalleryXR: AV clock_us=5170979 pts_us=5166666 paused=0 source=timestamp played=231407 written=240960 xruns=0 predicted_ns=7344717725546 mono_ns=7344700176083
+12-30 18:33:50.150   465   615 I GalleryXR: decode pts_us=5200000 mono_ns=7344714894365
+12-30 18:33:50.151   465   615 I GalleryXR: draw pts_us=5183333 predicted_ns=7344731614383 mono_ns=7344715197334 eye=-1 clock_us=5184500
+12-30 18:33:50.164   465   615 I GalleryXR: draw pts_us=5183333 predicted_ns=7344745503379 mono_ns=7344728473273 eye=-1 clock_us=5199166
+12-30 18:33:50.178   465   615 I GalleryXR: decode pts_us=5216666 mono_ns=7344743128587
+12-30 18:33:50.179   465   615 I GalleryXR: draw pts_us=5200000 predicted_ns=7344759392199 mono_ns=7344743447285 eye=-1 clock_us=5212395
+12-30 18:33:50.192   465   615 I GalleryXR: decode pts_us=5233333 mono_ns=7344756702547
+12-30 18:33:50.192   465   615 I GalleryXR: draw pts_us=5216666 predicted_ns=7344773281125 mono_ns=7344756998172 eye=-1 clock_us=5226645
+12-30 18:33:50.216   465   615 I GalleryXR: decode pts_us=5250000 mono_ns=7344780922341
+12-30 18:33:50.216   465   615 I GalleryXR: decode pts_us=5266666 mono_ns=7344780994997
+12-30 18:33:50.217   465   615 I GalleryXR: draw pts_us=5233333 predicted_ns=7344787169961 mono_ns=7344781278487 eye=-1 clock_us=5250895
+12-30 18:33:50.219   465   615 I GalleryXR: draw pts_us=5250000 predicted_ns=7344801058904 mono_ns=7344784069945 eye=-1 clock_us=5254166
+12-30 18:33:50.219   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=360 PTS=5250000 predicted_ns=7344801058904 eye_order=-1,-1
+12-30 18:33:50.234   465   615 I GalleryXR: decode pts_us=5283333 mono_ns=7344799001926
+12-30 18:33:50.235   465   615 I GalleryXR: draw pts_us=5266666 predicted_ns=7344814947795 mono_ns=7344799339113 eye=-1 clock_us=5268083
+12-30 18:33:50.246   465   615 I GalleryXR: draw pts_us=5266666 predicted_ns=7344828836702 mono_ns=7344810778750 eye=-1 clock_us=5281458
+12-30 18:33:50.246   465   615 I GalleryXR: AV clock_us=5281458 pts_us=5266666 paused=0 source=timestamp played=236710 written=246720 xruns=0 predicted_ns=7344828836702 mono_ns=7344810646719
+12-30 18:33:50.261   465   615 I GalleryXR: decode pts_us=5300000 mono_ns=7344825282293
+12-30 18:33:50.261   465   615 I GalleryXR: draw pts_us=5283333 predicted_ns=7344842725540 mono_ns=7344825631043 eye=-1 clock_us=5294854
+12-30 18:33:50.274   465   615 I GalleryXR: decode pts_us=5316666 mono_ns=7344838279169
+12-30 18:33:50.274   465   615 I GalleryXR: draw pts_us=5300000 predicted_ns=7344856614466 mono_ns=7344838593753 eye=-1 clock_us=5308583
+12-30 18:33:50.288   465   615 I GalleryXR: decode pts_us=5333333 mono_ns=7344852795838
+12-30 18:33:50.288   465   615 I GalleryXR: draw pts_us=5316666 predicted_ns=7344870503303 mono_ns=7344853091931 eye=-1 clock_us=5322708
+12-30 18:33:50.303   465   615 I GalleryXR: AImage=300 pts_us=5333333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:50.303   465   615 I GalleryXR: decode pts_us=5350000 mono_ns=7344867586308
+12-30 18:33:50.303   465   615 I GalleryXR: draw pts_us=5333333 predicted_ns=7344884392229 mono_ns=7344867933495 eye=-1 clock_us=5337750
+12-30 18:33:50.318   465   615 I GalleryXR: decode pts_us=5366666 mono_ns=7344882716309
+12-30 18:33:50.318   465   615 I GalleryXR: draw pts_us=5350000 predicted_ns=7344898281136 mono_ns=7344883015684 eye=-1 clock_us=5353041
+12-30 18:33:50.330   465   615 I GalleryXR: draw pts_us=5350000 predicted_ns=7344912169974 mono_ns=7344894467404 eye=-1 clock_us=5365166
+12-30 18:33:50.345   465   615 I GalleryXR: decode pts_us=5383333 mono_ns=7344909220531
+12-30 18:33:50.345   465   615 I GalleryXR: draw pts_us=5366666 predicted_ns=7344926058900 mono_ns=7344909578708 eye=-1 clock_us=5378333
+12-30 18:33:50.357   465   615 I GalleryXR: decode pts_us=5400000 mono_ns=7344922085897
+12-30 18:33:50.358   465   615 I GalleryXR: draw pts_us=5383333 predicted_ns=7344939947808 mono_ns=7344922398917 eye=-1 clock_us=5391979
+12-30 18:33:50.358   465   615 I GalleryXR: AV clock_us=5391979 pts_us=5383333 paused=0 source=timestamp played=242015 written=252480 xruns=0 predicted_ns=7344939947808 mono_ns=7344921154230
+12-30 18:33:50.373   465   615 I GalleryXR: decode pts_us=5416666 mono_ns=7344937301211
+12-30 18:33:50.373   465   615 I GalleryXR: draw pts_us=5400000 predicted_ns=7344953836645 mono_ns=7344937605638 eye=-1 clock_us=5405750
+12-30 18:33:50.373   465   615 I LookXR  : xr_runtime::runtime: Stereo frames=540 elapsed=7.58s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.024151266, y: 0.43991378, z: 0.8963682, w: 0.049160488 }, position: Vector3f { x: 0.034228183, y: -0.0031751536, z: 0.003755899 } }
+12-30 18:33:50.386   465   615 I GalleryXR: decode pts_us=5433333 mono_ns=7344950837306
+12-30 18:33:50.387   465   615 I GalleryXR: draw pts_us=5416666 predicted_ns=7344967725571 mono_ns=7344951262827 eye=-1 clock_us=5421062
+12-30 18:33:50.399   465   615 I GalleryXR: decode pts_us=5450000 mono_ns=7344963212307
+12-30 18:33:50.399   465   615 I GalleryXR: draw pts_us=5433333 predicted_ns=7344981614478 mono_ns=7344963463609 eye=-1 clock_us=5433375
+12-30 18:33:50.413   465   615 I GalleryXR: draw pts_us=5433333 predicted_ns=7344995503386 mono_ns=7344977266944 eye=-1 clock_us=5448000
+12-30 18:33:50.428   465   615 I GalleryXR: decode pts_us=5466666 mono_ns=7344992881789
+12-30 18:33:50.428   465   615 I GalleryXR: draw pts_us=5450000 predicted_ns=7345009392223 mono_ns=7344993119133 eye=-1 clock_us=5462770
+12-30 18:33:50.443   465   615 I GalleryXR: decode pts_us=5483333 mono_ns=7345007236165
+12-30 18:33:50.443   465   615 I GalleryXR: draw pts_us=5466666 predicted_ns=7345023281219 mono_ns=7345007494238 eye=-1 clock_us=5477666
+12-30 18:33:50.455   465   615 I GalleryXR: decode pts_us=5500000 mono_ns=7345019970125
+12-30 18:33:50.456   465   615 I GalleryXR: draw pts_us=5483333 predicted_ns=7345037169968 mono_ns=7345020277260 eye=-1 clock_us=5490333
+12-30 18:33:50.470   465   615 I GalleryXR: decode pts_us=5516666 mono_ns=7345034234554
+12-30 18:33:50.470   465   615 I GalleryXR: draw pts_us=5500000 predicted_ns=7345051058912 mono_ns=7345034563929 eye=-1 clock_us=5504125
+12-30 18:33:50.470   465   615 I GalleryXR: AV clock_us=5504125 pts_us=5500000 paused=0 source=timestamp played=247398 written=258240 xruns=0 predicted_ns=7345051058912 mono_ns=7345033347783
+12-30 18:33:50.484   465   615 I GalleryXR: decode pts_us=5533333 mono_ns=7345048649920
+12-30 18:33:50.484   465   615 I GalleryXR: draw pts_us=5516666 predicted_ns=7345064947820 mono_ns=7345049008722 eye=-1 clock_us=5518125
+12-30 18:33:50.496   465   615 I GalleryXR: draw pts_us=5516666 predicted_ns=7345078836657 mono_ns=7345060722942 eye=-1 clock_us=5531375
+12-30 18:33:50.512   465   615 I GalleryXR: decode pts_us=5550000 mono_ns=7345077107579
+12-30 18:33:50.513   465   615 I GalleryXR: draw pts_us=5533333 predicted_ns=7345092725583 mono_ns=7345077465756 eye=-1 clock_us=5545583
+12-30 18:33:50.527   465   615 I GalleryXR: decode pts_us=5566666 mono_ns=7345092009768
+12-30 18:33:50.528   465   615 I GalleryXR: draw pts_us=5550000 predicted_ns=7345106614491 mono_ns=7345092343674 eye=-1 clock_us=5562208
+12-30 18:33:50.539   465   615 I GalleryXR: decode pts_us=5583333 mono_ns=7345104097217
+12-30 18:33:50.540   465   615 I GalleryXR: draw pts_us=5566666 predicted_ns=7345120503469 mono_ns=7345104474352 eye=-1 clock_us=5574229
+12-30 18:33:50.552   465   615 I GalleryXR: decode pts_us=5600000 mono_ns=7345116650187
+12-30 18:33:50.552   465   615 I GalleryXR: draw pts_us=5583333 predicted_ns=7345134392218 mono_ns=7345116928416 eye=-1 clock_us=5586395
+12-30 18:33:50.567   465   615 I GalleryXR: decode pts_us=5616666 mono_ns=7345131377480
+12-30 18:33:50.567   465   615 I GalleryXR: draw pts_us=5600000 predicted_ns=7345148281232 mono_ns=7345131743574 eye=-1 clock_us=5600958
+12-30 18:33:50.580   465   615 I GalleryXR: draw pts_us=5600000 predicted_ns=7345162170121 mono_ns=7345144471648 eye=-1 clock_us=5615020
+12-30 18:33:50.580   465   615 I GalleryXR: AV clock_us=5615020 pts_us=5600000 paused=0 source=timestamp played=252721 written=264000 xruns=0 predicted_ns=7345162170121 mono_ns=7345144327273
+12-30 18:33:50.594   465   615 I GalleryXR: decode pts_us=5633333 mono_ns=7345159083524
+12-30 18:33:50.595   465   615 I GalleryXR: draw pts_us=5616666 predicted_ns=7345176058889 mono_ns=7345159490608 eye=-1 clock_us=5628437
+12-30 18:33:50.608   465   615 I GalleryXR: decode pts_us=5650000 mono_ns=7345172905765
+12-30 18:33:50.609   465   615 I GalleryXR: draw pts_us=5633333 predicted_ns=7345189947832 mono_ns=7345173237588 eye=-1 clock_us=5642979
+12-30 18:33:50.622   465   615 I GalleryXR: decode pts_us=5666666 mono_ns=7345186379412
+12-30 18:33:50.622   465   615 I GalleryXR: draw pts_us=5650000 predicted_ns=7345203836740 mono_ns=7345186776131 eye=-1 clock_us=5656458
+12-30 18:33:50.638   465   615 I GalleryXR: decode pts_us=5683333 mono_ns=7345202743945
+12-30 18:33:50.638   465   615 I GalleryXR: draw pts_us=5666666 predicted_ns=7345217725578 mono_ns=7345203112279 eye=-1 clock_us=5672416
+12-30 18:33:50.652   465   615 I GalleryXR: decode pts_us=5700000 mono_ns=7345216420978
+12-30 18:33:50.652   465   615 I GalleryXR: draw pts_us=5683333 predicted_ns=7345231614503 mono_ns=7345216796134 eye=-1 clock_us=5684395
+12-30 18:33:50.663   465   615 I GalleryXR: draw pts_us=5683333 predicted_ns=7345245503481 mono_ns=7345227816604 eye=-1 clock_us=5698416
+12-30 18:33:50.679   465   615 I GalleryXR: decode pts_us=5716666 mono_ns=7345243465304
+12-30 18:33:50.679   465   615 I GalleryXR: draw pts_us=5700000 predicted_ns=7345259392231 mono_ns=7345243834418 eye=-1 clock_us=5712791
+12-30 18:33:50.692   465   615 I GalleryXR: decode pts_us=5733333 mono_ns=7345257145982
+12-30 18:33:50.693   465   615 I GalleryXR: draw pts_us=5716666 predicted_ns=7345273281174 mono_ns=7345257503378 eye=-1 clock_us=5727312
+12-30 18:33:50.693   465   615 I GalleryXR: AV clock_us=5727312 pts_us=5716666 paused=0 source=timestamp played=258111 written=267840 xruns=0 predicted_ns=7345273281174 mono_ns=7345256551867
+12-30 18:33:50.706   465   615 I GalleryXR: decode pts_us=5750000 mono_ns=7345270927546
+12-30 18:33:50.707   465   615 I GalleryXR: draw pts_us=5733333 predicted_ns=7345287170082 mono_ns=7345271425827 eye=-1 clock_us=5740645
+12-30 18:33:50.721   465   615 I GalleryXR: decode pts_us=5766666 mono_ns=7345285381193
+12-30 18:33:50.721   465   615 I GalleryXR: draw pts_us=5750000 predicted_ns=7345301058989 mono_ns=7345285769787 eye=-1 clock_us=5754666
+12-30 18:33:50.733   465   615 I GalleryXR: decode pts_us=5783333 mono_ns=7345297493174
+12-30 18:33:50.733   465   615 I GalleryXR: draw pts_us=5766666 predicted_ns=7345314947827 mono_ns=7345297860674 eye=-1 clock_us=5767666
+12-30 18:33:50.747   465   615 I GalleryXR: draw pts_us=5766666 predicted_ns=7345328836752 mono_ns=7345311249998 eye=-1 clock_us=5781833
+12-30 18:33:50.765   465   615 I GalleryXR: decode pts_us=5800000 mono_ns=7345329618177
+12-30 18:33:50.765   465   615 I GalleryXR: draw pts_us=5783333 predicted_ns=7345342725590 mono_ns=7345330024895 eye=-1 clock_us=5797895
+12-30 18:33:50.776   465   615 I GalleryXR: decode pts_us=5816666 mono_ns=7345340456459
+12-30 18:33:50.776   465   615 I GalleryXR: draw pts_us=5800000 predicted_ns=7345356614515 mono_ns=7345340848438 eye=-1 clock_us=5810604
+12-30 18:33:50.790   465   615 I GalleryXR: decode pts_us=5833333 mono_ns=7345354756408
+12-30 18:33:50.790   465   615 I GalleryXR: draw pts_us=5816666 predicted_ns=7345370503423 mono_ns=7345355133804 eye=-1 clock_us=5824958
+12-30 18:33:50.803   465   615 I GalleryXR: AImage=330 pts_us=5833333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:50.803   465   615 I GalleryXR: decode pts_us=5850000 mono_ns=7345367926878
+12-30 18:33:50.804   465   615 I GalleryXR: draw pts_us=5833333 predicted_ns=7345384392260 mono_ns=7345368260108 eye=-1 clock_us=5838104
+12-30 18:33:50.804   465   615 I GalleryXR: AV clock_us=5838104 pts_us=5833333 paused=0 source=timestamp played=263429 written=273600 xruns=0 predicted_ns=7345384392260 mono_ns=7345367354378
+12-30 18:33:50.817   465   615 I GalleryXR: decode pts_us=5866666 mono_ns=7345381982609
+12-30 18:33:50.818   465   615 I GalleryXR: draw pts_us=5850000 predicted_ns=7345398281258 mono_ns=7345382290994 eye=-1 clock_us=5851541
+12-30 18:33:50.831   465   615 I GalleryXR: draw pts_us=5850000 predicted_ns=7345412170077 mono_ns=7345395561933 eye=-1 clock_us=5866041
+12-30 18:33:50.847   465   615 I GalleryXR: decode pts_us=5883333 mono_ns=7345411629435
+12-30 18:33:50.847   465   615 I GalleryXR: draw pts_us=5866666 predicted_ns=7345426058932 mono_ns=7345412014800 eye=-1 clock_us=5880729
+12-30 18:33:50.859   465   615 I GalleryXR: decode pts_us=5900000 mono_ns=7345423482301
+12-30 18:33:50.859   465   615 I GalleryXR: draw pts_us=5883333 predicted_ns=7345439947858 mono_ns=7345423856572 eye=-1 clock_us=5893583
+12-30 18:33:50.873   465   615 I GalleryXR: decode pts_us=5916666 mono_ns=7345437857875
+12-30 18:33:50.874   465   615 I GalleryXR: draw pts_us=5900000 predicted_ns=7345453836765 mono_ns=7345438224542 eye=-1 clock_us=5907958
+12-30 18:33:50.887   465   615 I GalleryXR: decode pts_us=5933333 mono_ns=7345451265480
+12-30 18:33:50.887   465   615 I GalleryXR: draw pts_us=5916666 predicted_ns=7345467725672 mono_ns=7345451609126 eye=-1 clock_us=5921458
+12-30 18:33:50.902   465   615 I GalleryXR: decode pts_us=5950000 mono_ns=7345466965222
+12-30 18:33:50.903   465   615 I GalleryXR: draw pts_us=5933333 predicted_ns=7345481614513 mono_ns=7345467326940 eye=-1 clock_us=5935312
+12-30 18:33:50.914   465   615 I GalleryXR: draw pts_us=5933333 predicted_ns=7345495503435 mono_ns=7345478531994 eye=-1 clock_us=5949041
+12-30 18:33:50.914   465   615 I GalleryXR: AV clock_us=5949041 pts_us=5933333 paused=0 source=timestamp played=268754 written=279360 xruns=0 predicted_ns=7345495503435 mono_ns=7345478384910
+12-30 18:33:50.927   465   615 I GalleryXR: decode pts_us=5966666 mono_ns=7345492072255
+12-30 18:33:50.928   465   615 I GalleryXR: draw pts_us=5950000 predicted_ns=7345509392346 mono_ns=7345492426214 eye=-1 clock_us=5961083
+12-30 18:33:50.941   465   615 I GalleryXR: decode pts_us=5983333 mono_ns=7345505225069
+12-30 18:33:50.941   465   615 I GalleryXR: draw pts_us=5966666 predicted_ns=7345523281181 mono_ns=7345505587986 eye=-1 clock_us=5975354
+12-30 18:33:50.958   465   615 I GalleryXR: decode pts_us=6000000 mono_ns=7345522402988
+12-30 18:33:50.958   465   615 I GalleryXR: draw pts_us=5983333 predicted_ns=7345537170106 mono_ns=7345522862831 eye=-1 clock_us=5992062
+12-30 18:33:50.969   465   615 I GalleryXR: decode pts_us=6016666 mono_ns=7345534079812
+12-30 18:33:50.970   465   615 I GalleryXR: draw pts_us=6000000 predicted_ns=7345551059017 mono_ns=7345534465905 eye=-1 clock_us=6004229
+12-30 18:33:50.984   465   615 I GalleryXR: decode pts_us=6033333 mono_ns=7345548263667
+12-30 18:33:50.984   465   615 I GalleryXR: draw pts_us=6016666 predicted_ns=7345564947851 mono_ns=7345548655230 eye=-1 clock_us=6018354
+12-30 18:33:50.997   465   615 I GalleryXR: draw pts_us=6016666 predicted_ns=7345578836780 mono_ns=7345561870387 eye=-1 clock_us=6032395
+12-30 18:33:51.012   465   615 I GalleryXR: decode pts_us=6050000 mono_ns=7345577020597
+12-30 18:33:51.013   465   615 I GalleryXR: draw pts_us=6033333 predicted_ns=7345592725685 mono_ns=7345577357472 eye=-1 clock_us=6046041
+12-30 18:33:51.026   465   615 I GalleryXR: decode pts_us=6066666 mono_ns=7345590244661
+12-30 18:33:51.026   465   615 I GalleryXR: draw pts_us=6050000 predicted_ns=7345606614592 mono_ns=7345590620599 eye=-1 clock_us=6060375
+12-30 18:33:51.026   465   615 I GalleryXR: AV clock_us=6060375 pts_us=6050000 paused=0 source=timestamp played=274098 written=285120 xruns=0 predicted_ns=7345606614592 mono_ns=7345589678151
+12-30 18:33:51.040   465   615 I GalleryXR: decode pts_us=6083333 mono_ns=7345605062371
+12-30 18:33:51.041   465   615 I GalleryXR: draw pts_us=6066666 predicted_ns=7345620503430 mono_ns=7345605472006 eye=-1 clock_us=6073208
+12-30 18:33:51.053   465   615 I GalleryXR: decode pts_us=6100000 mono_ns=7345617336018
+12-30 18:33:51.053   465   615 I GalleryXR: draw pts_us=6083333 predicted_ns=7345634392356 mono_ns=7345617680237 eye=-1 clock_us=6087416
+12-30 18:33:51.053   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=420 PTS=6083333 predicted_ns=7345634392356 eye_order=-1,-1
+12-30 18:33:51.066   465   615 I GalleryXR: decode pts_us=6116666 mono_ns=7345630910238
+12-30 18:33:51.067   465   615 I GalleryXR: draw pts_us=6100000 predicted_ns=7345648281193 mono_ns=7345631300863 eye=-1 clock_us=6100583
+12-30 18:33:51.083   465   615 I GalleryXR: decode pts_us=6133333 mono_ns=7345647621802
+12-30 18:33:51.083   465   615 I GalleryXR: draw pts_us=6116666 predicted_ns=7345662170119 mono_ns=7345648027271 eye=-1 clock_us=6117041
+12-30 18:33:51.094   465   615 I GalleryXR: draw pts_us=6116666 predicted_ns=7345676059027 mono_ns=7345658279199 eye=-1 clock_us=6128833
+12-30 18:33:51.108   465   615 I GalleryXR: decode pts_us=6150000 mono_ns=7345672323263
+12-30 18:33:51.108   465   615 I GalleryXR: draw pts_us=6133333 predicted_ns=7345689947864 mono_ns=7345672713992 eye=-1 clock_us=6141958
+12-30 18:33:51.121   465   615 I GalleryXR: decode pts_us=6166666 mono_ns=7345685360868
+12-30 18:33:51.121   465   615 I GalleryXR: draw pts_us=6150000 predicted_ns=7345703836790 mono_ns=7345685719254 eye=-1 clock_us=6155458
+12-30 18:33:51.136   465   615 I GalleryXR: decode pts_us=6183333 mono_ns=7345700685870
+12-30 18:33:51.136   465   615 I GalleryXR: draw pts_us=6166666 predicted_ns=7345717725697 mono_ns=7345701033474 eye=-1 clock_us=6170229
+12-30 18:33:51.136   465   615 I GalleryXR: AV clock_us=6170229 pts_us=6166666 paused=0 source=timestamp played=279371 written=288960 xruns=0 predicted_ns=7345717725697 mono_ns=7345699525453
+12-30 18:33:51.151   465   615 I GalleryXR: decode pts_us=6200000 mono_ns=7345715299882
+12-30 18:33:51.151   465   615 I GalleryXR: draw pts_us=6183333 predicted_ns=7345731614535 mono_ns=7345715679726 eye=-1 clock_us=6185416
+12-30 18:33:51.165   465   615 I GalleryXR: decode pts_us=6216666 mono_ns=7345729997019
+12-30 18:33:51.166   465   615 I GalleryXR: draw pts_us=6200000 predicted_ns=7345745503460 mono_ns=7345730334102 eye=-1 clock_us=6200187
+12-30 18:33:51.177   465   615 I GalleryXR: draw pts_us=6200000 predicted_ns=7345759392368 mono_ns=7345741967124 eye=-1 clock_us=6212604
+12-30 18:33:51.193   465   615 I GalleryXR: decode pts_us=6233333 mono_ns=7345758079834
+12-30 18:33:51.194   465   615 I GalleryXR: draw pts_us=6216666 predicted_ns=7345773281206 mono_ns=7345758433844 eye=-1 clock_us=6226062
+12-30 18:33:51.205   465   615 I GalleryXR: decode pts_us=6250000 mono_ns=7345769845304
+12-30 18:33:51.206   465   615 I GalleryXR: draw pts_us=6233333 predicted_ns=7345787170201 mono_ns=7345770210669 eye=-1 clock_us=6239604
+12-30 18:33:51.218   465   615 I GalleryXR: decode pts_us=6266666 mono_ns=7345782977232
+12-30 18:33:51.219   465   615 I GalleryXR: draw pts_us=6250000 predicted_ns=7345801059021 mono_ns=7345783319264 eye=-1 clock_us=6252416
+12-30 18:33:51.234   465   615 I GalleryXR: decode pts_us=6283333 mono_ns=7345798192963
+12-30 18:33:51.234   465   615 I GalleryXR: draw pts_us=6266666 predicted_ns=7345814947947 mono_ns=7345798570880 eye=-1 clock_us=6268437
+12-30 18:33:51.247   465   615 I GalleryXR: draw pts_us=6266666 predicted_ns=7345828836784 mono_ns=7345811176923 eye=-1 clock_us=6281812
+12-30 18:33:51.247   465   615 I GalleryXR: AV clock_us=6281812 pts_us=6266666 paused=0 source=timestamp played=284727 written=294720 xruns=0 predicted_ns=7345828836784 mono_ns=7345811045204
+12-30 18:33:51.262   465   615 I GalleryXR: decode pts_us=6300000 mono_ns=7345826964424
+12-30 18:33:51.263   465   615 I GalleryXR: draw pts_us=6283333 predicted_ns=7345842725710 mono_ns=7345827343903 eye=-1 clock_us=6296208
+12-30 18:33:51.277   465   615 I GalleryXR: decode pts_us=6316666 mono_ns=7345841611196
+12-30 18:33:51.277   465   615 I GalleryXR: draw pts_us=6300000 predicted_ns=7345856614618 mono_ns=7345841975259 eye=-1 clock_us=6311708
+12-30 18:33:51.288   465   615 I GalleryXR: decode pts_us=6333333 mono_ns=7345853041406
+12-30 18:33:51.289   465   615 I GalleryXR: draw pts_us=6316666 predicted_ns=7345870503455 mono_ns=7345853429010 eye=-1 clock_us=6323208
+12-30 18:33:51.302   465   615 I GalleryXR: AImage=360 pts_us=6333333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:51.302   465   615 I GalleryXR: decode pts_us=6350000 mono_ns=7345866645157
+12-30 18:33:51.302   465   615 I GalleryXR: draw pts_us=6333333 predicted_ns=7345884392381 mono_ns=7345867032293 eye=-1 clock_us=6336666
+12-30 18:33:51.318   465   615 I GalleryXR: decode pts_us=6366666 mono_ns=7345883077919
+12-30 18:33:51.319   465   615 I GalleryXR: draw pts_us=6350000 predicted_ns=7345898281288 mono_ns=7345883434638 eye=-1 clock_us=6351625
+12-30 18:33:51.330   465   615 I GalleryXR: draw pts_us=6350000 predicted_ns=7345912170126 mono_ns=7345894814900 eye=-1 clock_us=6365416
+12-30 18:33:51.345   465   615 I GalleryXR: decode pts_us=6383333 mono_ns=7345909226203
+12-30 18:33:51.345   465   615 I GalleryXR: draw pts_us=6366666 predicted_ns=7345926059121 mono_ns=7345909630891 eye=-1 clock_us=6378604
+12-30 18:33:51.359   465   615 I GalleryXR: decode pts_us=6400000 mono_ns=7345923856569
+12-30 18:33:51.360   465   615 I GalleryXR: draw pts_us=6383333 predicted_ns=7345939947941 mono_ns=7345924272611 eye=-1 clock_us=6393958
+12-30 18:33:51.360   465   615 I GalleryXR: AV clock_us=6393958 pts_us=6383333 paused=0 source=timestamp played=290110 written=300480 xruns=0 predicted_ns=7345939947941 mono_ns=7345923262142
+12-30 18:33:51.372   465   615 I GalleryXR: decode pts_us=6416666 mono_ns=7345936504696
+12-30 18:33:51.372   465   615 I GalleryXR: draw pts_us=6400000 predicted_ns=7345953836797 mono_ns=7345936856675 eye=-1 clock_us=6406583
+12-30 18:33:51.387   465   615 I GalleryXR: decode pts_us=6433333 mono_ns=7345951226364
+12-30 18:33:51.387   465   615 I GalleryXR: draw pts_us=6416666 predicted_ns=7345967725723 mono_ns=7345951558812 eye=-1 clock_us=6421375
+12-30 18:33:51.402   465   615 I GalleryXR: decode pts_us=6450000 mono_ns=7345967131157
+12-30 18:33:51.403   465   615 I GalleryXR: draw pts_us=6433333 predicted_ns=7345981614700 mono_ns=7345967471522 eye=-1 clock_us=6436770
+12-30 18:33:51.414   465   615 I GalleryXR: draw pts_us=6433333 predicted_ns=7345995503449 mono_ns=7345978374752 eye=-1 clock_us=6448958
+12-30 18:33:51.429   465   615 I GalleryXR: decode pts_us=6466666 mono_ns=7345993196524
+12-30 18:33:51.429   465   615 I GalleryXR: draw pts_us=6450000 predicted_ns=7346009392393 mono_ns=7345993562462 eye=-1 clock_us=6463291
+12-30 18:33:51.442   465   615 I GalleryXR: decode pts_us=6483333 mono_ns=7346006726161
+12-30 18:33:51.442   465   615 I GalleryXR: draw pts_us=6466666 predicted_ns=7346023281301 mono_ns=7346007110848 eye=-1 clock_us=6476833
+12-30 18:33:51.455   465   615 I GalleryXR: decode pts_us=6500000 mono_ns=7346020054339
+12-30 18:33:51.456   465   615 I GalleryXR: draw pts_us=6483333 predicted_ns=7346037170138 mono_ns=7346020381318 eye=-1 clock_us=6490333
+12-30 18:33:51.470   465   615 I GalleryXR: decode pts_us=6516666 mono_ns=7346034732518
+12-30 18:33:51.470   465   615 I GalleryXR: draw pts_us=6500000 predicted_ns=7346051059064 mono_ns=7346035092205 eye=-1 clock_us=6504750
+12-30 18:33:51.470   465   615 I GalleryXR: AV clock_us=6504750 pts_us=6500000 paused=0 source=timestamp played=295428 written=306240 xruns=0 predicted_ns=7346051059064 mono_ns=7346034128768
+12-30 18:33:51.485   465   615 I GalleryXR: decode pts_us=6533333 mono_ns=7346049944290
+12-30 18:33:51.486   465   615 I GalleryXR: draw pts_us=6516666 predicted_ns=7346064947971 mono_ns=7346050282884 eye=-1 clock_us=6520020
+12-30 18:33:51.497   465   615 I GalleryXR: draw pts_us=6516666 predicted_ns=7346078836809 mono_ns=7346061656010 eye=-1 clock_us=6532125
+12-30 18:33:51.511   465   615 I GalleryXR: decode pts_us=6550000 mono_ns=7346075672053
+12-30 18:33:51.511   465   615 I GalleryXR: draw pts_us=6533333 predicted_ns=7346092725735 mono_ns=7346076091793 eye=-1 clock_us=6545729
+12-30 18:33:51.526   465   615 I GalleryXR: decode pts_us=6566666 mono_ns=7346090524659
+12-30 18:33:51.526   465   615 I GalleryXR: draw pts_us=6550000 predicted_ns=7346106614642 mono_ns=7346090883878 eye=-1 clock_us=6560625
+12-30 18:33:51.539   465   615 I GalleryXR: decode pts_us=6583333 mono_ns=7346103583931
+12-30 18:33:51.539   465   615 I GalleryXR: draw pts_us=6566666 predicted_ns=7346120503550 mono_ns=7346103920025 eye=-1 clock_us=6573729
+12-30 18:33:51.554   465   615 I GalleryXR: decode pts_us=6600000 mono_ns=7346118222266
+12-30 18:33:51.554   465   615 I GalleryXR: draw pts_us=6583333 predicted_ns=7346134392387 mono_ns=7346118590547 eye=-1 clock_us=6588250
+12-30 18:33:51.568   465   615 I GalleryXR: decode pts_us=6616666 mono_ns=7346132980861
+12-30 18:33:51.569   465   615 I GalleryXR: draw pts_us=6600000 predicted_ns=7346148281313 mono_ns=7346133307996 eye=-1 clock_us=6603145
+12-30 18:33:51.581   465   615 I GalleryXR: draw pts_us=6600000 predicted_ns=7346162170151 mono_ns=7346145258414 eye=-1 clock_us=6615791
+12-30 18:33:51.581   465   615 I GalleryXR: AV clock_us=6615791 pts_us=6600000 paused=0 source=timestamp played=300758 written=312000 xruns=0 predicted_ns=7346162170151 mono_ns=7346145126279
+12-30 18:33:51.594   465   615 I GalleryXR: decode pts_us=6633333 mono_ns=7346158486176
+12-30 18:33:51.594   465   615 I GalleryXR: draw pts_us=6616666 predicted_ns=7346176059076 mono_ns=7346158817061 eye=-1 clock_us=6628645
+12-30 18:33:51.609   465   615 I GalleryXR: decode pts_us=6650000 mono_ns=7346173531125
+12-30 18:33:51.609   465   615 I GalleryXR: draw pts_us=6633333 predicted_ns=7346189947984 mono_ns=7346173877011 eye=-1 clock_us=6643666
+12-30 18:33:51.623   465   615 I GalleryXR: decode pts_us=6666666 mono_ns=7346187571596
+12-30 18:33:51.623   465   615 I GalleryXR: draw pts_us=6650000 predicted_ns=7346203836962 mono_ns=7346187897377 eye=-1 clock_us=6657875
+12-30 18:33:51.637   465   615 I GalleryXR: decode pts_us=6683333 mono_ns=7346201276128
+12-30 18:33:51.637   465   615 I GalleryXR: draw pts_us=6666666 predicted_ns=7346217725712 mono_ns=7346201605503 eye=-1 clock_us=6671500
+12-30 18:33:51.650   465   615 I GalleryXR: decode pts_us=6700000 mono_ns=7346215068213
+12-30 18:33:51.651   465   615 I GalleryXR: draw pts_us=6683333 predicted_ns=7346231614655 mono_ns=7346215364046 eye=-1 clock_us=6685270
+12-30 18:33:51.664   465   615 I GalleryXR: draw pts_us=6683333 predicted_ns=7346245503562 mono_ns=7346229141391 eye=-1 clock_us=6699666
+12-30 18:33:51.678   465   615 I GalleryXR: decode pts_us=6716666 mono_ns=7346243122643
+12-30 18:33:51.679   465   615 I GalleryXR: draw pts_us=6700000 predicted_ns=7346259392400 mono_ns=7346243497330 eye=-1 clock_us=6713208
+12-30 18:33:51.692   465   615 I GalleryXR: decode pts_us=6733333 mono_ns=7346257150821
+12-30 18:33:51.693   465   615 I GalleryXR: draw pts_us=6716666 predicted_ns=7346273281396 mono_ns=7346257483894 eye=-1 clock_us=6727229
+12-30 18:33:51.693   465   615 I GalleryXR: AV clock_us=6727229 pts_us=6716666 paused=0 source=timestamp played=306107 written=315840 xruns=0 predicted_ns=7346273281396 mono_ns=7346256574259
+12-30 18:33:51.706   465   615 I GalleryXR: decode pts_us=6750000 mono_ns=7346271022645
+12-30 18:33:51.707   465   615 I GalleryXR: draw pts_us=6733333 predicted_ns=7346287170215 mono_ns=7346271391187 eye=-1 clock_us=6741062
+12-30 18:33:51.720   465   615 I GalleryXR: decode pts_us=6766666 mono_ns=7346284483011
+12-30 18:33:51.720   465   615 I GalleryXR: draw pts_us=6750000 predicted_ns=7346301059071 mono_ns=7346284788168 eye=-1 clock_us=6754645
+12-30 18:33:51.734   465   615 I GalleryXR: decode pts_us=6783333 mono_ns=7346298205096
+12-30 18:33:51.734   465   615 I GalleryXR: draw pts_us=6766666 predicted_ns=7346314947996 mono_ns=7346298566919 eye=-1 clock_us=6768291
+12-30 18:33:51.748   465   615 I GalleryXR: draw pts_us=6766666 predicted_ns=7346328836904 mono_ns=7346312439004 eye=-1 clock_us=6782958
+12-30 18:33:51.762   465   615 I GalleryXR: decode pts_us=6800000 mono_ns=7346326456714
+12-30 18:33:51.762   465   615 I GalleryXR: draw pts_us=6783333 predicted_ns=7346342725741 mono_ns=7346326829682 eye=-1 clock_us=6796437
+12-30 18:33:51.776   465   615 I GalleryXR: decode pts_us=6816666 mono_ns=7346340417288
+12-30 18:33:51.776   465   615 I GalleryXR: draw pts_us=6800000 predicted_ns=7346356614667 mono_ns=7346340754632 eye=-1 clock_us=6810562
+12-30 18:33:51.789   465   615 I GalleryXR: decode pts_us=6833333 mono_ns=7346354134320
+12-30 18:33:51.790   465   615 I GalleryXR: draw pts_us=6816666 predicted_ns=7346370503645 mono_ns=7346354500883 eye=-1 clock_us=6824333
+12-30 18:33:51.803   465   615 I GalleryXR: AImage=390 pts_us=6833333 fence=acquireNextImage crop=0,0 3840x2160
+12-30 18:33:51.803   465   615 I GalleryXR: decode pts_us=6850000 mono_ns=7346368031613
+12-30 18:33:51.804   465   615 I GalleryXR: draw pts_us=6833333 predicted_ns=7346384392395 mono_ns=7346368364478 eye=-1 clock_us=6838125
+12-30 18:33:51.804   465   615 I GalleryXR: AV clock_us=6838125 pts_us=6833333 paused=0 source=timestamp played=311430 written=320096 xruns=0 predicted_ns=7346384392395 mono_ns=7346367429791
+12-30 18:33:51.817   465   615 I GalleryXR: decode pts_us=6866666 mono_ns=7346381557917
+12-30 18:33:51.817   465   615 I GalleryXR: draw pts_us=6850000 predicted_ns=7346398281338 mono_ns=7346381864115 eye=-1 clock_us=6851729
+12-30 18:33:51.831   465   615 I GalleryXR: draw pts_us=6850000 predicted_ns=7346412170246 mono_ns=7346395322554 eye=-1 clock_us=6865854
+12-30 18:33:51.845   465   615 I GalleryXR: decode pts_us=6883333 mono_ns=7346409750159
+12-30 18:33:51.845   465   615 I GalleryXR: draw pts_us=6866666 predicted_ns=7346426059084 mono_ns=7346410123545 eye=-1 clock_us=6879833
+12-30 18:33:51.859   465   615 I GalleryXR: decode pts_us=6900000 mono_ns=7346423571932
+12-30 18:33:51.859   465   615 I GalleryXR: draw pts_us=6883333 predicted_ns=7346439948009 mono_ns=7346423900942 eye=-1 clock_us=6893645
+12-30 18:33:51.873   465   615 I GalleryXR: decode pts_us=6916666 mono_ns=7346437292245
+12-30 18:33:51.873   465   615 I GalleryXR: draw pts_us=6900000 predicted_ns=7346453836916 mono_ns=7346437623912 eye=-1 clock_us=6907479
+12-30 18:33:51.887   465   615 I GalleryXR: decode pts_us=6933333 mono_ns=7346451229174
+12-30 18:33:51.887   465   615 I GalleryXR: draw pts_us=6916666 predicted_ns=7346467725754 mono_ns=7346451572091 eye=-1 clock_us=6921395
+12-30 18:33:51.887   465   615 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=480 PTS=6916666 predicted_ns=7346467725754 eye_order=-1,-1
+12-30 18:33:51.901   465   615 I GalleryXR: decode pts_us=6950000 mono_ns=7346465314696
+12-30 18:33:51.901   465   615 I GalleryXR: draw pts_us=6933333 predicted_ns=7346481614679 mono_ns=7346465925998 eye=-1 clock_us=6935395
+12-30 18:33:51.914   465   615 I GalleryXR: draw pts_us=6933333 predicted_ns=7346495503659 mono_ns=7346478822406 eye=-1 clock_us=6948062
+12-30 18:33:51.914   465   615 I GalleryXR: AV clock_us=6948062 pts_us=6933333 paused=0 source=timestamp played=316707 written=320096 xruns=1 predicted_ns=7346495503659 mono_ns=7346478646312
+12-30 18:33:51.928   465   615 I GalleryXR: decode pts_us=6966666 mono_ns=7346492747303
+12-30 18:33:51.929   465   615 I GalleryXR: draw pts_us=6950000 predicted_ns=7346509392477 mono_ns=7346493374543 eye=-1 clock_us=6961437
+12-30 18:33:51.942   465   615 I GalleryXR: decode pts_us=6983333 mono_ns=7346506553815
+12-30 18:33:51.942   465   615 I GalleryXR: draw pts_us=6966666 predicted_ns=7346523281333 mono_ns=7346507142982 eye=-1 clock_us=6976604
+12-30 18:33:51.956   465   615 I GalleryXR: draw pts_us=6983333 predicted_ns=7346537170258 mono_ns=7346520760847 eye=-1 clock_us=6990395
+12-30 18:33:51.969   465   615 I GalleryXR: draw pts_us=6983333 predicted_ns=7346551059166 mono_ns=7346533766265 eye=-1 clock_us=7004312
+12-30 18:33:51.983   465   615 I GalleryXR: draw pts_us=6983333 predicted_ns=7346564948004 mono_ns=7346547822413 eye=-1 clock_us=7011583
+12-30 18:33:51.997   465   615 I GalleryXR: Audio drained played=320096 written=320096
+12-30 18:33:52.001   465   615 I LookXR  : look_xr::shared::platform: Video terminal Ended
+12-30 18:33:52.001   465   615 I GalleryXR: Audio close
+12-30 18:33:52.014   465   615 I GalleryXR: close imported=399 rendered=487 decoded=420 dropped=0 preroll=21
+12-30 18:33:52.025   465   615 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=350000
+12-30 18:33:52.025   465   615 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=10 bytes=12288000 budget=134217728 frame=0

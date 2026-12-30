@@ -1,0 +1,2 @@
+    Type     Id Active Client Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect   Latency
+            242    yes   5169    5937     205 A  0x000 00000001 00000003  48000  3   1  3     0     0     0     0  0001BA80   4800    4800 F         0        0      false  235.32 t

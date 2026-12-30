@@ -1,0 +1,55 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 7341366 Realtime: 7341366
+
+** MEMINFO in pid 465 [com.dsoyet.look.test] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    15314    15236        0        0    18520    27712    22571     5140
+  Dalvik Heap     1163      964        0        0     9140     4644     2322     2322
+ Dalvik Other      806      792        0        0     1580
+        Stack     1760     1760        0        0     1764
+       Ashmem      543        0        0        0     1932
+      Gfx dev      572      572        0        0      572
+    Other dev       50        0       44        8      400
+     .so mmap    30490     2732    20824        0    78892
+    .jar mmap    11131        0     5204        0    29860
+    .apk mmap     5768      452     3580        0     9324
+    .dex mmap      951       16      744        0     1880
+    .oat mmap     2707        0      872        0    12060
+    .art mmap      907      356        0        0    27544
+   Other mmap       19        4        8        0      608
+   EGL mtrack    52200    52200        0        0    52200
+    GL mtrack   153700   153700        0        0   153700
+      Unknown     1704     1672       24        0     2544
+        TOTAL   279785   230456    31300        8   402520    32356    24893     7462
+
+ App Summary for pid : 465, and process : com.dsoyet.look.test
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     1320                          36684
+         Native Heap:    15236                          18520
+                Code:    34440                         132032
+               Stack:     1760                           1764
+            Graphics:   206472                         206472
+       Private Other:     2528
+              System:    18029
+             Unknown:                                    7048
+
+           TOTAL PSS:   279785            TOTAL RSS:   402520      TOTAL SWAP (KB):        8
+
+ Objects
+               Views:        5         ViewRootImpl:        1
+         AppContexts:       16           Activities:        1
+              Assets:        8        AssetManagers:        0
+       Local Binders:       17        Proxy Binders:       54
+       Parcel memory:       11         Parcel count:       45
+    Death Recipients:        0             WebViews:        0
+
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+gpumem_mapped=585728
+imported_mem=53452800
+kernel=157974528
+user=0

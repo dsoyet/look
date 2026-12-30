@@ -3,14 +3,18 @@ use app::{
     Host, Input, Ui, Viewer,
     controls::{Controls, SIZE},
 };
+use gallery::android::thumbnail::Sampler;
 use std::{cell::Cell, sync::mpsc};
 use wgpu::{PredefinedColorSpace, TextureFormat, TextureView, TextureViewDescriptor};
 
 #[derive(Clone)]
-pub struct Notifier(mpsc::Sender<Event>);
+pub struct Notifier {
+    tx: mpsc::Sender<Event>,
+    pub sampler: std::sync::Weak<Sampler>,
+}
 impl Notifier {
     pub fn send(&self, event: Event) {
-        let _ = self.0.send(event);
+        let _ = self.tx.send(event);
     }
 }
 
@@ -91,18 +95,23 @@ pub struct Browser {
     viewer: Viewer<Display>,
     events: mpsc::Receiver<Event>,
     controls: Controls,
+    sampler: Arc<Sampler>,
 }
 
 impl Browser {
-    pub fn new(runtime: &xr_runtime::Gpu, root: PathBuf) -> Self {
+    pub fn new(runtime: &xr_runtime::Gpu, root: PathBuf, options: grid::Options) -> Self {
         let (tx, events) = mpsc::channel();
+        let sampler = Arc::new(Sampler::new(runtime.device, runtime.queue));
         if let Err(e) = fs::create_dir_all(&root) {
             log::error!("Cannot create {}: {e}", root.display());
         }
         let viewer = Viewer::new(
             root,
-            Some(grid::Options::spatial()),
-            Notifier(tx),
+            Some(options),
+            Notifier {
+                tx,
+                sampler: Arc::downgrade(&sampler),
+            },
             SIZE,
             || {
                 let canvas = gpu::Gpu::new(
@@ -128,6 +137,7 @@ impl Browser {
             viewer,
             events,
             controls: Controls::default(),
+            sampler,
         }
     }
     pub fn texture(&self) -> TextureView {
@@ -172,6 +182,7 @@ impl Browser {
         })
     }
     pub fn update(&mut self, controller: Option<xr_runtime::Controller>, anchor: glam::Mat4) {
+        self.sampler.submit();
         for event in self.events.try_iter() {
             self.viewer.event(event);
         }
@@ -188,5 +199,7 @@ impl Browser {
 impl Drop for Browser {
     fn drop(&mut self) {
         self.viewer.input(Input::Close);
+        self.viewer.host.video.take();
+        self.sampler.close();
     }
 }
