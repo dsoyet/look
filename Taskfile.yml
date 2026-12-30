@@ -212,11 +212,17 @@ tasks:
       - mkdir -p dist/operator/lib/arm64-v8a
       - cp dist/xr/lib/arm64-v8a/*.so dist/operator/lib/arm64-v8a/
       - |
-        {{if eq .CAPTIONS "1"}}
+        {{if eq .STARTUP "1"}}
+        cargo build -p look-xr --release --locked --target aarch64-linux-android --features startup-test
+        cp target/aarch64-linux-android/release/liblook_xr.so dist/operator/lib/arm64-v8a/
+        {{else if eq .CAPTIONS "1"}}
         cargo build -p look-xr --release --locked --target aarch64-linux-android --features caption-test
         cp target/aarch64-linux-android/release/liblook_xr.so dist/operator/lib/arm64-v8a/
         {{else if eq .STEREO "1"}}
         cargo build -p look-xr --release --locked --target aarch64-linux-android --features stereo-test
+        cp target/aarch64-linux-android/release/liblook_xr.so dist/operator/lib/arm64-v8a/
+        {{else if eq .SPHERE "1"}}
+        cargo build -p look-xr --release --locked --target aarch64-linux-android --features sphere-test
         cp target/aarch64-linux-android/release/liblook_xr.so dist/operator/lib/arm64-v8a/
         {{end}}
       - pwsh -NoProfile -File android/operator-package.ps1
@@ -250,12 +256,19 @@ tasks:
     cmds:
       - task: build:xr-test
       - uv run --no-project python android/real_test.py --install-test playback {{.CLI_ARGS}}
+  test:xr-startup:
+    desc: Measure Quest controller hit to submitted video on existing Movies entries
+    cmds:
+      - task: build:xr-test
+        vars: { STARTUP: '1' }
+      - uv run --no-project python -B android/xr_startup.py --install-test {{.CLI_ARGS}}
   test:xr-spatial:
     aliases: [test:xr-input, test:xr-windows]
     desc: Verify spherical browsing, selection, layout changes and windows
     cmds:
       - task: build:xr-test
-      - uv run --no-project python android/real_test.py --install-test spatial
+        vars: { SPHERE: '1' }
+      - uv run --no-project --with pillow python android/real_test.py --install-test spatial
   test:xr-hands:
     cmds:
       - task: build:xr-test
@@ -307,6 +320,15 @@ tasks:
     cmds:
       - pwsh -NoProfile -Command '$transport=$env:LOOK_DEVICE; & (uv run --no-project python android/quest.py --lock) -Project Look -Device $transport -Action { uv run --no-project python -B android/mobile.py --serial $transport --check-install }'
 
+  test:k80-media:
+    desc: Check HEVC Surface output and the shared Gallery video path on the K80 Ultra
+    cmds:
+      - test -f dist/look-android-test.apk
+      - mkdir -p target/hevc
+      - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d target/hevc mobile/HevcProbe.java mobile/MtkProbe.java
+      - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 35 --output target/hevc/mtk.jar target/hevc/HevcProbe.class target/hevc/MtkProbe.class; exit $LASTEXITCODE'
+      - pwsh -NoProfile -Command '& (uv run --no-project python -B android/quest.py --lock) -Project Look -Device DQPV6LCYU88PZPSW -Action { $env:LOOK_K80_OWNER=$PID; uv run --no-project python -B android/mtk.py }'
+
   research:hevc:
     desc: Measure HEVC limits on the authorized Redmi only (OVERLAY=1 for reversible XML experiment)
     preconditions:
@@ -316,3 +338,8 @@ tasks:
       - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d target/hevc mobile/HevcProbe.java
       - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 35 --output target/hevc/probe.jar target/hevc/HevcProbe.class; exit $LASTEXITCODE'
       - pwsh -NoProfile -Command '& (uv run --no-project python -B android/quest.py --lock) -Project Look -Device 47301e5 -Action { $env:LOOK_HEVC_OWNER=$PID; uv run --no-project python -B android/hevc.py {{if eq .OVERLAY "1"}}--overlay{{end}} }'
+
+  test:android-storage:
+    desc: Exercise the system grant UI on the K80 Ultra with a fresh test APK
+    cmds:
+      - pwsh -NoProfile -Command '& (uv run --no-project python -B android/quest.py --lock) -Project Look -Device DQPV6LCYU88PZPSW -Action { $env:LOOK_K80_OWNER=$PID; uv run --no-project python -B android/storage_test.py }'

@@ -11,6 +11,7 @@ def launch():
     if Path(sys.argv[0]).name not in {
         "quest.py",
         "real_test.py",
+        "xr_startup.py",
         "configure_smb.py",
         "diagnose_smb.py",
     }:
@@ -42,6 +43,7 @@ def launch():
                 os.environ["ANDROID_SERIAL"],
                 "-Executable",
                 sys.executable,
+                "-B",
                 "-c",
                 worker,
                 *sys.argv,
@@ -58,10 +60,10 @@ def xr_tool(name):
     import tempfile
     import urllib.request
 
-    rev = "5edcca15d619b6a71e313f774531c0a1976318f2"
+    rev = "3ebcedf146730d062c6741477a679c15a035a77b"
     sha = {
         "quest-test.ps1": "62ef4f2d81568343bf7678a013c60c8221d6a4766a466af9263a8f1322557a0c",
-        "android_install.py": "41bf683ad50cb9d805de9bf529ddb6b297cd8676839cb158c0ef316e9d2ff54e",
+        "android_install.py": "a63e3e2cab838b9e342f063ae96bb2b5f09e588fd61b0e4691049f2a77a6bfc5",
     }[name]
     tool = Path("dist") / f"{rev}-{name}"
     for path in (Path("../xr") / name, tool):
@@ -99,18 +101,19 @@ def execute():
         sys.argv.pop(1)
         install(False)
     temporary = False
+    real_media = Path(script).name in {"real_test.py", "xr_startup.py"}
     package = "com.dsoyet.look.test"
     if setup == ["--install-test"]:
         sys.argv.pop(1)
         temporary = not adb("shell", "pm", "list", "packages", package)
-        if not temporary and Path(script).name == "real_test.py":
+        if not temporary and real_media:
             raise RuntimeError(
                 "Existing Look Test preserved. Smoke check needs a clean device."
             )
     try:
         if setup == ["--install-test"]:
             install(True, replace=not temporary)
-            if Path(script).name == "real_test.py":
+            if real_media:
                 adb(
                     "shell",
                     "cmd",

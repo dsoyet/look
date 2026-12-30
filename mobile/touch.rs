@@ -94,7 +94,7 @@ impl InputState {
         (a.0 - b.0).hypot(a.1 - b.1).max(1.)
     }
 
-    pub fn handle(&mut self, t: Touch, v: &mut Viewport) {
+    pub fn handle(&mut self, t: Touch, v: &mut Viewport, app: &AndroidApp) {
         let p = (t.location.x as f32, t.location.y as f32);
         let slop = 7. * v.host.scale;
         let tree = v.browsing() && v.grid.as_ref().unwrap().tree_open();
@@ -192,6 +192,16 @@ impl InputState {
                         key(v, action, true);
                         key(v, action, false);
                         log::info!("Mobile touch=tap key={action:?}");
+                    } else if v.browsing()
+                        && let Some([x, y, width, height]) =
+                            v.grid.as_ref().unwrap().storage_link(&v.host)
+                        && [self.start, p].iter().all(|&(a, b)| {
+                            (x..x + width).contains(&a) && (y..y + height).contains(&b)
+                        })
+                    {
+                        if let Err(e) = storage::request(app) {
+                            log::warn!("Cannot open storage settings: {e}");
+                        }
                     } else {
                         tap(v, p, false);
                     }

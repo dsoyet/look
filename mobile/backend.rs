@@ -9,6 +9,8 @@ use winit::{
     window::{Window, WindowId},
 };
 
+#[path = "storage.rs"]
+mod storage;
 #[path = "touch.rs"]
 mod touch;
 
@@ -122,6 +124,15 @@ fn columns([w, h]: [u32; 2], scale: f32) -> usize {
 }
 
 impl Screen {
+    fn refresh_storage(&mut self, app: &AndroidApp) {
+        let before = source::public();
+        source::check_public(app);
+        if source::public() != before {
+            self.viewer.grid.as_mut().unwrap().storage_changed();
+            self.viewer.host.request_redraw();
+        }
+    }
+
     fn new(events: &ActiveEventLoop, app: &AndroidApp, wake: EventLoopProxy<()>) -> Result<Self> {
         let window = Arc::new(events.create_window(Window::default_attributes())?);
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {
@@ -280,10 +291,12 @@ impl Screen {
         v.host.dirty.set(false);
         if let Some((video, _)) = v.host.video.get_mut() {
             // The single host queue owns this frame from acquisition through presentation.
+            let mut failure = None;
             let drawn =
                 unsafe { video.draw_surface(&frame.texture, &v.gpu.queue, v.host.camera.get()) }
                     .unwrap_or_else(|error| {
                         log::error!("Video draw: {error:#}");
+                        failure = Some(decoder_message(&error));
                         false
                     });
             if drawn {
@@ -326,6 +339,12 @@ impl Screen {
                 v.host.video.take();
                 v.host.captions.take();
                 v.event(Event::Video(state));
+                if let Some(message) = failure
+                    && !v.browsing()
+                    && !v.playing()
+                {
+                    v.video_error(message);
+                }
             }
         } else {
             v.gpu.prune();
@@ -358,6 +377,7 @@ impl ApplicationHandler for Look {
     fn resumed(&mut self, events: &ActiveEventLoop) {
         let result = if let Some(s) = &mut self.screen {
             s.active = true;
+            s.refresh_storage(&self.app);
             s.resize(true)
         } else {
             Screen::new(events, &self.app, self.wake.clone()).map(|s| self.screen = Some(s))
@@ -390,10 +410,7 @@ impl ApplicationHandler for Look {
             WindowEvent::Focused(false) => s.pause(),
             WindowEvent::Focused(true) => {
                 s.active = true;
-                if source::public().is_none() {
-                    source::check_public(&self.app);
-                    s.viewer.grid.as_mut().unwrap().public_granted();
-                }
+                s.refresh_storage(&self.app);
                 s.viewer.host.request_redraw();
                 return;
             }
@@ -416,7 +433,7 @@ impl ApplicationHandler for Look {
                 return;
             }
             WindowEvent::Touch(t) if s.active => {
-                s.touch.handle(t, &mut s.viewer);
+                s.touch.handle(t, &mut s.viewer, &self.app);
                 return;
             }
             _ => return,

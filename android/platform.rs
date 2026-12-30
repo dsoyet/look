@@ -74,6 +74,16 @@ impl Ui for Display {
     }
 }
 
+pub(crate) fn decoder_message(error: &anyhow::Error) -> &'static str {
+    if let Some(detail) = error.downcast_ref::<gallery::android::DecoderError>() {
+        detail.kind.label()
+    } else if error.is::<std::io::Error>() {
+        "Video read failed"
+    } else {
+        "Video initialization failed"
+    }
+}
+
 impl Host for Display {
     fn size(&self) -> [u32; 2] {
         #[cfg(feature = "mobile")]
@@ -114,9 +124,13 @@ impl Host for Display {
         start: gallery::Start,
         proxy: Notifier,
     ) -> Result<gallery::Player, &'static str> {
+        #[cfg(feature = "startup-test")]
+        log::info!("M27 request");
         let lease = proxy.gate.claim().ok_or("Video busy")?;
+        #[cfg(feature = "startup-test")]
+        log::info!("M27 claimed");
         #[cfg(not(feature = "mobile"))]
-        log::info!("Video open {}", path.display());
+        log::info!("Video open remote={}", source::relative(path).is_some());
         #[cfg(feature = "mobile")]
         {
             let stem = path
@@ -129,10 +143,12 @@ impl Host for Display {
             log::info!("Video open vr180={vr}");
         }
         self.opening.set(None);
-        let result = if let Some(relative) = source::relative(path) {
-            let relative = relative.to_owned();
+        let result = if !cfg!(feature = "mobile") || source::relative(path).is_some() {
+            let path = path.to_owned();
             gallery::android::Video::open_stream(start, &gpu.device, self.extent).map(
                 |(player, video, opener)| {
+                    #[cfg(not(feature = "mobile"))]
+                    let video = video.with_xr_queue(&gpu.queue);
                     let count = Arc::new(AtomicU64::new(0));
                     self.opening.set(Some((Instant::now(), count.clone())));
                     std::thread::spawn(move || {
@@ -140,8 +156,10 @@ impl Host for Display {
                             .map_err(anyhow::Error::from)
                             .and_then(|vm| {
                                 vm.attach_current_thread(|_| -> anyhow::Result<()> {
-                                    let media =
-                                        source::media(&relative, opener.cancelled(), count)?;
+                                    let Some(relative) = source::relative(&path) else {
+                                        return opener.run_local(&path);
+                                    };
+                                    let media = source::media(relative, opener.cancelled(), count)?;
                                     opener.run(media)
                                 })
                             });
@@ -157,12 +175,10 @@ impl Host for Display {
         };
         let (player, video) = result.map_err(|e| {
             log::error!("Video open failed: {e:#}");
-            #[cfg(feature = "mobile")]
-            if e.is::<gallery::android::DecoderRejected>() {
-                return "Hardware decoder rejected this video";
-            }
-            "Video unavailable"
+            decoder_message(&e)
         })?;
+        #[cfg(feature = "startup-test")]
+        log::info!("M27 scheduled");
         self.captions.set(Some(captions::open(path)));
         self.video.set(Some((video, lease)));
         Ok(player)
@@ -199,7 +215,7 @@ impl Shared {
         .expect("Create Look Canvas");
         Self {
             canvas,
-            sampler: Arc::new(Sampler::new(runtime.device, runtime.queue)),
+            sampler: Arc::new(Sampler::new(runtime.device, runtime.queue).with_segment_sync()),
             gate: Arc::default(),
             covers: Arc::default(),
         }
@@ -354,11 +370,21 @@ impl Browser {
             &self.viewer.host,
             self.viewer.host.dirty.replace(false),
         );
-        wall.draw(frame, anchor, self.pointer())
+        wall.draw(frame, anchor, self.pointer(), None)
+    }
+
+    pub fn loading_slot(&self) -> Option<usize> {
+        let grid = self.viewer.grid.as_ref()?;
+        (self.playing() && grid.sphere()).then(|| grid.wall_slot())
     }
 
     pub fn playing(&self) -> bool {
         self.viewer.playing()
+    }
+    pub fn balance(&mut self, other: &mut Self) {
+        if let (Some(a), Some(b)) = (&mut self.viewer.grid, &mut other.viewer.grid) {
+            a.balance(b);
+        }
     }
     pub fn pointer(&self) -> Option<(f32, f32)> {
         self.controls.pointer
@@ -399,13 +425,27 @@ impl Browser {
                 video.draw_curved(encoder, targets, matrices, stereo, time, space.curvature)
             })
         };
-        let state = video.state();
+        let mut state = video.state();
+        if !matches!(state, gallery::State::Stopped | gallery::State::Ended)
+            && matches!(drawn, Ok(false))
+            && self
+                .viewer
+                .host
+                .opening
+                .get_mut()
+                .as_ref()
+                .is_some_and(|(start, _)| start.elapsed() > Duration::from_secs(12))
+        {
+            log::error!("Video first frame timed out");
+            state = gallery::State::Failed(-1);
+        }
         if matches!(
             state,
             gallery::State::Ended | gallery::State::Stopped | gallery::State::Failed(_)
         ) {
             log::info!("Video terminal {state:?}");
             *slot = None;
+            self.viewer.host.opening.take();
             self.viewer.host.captions.take();
             self.controls.stereo = false;
             self.viewer.event(Event::Video(state));
@@ -414,7 +454,10 @@ impl Browser {
             log::error!("Video draw: {e:#}");
             false
         });
-        if drawn && let Some((start, count)) = self.viewer.host.opening.take() {
+        if drawn
+            && let Some((start, count)) = self.viewer.host.opening.take()
+            && count.load(Ordering::Relaxed) != 0
+        {
             log::info!(
                 "SMB media first_draw bytes={} elapsed_us={}",
                 count.load(Ordering::Relaxed),

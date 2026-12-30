@@ -149,9 +149,11 @@ On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `
 
 Keep `dist/local.p12` for replacement installs. This local key uses a public password. Exclude it and Android files from Windows deployments.
 
-### Spherical browsing (M22)
+### Spherical browsing (M28)
 
-The wall spans a 120° × 70° envelope at 2 metres. Move stick X to change density between 2×3, **3×5** and 4×7 (rows × columns). Use stick Y or drag to scroll. Each equal square faces the sphere centre. Turning your head changes the eye matrices while the anchor stays fixed. Aim with Touch or a hand, then pull Trigger or pinch to open. Grip + Trigger marks multiple items with light blue corners. On the sphere you can open an item with the selection intact. B returns to the previous page.
+The wall spans a 120° × 70° envelope at 2 metres. Move stick X to change density between 2×3, **3×5** and 4×7 (rows × columns). Use stick Y or drag to scroll. Each tile follows the same sphere in longitude and latitude. Tiles have a 0.4° gap. Touch and hand rays intersect the sphere and use the same angular bounds as the mesh. Turning your head changes the eye matrices while the anchor stays fixed. Aim with Touch or a hand, then pull Trigger or pinch to open. Grip + Trigger marks multiple items with light blue corners. On the sphere you can open an item with the selection intact. B returns to the previous page.
+
+`task test:xr-spatial` uses the isolated Operator APK with the `sphere-test` feature, a muted MetaCam and a full 15-tile first page of Movies with playable video. Operator on the headset cannot override the tracked head pose. The test offsets both rendered eyes together by 0.4 m to the left, right, up and down and compares them with the centre view. It checks parallax and latitude curvature from local captures, removes the images and fails if a view has no measurable arc. This does not measure wearer comfort.
 
 Grip + a short stick click cycles **Sphere → Quad → Cylinder → Sphere** in a single Grid. The tree is a transparent overlay. Ordinary previews keep their aspect ratio in a window. Opening a second window temporarily uses the window layouts. Close that window to restore the wall. Window transforms apply to panels.
 
@@ -209,6 +211,14 @@ while sampling the native YCbCr image. M15 maps PQ and HLG to the sRGB eye targe
 | --- | --- |
 | `task codecs:xr` | Query regular hardware decoders, raw Android profile and level constants, color formats and size/rate support into `dist/media/codecs.json`. |
 | `task fixtures:xr-media` | Count existing candidates in public media folders without generating or transferring any files. |
+
+### Playback startup and thumbnail scheduling (M27 and M27.1)
+
+Selecting a tile on the Quest wall immediately isolates it while the player opens. Press **B** during loading to cancel and choose another file. A real nearby video sync frame may appear first. Playback and audio then settle at the timestamp shown by the selected thumbnail. The loading tile is excluded from video startup measurements.
+
+The Gallery planner prioritizes visible covers, the current and upcoming rotation, then adjacent covers in scroll order. Look keeps ten samples at the default three-second interval. On Quest a sync sample near the midpoint is usable only inside the same time slice. Two low-priority batches can share a local decoder session. A click preempts sampling. Compatible views reuse versioned GPU tiles and their actual timestamps. Both windows draw from a single 128 MiB cache budget, with separate accounting for decoder buffers and outstanding work. There is no on-disk thumbnail store.
+
+Use `task test:xr-startup -- all --clips A B C D` with four zero-based Movies positions including folders. Choose two ordinary 4K videos and two 8K Main10 VR180 videos in the current sorted directory. The test expects at least three 3×5 pages. Use `grid`, `shared` or `play` instead of `all` for one suite. Only `play` and `all` need the four positions. Use the same positions and files for comparisons. The isolated package enables timing. Local results under `dist/quest-*` distinguish application callbacks, predictions, the first two-eye video submission, exact convergence and the advancing audio clock. See [measurements and limitations](ACCEPTANCE.md). For a short check of the actual Release native library in an Operator wrapper, use `task test:xr-media -- --quick`.
 
 ### Spatial display and mixed reality (M11–M12)
 
@@ -290,9 +300,11 @@ task install:android DEVICE=$serial
 task run:android DEVICE=$serial
 ```
 
-On the two authorized Android 15 HyperOS devices, `install:android` verifies the device and APK manifest, wakes the display, stages a unique temporary APK and runs `pm install -r` via authorized shell Root. It checks the UID's `MANAGE_EXTERNAL_STORAGE` AppOp, granting it only when missing, first via shell and via Root only on failure. Existing data and authorization survive replacement. Look itself runs as an ordinary app. Other devices can use the signed APK directly.
+On the authorized Android 15 HyperOS devices, including the K80 Ultra, `install:android` verifies the device and APK manifest, wakes the display, stages a unique temporary APK and runs `pm install -r` via authorized shell Root. It checks the UID's `MANAGE_EXTERNAL_STORAGE` AppOp, granting it only when missing, first via shell and via Root only on failure. Existing data and authorization survive replacement. Look itself runs as an ordinary app. Other devices can use the signed APK directly.
 
-`task storage:android DEVICE=$serial` opens Android's all-files page to review, grant or revoke access. Without permission, browse the app's external files. After granting access, Look starts in Download when available. The tree exposes public storage, app files and any configured share. Use `task configure:android-smb DEVICE=$serial` to provision a separate app-private SMB profile via the existing sealed transfer. Append `-- --forget` to remove that profile. Media access is read-only.
+On a phone or tablet, install the signed APK and tap **Allow access to all files** on the app's files screen. Enable the switch for Look and go back. Look refreshes immediately and opens Download when available. If the device opens a list, select Look. If it only opens Settings, search for **All files access**. You can decline and keep using app files, then tap the same link later. Once granted, the link disappears. Look only reads files. No computer, ADB or Root is needed for this flow.
+
+For development, `task storage:android DEVICE=$serial` still opens the system settings page. On the authorized K80 Ultra, run `task test:android-storage` after building to exercise denial, grant and playback on a fresh isolated package. The tree exposes public storage, app files and any configured share. Use `task configure:android-smb DEVICE=$serial` to provision a separate app-private SMB profile via the existing sealed transfer. Append `-- --forget` to remove that profile. Media access is read-only.
 
 Tap to open, swipe vertically to scroll, pinch to change density or image zoom, and hold to select. Tap with two fingers to toggle the directory tree. System Back dismisses the current view or moves up. In video, tap the centre to pause or resume. The outer 30% on either side steps backward or forward by one minute. Hold a side to scan through keyframes, then release to refine. Hold the centre to switch between flat and VR180, and drag to look around. VR180 and 180_LR / 180_SBS filename hints start in the projected view.
 
@@ -302,9 +314,13 @@ Tap to open, swipe vertically to scroll, pinch to change density or image zoom, 
 
 ### Redmi Turbo 4 Pro compatibility (M26.1)
 
-After a swipe, visible video tiles can rotate even when the Grid stops between pages. Tap a tile to play from its displayed frame. If MediaCodec rejects configuration, the tile shows “Decoder rejected” with the track dimensions. Tapping it makes a separate playback attempt. Back returns to Grid and other videos can continue loading.
+After a swipe, visible video tiles can rotate even when the Grid stops between pages. Tap a tile to play from its displayed frame. The tile and player distinguish unsupported video, decoder initialization, insufficient resources, a busy decoder, hardware-buffer output, Vulkan and file read failures. Tapping it makes a separate playback attempt. Back returns to Grid and other videos can continue loading.
 
 On the tested Snapdragon 8s Gen 4 phone, 4096×2048 AVC60 VR180 worked. The device's HEVC decoders advertised a maximum width of 7680 and rejected the 8192×4096 HEVC60 sample before decoding. This limit is device-specific. A rejected track also can indicate temporary resource pressure. See the [device measurements](evidence/m26-1-redmi.json).
+
+### Redmi K80 Ultra compatibility (M26.3)
+
+The shared Android player recognizes the regular MediaTek AVC, HEVC and AV1 hardware components. It keeps the codec-selected PRIVATE format for direct Vulkan sampling. After `task build:android`, run `task test:k80-media` with the authorized K80 attached. The test compares a named HEVC decoder on a standard Surface with Gallery thumbnails and playback. It uses existing files and a separate app. See [the measured formats](evidence/m26-3-mtk.json).
 
 ## Automatic Chinese subtitles (M25–M26)
 

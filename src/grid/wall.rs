@@ -38,14 +38,17 @@ impl Grid {
         }
     }
 
-    // Keep the original drag and page controls in logical coordinates. While
-    // dragging, advance by whole rows so the end tiles always remain square.
+    // Keep drag and page controls in logical coordinates, stepping by whole rows.
     fn first(&self) -> usize {
         (self.folder.pos * self.options.n as f32).round() as usize * sphere::cols(self.options.n)
     }
 
     pub fn wall_key(&self) -> (u64, usize, usize) {
         (self.folder.id, self.first(), self.options.n)
+    }
+
+    pub fn wall_slot(&self) -> usize {
+        self.folder.anchor.saturating_sub(self.first())
     }
 
     pub fn tile_count(&self) -> usize {
@@ -77,14 +80,14 @@ impl Grid {
                 (slot / cols) as f32 * h / rows as f32 + uv.y * h / rows as f32,
             )
         };
+        let angles = sphere::intersect(origin, ray)?;
         if let Some(d) = &self.press {
-            // Keep capture on the original tangent even while crossing a gap.
+            // Extend the captured patch's angular coordinates across gaps.
             let slot = (d.origin.1 / h * rows as f32) as usize * cols
                 + (d.origin.0 / w * cols as f32) as usize;
-            let (_, uv) = tiles.get(slot)?.intersect(origin, ray)?;
-            return Some(logical(slot, uv));
+            return Some(logical(slot, tiles.get(slot)?.uv(angles)));
         }
-        let (index, uv) = sphere::hit(&tiles[..self.tile_count().min(tiles.len())], origin, ray)?;
+        let (index, uv) = sphere::hit(&tiles[..self.tile_count().min(tiles.len())], angles)?;
         self.shown
             .contains_key(&(self.first() + index))
             .then(|| logical(index, uv))

@@ -1,0 +1,717 @@
+{
+  "model": "25060RK16C",
+  "soc": "MT6991",
+  "device": "dali",
+  "sdk": 35,
+  "baseline": {
+    "test_sha256": "c929a92e49d4ae21ef5d3f96d0b9b3256e4e8d1e277250f97674145ed18eadc4",
+    "gallery": "1407127",
+    "mime": "video/hevc",
+    "size": [
+      8192,
+      4096
+    ],
+    "fps": 60,
+    "profile": 1,
+    "decoder": "c2.mtk.hevc.decoder",
+    "admitted": false,
+    "stage": "application hardware check before configure",
+    "thumbnail": {
+      "decoded": 0,
+      "rendered": 0
+    },
+    "playback": {
+      "decoded": 0,
+      "rendered": 0,
+      "imported": 0
+    }
+  },
+  "media_service_hardware": [
+    "c2.mtk.avc.decoder",
+    "c2.mtk.av1.decoder",
+    "c2.mtk.hevc.decoder"
+  ],
+  "unavailable_samples": [
+    "6K",
+    "7680-wide"
+  ],
+  "notes": [
+    "AHB bits=0 and stride=0 mean undisclosed by the platform.",
+    "HEVC dropped pairs are close-time scheduler counters for initial playback with controls and dynamic playback.",
+    "Source bit_depth=-1 means missing extractor metadata.",
+    "Surface frame markers count recorded draws."
+  ],
+  "decoders": [
+    {
+      "name": "c2.mtk.hevc.decoder",
+      "width": [
+        16,
+        8192
+      ],
+      "height": [
+        16,
+        8192
+      ],
+      "alignment": [
+        2,
+        2
+      ],
+      "bitrate": [
+        1,
+        240000000
+      ],
+      "profile_levels": [
+        [
+          1,
+          8388608
+        ],
+        [
+          4,
+          8388608
+        ],
+        [
+          2,
+          8388608
+        ],
+        [
+          4096,
+          8388608
+        ],
+        [
+          8192,
+          8388608
+        ]
+      ],
+      "performance_points": [
+        "PerformancePoint(3840x2160@120)",
+        "PerformancePoint(1920x1088@180)"
+      ],
+      "sizes": [
+        {
+          "width": 4096,
+          "height": 2048,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "60": true
+          },
+          "fps_range": [
+            3.0517578125e-05,
+            253.125
+          ]
+        },
+        {
+          "width": 7680,
+          "height": 3840,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "60": true
+          },
+          "fps_range": [
+            8.680555555555556e-06,
+            72
+          ]
+        },
+        {
+          "width": 7680,
+          "height": 4320,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "60": true
+          },
+          "fps_range": [
+            7.71604938271605e-06,
+            64
+          ]
+        },
+        {
+          "width": 8192,
+          "height": 4096,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "60": true
+          },
+          "fps_range": [
+            7.62939453125e-06,
+            63.28125
+          ]
+        },
+        {
+          "width": 8192,
+          "height": 4320,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "48": true,
+            "60": true
+          },
+          "fps_range": [
+            7.2337962962962966e-06,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "name": "c2.mtk.hevc.decoder.lowlatency",
+      "width": [
+        16,
+        8192
+      ],
+      "height": [
+        16,
+        8192
+      ],
+      "alignment": [
+        2,
+        2
+      ],
+      "bitrate": [
+        1,
+        480000000
+      ],
+      "profile_levels": [
+        [
+          1,
+          8388608
+        ],
+        [
+          4,
+          8388608
+        ],
+        [
+          2,
+          8388608
+        ],
+        [
+          4096,
+          8388608
+        ],
+        [
+          8192,
+          8388608
+        ]
+      ],
+      "performance_points": [
+        "PerformancePoint(3840x2160@120)",
+        "PerformancePoint(1920x1088@180)"
+      ],
+      "sizes": [
+        {
+          "width": 4096,
+          "height": 2048,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "60": true
+          },
+          "fps_range": [
+            7.62939453125e-06,
+            255
+          ]
+        },
+        {
+          "width": 7680,
+          "height": 3840,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "60": true
+          },
+          "fps_range": [
+            2.170138888888889e-06,
+            72.53333333333333
+          ]
+        },
+        {
+          "width": 7680,
+          "height": 4320,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "60": true
+          },
+          "fps_range": [
+            1.9290123456790124e-06,
+            64.47407407407407
+          ]
+        },
+        {
+          "width": 8192,
+          "height": 4096,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "60": true
+          },
+          "fps_range": [
+            1.9073486328125e-06,
+            63.75
+          ]
+        },
+        {
+          "width": 8192,
+          "height": 4320,
+          "size_supported": true,
+          "fps": {
+            "30": true,
+            "48": true,
+            "60": true
+          },
+          "fps_range": [
+            1.8084490740740741e-06,
+            60.44444444444444
+          ]
+        }
+      ]
+    }
+  ],
+  "unreadable": 0,
+  "samples": [
+    {
+      "mime": "video/avc",
+      "width": 1920,
+      "height": 1080,
+      "profile": 2,
+      "level": 2048,
+      "fps": 30,
+      "bit_depth": -1,
+      "depth_source": "unknown",
+      "vr180": false,
+      "look": {
+        "decoder": "c2.mtk.avc.decoder",
+        "hardware": true,
+        "width": 1920,
+        "height": 1080,
+        "profile": 2,
+        "level": 2048,
+        "fps": 30.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": false,
+        "codec_errors": [],
+        "configuring_error": false,
+        "stage": "presented",
+        "ahb": {
+          "format": "0x7f000010",
+          "bits": 0,
+          "width": 1920,
+          "height": 1080,
+          "stride": 0
+        },
+        "surface_frames_at_least": 60,
+        "click_delta_us": 0,
+        "vr180": false,
+        "standard": 1,
+        "range": 2,
+        "crop": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "vk_format": 0,
+        "external": 238,
+        "model": 2,
+        "vk_range": 1,
+        "chroma": [
+          1,
+          1
+        ],
+        "captions": 0,
+        "in_cue": 0,
+        "closed": true,
+        "pause_resume": true,
+        "seek": true,
+        "returned": true,
+        "dynamic_sample": 1,
+        "dynamic_click_delta_us": 0
+      }
+    },
+    {
+      "mime": "video/av01",
+      "width": 1920,
+      "height": 1080,
+      "profile": 1,
+      "level": 256,
+      "fps": 30,
+      "bit_depth": -1,
+      "depth_source": "unknown",
+      "vr180": false,
+      "look": {
+        "decoder": "c2.mtk.av1.decoder",
+        "hardware": true,
+        "width": 1920,
+        "height": 1080,
+        "profile": 1,
+        "level": 256,
+        "fps": 30.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": false,
+        "codec_errors": [],
+        "configuring_error": false,
+        "stage": "presented",
+        "ahb": {
+          "format": "0x7f000010",
+          "bits": 0,
+          "width": 1920,
+          "height": 1080,
+          "stride": 0
+        },
+        "surface_frames_at_least": 60,
+        "click_delta_us": 0,
+        "vr180": false,
+        "standard": 1,
+        "range": 2,
+        "crop": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "vk_format": 0,
+        "external": 238,
+        "model": 2,
+        "vk_range": 1,
+        "chroma": [
+          1,
+          1
+        ],
+        "captions": 2,
+        "in_cue": 2,
+        "closed": true,
+        "pause_resume": true,
+        "seek": true,
+        "returned": true,
+        "dynamic_sample": 1,
+        "dynamic_click_delta_us": 0
+      }
+    },
+    {
+      "mime": "video/hevc",
+      "width": 3840,
+      "height": 2160,
+      "profile": 1,
+      "level": 16777216,
+      "fps": 30,
+      "bit_depth": 8,
+      "depth_source": "hevc_sps_luma",
+      "vr180": false,
+      "surface": {
+        "stage": "frame_available",
+        "sps": {
+          "width": 3840,
+          "height": 2176,
+          "luma": 8,
+          "chroma": 8,
+          "tier": 0,
+          "profile_idc": 1,
+          "level_idc": 186
+        },
+        "operating_rate": null,
+        "vendor_keys": 0,
+        "codec": "c2.mtk.hevc.decoder",
+        "format_supported": false,
+        "pts_us": 0
+      },
+      "look": {
+        "decoder": "c2.mtk.hevc.decoder",
+        "hardware": true,
+        "width": 3840,
+        "height": 2160,
+        "profile": 1,
+        "level": 16777216,
+        "fps": 30.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": false,
+        "codec_errors": [],
+        "configuring_error": false,
+        "stage": "presented",
+        "ahb": {
+          "format": "0x7f000010",
+          "bits": 0,
+          "width": 3840,
+          "height": 2160,
+          "stride": 0
+        },
+        "surface_frames_at_least": 60,
+        "click_delta_us": 0,
+        "vr180": false,
+        "standard": 6,
+        "range": 2,
+        "crop": [
+          0,
+          0,
+          3840,
+          2160
+        ],
+        "vk_format": 0,
+        "external": 238,
+        "model": 4,
+        "vk_range": 1,
+        "chroma": [
+          1,
+          1
+        ],
+        "captions": 0,
+        "in_cue": null,
+        "closed": true,
+        "pause_resume": true,
+        "seek": true,
+        "returned": true,
+        "dynamic_sample": 1,
+        "dynamic_click_delta_us": 0,
+        "dropped": [
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "mime": "video/hevc",
+      "width": 8192,
+      "height": 4096,
+      "profile": 1,
+      "level": 4194304,
+      "fps": 60,
+      "bit_depth": 8,
+      "depth_source": "hevc_sps_luma",
+      "vr180": true,
+      "surface": {
+        "stage": "frame_available",
+        "sps": {
+          "width": 8192,
+          "height": 4096,
+          "luma": 8,
+          "chroma": 8,
+          "tier": 0,
+          "profile_idc": 1,
+          "level_idc": 183
+        },
+        "operating_rate": null,
+        "vendor_keys": 0,
+        "codec": "c2.mtk.hevc.decoder",
+        "format_supported": true,
+        "pts_us": 0
+      },
+      "look": {
+        "decoder": "c2.mtk.hevc.decoder",
+        "hardware": true,
+        "width": 8192,
+        "height": 4096,
+        "profile": 1,
+        "level": 4194304,
+        "fps": 60.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": false,
+        "codec_errors": [],
+        "configuring_error": false,
+        "stage": "presented",
+        "ahb": {
+          "format": "0x7f000010",
+          "bits": 0,
+          "width": 8192,
+          "height": 4096,
+          "stride": 0,
+          "bytes": 51118080
+        },
+        "surface_frames_at_least": 60,
+        "click_delta_us": 0,
+        "vr180": true,
+        "standard": 1,
+        "range": 2,
+        "crop": [
+          0,
+          0,
+          8192,
+          4096
+        ],
+        "vk_format": 0,
+        "external": 238,
+        "model": 2,
+        "vk_range": 1,
+        "chroma": [
+          1,
+          1
+        ],
+        "captions": 1,
+        "in_cue": 1,
+        "closed": true,
+        "pause_resume": true,
+        "seek": true,
+        "returned": true,
+        "dynamic_sample": 1,
+        "dynamic_click_delta_us": 0,
+        "dropped": [
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "mime": "video/hevc",
+      "width": 8192,
+      "height": 4096,
+      "profile": 2,
+      "level": 4194304,
+      "fps": 60,
+      "bit_depth": 10,
+      "depth_source": "hevc_sps_luma",
+      "vr180": true,
+      "surface": {
+        "stage": "frame_available",
+        "sps": {
+          "width": 8192,
+          "height": 4096,
+          "luma": 10,
+          "chroma": 10,
+          "tier": 0,
+          "profile_idc": 2,
+          "level_idc": 183
+        },
+        "operating_rate": null,
+        "vendor_keys": 0,
+        "codec": "c2.mtk.hevc.decoder",
+        "format_supported": true,
+        "pts_us": 0
+      },
+      "look": {
+        "decoder": "c2.mtk.hevc.decoder",
+        "hardware": true,
+        "width": 8192,
+        "height": 4096,
+        "profile": 2,
+        "level": 4194304,
+        "fps": 60.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": false,
+        "codec_errors": [],
+        "configuring_error": false,
+        "stage": "presented",
+        "ahb": {
+          "format": "0x7f000030",
+          "bits": 0,
+          "width": 8192,
+          "height": 4096,
+          "stride": 0,
+          "bytes": 76283904
+        },
+        "surface_frames_at_least": 60,
+        "click_delta_us": 0,
+        "vr180": true,
+        "standard": 1,
+        "range": 2,
+        "crop": [
+          0,
+          0,
+          8192,
+          4096
+        ],
+        "vk_format": 0,
+        "external": 265,
+        "model": 2,
+        "vk_range": 1,
+        "chroma": [
+          1,
+          1
+        ],
+        "captions": 1,
+        "in_cue": 1,
+        "closed": true,
+        "pause_resume": true,
+        "seek": true,
+        "returned": true,
+        "dynamic_sample": 1,
+        "dynamic_click_delta_us": 0,
+        "dropped": [
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "mime": "video/hevc",
+      "width": 4096,
+      "height": 2048,
+      "profile": 1,
+      "level": 131072,
+      "fps": 60,
+      "bit_depth": 8,
+      "depth_source": "hevc_sps_luma",
+      "vr180": true,
+      "surface": {
+        "stage": "frame_available",
+        "sps": {
+          "width": 4096,
+          "height": 2048,
+          "luma": 8,
+          "chroma": 8,
+          "tier": 1,
+          "profile_idc": 1,
+          "level_idc": 153
+        },
+        "operating_rate": null,
+        "vendor_keys": 0,
+        "codec": "c2.mtk.hevc.decoder",
+        "format_supported": true,
+        "pts_us": 0
+      },
+      "look": {
+        "decoder": "c2.mtk.hevc.decoder",
+        "hardware": true,
+        "width": 4096,
+        "height": 2048,
+        "profile": 1,
+        "level": 131072,
+        "fps": 60.0,
+        "clicked_sample": 0,
+        "codec2_config_failed": false,
+        "codec_errors": [],
+        "configuring_error": false,
+        "stage": "presented",
+        "ahb": {
+          "format": "0x7f000010",
+          "bits": 0,
+          "width": 4096,
+          "height": 2048,
+          "stride": 0
+        },
+        "surface_frames_at_least": 60,
+        "click_delta_us": 0,
+        "vr180": true,
+        "standard": 1,
+        "range": 2,
+        "crop": [
+          0,
+          0,
+          4096,
+          2048
+        ],
+        "vk_format": 0,
+        "external": 238,
+        "model": 2,
+        "vk_range": 1,
+        "chroma": [
+          1,
+          1
+        ],
+        "captions": 0,
+        "in_cue": null,
+        "closed": true,
+        "pause_resume": true,
+        "seek": true,
+        "returned": true,
+        "dynamic_sample": 1,
+        "dynamic_click_delta_us": 0,
+        "dropped": [
+          9,
+          0
+        ]
+      }
+    }
+  ],
+  "test_sha256": "4153d6842c3bd44a34f1bdd063a539dec8bc6d58fa108750fa25af65a3115582",
+  "cleaned": true
+}

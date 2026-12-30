@@ -342,11 +342,17 @@ impl Grid {
     }
 
     pub(super) fn draw_tree(&mut self, g: &mut gpu::Gpu, view: &wgpu::TextureView, w: &impl Ui) {
-        if !self.tree.open && self.notice.is_none() {
-            return;
-        }
         let [width, height] = self.screen;
         let mut labels = vec![];
+        #[cfg(feature = "mobile")]
+        if let Some([x, y, width, h]) = self.storage_link(w) {
+            label(
+                &mut labels,
+                [x, y + h / 6., width, h * 2. / 3.],
+                "Allow access to all files  ›",
+                0x63dfff,
+            );
+        }
         let line = 34. * w.scale_factor();
         if self.notice.is_some() {
             label(

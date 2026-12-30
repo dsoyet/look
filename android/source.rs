@@ -9,7 +9,7 @@ use std::{
 };
 
 static ROOT: OnceLock<PathBuf> = OnceLock::new();
-static PUBLIC: OnceLock<&Path> = OnceLock::new();
+static PUBLIC: AtomicBool = AtomicBool::new(false);
 const BLOCK: usize = 256 << 10;
 const BLOCKS: usize = 32;
 const PREVIEW_LIMIT: u64 = 64 << 20;
@@ -45,9 +45,10 @@ pub fn check_public(app: &AndroidApp) {
         .z()
     });
     let path = Path::new("/sdcard");
-    if granted.unwrap_or(false) && fs::read_dir(path).is_ok() {
-        let _ = PUBLIC.set(path);
-    }
+    PUBLIC.store(
+        granted.unwrap_or(false) && fs::read_dir(path).is_ok(),
+        Ordering::Relaxed,
+    );
     log::info!("Public storage available={}", public().is_some());
 }
 
@@ -59,7 +60,7 @@ pub fn init(app: &AndroidApp) {
 }
 
 pub fn public() -> Option<&'static Path> {
-    PUBLIC.get().copied()
+    PUBLIC.load(Ordering::Relaxed).then(|| Path::new("/sdcard"))
 }
 
 pub fn root() -> Option<&'static Path> {

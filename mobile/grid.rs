@@ -3,7 +3,9 @@ use super::*;
 
 pub(crate) fn video_error(path: &Path, view: View, message: &str) -> Scene {
     let mut scene = unavailable(path, view);
-    let size = (view.w / 25.).min(view.h / 14.).min(42.);
+    let size = (view.w / (message.len() as f32 * 0.61).max(16.))
+        .min(view.h / 14.)
+        .min(42.);
     let width = (size * message.chars().count() as f32 * 0.53).min(view.w * 0.92);
     scene.label(
         [
@@ -23,6 +25,7 @@ pub(super) fn initial(proxy: &Notifier) -> Option<PathBuf> {
     let path = proxy.folder.map(|name| downloads.join(name));
     path.filter(|p| p.is_dir())
         .or_else(|| downloads.is_dir().then_some(downloads))
+        .or_else(|| source::public().map(Path::to_owned))
 }
 
 pub(super) fn limit(files: usize, n: usize) -> f32 {
@@ -63,12 +66,26 @@ impl Grid {
         }
     }
 
-    pub fn public_granted(&mut self) {
-        if self.folder.path == self.root
-            && let Some(path) = initial(&self.proxy)
-        {
-            self.scan(path);
+    pub fn storage_changed(&mut self) {
+        self.tree = Default::default();
+        self.parents.clear();
+        // The previous permission scope is not a Back destination.
+        self.folder.id = 0;
+        self.scan(initial(&self.proxy).unwrap_or_else(|| self.root.clone()));
+    }
+
+    pub fn storage_link(&self, w: &impl Ui) -> Option<Rect> {
+        if self.tree_open() || self.folder.path != self.root || source::public().is_some() {
+            return None;
         }
+        let scale = w.scale_factor().min(self.screen[0] as f32 / 280.);
+        let width = 240. * scale;
+        Some([
+            (self.screen[0] as f32 - width) / 2.,
+            40. * scale,
+            width,
+            48. * scale,
+        ])
     }
 
     pub fn sampling(&self) -> bool {

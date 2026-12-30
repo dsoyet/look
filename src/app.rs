@@ -946,6 +946,12 @@ impl<H: Host> Viewer<H> {
             self.begin(Duration::ZERO, None)
         }
     }
+    #[cfg(feature = "mobile")]
+    pub(crate) fn video_error(&mut self, message: &str) {
+        self.kind = Kind::Document;
+        self.scene = grid::video_error(&self.path, self.view, message);
+        self.host.request_redraw();
+    }
     fn error(&mut self) {
         trace!("error id={}", self.id);
         self.kind = Kind::Document;
@@ -995,11 +1001,7 @@ impl<H: Host> Viewer<H> {
                     self.player = Some(p)
                 }
                 #[cfg(feature = "mobile")]
-                Err(message) => {
-                    self.kind = Kind::Document;
-                    self.scene = grid::video_error(&self.path, self.view, message);
-                    self.host.request_redraw();
-                }
+                Err(message) => self.video_error(message),
                 #[cfg(not(feature = "mobile"))]
                 Err(_) => self.error(),
             }

@@ -1,0 +1,12 @@
+{
+  "first_launch_private": true,
+  "app_settings_visits": 2,
+  "denial_private": true,
+  "granted_via_system_ui": true,
+  "same_pid_refresh": true,
+  "public_playback_frames_min": 60,
+  "returned_to_grid": true,
+  "granted_cold_start": true,
+  "test_package_removed": true,
+  "test_sha256": "b2c04615583500a0acd5830079c1075db12d4c3703ca8d4be20709103490ccf4"
+}

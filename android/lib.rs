@@ -147,6 +147,11 @@ impl Application for Screen {
     }
 
     fn render(&mut self, mut frame: Frame) {
+        #[cfg(feature = "startup-test")]
+        log::info!(
+            "M27 frame predicted_ns={}",
+            frame.predicted_display_time.as_nanos()
+        );
         let views = frame.views;
         let anchor = if let Some(anchor) = self.anchor {
             anchor
@@ -187,8 +192,6 @@ impl Application for Screen {
             }
             return;
         }
-        self.wall.release();
-
         // The single native video pass owns the fresh eye encoder. Retained
         // panel draws use the session's separate panel encoder.
         let mut video = None;
@@ -199,6 +202,29 @@ impl Application for Screen {
                 break;
             }
         }
+        // Stop, failure and EOS can restore browsing in draw_video. Never
+        // submit the spherical Grid through a flat panel for one frame.
+        if video.is_none() && self.windows.active().content.sphere() {
+            let browser = &mut self.windows.active().content;
+            if let Err(e) = browser.draw_wall(&mut self.wall, &mut frame, anchor) {
+                log::error!("Restore sphere: {e:#}");
+            }
+            return;
+        }
+        // The retained bundle already owns the chosen cover. Isolate that
+        // tile until Gallery has recorded a real image, without any copy.
+        if video.is_none()
+            && !self.wall.tiles.is_empty()
+            && let Some(slot) = self.windows.active().content.loading_slot()
+        {
+            if let Err(e) = self.wall.draw(&mut frame, anchor, None, Some(slot)) {
+                log::error!("Waiting for video: {e:#}");
+            }
+            #[cfg(feature = "startup-test")]
+            log::info!("M27 feedback");
+            return;
+        }
+        self.wall.release();
         if immersive && let Some(slot) = video {
             let w = self.windows.slots[slot].as_mut().unwrap();
             w.content.subtitles(&mut frame, &w.space);
@@ -225,6 +251,9 @@ impl Application for Screen {
         if let Some(slot) = video {
             let w = self.windows.slots[slot].as_mut().unwrap();
             w.content.subtitles(&mut frame, &w.space);
+        }
+        if let [Some(a), Some(b)] = &mut self.windows.slots {
+            a.content.balance(&mut b.content);
         }
     }
 }

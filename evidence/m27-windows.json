@@ -1,0 +1,76 @@
+{
+  "scope": "Windows 2x2 existing mixed Grid, application timings in microseconds. First run per build plus three interleaved checks.",
+  "baseline": [
+    {
+      "first_us": 360780,
+      "full_us": 360780,
+      "video_samples": 10,
+      "forward_us": 3743,
+      "return_us": 2203,
+      "fallbacks": 0
+    },
+    {
+      "first_us": 703514,
+      "full_us": 703514,
+      "video_samples": 10,
+      "forward_us": 767,
+      "return_us": 25199,
+      "fallbacks": 0
+    },
+    {
+      "first_us": 387648,
+      "full_us": 387648,
+      "video_samples": 10,
+      "forward_us": 743,
+      "return_us": 19253,
+      "fallbacks": 0
+    },
+    {
+      "first_us": 456178,
+      "full_us": 456178,
+      "video_samples": 10,
+      "forward_us": 2481,
+      "return_us": 29246,
+      "fallbacks": 0
+    }
+  ],
+  "candidate": [
+    {
+      "first_us": 421403,
+      "full_us": 421403,
+      "video_samples": 10,
+      "forward_us": 706,
+      "return_us": 11976,
+      "fallbacks": 0,
+      "submitted": 6,
+      "direct_srv": true,
+      "upload_bytes": 0,
+      "gpu_copy_bytes": 0,
+      "surface_returned": true
+    },
+    {
+      "first_us": 408285,
+      "full_us": 408285,
+      "video_samples": 10,
+      "forward_us": 2106,
+      "return_us": 2589,
+      "fallbacks": 0
+    },
+    {
+      "first_us": 364746,
+      "full_us": 364746,
+      "video_samples": 10,
+      "forward_us": 2746,
+      "return_us": 2539,
+      "fallbacks": 0
+    },
+    {
+      "first_us": 415571,
+      "full_us": 415571,
+      "video_samples": 10,
+      "forward_us": 3524,
+      "return_us": 26728,
+      "fallbacks": 0
+    }
+  ]
+}

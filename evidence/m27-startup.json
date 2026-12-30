@@ -1,0 +1,4021 @@
+{
+  "device": "Quest 3 / eureka",
+  "baseline": "Look 80c145e + Gallery 1407127 + XR 5edcca1 with test-only timing",
+  "clock": "Device logcat monotonic, microsecond timestamps. Stages are cumulative CPU milliseconds from the release Hit event, except back_ms measured from Back to restored Grid recording. Queue submit precedes xrEndFrame. Submitted is the runtime's successful xrEndFrame log for a new foreground projection following a real two-eye video draw. No optical latency measurement.",
+  "sequence": "Two cold Operator processes per build. 3x5 then 4x7. OS caches untouched. First trial of each process is cold playback. Four repeated Movies clips, two 4K ordinary AVC and two 8K HEVC Main10 VR180. Each group uses ten requested starts plus one cancellation. Every hit had a click. Dynamic sampling enabled, all timed clicks on slot 0. First video image in the default window, then A switches SBS clips to immersive.",
+  "timing": "Nearest rank over observations. settled includes exact frame and PCM priming. output_clock is first advancing AV log, sampled every eight draws. draw60 includes repeats. feedback_upper_bound is the next render callback after isolating the selected tile. GPU fence time is CPU wait before draw 2. Intervals include all observed callbacks through the following inputs. Missing events are not imputed.",
+  "media": {
+    "16": {
+      "middle_gop_us": 2002000
+    },
+    "29": {
+      "middle_gop_us": 1001001
+    },
+    "25": {
+      "middle_gop_us": 5005000
+    },
+    "26": {
+      "middle_gop_us": 5005000
+    }
+  },
+  "before": {
+    "summary": {
+      "4k": {
+        "attempts": 10,
+        "failures": 0,
+        "timeouts": 0,
+        "failure_rate": 0.0,
+        "submitted_ms": {
+          "n": 10,
+          "maximum": 962.582,
+          "p50": 296.883,
+          "p95": 962.582,
+          "p99": 962.582
+        },
+        "settled_ms": {
+          "n": 10,
+          "maximum": 1099.651,
+          "p50": 297.132,
+          "p95": 1099.651,
+          "p99": 1099.651
+        },
+        "output_clock_ms": {
+          "n": 10,
+          "maximum": 1220.101,
+          "p50": 421.683,
+          "p95": 1220.101,
+          "p99": 1220.101
+        },
+        "draw60_ms": {
+          "n": 10,
+          "maximum": 1778.45,
+          "p50": 1111.194,
+          "p95": 1778.45,
+          "p99": 1778.45
+        },
+        "feedback_upper_bound_ms": null,
+        "decoder_acquired_ms": {
+          "n": 10,
+          "maximum": 52.097,
+          "p50": 20.446,
+          "p95": 52.097,
+          "p99": 52.097
+        }
+      },
+      "8k": {
+        "attempts": 10,
+        "failures": 0,
+        "timeouts": 0,
+        "failure_rate": 0.0,
+        "submitted_ms": {
+          "n": 10,
+          "maximum": 2464.273,
+          "p50": 752.905,
+          "p95": 2464.273,
+          "p99": 2464.273
+        },
+        "settled_ms": {
+          "n": 10,
+          "maximum": 2473.341,
+          "p50": 753.972,
+          "p95": 2473.341,
+          "p99": 2473.341
+        },
+        "output_clock_ms": {
+          "n": 10,
+          "maximum": 2590.981,
+          "p50": 863.282,
+          "p95": 2590.981,
+          "p99": 2590.981
+        },
+        "draw60_ms": {
+          "n": 10,
+          "maximum": 3276.678,
+          "p50": 1554.35,
+          "p95": 3276.678,
+          "p99": 3276.678
+        },
+        "feedback_upper_bound_ms": null,
+        "decoder_acquired_ms": {
+          "n": 10,
+          "maximum": 70.831,
+          "p50": 20.216,
+          "p95": 70.831,
+          "p99": 70.831
+        }
+      },
+      "cancellation_ms": {
+        "n": 2,
+        "maximum": 40.056,
+        "p50": 37.647,
+        "p95": 40.056,
+        "p99": 40.056
+      }
+    },
+    "trials": [
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 1484500,
+        "extractor_seek_us": 47020,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 33,
+        "exact_error_us": 0,
+        "decoder": {
+          "imported": 37,
+          "draws": 62,
+          "decoded": 127,
+          "drops": 0,
+          "preroll": 89
+        },
+        "ms": {
+          "cancel_thumb": 0.018,
+          "request": 0.106,
+          "claimed": 0.111,
+          "decoder_acquired": 52.097,
+          "extractor": 52.121,
+          "create": 268.139,
+          "configure": 276.649,
+          "start": 277.92,
+          "started": 285.016,
+          "scheduled": 489.494,
+          "seek": 489.786,
+          "decoded": 569.93,
+          "acquired": 905.45,
+          "import": 907.023,
+          "imported": 947.119,
+          "recorded": 947.263,
+          "submitted": 947.846,
+          "audio": 1010.204,
+          "settled": 1099.651,
+          "output_clock": 1220.101,
+          "draw60": 1762.746,
+          "back": 1802.888,
+          "terminal": 1802.964,
+          "closed": 1827.062,
+          "returned": 1839.329
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 276,
+            "maximum": 491.055,
+            "p50": 13.911,
+            "p95": 15.948,
+            "p99": 33.503
+          },
+          "predicted_ms": {
+            "n": 276,
+            "maximum": 500.021,
+            "p50": 13.888,
+            "p95": 13.9,
+            "p99": 27.772
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 31,
+          "maximum": 491.055,
+          "p50": 13.916,
+          "p95": 14.585,
+          "p99": 491.055
+        },
+        "av_error_ms": {
+          "n": 6,
+          "maximum": 11.737,
+          "p50": 4.608,
+          "p95": 11.737,
+          "p99": 11.737
+        },
+        "back_ms": 36.441,
+        "rows": 3
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 934266,
+        "extractor_seek_us": 12965,
+        "bits": 10,
+        "first_error_us": 0,
+        "gpu_fence_us": 798,
+        "exact_error_us": 0,
+        "stereo": true,
+        "pause": [
+          1,
+          0
+        ],
+        "seek": true,
+        "decoder": {
+          "imported": 76,
+          "draws": 272,
+          "decoded": 333,
+          "drops": 8,
+          "preroll": 247
+        },
+        "ms": {
+          "cancel_thumb": 0.023,
+          "request": 0.137,
+          "claimed": 0.142,
+          "decoder_acquired": 15.263,
+          "extractor": 15.285,
+          "create": 42.727,
+          "configure": 55.146,
+          "start": 57.246,
+          "started": 67.066,
+          "scheduled": 91.515,
+          "seek": 91.737,
+          "decoded": 156.685,
+          "acquired": 648.832,
+          "import": 653.601,
+          "audio": 669.936,
+          "imported": 694.659,
+          "recorded": 694.763,
+          "submitted": 695.136,
+          "settled": 702.404,
+          "output_clock": 820.799,
+          "draw60": 1495.553,
+          "back": 4454.67,
+          "terminal": 4454.746,
+          "closed": 4473.152,
+          "returned": 4483.488
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 881,
+            "maximum": 93.405,
+            "p50": 13.894,
+            "p95": 14.526,
+            "p99": 16.454
+          },
+          "predicted_ms": {
+            "n": 881,
+            "maximum": 97.216,
+            "p50": 13.888,
+            "p95": 13.892,
+            "p99": 13.9
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 41,
+          "maximum": 93.405,
+          "p50": 13.894,
+          "p95": 14.398,
+          "p99": 93.405
+        },
+        "av_error_ms": {
+          "n": 12,
+          "maximum": 19.85,
+          "p50": 6.637,
+          "p95": 19.85,
+          "p99": 19.85
+        },
+        "back_ms": 28.818,
+        "rows": 3
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 133467,
+        "extractor_seek_us": 14350,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 87,
+        "exact_error_us": 0,
+        "decoder": {
+          "imported": 45,
+          "draws": 61,
+          "decoded": 54,
+          "drops": 0,
+          "preroll": 8
+        },
+        "ms": {
+          "cancel_thumb": 0.025,
+          "request": 0.157,
+          "claimed": 0.165,
+          "decoder_acquired": 15.797,
+          "extractor": 15.824,
+          "create": 87.988,
+          "configure": 100.364,
+          "start": 102.114,
+          "started": 110.304,
+          "scheduled": 163.884,
+          "seek": 164.208,
+          "decoded": 203.468,
+          "acquired": 240.298,
+          "import": 240.921,
+          "audio": 270.884,
+          "imported": 282.435,
+          "recorded": 282.542,
+          "submitted": 282.92,
+          "settled": 296.453,
+          "output_clock": 421.138,
+          "draw60": 1098.083,
+          "back": 1123.332,
+          "terminal": 1123.519,
+          "closed": 1142.785,
+          "returned": 1152.478
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 326,
+            "maximum": 165.258,
+            "p50": 13.9,
+            "p95": 15.176,
+            "p99": 25.566
+          },
+          "predicted_ms": {
+            "n": 326,
+            "maximum": 166.657,
+            "p50": 13.888,
+            "p95": 13.899,
+            "p99": 27.775
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 7,
+          "maximum": 165.258,
+          "p50": 13.967,
+          "p95": 165.258,
+          "p99": 165.258
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 14.047,
+          "p50": 6.516,
+          "p95": 14.047,
+          "p99": 14.047
+        },
+        "back_ms": 29.146,
+        "rows": 3
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 4154150,
+        "extractor_seek_us": 20876,
+        "bits": 10,
+        "first_error_us": 0,
+        "gpu_fence_us": 67,
+        "exact_error_us": 0,
+        "stereo": true,
+        "decoder": {
+          "imported": 46,
+          "draws": 63,
+          "decoded": 296,
+          "drops": 0,
+          "preroll": 249
+        },
+        "ms": {
+          "cancel_thumb": 0.015,
+          "request": 0.104,
+          "claimed": 0.109,
+          "decoder_acquired": 39.12,
+          "extractor": 39.14,
+          "create": 94.283,
+          "configure": 107.905,
+          "start": 109.122,
+          "started": 115.075,
+          "scheduled": 158.788,
+          "seek": 159.056,
+          "decoded": 224.787,
+          "acquired": 2415.27,
+          "import": 2417.78,
+          "audio": 2441.503,
+          "imported": 2455.486,
+          "recorded": 2455.604,
+          "submitted": 2456.201,
+          "settled": 2466.43,
+          "output_clock": 2581.893,
+          "draw60": 3262.794,
+          "back": 3313.849,
+          "terminal": 3313.945,
+          "closed": 3342.107,
+          "returned": 3349.027
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 279,
+            "maximum": 160.197,
+            "p50": 13.89,
+            "p95": 15.659,
+            "p99": 30.527
+          },
+          "predicted_ms": {
+            "n": 279,
+            "maximum": 166.658,
+            "p50": 13.888,
+            "p95": 13.899,
+            "p99": 27.781
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 163,
+          "maximum": 160.197,
+          "p50": 13.887,
+          "p95": 14.116,
+          "p99": 24.135
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 18.612,
+          "p50": 8.321,
+          "p95": 18.612,
+          "p99": 18.612
+        },
+        "back_ms": 35.178,
+        "rows": 3
+      },
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 1484500,
+        "extractor_seek_us": 46331,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 32,
+        "exact_error_us": 0,
+        "decoder": {
+          "imported": 44,
+          "draws": 63,
+          "decoded": 134,
+          "drops": 0,
+          "preroll": 89
+        },
+        "ms": {
+          "cancel_thumb": 0.023,
+          "request": 0.151,
+          "claimed": 0.162,
+          "decoder_acquired": 24.659,
+          "extractor": 24.675,
+          "create": 242.898,
+          "configure": 251.993,
+          "start": 253.584,
+          "started": 259.484,
+          "scheduled": 473.73,
+          "seek": 473.983,
+          "decoded": 552.686,
+          "acquired": 894.439,
+          "import": 918.037,
+          "audio": 950.388,
+          "imported": 961.839,
+          "recorded": 961.959,
+          "submitted": 962.582,
+          "settled": 969.829,
+          "output_clock": 1087.542,
+          "draw60": 1762.212,
+          "back": 1815.969,
+          "terminal": 1816.118,
+          "closed": 1839.446,
+          "returned": 1845.464
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 148,
+            "maximum": 475.018,
+            "p50": 13.905,
+            "p95": 18.634,
+            "p99": 44.784
+          },
+          "predicted_ms": {
+            "n": 148,
+            "maximum": 472.191,
+            "p50": 13.888,
+            "p95": 13.907,
+            "p99": 41.652
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 33,
+          "maximum": 475.018,
+          "p50": 13.904,
+          "p95": 24.324,
+          "p99": 475.018
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 16.563,
+          "p50": 10.667,
+          "p95": 16.563,
+          "p99": 16.563
+        },
+        "back_ms": 29.495,
+        "rows": 3
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 4154150,
+        "extractor_seek_us": 21033,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 52,
+        "stereo": true,
+        "decoder": {
+          "imported": 45,
+          "draws": 61,
+          "decoded": 295,
+          "drops": 0,
+          "preroll": 249
+        },
+        "ms": {
+          "cancel_thumb": 0.019,
+          "request": 0.168,
+          "claimed": 0.177,
+          "decoder_acquired": 15.344,
+          "extractor": 15.366,
+          "create": 69.426,
+          "configure": 84.94,
+          "start": 87.416,
+          "started": 98.145,
+          "scheduled": 142.738,
+          "seek": 142.92,
+          "decoded": 208.642,
+          "acquired": 2398.305,
+          "import": 2404.047,
+          "audio": 2424.311,
+          "imported": 2448.192,
+          "recorded": 2448.298,
+          "submitted": 2448.716,
+          "settled": 2459.379,
+          "output_clock": 2571.818,
+          "draw60": 3262.886,
+          "back": 3286.241,
+          "terminal": 3286.328,
+          "closed": 3310.368,
+          "returned": 3316.075
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 274,
+            "maximum": 143.715,
+            "p50": 13.894,
+            "p95": 15.506,
+            "p99": 26.49
+          },
+          "predicted_ms": {
+            "n": 274,
+            "maximum": 152.769,
+            "p50": 13.888,
+            "p95": 13.9,
+            "p99": 27.78
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 163,
+          "maximum": 143.715,
+          "p50": 13.892,
+          "p95": 14.042,
+          "p99": 24.398
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 13.175,
+          "p50": 7.663,
+          "p95": 13.175,
+          "p99": 13.175
+        },
+        "back_ms": 29.834,
+        "rows": 3
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 133467,
+        "extractor_seek_us": 14379,
+        "bits": 8,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 84,
+        "decoder": {
+          "imported": 47,
+          "draws": 65,
+          "decoded": 56,
+          "drops": 0,
+          "preroll": 8
+        },
+        "ms": {
+          "cancel_thumb": 0.023,
+          "request": 0.158,
+          "claimed": 0.166,
+          "decoder_acquired": 21.007,
+          "extractor": 21.029,
+          "create": 104.546,
+          "configure": 113.348,
+          "start": 114.872,
+          "started": 120.655,
+          "scheduled": 170.176,
+          "seek": 170.36,
+          "decoded": 209.984,
+          "acquired": 246.745,
+          "import": 254.784,
+          "audio": 274.725,
+          "imported": 296.437,
+          "recorded": 296.533,
+          "submitted": 296.883,
+          "settled": 297.132,
+          "output_clock": 421.683,
+          "draw60": 1111.194,
+          "back": 1193.984,
+          "terminal": 1194.074,
+          "closed": 1217.452,
+          "returned": 1224.085
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 124,
+            "maximum": 171.185,
+            "p50": 13.922,
+            "p95": 15.657,
+            "p99": 42.29
+          },
+          "predicted_ms": {
+            "n": 124,
+            "maximum": 180.548,
+            "p50": 13.889,
+            "p95": 13.9,
+            "p99": 41.664
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 7,
+          "maximum": 171.185,
+          "p50": 13.976,
+          "p95": 171.185,
+          "p99": 171.185
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 15.902,
+          "p50": 5.487,
+          "p95": 15.902,
+          "p99": 15.902
+        },
+        "back_ms": 30.101,
+        "rows": 3
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 934266,
+        "extractor_seek_us": 11398,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 30,
+        "stereo": true,
+        "decoder": {
+          "imported": 46,
+          "draws": 65,
+          "decoded": 103,
+          "drops": 0,
+          "preroll": 56
+        },
+        "ms": {
+          "cancel_thumb": 0.023,
+          "request": 0.175,
+          "claimed": 0.182,
+          "decoder_acquired": 21.697,
+          "extractor": 21.718,
+          "create": 50.695,
+          "configure": 64.719,
+          "start": 67.286,
+          "started": 77.57,
+          "scheduled": 100.427,
+          "seek": 101.15,
+          "decoded": 156.99,
+          "acquired": 648.141,
+          "import": 653.816,
+          "audio": 662.831,
+          "imported": 692.682,
+          "recorded": 692.81,
+          "submitted": 693.253,
+          "settled": 695.258,
+          "output_clock": 806.388,
+          "draw60": 1499.226,
+          "back": 1578.241,
+          "terminal": 1578.426,
+          "closed": 1602.376,
+          "returned": 1608.733
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 158,
+            "maximum": 101.977,
+            "p50": 13.9,
+            "p95": 17.001,
+            "p99": 41.439
+          },
+          "predicted_ms": {
+            "n": 158,
+            "maximum": 111.105,
+            "p50": 13.888,
+            "p95": 13.9,
+            "p99": 41.66
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 40,
+          "maximum": 101.977,
+          "p50": 13.895,
+          "p95": 14.766,
+          "p99": 101.977
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 13.749,
+          "p50": 11.699,
+          "p95": 13.749,
+          "p99": 13.749
+        },
+        "back_ms": 30.492,
+        "rows": 3
+      },
+      {
+        "index": 25,
+        "cancel": true,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 934266,
+        "extractor_seek_us": 7187,
+        "decoder": {
+          "imported": 0,
+          "draws": 0,
+          "decoded": 0,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.021,
+          "request": 0.177,
+          "claimed": 0.188,
+          "decoder_acquired": 23.327,
+          "extractor": 23.358,
+          "create": 49.318,
+          "configure": 63.425,
+          "start": 66.069,
+          "started": 78.056,
+          "scheduled": 108.719,
+          "seek": 108.95,
+          "back": 109.919,
+          "terminal": 109.93,
+          "closed": 141.822,
+          "returned": 147.566
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 26,
+            "maximum": 109.932,
+            "p50": 13.905,
+            "p95": 33.997,
+            "p99": 109.932
+          },
+          "predicted_ms": {
+            "n": 26,
+            "maximum": 111.104,
+            "p50": 13.888,
+            "p95": 41.665,
+            "p99": 111.104
+          }
+        },
+        "av_error_ms": null,
+        "back_ms": 37.647,
+        "rows": 3
+      },
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 1484500,
+        "extractor_seek_us": 36897,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 32,
+        "exact_error_us": 0,
+        "decoder": {
+          "imported": 42,
+          "draws": 64,
+          "decoded": 132,
+          "drops": 0,
+          "preroll": 89
+        },
+        "ms": {
+          "cancel_thumb": 0.02,
+          "request": 0.147,
+          "claimed": 0.155,
+          "decoder_acquired": 15.188,
+          "extractor": 15.205,
+          "create": 231.276,
+          "configure": 240.062,
+          "start": 241.385,
+          "started": 246.748,
+          "scheduled": 448.001,
+          "seek": 448.217,
+          "decoded": 517.089,
+          "acquired": 852.296,
+          "import": 862.199,
+          "audio": 899.369,
+          "imported": 903.445,
+          "recorded": 903.64,
+          "submitted": 904.575,
+          "settled": 917.913,
+          "output_clock": 1036.255,
+          "draw60": 1720.971,
+          "back": 1785.867,
+          "terminal": 1785.942,
+          "closed": 1802.994,
+          "returned": 1815.966
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 147,
+            "maximum": 449.477,
+            "p50": 13.901,
+            "p95": 16.701,
+            "p99": 42.585
+          },
+          "predicted_ms": {
+            "n": 147,
+            "maximum": 444.419,
+            "p50": 13.888,
+            "p95": 13.907,
+            "p99": 41.654
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 31,
+          "maximum": 449.477,
+          "p50": 13.887,
+          "p95": 27.834,
+          "p99": 449.477
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 14.25,
+          "p50": 3.575,
+          "p95": 14.25,
+          "p99": 14.25
+        },
+        "back_ms": 30.099,
+        "rows": 3
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 934266,
+        "extractor_seek_us": 10298,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 1265,
+        "stereo": true,
+        "decoder": {
+          "imported": 43,
+          "draws": 64,
+          "decoded": 100,
+          "drops": 0,
+          "preroll": 56
+        },
+        "ms": {
+          "cancel_thumb": 0.023,
+          "request": 0.17,
+          "claimed": 0.18,
+          "decoder_acquired": 28.3,
+          "extractor": 28.321,
+          "create": 60.444,
+          "configure": 85.053,
+          "start": 87.688,
+          "started": 107.974,
+          "scheduled": 129.953,
+          "seek": 130.17,
+          "decoded": 187.336,
+          "acquired": 678.435,
+          "import": 682.144,
+          "audio": 693.216,
+          "imported": 723.049,
+          "recorded": 723.137,
+          "submitted": 723.444,
+          "settled": 724.88,
+          "output_clock": 839.364,
+          "draw60": 1526.576,
+          "back": 1594.256,
+          "terminal": 1594.345,
+          "closed": 1618.213,
+          "returned": 1626.161
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 134,
+            "maximum": 131.148,
+            "p50": 13.9,
+            "p95": 16.848,
+            "p99": 41.492
+          },
+          "predicted_ms": {
+            "n": 134,
+            "maximum": 138.879,
+            "p50": 13.889,
+            "p95": 13.9,
+            "p99": 41.66
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 40,
+          "maximum": 131.148,
+          "p50": 13.9,
+          "p95": 14.742,
+          "p99": 131.148
+        },
+        "av_error_ms": {
+          "n": 8,
+          "maximum": 12.836,
+          "p50": 1.962,
+          "p95": 12.836,
+          "p99": 12.836
+        },
+        "back_ms": 31.905,
+        "rows": 3
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 4154150,
+        "extractor_seek_us": 22861,
+        "bits": 10,
+        "first_error_us": 0,
+        "gpu_fence_us": 1112,
+        "exact_error_us": 0,
+        "stereo": true,
+        "decoder": {
+          "imported": 48,
+          "draws": 64,
+          "decoded": 299,
+          "drops": 1,
+          "preroll": 249
+        },
+        "ms": {
+          "cancel_thumb": 0.027,
+          "request": 0.137,
+          "claimed": 0.149,
+          "decoder_acquired": 20.333,
+          "extractor": 20.354,
+          "create": 83.167,
+          "configure": 98.22,
+          "start": 100.467,
+          "started": 111.501,
+          "scheduled": 155.433,
+          "seek": 155.668,
+          "decoded": 223.118,
+          "acquired": 2412.489,
+          "import": 2417.776,
+          "audio": 2435.92,
+          "imported": 2458.671,
+          "recorded": 2458.759,
+          "submitted": 2459.168,
+          "settled": 2466.423,
+          "output_clock": 2590.981,
+          "draw60": 3261.766,
+          "back": 3328.21,
+          "terminal": 3328.306,
+          "closed": 3349.236,
+          "returned": 3362.717
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 506,
+            "maximum": 156.68,
+            "p50": 13.895,
+            "p95": 14.654,
+            "p99": 20.111
+          },
+          "predicted_ms": {
+            "n": 506,
+            "maximum": 166.657,
+            "p50": 13.888,
+            "p95": 13.899,
+            "p99": 13.901
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 163,
+          "maximum": 156.68,
+          "p50": 13.89,
+          "p95": 14.089,
+          "p99": 24.23
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 14.2,
+          "p50": 6.812,
+          "p95": 14.2,
+          "p99": 14.2
+        },
+        "back_ms": 34.507,
+        "rows": 4
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 133467,
+        "extractor_seek_us": 12690,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 27,
+        "exact_error_us": 0,
+        "pause": [
+          1,
+          0
+        ],
+        "seek": true,
+        "decoder": {
+          "imported": 78,
+          "draws": 162,
+          "decoded": 119,
+          "drops": 8,
+          "preroll": 31
+        },
+        "ms": {
+          "cancel_thumb": 0.021,
+          "request": 0.095,
+          "claimed": 0.102,
+          "decoder_acquired": 13.542,
+          "extractor": 13.563,
+          "create": 76.894,
+          "configure": 85.644,
+          "start": 87.181,
+          "started": 92.773,
+          "scheduled": 152.144,
+          "seek": 152.372,
+          "decoded": 190.778,
+          "acquired": 226.347,
+          "import": 226.497,
+          "audio": 256.537,
+          "imported": 268.237,
+          "recorded": 268.338,
+          "submitted": 268.722,
+          "settled": 282.058,
+          "output_clock": 409.875,
+          "draw60": 1086.985,
+          "back": 2527.609,
+          "terminal": 2527.701,
+          "closed": 2551.016,
+          "returned": 2556.812
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 256,
+            "maximum": 153.349,
+            "p50": 13.893,
+            "p95": 15.595,
+            "p99": 27.47
+          },
+          "predicted_ms": {
+            "n": 256,
+            "maximum": 152.798,
+            "p50": 13.889,
+            "p95": 13.9,
+            "p99": 27.776
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 7,
+          "maximum": 153.349,
+          "p50": 13.92,
+          "p95": 153.349,
+          "p99": 153.349
+        },
+        "av_error_ms": {
+          "n": 12,
+          "maximum": 15.258,
+          "p50": 6.835,
+          "p95": 15.258,
+          "p99": 15.258
+        },
+        "back_ms": 29.203,
+        "rows": 4
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 934266,
+        "extractor_seek_us": 14730,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 50,
+        "stereo": true,
+        "decoder": {
+          "imported": 44,
+          "draws": 63,
+          "decoded": 101,
+          "drops": 0,
+          "preroll": 56
+        },
+        "ms": {
+          "cancel_thumb": 0.04,
+          "request": 0.263,
+          "claimed": 0.287,
+          "decoder_acquired": 20.216,
+          "extractor": 20.239,
+          "create": 41.194,
+          "configure": 49.988,
+          "start": 51.368,
+          "started": 57.47,
+          "scheduled": 73.24,
+          "seek": 73.456,
+          "decoded": 133.556,
+          "acquired": 626.43,
+          "import": 640.376,
+          "audio": 642.68,
+          "imported": 684.484,
+          "recorded": 684.643,
+          "submitted": 685.035,
+          "settled": 695.739,
+          "output_clock": 807.41,
+          "draw60": 1499.596,
+          "back": 1552.023,
+          "terminal": 1552.127,
+          "closed": 1580.499,
+          "returned": 1587.37
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 287,
+            "maximum": 74.195,
+            "p50": 13.905,
+            "p95": 15.007,
+            "p99": 30.565
+          },
+          "predicted_ms": {
+            "n": 287,
+            "maximum": 83.33,
+            "p50": 13.888,
+            "p95": 13.9,
+            "p99": 27.778
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 41,
+          "maximum": 74.195,
+          "p50": 13.905,
+          "p95": 14.986,
+          "p99": 74.195
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 22.391,
+          "p50": 6.791,
+          "p95": 22.391,
+          "p99": 22.391
+        },
+        "back_ms": 35.347,
+        "rows": 4
+      },
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 1484500,
+        "extractor_seek_us": 43300,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 29,
+        "exact_error_us": 0,
+        "decoder": {
+          "imported": 47,
+          "draws": 62,
+          "decoded": 138,
+          "drops": 1,
+          "preroll": 89
+        },
+        "ms": {
+          "cancel_thumb": 0.023,
+          "request": 0.305,
+          "claimed": 0.322,
+          "decoder_acquired": 22.665,
+          "extractor": 22.687,
+          "create": 243.212,
+          "configure": 253.251,
+          "start": 254.809,
+          "started": 261.155,
+          "scheduled": 479.935,
+          "seek": 480.194,
+          "decoded": 554.394,
+          "acquired": 897.826,
+          "import": 907.715,
+          "imported": 949.157,
+          "recorded": 949.269,
+          "submitted": 949.728,
+          "audio": 953.014,
+          "settled": 977.304,
+          "output_clock": 1113.312,
+          "draw60": 1778.45,
+          "back": 1817.978,
+          "terminal": 1818.072,
+          "closed": 1844.633,
+          "returned": 1852.103
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 146,
+            "maximum": 481.42,
+            "p50": 13.936,
+            "p95": 16.868,
+            "p99": 42.265
+          },
+          "predicted_ms": {
+            "n": 146,
+            "maximum": 486.084,
+            "p50": 13.889,
+            "p95": 13.904,
+            "p99": 41.654
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 32,
+          "maximum": 481.42,
+          "p50": 13.888,
+          "p95": 14.533,
+          "p99": 481.42
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 14.97,
+          "p50": 9.3,
+          "p95": 14.97,
+          "p99": 14.97
+        },
+        "back_ms": 34.125,
+        "rows": 4
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 4154150,
+        "extractor_seek_us": 22640,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 51,
+        "stereo": true,
+        "decoder": {
+          "imported": 49,
+          "draws": 63,
+          "decoded": 299,
+          "drops": 0,
+          "preroll": 249
+        },
+        "ms": {
+          "cancel_thumb": 0.022,
+          "request": 0.239,
+          "claimed": 0.253,
+          "decoder_acquired": 20.205,
+          "extractor": 20.234,
+          "create": 101.881,
+          "configure": 114.032,
+          "start": 115.171,
+          "started": 120.805,
+          "scheduled": 159.311,
+          "seek": 159.488,
+          "decoded": 227.751,
+          "acquired": 2416.522,
+          "import": 2417.816,
+          "audio": 2437.966,
+          "imported": 2463.768,
+          "recorded": 2463.875,
+          "submitted": 2464.273,
+          "settled": 2473.341,
+          "output_clock": 2585.103,
+          "draw60": 3276.678,
+          "back": 3328.872,
+          "terminal": 3328.962,
+          "closed": 3354.083,
+          "returned": 3361.191
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 278,
+            "maximum": 160.381,
+            "p50": 13.898,
+            "p95": 15.324,
+            "p99": 27.725
+          },
+          "predicted_ms": {
+            "n": 278,
+            "maximum": 166.657,
+            "p50": 13.888,
+            "p95": 13.9,
+            "p99": 27.779
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 163,
+          "maximum": 160.381,
+          "p50": 13.895,
+          "p95": 14.056,
+          "p99": 24.34
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 21.1,
+          "p50": 12.638,
+          "p95": 21.1,
+          "p99": 21.1
+        },
+        "back_ms": 32.319,
+        "rows": 4
+      },
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 1484500,
+        "extractor_seek_us": 45819,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 33,
+        "exact_error_us": 0,
+        "decoder": {
+          "imported": 42,
+          "draws": 62,
+          "decoded": 132,
+          "drops": 0,
+          "preroll": 89
+        },
+        "ms": {
+          "cancel_thumb": 0.021,
+          "request": 0.23,
+          "claimed": 0.239,
+          "decoder_acquired": 21.137,
+          "extractor": 21.156,
+          "create": 237.939,
+          "configure": 246.491,
+          "start": 247.844,
+          "started": 254.294,
+          "scheduled": 458.849,
+          "seek": 459.097,
+          "decoded": 537.765,
+          "acquired": 873.446,
+          "import": 880.092,
+          "audio": 921.821,
+          "imported": 923.603,
+          "recorded": 923.707,
+          "submitted": 924.308,
+          "settled": 935.796,
+          "output_clock": 1059.597,
+          "draw60": 1736.141,
+          "back": 1776.923,
+          "terminal": 1777.049,
+          "closed": 1798.496,
+          "returned": 1809.673
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 148,
+            "maximum": 460.412,
+            "p50": 13.909,
+            "p95": 17.194,
+            "p99": 44.449
+          },
+          "predicted_ms": {
+            "n": 148,
+            "maximum": 458.307,
+            "p50": 13.889,
+            "p95": 13.9,
+            "p99": 41.658
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 32,
+          "maximum": 460.412,
+          "p50": 13.909,
+          "p95": 15.394,
+          "p99": 460.412
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 12.384,
+          "p50": 6.529,
+          "p95": 12.384,
+          "p99": 12.384
+        },
+        "back_ms": 32.75,
+        "rows": 4
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 934266,
+        "extractor_seek_us": 18616,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 847,
+        "stereo": true,
+        "decoder": {
+          "imported": 48,
+          "draws": 70,
+          "decoded": 105,
+          "drops": 0,
+          "preroll": 56
+        },
+        "ms": {
+          "cancel_thumb": 0.024,
+          "request": 0.22,
+          "claimed": 0.23,
+          "decoder_acquired": 70.831,
+          "extractor": 70.852,
+          "create": 100.623,
+          "configure": 113.923,
+          "start": 116.373,
+          "started": 128.31,
+          "scheduled": 153.16,
+          "seek": 153.451,
+          "decoded": 217.572,
+          "acquired": 709.3,
+          "import": 709.509,
+          "audio": 726.329,
+          "imported": 752.358,
+          "recorded": 752.465,
+          "submitted": 752.905,
+          "settled": 753.972,
+          "output_clock": 863.282,
+          "draw60": 1554.35,
+          "back": 1706.221,
+          "terminal": 1706.319,
+          "closed": 1728.275,
+          "returned": 1735.416
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 205,
+            "maximum": 155.059,
+            "p50": 13.916,
+            "p95": 15.746,
+            "p99": 24.935
+          },
+          "predicted_ms": {
+            "n": 205,
+            "maximum": 152.76,
+            "p50": 13.888,
+            "p95": 13.9,
+            "p99": 27.778
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 41,
+          "maximum": 155.059,
+          "p50": 13.899,
+          "p95": 14.429,
+          "p99": 155.059
+        },
+        "av_error_ms": {
+          "n": 8,
+          "maximum": 14.774,
+          "p50": 4.566,
+          "p95": 14.774,
+          "p99": 14.774
+        },
+        "back_ms": 29.195,
+        "rows": 4
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 133467,
+        "extractor_seek_us": 16113,
+        "bits": 8,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 27,
+        "decoder": {
+          "imported": 45,
+          "draws": 64,
+          "decoded": 54,
+          "drops": 0,
+          "preroll": 8
+        },
+        "ms": {
+          "cancel_thumb": 0.024,
+          "request": 0.105,
+          "claimed": 0.113,
+          "decoder_acquired": 16.687,
+          "extractor": 16.71,
+          "create": 94.7,
+          "configure": 104.182,
+          "start": 105.372,
+          "started": 109.925,
+          "scheduled": 166.981,
+          "seek": 167.241,
+          "decoded": 209.481,
+          "acquired": 245.576,
+          "import": 254.5,
+          "audio": 274.339,
+          "imported": 295.842,
+          "recorded": 295.968,
+          "submitted": 296.381,
+          "settled": 296.647,
+          "output_clock": 419.613,
+          "draw60": 1110.679,
+          "back": 1178.689,
+          "terminal": 1178.782,
+          "closed": 1198.161,
+          "returned": 1206.429
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 126,
+            "maximum": 168.314,
+            "p50": 13.906,
+            "p95": 15.871,
+            "p99": 42.125
+          },
+          "predicted_ms": {
+            "n": 126,
+            "maximum": 166.658,
+            "p50": 13.889,
+            "p95": 13.9,
+            "p99": 41.43
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 8,
+          "maximum": 168.314,
+          "p50": 13.906,
+          "p95": 168.314,
+          "p99": 168.314
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 17.142,
+          "p50": 7.771,
+          "p95": 17.142,
+          "p99": 17.142
+        },
+        "back_ms": 27.74,
+        "rows": 4
+      },
+      {
+        "index": 29,
+        "cancel": true,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 133467,
+        "extractor_seek_us": 14244,
+        "decoder": {
+          "imported": 0,
+          "draws": 0,
+          "decoded": 0,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.02,
+          "request": 0.103,
+          "claimed": 0.108,
+          "decoder_acquired": 21.175,
+          "extractor": 21.198,
+          "create": 95.911,
+          "configure": 107.928,
+          "start": 109.896,
+          "started": 115.095,
+          "scheduled": 170.454,
+          "seek": 170.733,
+          "back": 171.593,
+          "terminal": 171.606,
+          "closed": 207.036,
+          "returned": 211.649
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 60,
+            "maximum": 171.593,
+            "p50": 13.909,
+            "p95": 16.252,
+            "p99": 171.593
+          },
+          "predicted_ms": {
+            "n": 60,
+            "maximum": 180.546,
+            "p50": 13.888,
+            "p95": 13.889,
+            "p99": 180.546
+          }
+        },
+        "av_error_ms": null,
+        "back_ms": 40.056,
+        "rows": 4
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 4154150,
+        "extractor_seek_us": 23337,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 51,
+        "stereo": true,
+        "decoder": {
+          "imported": 50,
+          "draws": 64,
+          "decoded": 300,
+          "drops": 0,
+          "preroll": 249
+        },
+        "ms": {
+          "cancel_thumb": 0.021,
+          "request": 0.392,
+          "claimed": 0.404,
+          "decoder_acquired": 15.079,
+          "extractor": 15.101,
+          "create": 71.666,
+          "configure": 84.441,
+          "start": 86.868,
+          "started": 101.874,
+          "scheduled": 143.701,
+          "seek": 143.987,
+          "decoded": 212.189,
+          "acquired": 2401.789,
+          "import": 2404.018,
+          "audio": 2423.476,
+          "imported": 2448.306,
+          "recorded": 2448.418,
+          "submitted": 2448.785,
+          "settled": 2459.425,
+          "output_clock": 2572.081,
+          "draw60": 3260.031,
+          "back": 3329.382,
+          "terminal": 3329.474,
+          "closed": 3359.379,
+          "returned": 3368.61
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 311,
+            "maximum": 144.703,
+            "p50": 13.898,
+            "p95": 15.26,
+            "p99": 25.349
+          },
+          "predicted_ms": {
+            "n": 311,
+            "maximum": 152.769,
+            "p50": 13.888,
+            "p95": 13.9,
+            "p99": 13.907
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 163,
+          "maximum": 144.703,
+          "p50": 13.893,
+          "p95": 14.017,
+          "p99": 24.326
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 21.891,
+          "p50": 13.1,
+          "p95": 21.891,
+          "p99": 21.891
+        },
+        "back_ms": 39.228,
+        "rows": 4
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": true,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 133467,
+        "extractor_seek_us": 14814,
+        "bits": 8,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 120,
+        "decoder": {
+          "imported": 44,
+          "draws": 62,
+          "decoded": 53,
+          "drops": 0,
+          "preroll": 8
+        },
+        "ms": {
+          "cancel_thumb": 0.017,
+          "request": 0.088,
+          "claimed": 0.095,
+          "decoder_acquired": 20.446,
+          "extractor": 20.468,
+          "create": 106.553,
+          "configure": 112.988,
+          "start": 114.318,
+          "started": 119.711,
+          "scheduled": 172.845,
+          "seek": 173.107,
+          "decoded": 213.21,
+          "acquired": 249.674,
+          "import": 254.112,
+          "audio": 279.995,
+          "imported": 295.008,
+          "recorded": 295.104,
+          "submitted": 295.433,
+          "settled": 295.719,
+          "output_clock": 405.144,
+          "draw60": 1097.786,
+          "back": 1138.232,
+          "terminal": 1138.388,
+          "closed": 1159.121,
+          "returned": 1165.174
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 100,
+            "maximum": 174.129,
+            "p50": 13.954,
+            "p95": 16.21,
+            "p99": 41.51
+          },
+          "predicted_ms": {
+            "n": 100,
+            "maximum": 180.545,
+            "p50": 13.889,
+            "p95": 13.9,
+            "p99": 27.777
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 7,
+          "maximum": 174.129,
+          "p50": 13.993,
+          "p95": 174.129,
+          "p99": 174.129
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 25.51,
+          "p50": 7.518,
+          "p95": 25.51,
+          "p99": 25.51
+        },
+        "back_ms": 26.942,
+        "rows": 4
+      }
+    ]
+  },
+  "after": {
+    "summary": {
+      "4k": {
+        "attempts": 10,
+        "failures": 0,
+        "timeouts": 0,
+        "failure_rate": 0.0,
+        "submitted_ms": {
+          "n": 10,
+          "maximum": 636.155,
+          "p50": 281.73,
+          "p95": 636.155,
+          "p99": 636.155
+        },
+        "settled_ms": {
+          "n": 10,
+          "maximum": 662.332,
+          "p50": 462.311,
+          "p95": 662.332,
+          "p99": 662.332
+        },
+        "output_clock_ms": {
+          "n": 10,
+          "maximum": 783.25,
+          "p50": 586.456,
+          "p95": 783.25,
+          "p99": 783.25
+        },
+        "draw60_ms": {
+          "n": 10,
+          "maximum": 1471.391,
+          "p50": 1095.914,
+          "p95": 1471.391,
+          "p99": 1471.391
+        },
+        "feedback_upper_bound_ms": {
+          "n": 10,
+          "maximum": 14.064,
+          "p50": 13.689,
+          "p95": 14.064,
+          "p99": 14.064
+        },
+        "decoder_acquired_ms": {
+          "n": 10,
+          "maximum": 43.828,
+          "p50": 19.269,
+          "p95": 43.828,
+          "p99": 43.828
+        }
+      },
+      "8k": {
+        "attempts": 10,
+        "failures": 0,
+        "timeouts": 0,
+        "failure_rate": 0.0,
+        "submitted_ms": {
+          "n": 10,
+          "maximum": 469.072,
+          "p50": 232.479,
+          "p95": 469.072,
+          "p99": 469.072
+        },
+        "settled_ms": {
+          "n": 10,
+          "maximum": 472.884,
+          "p50": 236.448,
+          "p95": 472.884,
+          "p99": 472.884
+        },
+        "output_clock_ms": {
+          "n": 10,
+          "maximum": 585.777,
+          "p50": 350.529,
+          "p95": 585.777,
+          "p99": 585.777
+        },
+        "draw60_ms": {
+          "n": 10,
+          "maximum": 1276.291,
+          "p50": 1041.778,
+          "p95": 1276.291,
+          "p99": 1276.291
+        },
+        "feedback_upper_bound_ms": {
+          "n": 10,
+          "maximum": 14.358,
+          "p50": 13.869,
+          "p95": 14.358,
+          "p99": 14.358
+        },
+        "decoder_acquired_ms": {
+          "n": 10,
+          "maximum": 224.34,
+          "p50": 22.396,
+          "p95": 224.34,
+          "p99": 224.34
+        }
+      },
+      "cancellation_ms": {
+        "n": 2,
+        "maximum": 0.613,
+        "p50": 0.375,
+        "p95": 0.613,
+        "p99": 0.613
+      }
+    },
+    "trials": [
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 46346,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 47,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 21846,
+        "video_peak_bytes": 1582841,
+        "decoder": {
+          "imported": 49,
+          "draws": 63,
+          "decoded": 50,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.016,
+          "request": 0.112,
+          "claimed": 0.116,
+          "scheduled": 0.21,
+          "feedback": 0.408,
+          "feedback_upper_bound": 14.064,
+          "decoder_acquired": 15.784,
+          "extractor": 15.842,
+          "create": 254.221,
+          "configure": 263.225,
+          "start": 264.552,
+          "started": 271.022,
+          "seek": 500.243,
+          "decoded": 578.388,
+          "acquired": 578.574,
+          "import": 583.372,
+          "audio": 593.447,
+          "imported": 619.207,
+          "recorded": 619.347,
+          "submitted": 619.968,
+          "settled": 662.332,
+          "output_clock": 783.25,
+          "draw60": 1471.391,
+          "back": 1525.239,
+          "terminal": 1525.331,
+          "returned": 1535.224,
+          "closed": 1545.967
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 191,
+            "maximum": 41.753,
+            "p50": 13.896,
+            "p95": 14.869,
+            "p99": 36.525
+          },
+          "predicted_ms": {
+            "n": 191,
+            "maximum": 41.664,
+            "p50": 13.888,
+            "p95": 13.889,
+            "p99": 41.664
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 42,
+          "maximum": 14.175,
+          "p50": 13.88,
+          "p95": 14.162,
+          "p99": 14.175
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 20.963,
+          "p50": 7.842,
+          "p95": 20.963,
+          "p99": 20.963
+        },
+        "back_ms": 9.985,
+        "rows": 3
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 8364,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 42,
+        "stereo": true,
+        "pause": [
+          1,
+          0
+        ],
+        "seek": true,
+        "audio_peak_bytes": 22151,
+        "video_peak_bytes": 4045995,
+        "decoder": {
+          "imported": 69,
+          "draws": 226,
+          "decoded": 209,
+          "drops": 8,
+          "preroll": 130
+        },
+        "ms": {
+          "cancel_thumb": 0.041,
+          "request": 0.224,
+          "claimed": 0.232,
+          "scheduled": 0.388,
+          "feedback": 0.612,
+          "feedback_upper_bound": 13.818,
+          "decoder_acquired": 52.817,
+          "extractor": 52.969,
+          "create": 76.778,
+          "configure": 91.225,
+          "start": 92.462,
+          "started": 98.001,
+          "seek": 125.167,
+          "decoded": 181.627,
+          "acquired": 181.832,
+          "audio": 193.806,
+          "import": 194.837,
+          "imported": 231.643,
+          "recorded": 231.795,
+          "submitted": 232.479,
+          "settled": 236.448,
+          "output_clock": 350.529,
+          "draw60": 1041.778,
+          "back": 3359.722,
+          "terminal": 3359.818,
+          "returned": 3364.011,
+          "closed": 3390.005
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 315,
+            "maximum": 41.58,
+            "p50": 13.894,
+            "p95": 15.394,
+            "p99": 16.142
+          },
+          "predicted_ms": {
+            "n": 315,
+            "maximum": 41.669,
+            "p50": 13.888,
+            "p95": 13.89,
+            "p99": 13.894
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 13,
+          "maximum": 14.33,
+          "p50": 13.886,
+          "p95": 14.33,
+          "p99": 14.33
+        },
+        "av_error_ms": {
+          "n": 11,
+          "maximum": 16.379,
+          "p50": 8.025,
+          "p95": 16.379,
+          "p99": 16.379
+        },
+        "back_ms": 4.289,
+        "rows": 3
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 767434,
+        "extractor_seek_us": 15504,
+        "bits": 8,
+        "first_error_us": -767434,
+        "gpu_fence_us": 24,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 25381,
+        "video_peak_bytes": 1772187,
+        "decoder": {
+          "imported": 35,
+          "draws": 64,
+          "decoded": 81,
+          "drops": 0,
+          "preroll": 45
+        },
+        "ms": {
+          "cancel_thumb": 0.016,
+          "request": 0.146,
+          "claimed": 0.153,
+          "scheduled": 0.294,
+          "feedback": 0.523,
+          "feedback_upper_bound": 13.689,
+          "decoder_acquired": 28.338,
+          "extractor": 28.367,
+          "create": 100.653,
+          "configure": 116.646,
+          "start": 118.703,
+          "started": 130.087,
+          "seek": 194.835,
+          "decoded": 234.815,
+          "acquired": 234.972,
+          "import": 236.373,
+          "imported": 281.048,
+          "recorded": 281.156,
+          "submitted": 281.73,
+          "audio": 434.674,
+          "settled": 462.311,
+          "output_clock": 586.456,
+          "draw60": 1095.914,
+          "back": 1165.915,
+          "terminal": 1166.029,
+          "returned": 1169.544,
+          "closed": 1194.421
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 301,
+            "maximum": 45.535,
+            "p50": 13.896,
+            "p95": 14.597,
+            "p99": 15.591
+          },
+          "predicted_ms": {
+            "n": 301,
+            "maximum": 55.568,
+            "p50": 13.889,
+            "p95": 13.899,
+            "p99": 13.9
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 17,
+          "maximum": 14.388,
+          "p50": 13.906,
+          "p95": 14.388,
+          "p99": 14.388
+        },
+        "av_error_ms": {
+          "n": 6,
+          "maximum": 15.124,
+          "p50": 10.813,
+          "p95": 15.124,
+          "p99": 15.124
+        },
+        "back_ms": 3.629,
+        "rows": 3
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 21097,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 30,
+        "stereo": true,
+        "audio_peak_bytes": 22213,
+        "video_peak_bytes": 2441434,
+        "decoder": {
+          "imported": 51,
+          "draws": 65,
+          "decoded": 52,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.02,
+          "request": 0.128,
+          "claimed": 0.136,
+          "scheduled": 0.25,
+          "feedback": 0.507,
+          "feedback_upper_bound": 13.96,
+          "decoder_acquired": 16.106,
+          "extractor": 16.149,
+          "create": 66.461,
+          "configure": 74.779,
+          "start": 76.13,
+          "started": 82.138,
+          "seek": 139.216,
+          "decoded": 205.573,
+          "acquired": 205.74,
+          "import": 208.585,
+          "audio": 219.569,
+          "imported": 248.558,
+          "recorded": 248.678,
+          "submitted": 249.497,
+          "settled": 250.242,
+          "output_clock": 363.355,
+          "draw60": 1053.451,
+          "back": 1135.409,
+          "terminal": 1135.496,
+          "returned": 1139.537,
+          "closed": 1159.669
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 133,
+            "maximum": 41.639,
+            "p50": 13.909,
+            "p95": 15.647,
+            "p99": 24.593
+          },
+          "predicted_ms": {
+            "n": 133,
+            "maximum": 41.656,
+            "p50": 13.888,
+            "p95": 13.889,
+            "p99": 13.9
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 15,
+          "maximum": 14.174,
+          "p50": 13.896,
+          "p95": 14.174,
+          "p99": 14.174
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 21.475,
+          "p50": 4.775,
+          "p95": 21.475,
+          "p99": 21.475
+        },
+        "back_ms": 4.128,
+        "rows": 3
+      },
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 48030,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 37,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 21846,
+        "video_peak_bytes": 1582841,
+        "decoder": {
+          "imported": 44,
+          "draws": 63,
+          "decoded": 45,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.026,
+          "request": 0.187,
+          "claimed": 0.198,
+          "scheduled": 0.456,
+          "feedback": 0.698,
+          "feedback_upper_bound": 13.553,
+          "decoder_acquired": 13.931,
+          "extractor": 13.962,
+          "create": 240.821,
+          "configure": 249.862,
+          "start": 251.312,
+          "started": 259.065,
+          "seek": 486.35,
+          "decoded": 565.24,
+          "acquired": 565.416,
+          "import": 569.584,
+          "audio": 576.296,
+          "imported": 605.632,
+          "recorded": 605.866,
+          "submitted": 606.581,
+          "settled": 634.493,
+          "output_clock": 754.016,
+          "draw60": 1417.339,
+          "back": 1470.895,
+          "terminal": 1470.98,
+          "returned": 1475.407,
+          "closed": 1500.682
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 156,
+            "maximum": 37.306,
+            "p50": 13.906,
+            "p95": 15.593,
+            "p99": 16.943
+          },
+          "predicted_ms": {
+            "n": 156,
+            "maximum": 41.664,
+            "p50": 13.888,
+            "p95": 13.889,
+            "p99": 13.89
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 40,
+          "maximum": 14.129,
+          "p50": 13.905,
+          "p95": 14.106,
+          "p99": 14.129
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 14.883,
+          "p50": 6.316,
+          "p95": 14.883,
+          "p99": 14.883
+        },
+        "back_ms": 4.512,
+        "rows": 3
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 23225,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 732,
+        "stereo": true,
+        "audio_peak_bytes": 22213,
+        "video_peak_bytes": 2441434,
+        "decoder": {
+          "imported": 41,
+          "draws": 61,
+          "decoded": 42,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.017,
+          "request": 0.092,
+          "claimed": 0.098,
+          "scheduled": 0.24,
+          "feedback": 0.359,
+          "decoder_acquired": 13.609,
+          "extractor": 13.652,
+          "feedback_upper_bound": 14.064,
+          "create": 65.966,
+          "configure": 74.29,
+          "start": 75.654,
+          "started": 80.366,
+          "seek": 139.14,
+          "decoded": 209.742,
+          "acquired": 209.923,
+          "audio": 217.835,
+          "import": 222.224,
+          "imported": 263.307,
+          "recorded": 263.439,
+          "submitted": 264.139,
+          "settled": 265.102,
+          "output_clock": 376.854,
+          "draw60": 1066.171,
+          "back": 1093.188,
+          "terminal": 1093.29,
+          "returned": 1096.135,
+          "closed": 1124.48
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 129,
+            "maximum": 42.148,
+            "p50": 13.924,
+            "p95": 15.893,
+            "p99": 19.485
+          },
+          "predicted_ms": {
+            "n": 129,
+            "maximum": 41.66,
+            "p50": 13.888,
+            "p95": 13.889,
+            "p99": 13.901
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 15,
+          "maximum": 14.144,
+          "p50": 13.925,
+          "p95": 14.144,
+          "p99": 14.144
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 16.025,
+          "p50": 12.562,
+          "p95": 16.025,
+          "p99": 16.025
+        },
+        "back_ms": 2.947,
+        "rows": 3
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 767434,
+        "extractor_seek_us": 15673,
+        "bits": 8,
+        "first_error_us": -767434,
+        "gpu_fence_us": 30,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 25381,
+        "video_peak_bytes": 1772187,
+        "decoder": {
+          "imported": 34,
+          "draws": 62,
+          "decoded": 80,
+          "drops": 0,
+          "preroll": 45
+        },
+        "ms": {
+          "cancel_thumb": 0.026,
+          "request": 0.174,
+          "claimed": 0.181,
+          "scheduled": 0.36,
+          "feedback": 0.549,
+          "feedback_upper_bound": 13.755,
+          "decoder_acquired": 20.105,
+          "extractor": 20.125,
+          "create": 97.513,
+          "configure": 107.253,
+          "start": 108.853,
+          "started": 114.124,
+          "seek": 180.702,
+          "decoded": 223.793,
+          "acquired": 224.073,
+          "import": 236.126,
+          "imported": 278.794,
+          "recorded": 278.944,
+          "submitted": 279.498,
+          "audio": 422.922,
+          "settled": 448.113,
+          "output_clock": 573.061,
+          "draw60": 1081.817,
+          "back": 1123.632,
+          "terminal": 1123.722,
+          "returned": 1127.358,
+          "closed": 1157.204
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 131,
+            "maximum": 43.598,
+            "p50": 13.914,
+            "p95": 15.204,
+            "p99": 23.666
+          },
+          "predicted_ms": {
+            "n": 131,
+            "maximum": 41.679,
+            "p50": 13.888,
+            "p95": 13.895,
+            "p99": 13.896
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 16,
+          "maximum": 14.183,
+          "p50": 13.9,
+          "p95": 14.183,
+          "p99": 14.183
+        },
+        "av_error_ms": {
+          "n": 5,
+          "maximum": 16.045,
+          "p50": 9.775,
+          "p95": 16.045,
+          "p99": 16.045
+        },
+        "back_ms": 3.726,
+        "rows": 3
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 17032,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 44,
+        "stereo": true,
+        "audio_peak_bytes": 22020,
+        "video_peak_bytes": 4045995,
+        "decoder": {
+          "imported": 43,
+          "draws": 62,
+          "decoded": 44,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.017,
+          "request": 0.128,
+          "claimed": 0.136,
+          "scheduled": 0.238,
+          "feedback": 0.471,
+          "feedback_upper_bound": 14.358,
+          "decoder_acquired": 22.396,
+          "extractor": 22.43,
+          "create": 44.212,
+          "configure": 57.202,
+          "start": 59.203,
+          "started": 68.392,
+          "seek": 111.542,
+          "decoded": 174.895,
+          "acquired": 175.081,
+          "import": 181.002,
+          "audio": 183.663,
+          "imported": 216.709,
+          "recorded": 216.828,
+          "submitted": 217.29,
+          "settled": 222.797,
+          "output_clock": 335.936,
+          "draw60": 1026.94,
+          "back": 1066.484,
+          "terminal": 1066.574,
+          "returned": 1070.352,
+          "closed": 1086.884
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 128,
+            "maximum": 41.755,
+            "p50": 13.875,
+            "p95": 15.728,
+            "p99": 22.816
+          },
+          "predicted_ms": {
+            "n": 128,
+            "maximum": 41.623,
+            "p50": 13.888,
+            "p95": 13.892,
+            "p99": 13.895
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 13,
+          "maximum": 14.39,
+          "p50": 13.873,
+          "p95": 14.39,
+          "p99": 14.39
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 15.962,
+          "p50": 13.121,
+          "p95": 15.962,
+          "p99": 15.962
+        },
+        "back_ms": 3.868,
+        "rows": 3
+      },
+      {
+        "index": 25,
+        "cancel": true,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "decoder": {
+          "imported": 0,
+          "draws": 0,
+          "decoded": 0,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.022,
+          "request": 0.167,
+          "claimed": 0.173,
+          "scheduled": 0.341,
+          "feedback": 0.591,
+          "feedback_upper_bound": 13.411,
+          "decoder_acquired": 38.056,
+          "extractor": 38.091,
+          "create": 65.469,
+          "back": 69.256,
+          "terminal": 69.278,
+          "returned": 69.869,
+          "configure": 83.845,
+          "start": 86.364,
+          "started": 96.546,
+          "closed": 110.042
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 31,
+            "maximum": 14.435,
+            "p50": 13.926,
+            "p95": 14.266,
+            "p99": 14.435
+          },
+          "predicted_ms": {
+            "n": 31,
+            "maximum": 13.889,
+            "p50": 13.888,
+            "p95": 13.888,
+            "p99": 13.889
+          }
+        },
+        "av_error_ms": null,
+        "back_ms": 0.613,
+        "rows": 3
+      },
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 41865,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 47,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 21846,
+        "video_peak_bytes": 1582841,
+        "decoder": {
+          "imported": 45,
+          "draws": 63,
+          "decoded": 46,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.049,
+          "request": 0.062,
+          "claimed": 0.068,
+          "scheduled": 0.247,
+          "feedback": 0.482,
+          "feedback_upper_bound": 13.466,
+          "decoder_acquired": 19.269,
+          "extractor": 19.298,
+          "create": 251.198,
+          "configure": 260.587,
+          "start": 261.831,
+          "started": 267.629,
+          "seek": 514.278,
+          "decoded": 587.309,
+          "acquired": 587.456,
+          "import": 597.752,
+          "audio": 599.788,
+          "imported": 635.304,
+          "recorded": 635.451,
+          "submitted": 636.155,
+          "settled": 646.49,
+          "output_clock": 769.628,
+          "draw60": 1445.811,
+          "back": 1498.534,
+          "terminal": 1498.628,
+          "returned": 1502.71,
+          "closed": 1520.889
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 158,
+            "maximum": 41.766,
+            "p50": 13.915,
+            "p95": 15.448,
+            "p99": 20.855
+          },
+          "predicted_ms": {
+            "n": 158,
+            "maximum": 41.664,
+            "p50": 13.888,
+            "p95": 13.889,
+            "p99": 13.905
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 43,
+          "maximum": 14.422,
+          "p50": 13.878,
+          "p95": 14.239,
+          "p99": 14.422
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 15.637,
+          "p50": 7.833,
+          "p95": 15.637,
+          "p99": 15.637
+        },
+        "back_ms": 4.176,
+        "rows": 3
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 11586,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 56,
+        "stereo": true,
+        "audio_peak_bytes": 22020,
+        "video_peak_bytes": 4045995,
+        "decoder": {
+          "imported": 45,
+          "draws": 64,
+          "decoded": 46,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.037,
+          "request": 0.172,
+          "claimed": 0.182,
+          "scheduled": 0.542,
+          "feedback": 0.715,
+          "feedback_upper_bound": 13.869,
+          "decoder_acquired": 16.95,
+          "extractor": 16.981,
+          "create": 40.084,
+          "configure": 55.062,
+          "start": 58.522,
+          "started": 70.519,
+          "seek": 97.431,
+          "decoded": 158.602,
+          "acquired": 158.78,
+          "import": 167.008,
+          "audio": 167.706,
+          "imported": 200.144,
+          "recorded": 200.256,
+          "submitted": 200.692,
+          "settled": 208.916,
+          "output_clock": 324.276,
+          "draw60": 1010.25,
+          "back": 1078.961,
+          "terminal": 1079.054,
+          "returned": 1083.302,
+          "closed": 1100.694
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 107,
+            "maximum": 41.839,
+            "p50": 13.892,
+            "p95": 16.053,
+            "p99": 21.52
+          },
+          "predicted_ms": {
+            "n": 107,
+            "maximum": 41.631,
+            "p50": 13.888,
+            "p95": 13.893,
+            "p99": 13.895
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 12,
+          "maximum": 14.4,
+          "p50": 13.814,
+          "p95": 14.4,
+          "p99": 14.4
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 18.162,
+          "p50": 5.533,
+          "p95": 18.162,
+          "p99": 18.162
+        },
+        "back_ms": 4.341,
+        "rows": 3
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 22043,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 44,
+        "stereo": true,
+        "audio_peak_bytes": 22213,
+        "video_peak_bytes": 2441434,
+        "decoder": {
+          "imported": 50,
+          "draws": 64,
+          "decoded": 51,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.017,
+          "request": 0.122,
+          "claimed": 0.13,
+          "scheduled": 0.242,
+          "feedback": 0.614,
+          "feedback_upper_bound": 14.097,
+          "decoder_acquired": 224.34,
+          "extractor": 224.374,
+          "create": 278.761,
+          "configure": 287.46,
+          "start": 288.996,
+          "started": 294.879,
+          "seek": 348.235,
+          "decoded": 418.012,
+          "acquired": 418.233,
+          "audio": 428.294,
+          "import": 431.257,
+          "imported": 468.29,
+          "recorded": 468.414,
+          "submitted": 469.072,
+          "settled": 472.884,
+          "output_clock": 585.777,
+          "draw60": 1276.291,
+          "back": 1342.883,
+          "terminal": 1342.972,
+          "returned": 1353.936,
+          "closed": 1364.948
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 196,
+            "maximum": 41.585,
+            "p50": 13.9,
+            "p95": 15.072,
+            "p99": 26.356
+          },
+          "predicted_ms": {
+            "n": 196,
+            "maximum": 41.665,
+            "p50": 13.888,
+            "p95": 13.899,
+            "p99": 13.901
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 31,
+          "maximum": 14.399,
+          "p50": 13.899,
+          "p95": 14.201,
+          "p99": 14.399
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 21.704,
+          "p50": 8.825,
+          "p95": 21.704,
+          "p99": 21.704
+        },
+        "back_ms": 11.053,
+        "rows": 4
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 767434,
+        "extractor_seek_us": 13128,
+        "bits": 8,
+        "first_error_us": -767434,
+        "gpu_fence_us": 29,
+        "exact_error_us": 0,
+        "pause": [
+          1,
+          0
+        ],
+        "seek": true,
+        "audio_peak_bytes": 27108,
+        "video_peak_bytes": 1772187,
+        "decoder": {
+          "imported": 59,
+          "draws": 165,
+          "decoded": 170,
+          "drops": 7,
+          "preroll": 102
+        },
+        "ms": {
+          "cancel_thumb": 0.018,
+          "request": 0.078,
+          "claimed": 0.089,
+          "scheduled": 0.2,
+          "feedback": 0.371,
+          "feedback_upper_bound": 13.655,
+          "decoder_acquired": 26.457,
+          "extractor": 26.506,
+          "create": 90.529,
+          "configure": 98.948,
+          "start": 100.005,
+          "started": 106.815,
+          "seek": 180.618,
+          "decoded": 219.297,
+          "acquired": 219.47,
+          "import": 222.403,
+          "imported": 267.78,
+          "recorded": 267.915,
+          "submitted": 268.604,
+          "audio": 417.797,
+          "settled": 448.205,
+          "output_clock": 572.629,
+          "draw60": 1082.923,
+          "back": 2556.005,
+          "terminal": 2556.102,
+          "returned": 2558.748,
+          "closed": 2574.197
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 268,
+            "maximum": 46.453,
+            "p50": 13.899,
+            "p95": 14.833,
+            "p99": 17.047
+          },
+          "predicted_ms": {
+            "n": 268,
+            "maximum": 55.547,
+            "p50": 13.888,
+            "p95": 13.895,
+            "p99": 13.9
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 16,
+          "maximum": 14.19,
+          "p50": 13.87,
+          "p95": 14.19,
+          "p99": 14.19
+        },
+        "av_error_ms": {
+          "n": 9,
+          "maximum": 16.242,
+          "p50": 11.088,
+          "p95": 16.242,
+          "p99": 16.242
+        },
+        "back_ms": 2.743,
+        "rows": 4
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 6660,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 57,
+        "stereo": true,
+        "audio_peak_bytes": 22020,
+        "video_peak_bytes": 4045995,
+        "decoder": {
+          "imported": 42,
+          "draws": 61,
+          "decoded": 43,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.02,
+          "request": 0.178,
+          "claimed": 0.186,
+          "scheduled": 0.298,
+          "feedback": 0.46,
+          "feedback_upper_bound": 14.276,
+          "decoder_acquired": 17.765,
+          "extractor": 17.794,
+          "create": 44.883,
+          "configure": 51.895,
+          "start": 53.158,
+          "started": 59.812,
+          "seek": 83.649,
+          "decoded": 135.943,
+          "acquired": 136.126,
+          "import": 139.347,
+          "audio": 145.834,
+          "imported": 172.595,
+          "recorded": 172.71,
+          "submitted": 173.17,
+          "settled": 181.039,
+          "output_clock": 295.52,
+          "draw60": 985.406,
+          "back": 1010.02,
+          "terminal": 1010.108,
+          "returned": 1014.993,
+          "closed": 1037.061
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 259,
+            "maximum": 41.63,
+            "p50": 13.89,
+            "p95": 14.669,
+            "p99": 18.088
+          },
+          "predicted_ms": {
+            "n": 259,
+            "maximum": 41.647,
+            "p50": 13.888,
+            "p95": 13.89,
+            "p99": 13.892
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 10,
+          "maximum": 14.309,
+          "p50": 13.887,
+          "p95": 14.309,
+          "p99": 14.309
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 20.304,
+          "p50": 10.313,
+          "p95": 20.304,
+          "p99": 20.304
+        },
+        "back_ms": 4.973,
+        "rows": 4
+      },
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 44777,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 50,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 21846,
+        "video_peak_bytes": 1582841,
+        "decoder": {
+          "imported": 49,
+          "draws": 63,
+          "decoded": 50,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.018,
+          "request": 0.17,
+          "claimed": 0.181,
+          "scheduled": 0.278,
+          "feedback": 0.678,
+          "feedback_upper_bound": 13.961,
+          "decoder_acquired": 22.738,
+          "extractor": 22.783,
+          "create": 252.776,
+          "configure": 260.812,
+          "start": 261.952,
+          "started": 267.161,
+          "seek": 500.522,
+          "decoded": 576.6,
+          "acquired": 576.73,
+          "import": 583.865,
+          "audio": 586.424,
+          "imported": 616.598,
+          "recorded": 616.707,
+          "submitted": 617.285,
+          "settled": 646.372,
+          "output_clock": 769.093,
+          "draw60": 1444.807,
+          "back": 1497.92,
+          "terminal": 1498.015,
+          "returned": 1503.451,
+          "closed": 1524.374
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 161,
+            "maximum": 41.658,
+            "p50": 13.905,
+            "p95": 15.496,
+            "p99": 19.979
+          },
+          "predicted_ms": {
+            "n": 161,
+            "maximum": 41.664,
+            "p50": 13.888,
+            "p95": 13.889,
+            "p99": 27.776
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 42,
+          "maximum": 14.202,
+          "p50": 13.906,
+          "p95": 14.058,
+          "p99": 14.202
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 11.55,
+          "p50": 5.175,
+          "p95": 11.55,
+          "p99": 11.55
+        },
+        "back_ms": 5.531,
+        "rows": 4
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 24108,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 669,
+        "stereo": true,
+        "audio_peak_bytes": 22213,
+        "video_peak_bytes": 2441434,
+        "decoder": {
+          "imported": 42,
+          "draws": 62,
+          "decoded": 43,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.022,
+          "request": 0.29,
+          "claimed": 0.298,
+          "scheduled": 0.494,
+          "feedback": 0.686,
+          "feedback_upper_bound": 13.252,
+          "decoder_acquired": 37.306,
+          "extractor": 37.356,
+          "create": 101.037,
+          "configure": 115.7,
+          "start": 117.714,
+          "started": 126.313,
+          "seek": 180.753,
+          "decoded": 251.082,
+          "acquired": 251.287,
+          "audio": 259.85,
+          "import": 264.208,
+          "imported": 304.648,
+          "recorded": 304.79,
+          "submitted": 305.33,
+          "settled": 306.213,
+          "output_clock": 418.408,
+          "draw60": 1109.454,
+          "back": 1148.852,
+          "terminal": 1148.97,
+          "returned": 1154.561,
+          "closed": 1175.548
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 134,
+            "maximum": 41.351,
+            "p50": 13.903,
+            "p95": 15.805,
+            "p99": 23.002
+          },
+          "predicted_ms": {
+            "n": 134,
+            "maximum": 41.649,
+            "p50": 13.888,
+            "p95": 13.892,
+            "p99": 13.895
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 19,
+          "maximum": 14.325,
+          "p50": 13.906,
+          "p95": 14.325,
+          "p99": 14.325
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 16.512,
+          "p50": 10.859,
+          "p95": 16.512,
+          "p99": 16.512
+        },
+        "back_ms": 5.709,
+        "rows": 4
+      },
+      {
+        "index": 16,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 51508,
+        "bits": 8,
+        "first_error_us": 0,
+        "gpu_fence_us": 44,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 21846,
+        "video_peak_bytes": 1582841,
+        "decoder": {
+          "imported": 44,
+          "draws": 63,
+          "decoded": 45,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.02,
+          "request": 0.198,
+          "claimed": 0.206,
+          "scheduled": 0.353,
+          "feedback": 0.619,
+          "feedback_upper_bound": 13.766,
+          "decoder_acquired": 43.828,
+          "extractor": 43.871,
+          "create": 256.62,
+          "configure": 265.139,
+          "start": 266.688,
+          "started": 271.951,
+          "seek": 500.165,
+          "decoded": 583.016,
+          "acquired": 583.221,
+          "import": 583.619,
+          "audio": 595.413,
+          "imported": 620.827,
+          "recorded": 620.93,
+          "submitted": 621.592,
+          "settled": 644.63,
+          "output_clock": 766.628,
+          "draw60": 1445.108,
+          "back": 1499.095,
+          "terminal": 1499.19,
+          "returned": 1504.251,
+          "closed": 1521.017
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 158,
+            "maximum": 41.902,
+            "p50": 13.914,
+            "p95": 15.308,
+            "p99": 22.577
+          },
+          "predicted_ms": {
+            "n": 158,
+            "maximum": 41.664,
+            "p50": 13.888,
+            "p95": 13.889,
+            "p99": 27.777
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 42,
+          "maximum": 14.326,
+          "p50": 13.896,
+          "p95": 14.113,
+          "p99": 14.326
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 21.4,
+          "p50": 4.221,
+          "p95": 21.4,
+          "p99": 21.4
+        },
+        "back_ms": 5.156,
+        "rows": 4
+      },
+      {
+        "index": 25,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 7028,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 45,
+        "stereo": true,
+        "audio_peak_bytes": 22020,
+        "video_peak_bytes": 4045995,
+        "decoder": {
+          "imported": 42,
+          "draws": 62,
+          "decoded": 43,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.04,
+          "request": 0.233,
+          "claimed": 0.245,
+          "scheduled": 0.392,
+          "feedback": 0.563,
+          "feedback_upper_bound": 13.648,
+          "decoder_acquired": 22.508,
+          "extractor": 22.547,
+          "create": 58.261,
+          "configure": 73.525,
+          "start": 75.708,
+          "started": 86.667,
+          "seek": 125.54,
+          "decoded": 178.108,
+          "acquired": 178.314,
+          "import": 181.253,
+          "audio": 187.87,
+          "imported": 217.597,
+          "recorded": 217.709,
+          "submitted": 218.403,
+          "settled": 223.002,
+          "output_clock": 335.683,
+          "draw60": 1024.546,
+          "back": 1065.419,
+          "terminal": 1065.517,
+          "returned": 1070.773,
+          "closed": 1091.695
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 161,
+            "maximum": 41.714,
+            "p50": 13.913,
+            "p95": 15.482,
+            "p99": 20.029
+          },
+          "predicted_ms": {
+            "n": 161,
+            "maximum": 41.657,
+            "p50": 13.888,
+            "p95": 13.89,
+            "p99": 13.892
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 13,
+          "maximum": 14.326,
+          "p50": 13.961,
+          "p95": 14.326,
+          "p99": 14.326
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 15.304,
+          "p50": 11.604,
+          "p95": 15.304,
+          "p99": 15.304
+        },
+        "back_ms": 5.354,
+        "rows": 4
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 767434,
+        "extractor_seek_us": 17230,
+        "bits": 8,
+        "first_error_us": -767434,
+        "gpu_fence_us": 53,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 25381,
+        "video_peak_bytes": 1772187,
+        "decoder": {
+          "imported": 34,
+          "draws": 62,
+          "decoded": 80,
+          "drops": 0,
+          "preroll": 45
+        },
+        "ms": {
+          "cancel_thumb": 0.026,
+          "request": 0.103,
+          "claimed": 0.114,
+          "scheduled": 0.194,
+          "feedback": 0.334,
+          "feedback_upper_bound": 13.989,
+          "decoder_acquired": 17.97,
+          "extractor": 17.999,
+          "create": 78.414,
+          "configure": 86.824,
+          "start": 88.093,
+          "started": 94.902,
+          "seek": 153.061,
+          "decoded": 193.946,
+          "acquired": 194.124,
+          "import": 194.681,
+          "imported": 239.81,
+          "recorded": 239.926,
+          "submitted": 240.534,
+          "audio": 394.873,
+          "settled": 420.398,
+          "output_clock": 545.602,
+          "draw60": 1055.709,
+          "back": 1097.124,
+          "terminal": 1097.219,
+          "returned": 1099.822,
+          "closed": 1116.741
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 128,
+            "maximum": 55.28,
+            "p50": 13.894,
+            "p95": 15.269,
+            "p99": 25.429
+          },
+          "predicted_ms": {
+            "n": 128,
+            "maximum": 55.471,
+            "p50": 13.888,
+            "p95": 13.896,
+            "p99": 13.899
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 14,
+          "maximum": 14.178,
+          "p50": 13.917,
+          "p95": 14.178,
+          "p99": 14.178
+        },
+        "av_error_ms": {
+          "n": 5,
+          "maximum": 12.315,
+          "p50": 1.719,
+          "p95": 12.315,
+          "p99": 12.315
+        },
+        "back_ms": 2.698,
+        "rows": 4
+      },
+      {
+        "index": 29,
+        "cancel": true,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "decoder": {
+          "imported": 0,
+          "draws": 0,
+          "decoded": 0,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.029,
+          "request": 0.112,
+          "claimed": 0.121,
+          "scheduled": 0.246,
+          "feedback": 0.412,
+          "feedback_upper_bound": 13.639,
+          "decoder_acquired": 27.241,
+          "extractor": 27.272,
+          "back": 68.772,
+          "terminal": 68.793,
+          "returned": 69.147,
+          "create": 105.875,
+          "configure": 124.681,
+          "start": 126.219,
+          "started": 131.43,
+          "closed": 138.164
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 64,
+            "maximum": 14.676,
+            "p50": 13.889,
+            "p95": 14.308,
+            "p99": 14.676
+          },
+          "predicted_ms": {
+            "n": 64,
+            "maximum": 13.889,
+            "p50": 13.888,
+            "p95": 13.888,
+            "p99": 13.889
+          }
+        },
+        "av_error_ms": null,
+        "back_ms": 0.375,
+        "rows": 4
+      },
+      {
+        "index": 26,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.hevc.decoder",
+          "1",
+          "video/hevc",
+          "8192x4096",
+          "2",
+          "60.000"
+        ],
+        "sync_to_target_us": 0,
+        "extractor_seek_us": 24976,
+        "bits": 10,
+        "first_error_us": 0,
+        "exact_error_us": 0,
+        "gpu_fence_us": 725,
+        "stereo": true,
+        "audio_peak_bytes": 22213,
+        "video_peak_bytes": 2441434,
+        "decoder": {
+          "imported": 45,
+          "draws": 65,
+          "decoded": 46,
+          "drops": 0,
+          "preroll": 0
+        },
+        "ms": {
+          "cancel_thumb": 0.024,
+          "request": 0.343,
+          "claimed": 0.353,
+          "scheduled": 0.588,
+          "feedback": 0.893,
+          "feedback_upper_bound": 12.998,
+          "decoder_acquired": 38.641,
+          "extractor": 38.693,
+          "create": 93.475,
+          "configure": 101.653,
+          "start": 103.036,
+          "started": 108.821,
+          "seek": 167.109,
+          "decoded": 245.792,
+          "acquired": 246.186,
+          "import": 249.729,
+          "audio": 271.1,
+          "imported": 292.393,
+          "recorded": 292.567,
+          "submitted": 293.143,
+          "settled": 294.111,
+          "output_clock": 403.478,
+          "draw60": 1097.108,
+          "back": 1176.45,
+          "terminal": 1176.543,
+          "returned": 1181.722,
+          "closed": 1197.087
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 168,
+            "maximum": 43.713,
+            "p50": 13.907,
+            "p95": 15.272,
+            "p99": 23.585
+          },
+          "predicted_ms": {
+            "n": 168,
+            "maximum": 41.669,
+            "p50": 13.888,
+            "p95": 13.891,
+            "p99": 13.894
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 18,
+          "maximum": 14.483,
+          "p50": 13.904,
+          "p95": 14.483,
+          "p99": 14.483
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 16.521,
+          "p50": 12.737,
+          "p95": 16.521,
+          "p99": 16.521
+        },
+        "back_ms": 5.272,
+        "rows": 4
+      },
+      {
+        "index": 29,
+        "cancel": false,
+        "sample": 0,
+        "open_on_xr": false,
+        "track": [
+          "c2.qti.avc.decoder",
+          "1",
+          "video/avc",
+          "3840x2160",
+          "8",
+          "60.000"
+        ],
+        "sync_to_target_us": 767434,
+        "extractor_seek_us": 17420,
+        "bits": 8,
+        "first_error_us": -767434,
+        "gpu_fence_us": 51,
+        "exact_error_us": 0,
+        "audio_peak_bytes": 25381,
+        "video_peak_bytes": 1772187,
+        "decoder": {
+          "imported": 35,
+          "draws": 65,
+          "decoded": 81,
+          "drops": 0,
+          "preroll": 45
+        },
+        "ms": {
+          "cancel_thumb": 0.022,
+          "request": 0.187,
+          "claimed": 0.195,
+          "scheduled": 0.327,
+          "feedback": 0.532,
+          "decoder_acquired": 1.277,
+          "extractor": 1.308,
+          "feedback_upper_bound": 13.423,
+          "create": 73.624,
+          "configure": 82.45,
+          "start": 84.036,
+          "started": 89.143,
+          "seek": 153.078,
+          "decoded": 196.145,
+          "acquired": 196.396,
+          "import": 208.417,
+          "imported": 252.651,
+          "recorded": 252.787,
+          "submitted": 253.333,
+          "audio": 395.174,
+          "settled": 420.465,
+          "output_clock": 545.771,
+          "draw60": 1070.65,
+          "back": 1151.979,
+          "terminal": 1152.065,
+          "returned": 1154.721,
+          "closed": 1180.002
+        },
+        "intervals": {
+          "cpu_ms": {
+            "n": 112,
+            "maximum": 55.455,
+            "p50": 13.888,
+            "p95": 15.481,
+            "p99": 22.602
+          },
+          "predicted_ms": {
+            "n": 112,
+            "maximum": 55.556,
+            "p50": 13.888,
+            "p95": 13.895,
+            "p99": 13.897
+          }
+        },
+        "startup_cpu_ms": {
+          "n": 15,
+          "maximum": 14.293,
+          "p50": 13.89,
+          "p95": 14.293,
+          "p99": 14.293
+        },
+        "av_error_ms": {
+          "n": 7,
+          "maximum": 14.717,
+          "p50": 6.519,
+          "p95": 14.717,
+          "p99": 14.717
+        },
+        "back_ms": 2.742,
+        "rows": 4
+      }
+    ]
+  }
+}

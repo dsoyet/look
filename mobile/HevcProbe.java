@@ -74,7 +74,7 @@ public final class HevcProbe {
 
     // MediaExtractor returns HEVC VPS/SPS/PPS in Annex B csd-0. Only inspect
     // a bounded prefix of the SPS, stopping at the next NAL start code.
-    private static int hevcDepth(ByteBuffer csd) {
+    static int hevcDepth(ByteBuffer csd, JSONObject sps) throws JSONException {
         if (csd == null) return -1;
         ByteBuffer src = csd.duplicate();
         try {
@@ -109,9 +109,20 @@ public final class HevcProbe {
                     int chroma = ue(bits);
                     if (chroma > 3) return -1;
                     if (chroma == 3) bits.get();
-                    if (ue(bits) == 0 || ue(bits) == 0) return -1; // Coded width and height.
+                    int width = ue(bits), height = ue(bits);
+                    if (width == 0 || height == 0) return -1;
                     if (bits.get() != 0) for (int j = 0; j < 4; j++) ue(bits);
                     int depth = 8 + ue(bits);
+                    if (sps != null) {
+                        sps.put("width", width).put("height", height).put("luma", depth)
+                                .put("chroma", 8 + ue(bits)).put("tier", bits.get(10));
+                        bits.position(11);
+                        int profile = 0, level = 0;
+                        for (int i = 0; i < 5; i++) profile = profile * 2 + bits.get();
+                        bits.position(96);
+                        for (int i = 0; i < 8; i++) level = level * 2 + bits.get();
+                        sps.put("profile_idc", profile).put("level_idc", level);
+                    }
                     return depth <= 16 ? depth : -1;
                 }
                 zeros = b == 0 ? zeros + 1 : 0;
@@ -131,7 +142,7 @@ public final class HevcProbe {
                 String mime = fmt.getString(MediaFormat.KEY_MIME, "");
                 if (!mime.startsWith("video/")) continue;
                 boolean hevc = MediaFormat.MIMETYPE_VIDEO_HEVC.equals(mime);
-                int depth = hevc ? hevcDepth(fmt.getByteBuffer("csd-0")) : fmt.getInteger("bit-depth", -1);
+                int depth = hevc ? hevcDepth(fmt.getByteBuffer("csd-0"), null) : fmt.getInteger("bit-depth", -1);
                 return new JSONObject().put("mime", mime)
                         .put("width", fmt.getInteger(MediaFormat.KEY_WIDTH, 0))
                         .put("height", fmt.getInteger(MediaFormat.KEY_HEIGHT, 0))
@@ -147,18 +158,24 @@ public final class HevcProbe {
         }
     }
 
+    static File[] entries(String folder) throws IOException {
+        if (!"Favorites".equals(folder) && !"Copy".equals(folder)) throw new IOException();
+        File root = new File("/sdcard/Download", folder);
+        if (Files.isSymbolicLink(root.toPath())) throw new IOException();
+        File[] entries = root.listFiles(file -> !Files.isSymbolicLink(file.toPath())
+                && (file.isDirectory() || file.isFile()));
+        if (entries == null) throw new IOException();
+        // Match the Grid's UTF-8 path order, including folders and non-video files.
+        Arrays.sort(entries, (a, b) -> Arrays.compareUnsigned(
+                a.getName().getBytes(StandardCharsets.UTF_8), b.getName().getBytes(StandardCharsets.UTF_8)));
+        return entries;
+    }
+
     private static JSONObject inventory() throws IOException, JSONException {
         JSONArray videos = new JSONArray();
         int unreadable = 0;
         for (String folder : new String[] {"Favorites", "Copy"}) {
-            File root = new File("/sdcard/Download", folder);
-            if (Files.isSymbolicLink(root.toPath())) throw new IOException();
-            File[] entries = root.listFiles(file -> !Files.isSymbolicLink(file.toPath())
-                    && (file.isDirectory() || file.isFile()));
-            if (entries == null) throw new IOException();
-            // Match the Grid's UTF-8 path order, including folders and non-video files.
-            Arrays.sort(entries, (a, b) -> Arrays.compareUnsigned(
-                    a.getName().getBytes(StandardCharsets.UTF_8), b.getName().getBytes(StandardCharsets.UTF_8)));
+            File[] entries = entries(folder);
             for (int index = 0; index < entries.length; index++) {
                 File file = entries[index];
                 String name = file.getName().toLowerCase(Locale.ROOT);

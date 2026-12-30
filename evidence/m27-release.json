@@ -1,0 +1,60 @@
+{
+  "gallery": "5dc22b0a89bd4c94f3d0b5dfcd4ab703833cb1be",
+  "xr": "3ebcedf146730d062c6741477a679c15a035a77b",
+  "windows": {
+    "exe_sha256": "405fc7d52ce295d47efd2e0c5b9b72714092d3b33a2e8100348a8bdeefe15e25",
+    "zip_sha256": "d9ab29f7e3ac498c7956cca9dabdf83f003d87ea7785305477bb9147792cb0f5",
+    "look_tests": 29,
+    "gallery_tests": 18
+  },
+  "k80": {
+    "apk_sha256": "19c22317e90eea1236990d9f774a5713cc804cf4c745834deb8dad1f181d488f",
+    "signature_valid": true,
+    "no_test_layer_or_probe": true,
+    "permission_before": true,
+    "installation": {
+      "model": "25060RK16C",
+      "root_uid": 0,
+      "elapsed_ms": 1797,
+      "cleaned": true,
+      "storage": "existing"
+    },
+    "installed_digest_match": true,
+    "uid_and_first_install_retained": true,
+    "permission_after": true,
+    "public_scan": true,
+    "video_frames_at_least": 60,
+    "exit_to_grid": true,
+    "no_test_package": true
+  },
+  "quest": {
+    "apk_sha256": "ca4a221647fe17bd3d4df3d40ea5e92ef513001fc13395194c66ab1403baef6d",
+    "signature_valid": true,
+    "no_test_layer_or_probe": true,
+    "permission_before": true,
+    "installed_digest_match": true,
+    "uid_and_first_install_retained": true,
+    "permission_after": true,
+    "operator_same_native_binary": true,
+    "release_stereo_grid": true,
+    "no_test_package": true,
+    "integrated_operator": {
+      "mesh_rows": 3,
+      "per_tile_steps": [
+        12,
+        11
+      ],
+      "stereo_projection_submitted": true,
+      "hevc_main10_vr180": [
+        8192,
+        4096
+      ],
+      "avc_window": [
+        3840,
+        2160
+      ],
+      "pause_resume_return_both": true,
+      "test_package_removed": true
+    }
+  }
+}
