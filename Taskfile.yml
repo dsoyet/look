@@ -164,17 +164,16 @@ tasks:
 
   install:xr:
     cmds:
-      - adb install -r dist/look-xr.apk
+      - uv run --no-project python android/quest.py install
 
   run:xr:
     cmds:
-      - adb shell am start -W -n com.dsoyet.look/android.app.NativeActivity
+      - uv run --no-project python android/quest.py run
 
   test:xr:
     cmds:
       - task: build:xr
-      - task: install:xr
-      - uv run --no-project android/test.py
+      - uv run --no-project android/test.py --install
   build:xr-test:
     env:
       CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android30-clang.cmd'
@@ -194,36 +193,35 @@ tasks:
       - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/look-test.apk dist/operator/aligned.apk
   install:xr-test:
     cmds:
-      - adb install -r dist/look-test.apk
+      - uv run --no-project python android/quest.py install-test
   test:xr-input:
     cmds:
       - task: build:xr-test
-      - task: install:xr-test
       - uv run --no-project android/preview_fixtures.py target/xr-previews
-      - uv run --no-project python android/operator_test.py
+      - uv run --no-project python android/operator_test.py --install-test
   test:xr-stereo:
     cmds:
       - task: build:xr-test
         vars: {STEREO: "1"}
-      - task: install:xr-test
-      - uv run --no-project android/video_test.py --static
+      - uv run --no-project android/video_test.py --install-test --static
   test:xr-video:
     cmds:
       - task: ffmpeg
       - task: build:xr-test
-      - task: install:xr-test
       - uv run --no-project android/preview_fixtures.py target/xr-previews
-      - uv run --no-project android/video_test.py
+      - uv run --no-project android/video_test.py --install-test
 
   codecs:xr:
     desc: Query hardware codec capabilities on the connected Quest
     cmds:
+      - task: build:codecs
+      - uv run --no-project python android/quest.py codecs
+  build:codecs:
+    internal: true
+    cmds:
       - mkdir -p dist/media
       - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d dist/media android/QuestCodecs.java
       - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 30 --output dist/media/codecs.jar dist/media/QuestCodecs.class; exit $LASTEXITCODE'
-      - adb push dist/media/codecs.jar /data/local/tmp/look-quest-codecs.jar
-      - defer: adb shell rm -f /data/local/tmp/look-quest-codecs.jar
-      - adb shell 'CLASSPATH=/data/local/tmp/look-quest-codecs.jar app_process /system/bin QuestCodecs' > dist/media/codecs.json
   fixtures:xr-media:
     cmds:
       - task: ffmpeg
@@ -233,9 +231,8 @@ tasks:
     cmds:
       - task: fixtures:xr-media
       - task: build:xr-test
-      - task: install:xr-test
-      - task: codecs:xr
-      - uv run --no-project android/media_test.py {{.CLI_ARGS}}
+      - task: build:codecs
+      - uv run --no-project android/media_test.py --install-test {{.CLI_ARGS}}
 
   fixtures:xr-hdr:
     cmds:
@@ -261,3 +258,7 @@ tasks:
   test:xr-windows:
     cmds:
       - uv run --no-project python android/windows_test.py
+  test:xr-lock:
+    desc: Check one locked Operator interaction using the built Look Test APK
+    cmds:
+      - uv run --no-project python android/lock_test.py --install-test

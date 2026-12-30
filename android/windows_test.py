@@ -1,5 +1,10 @@
 """M18. Use Look Test with an empty local root and the xr-windows SMB fixture."""
 
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import math
 import re
 import shutil
@@ -191,5 +196,5 @@ def main():
         save("m18", result)
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     main()

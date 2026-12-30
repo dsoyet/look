@@ -3,6 +3,11 @@
 # ///
 """Serial Quest media acceptance with the test-only APK and a clean test directory."""
 
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import itertools
 import json
 import re
@@ -428,7 +433,7 @@ def measure(name, log, mem):
     return result
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     stages = sys.argv[1:] or ["m8", "m9", "m10"]
     for stage in stages:
         if stage == "m8":

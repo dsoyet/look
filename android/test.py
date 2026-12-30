@@ -3,6 +3,11 @@
 # ///
 """Unattended Quest 3 acceptance for the installed Look release APK."""
 
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import hashlib
 import json
 import os
@@ -80,7 +85,9 @@ def test():
             dest = f"{root}/{i}.png"
             adb("push", Path(__file__).with_name(name + ".png"), dest)
             deployed.append(dest)
-        start = run("task", "run:xr")
+        start = adb(
+            "shell", "am", "start", "-W", "-n", PACKAGE + "/android.app.NativeActivity"
+        )
         if "Status: ok" not in start:
             raise RuntimeError(start)
         pid = adb("shell", "pidof", PACKAGE)
@@ -156,7 +163,7 @@ def test():
             adb("shell", "rm", dest)
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     OUT.mkdir()
     print(f"Evidence in {OUT}", flush=True)
     try:

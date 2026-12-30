@@ -4,6 +4,11 @@
 # ///
 """Provision one read-only SMB source via an authorized USB connection."""
 
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import argparse
 import base64
 import getpass
@@ -72,7 +77,7 @@ def configure(server, share, path, domain, user, password, test=False):
     launch()
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--forget", action="store_true")

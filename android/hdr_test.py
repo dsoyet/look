@@ -3,6 +3,11 @@
 # ///
 """Check colour charts in Look Test via XR Operator and MetaCam."""
 
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import itertools
 import json
 import math
@@ -118,5 +123,5 @@ def main():
     print("SDR and GPU HDR-to-SDR checks passed", flush=True)
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     main()

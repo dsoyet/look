@@ -637,3 +637,7 @@ Spatial 保存 LOCAL 中心、四元数、米制宽高、逻辑像素、曲率�
 - 透明树统一列出已授权的 /sdcard、应用专属 files 和已配置的 SMB。可访问 Movies、Download、DCIM、Pictures 和用户自建目录。首窗优先原 SMB 启动配置，否则默认公共根。新窗默认本地。未授权或检查失败时本地回退 files，启动和 SMB 不受影响。
 - 复用本地路径、Grid、动态缩略图、目录树、独立窗口及预览，直接读原件，无需完整缓存或预下载。普通视频及 VR180 保持 MediaCodec → AHardwareBuffer → Vulkan → OpenXR 硬解零拷贝、音视频同步、暂停继续、Seek 和 HDR 处理。保持 Windows 功能、性能和零拷贝架构，不升级依赖，不做无关重构和优化。仅在兼容性阻塞时修改 Gallery 或 XR。
 - CS64 构建、安装、启动 Quest Release，使用 ADB、Meta VR CLI、Meta XR Operator 和 MetaCam 无人值守验收。仅测试包使用 Android 开发测试授权。ADB 部署独立公共样本，不操作用户原有文件。核对授权和未授权启动、树及三来源切换、目录导航、Grid、动态缩略图，打开图片、普通及 VR180 视频，验证原路径、无整文件复制、硬解与 GPU 直接采样、暂停继续和 Seek。Windows Release 和现有单测通过。保留必要截图、日志和结构化结果，清理测试数据、测试包、模拟输入、转发与临时配置，安装最新正式包。无需佩戴，不修改休眠或安全配置，不重复历史专项，M13 留在 TODO。
+
+## Quest 3 跨项目互斥
+
+CS64 上所有自动化 Quest 3 真机入口统一使用固定版本的 [XR 公共 PowerShell 测试锁](https://github.com/dsoyet/xr/blob/main/SPEC.md)。USB 和无线 ADB 共用 `Global\Quest3-XR-Test`。保持 Taskfile 接口，构建与离线检查可并行。独立安装、启动、配置和编解码器探测部署也须互斥。组合测试从安装或首次设备写入前到文件、输入、转发、临时设置及测试包清理结束连续持锁，包含 Operator、截图、录屏和性能采集。超时不写设备，异常遗留先只读核查，保留既有静音与设备保护设置。并发发起 Look 和 Physics 最小真机测试，核对全程串行及资源归还。

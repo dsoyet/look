@@ -166,6 +166,12 @@ For older fixture tests that expect to launch in **files**, use a package with n
 
 The Android entry shares Viewer, Grid, the Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries. Device image codecs and fonts supplement Rust decoding and glyphon. Use task build:xr, install:xr and run:xr as before. task test:xr expects an empty app files directory and removes only its four smoke fixtures. task test:xr-input uses a separate com.dsoyet.look.test package and its own sample directory, Meta XR Operator 207.0.1, Meta VR CLI and MetaCam. Only the test APK adds the Operator layer and experimental feature. Both builds use INTERNET for SMB. Inspect dist/quest-* for captures and logs.
 
+### Shared Quest 3 test lock
+
+Set `ANDROID_SERIAL` to the authorized Quest when multiple devices are connected. Existing Android commands use the [XR PowerShell 7.4+ tool](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/quest-test.ps1) automatically. [The launcher](android/quest.py) verifies the pinned SHA-256, preferring a matching sibling XR checkout and otherwise caching the exact GitHub version in `dist/`. This pin is independent of the Rust library.
+
+Local builds and fixture preparation can run in parallel. Each device task holds `Global\Quest3-XR-Test` through setup and cleanup. A combined test removes its newly installed Look Test package after checking its identity. Explicit installation and existing profiles remain available for multi-step checks. Use `QUEST3_TEST_TIMEOUT_SECONDS` to change the 300-second wait. On an interrupted run, follow [XR recovery guidance](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/README.md#shared-quest-3-test-lock-on-cs64) before retrying. Keep MetaCam muted.
+
 ### Video and VR180 (M6–M7)
 
 Open a local video from Grid. The right Trigger pauses and resumes. Move the stick horizontally to seek in Gallery's one-minute steps. The decoder prerolls from the preceding sync sample. B stops and returns to Grid. Press A to enter side-by-side VR180 with the left eye first, or hold Grip and press A from the window for right-first material. Press A again to return to the window. The user selects the layout. The front direction stays aligned with the initial spatial screen.
@@ -174,11 +180,12 @@ Gallery uses the NDK extractor and a Qualcomm hardware MediaCodec decoder. The V
 
 | Command | Unattended Quest check |
 | --- | --- |
+| `task test:xr-lock` | Minimal cross-project lock check with the prebuilt test APK, an empty test slot, one Operator trigger and a muted MetaCam capture |
 | `task test:xr-input` | Controller actions, navigation and 12 static previews |
 | `task test:xr-stereo` | Static teal L and orange R pattern with per-eye projections |
 | `task test:xr-video` | Local generated AVC samples, playback controls, VR180, window and swapped eye order |
 
-Use the separate test package only for these checks. Run one at a time. The scripts release simulated devices, remove their ADB forward, restore the prior experimental flag and stop the test activity. The test directory holds reproducible samples. The ordinary APK excludes Operator.
+Use the separate test package only for these checks. The scripts release simulated devices, remove their ADB forward, restore the prior experimental flag and stop the test activity. The test directory holds reproducible samples. The ordinary APK excludes Operator.
 
 ### Audio, thumbnails and high-resolution playback (M8–M10)
 
@@ -264,7 +271,7 @@ The first window uses the configured SMB folder if present. The second starts at
 
 ### Serial checks on Quest
 
-Select the authorized Quest with `ANDROID_SERIAL`. Use `task build:xr-test` and `task install:xr-test` once with a clean Look Test profile. Run these commands one at a time. Output goes to `dist/quest-*`. Keep personal content out of the test profile and captured view.
+Select the authorized Quest with `ANDROID_SERIAL`. Use `task build:xr-test` and `task install:xr-test` once with a clean Look Test profile. Each command locks the device for its full run. Output goes to `dist/quest-*`. Keep personal content out of the test profile and captured view.
 
 | Check | Inputs and result |
 |---|---|

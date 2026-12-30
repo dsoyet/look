@@ -3,6 +3,11 @@
 # ///
 """Unattended Quest checks for the installed test APK and SBS eye order."""
 
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import json
 import os
 import subprocess as sp
@@ -161,5 +166,5 @@ def test(static):
     )
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     test("--static" in sys.argv)

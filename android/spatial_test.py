@@ -3,6 +3,11 @@
 # ///
 """M17 on a stationary Quest with Look Test, an empty local root and no SMB profile."""
 
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import json
 import math
 import re
@@ -270,5 +275,5 @@ def main():
         save("m17", result)
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     main()

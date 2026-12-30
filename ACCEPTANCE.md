@@ -286,3 +286,11 @@ CS64 和 Quest 3（Android 14，API 34）常规验收通过。[结构化结果](
 - Windows `task build`、`task test`（格式、Clippy、25 项单测）通过。未修改 Gallery、XR 或依赖，未重复 HDR、高分辨率和性能专项。M13 保留。
 
 清除模拟输入、端口映射、临时共享、测试包与公共样本，恢复实验属性。通过 `task install:xr` 安装正式包，核对设备与本地 APK SHA-256 相同。系统授权页可打开，正式包保持默认未授权。`task run:xr` 冷启动进入 FOCUSED，Adreno 740 Vulkan 双眼提交正常。
+
+## Quest 3 全局测试锁 · 2026-12-31
+
+CS64，Look f54e681 的现有测试 APK，公共工具固定到 [XR 815aa07](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/quest-test.ps1)。在独立进程持有 `Global\Quest3-XR-Test` 时，`install:xr`、`test:xr-hands`、`test:xr-lock` 的零等待验证均在设备操作前超时。
+
+并发发起 Physics `task script` 与 Look `task test:xr-lock`。[主机时间线](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/ACCEPTANCE.md#shared-quest-3-lock--2026-12-31-cs64)显示 Look 等待 28,612 ms，于北京时间 02:59:50.674 获取锁，晚于 Physics 清理并释放。随后安装 Look Test、部署一张样图、冷启动，FOCUSED 后 Operator 右扳机命中 index=0，日志记录打开 0.png。静音 MetaCam 生成 1024×1024 PNG。释放输入、停止应用、移除转发、恢复临时属性、删除样图及卸载本次测试包后，于 03:00:07.314 释放。两项任务退出码均为 0。
+
+`dist/quest-20261231-025954/` 本地保留 lock.log 与 lock.png。复查无新增测试包、进程、转发、设备样本或锁记录，MetaCam PLAY_AUDIO 保持 ignore，既有安装及缓存进程保留。未重复历史功能、媒体或性能验收。

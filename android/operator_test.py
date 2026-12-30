@@ -1,3 +1,8 @@
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import json
 import os
 import subprocess as sp
@@ -257,7 +262,7 @@ def suite():
             logs(pid)
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     suite()
     (OUT / "result.json").write_text(
         json.dumps(

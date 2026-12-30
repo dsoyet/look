@@ -1,5 +1,10 @@
 """M16. Inject synthetic joints on an awake Quest using the Look Test package."""
 
+if __name__ == "__main__":
+    from quest import launch
+
+    launch()
+
 import json
 import math
 import re
@@ -163,5 +168,5 @@ def main():
         raise SystemExit("One or more hand checks failed")
 
 
-if __name__ == "__main__":
+if __name__ == "__quest__":
     main()
