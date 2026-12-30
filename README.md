@@ -2,7 +2,7 @@
 
 Look is a read-only, borderless Windows x64 file viewer. It uses DX12 and one wgpu device. Gallery owns presentation exclusively during video playback.
 
-The separate [Quest 3 app](#quest-3-m3) displays a static 2×2 grid using the same Look rendering core.
+The [Quest 3 app](#quest-3) shares the viewer and Grid, adds Touch controls, and plays flat and stereo VR180 video on the OpenXR device.
 
 ## Windows build and run
 
@@ -133,9 +133,9 @@ Peak memory lists sampled working set and dedicated GPU memory. GPU utilization
 uses the process's Windows 3D engine counters when available. Timings end at
 application Present return. Physical scanout is unmeasured.
 
-## Quest 3 (M3)
+## Quest 3
 
-The Android NativeActivity embeds four test PNGs. The [M1 runtime](https://github.com/dsoyet/xr/commit/df5d896d17c87d250a9911489e3f141197b8d3b8) owns the OpenXR session, Vulkan device, queue, stereo swapchain and frame loop. Look decodes the images and draws the 1280×960 grid once using the shared layout, Canvas tile cache and WGSL. Each eye samples that texture using its predicted pose and asymmetric projection. The 2.4 × 1.8 m screen stays in LOCAL space two metres ahead of the initial binocular pose. No controller input, file access or playback is required.
+The M3 Android demo embedded four test PNGs. The [M1 runtime](https://github.com/dsoyet/xr/commit/df5d896d17c87d250a9911489e3f141197b8d3b8) owns the OpenXR session, Vulkan device, queue, stereo swapchain and frame loop. Look decodes the images and draws the 1280×960 grid once using the shared layout, Canvas tile cache and WGSL. Each eye samples that texture using its predicted pose and asymmetric projection. The 2.4 × 1.8 m screen stays in LOCAL space two metres ahead of the initial binocular pose. M4–M7 below supersede the demo.
 
 On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `aarch64-linux-android`, `ANDROID_HOME` with android-36 and build-tools 36.0.0, and `ANDROID_NDK_HOME` pointing to the NDK. Use one authorized Quest 3 or select it with `ANDROID_SERIAL`. The unattended test also uses uv and Meta VR CLI at `$env:XDG_DATA_HOME/metavr/bin/metavr.exe`.
 
@@ -146,10 +146,24 @@ On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `
 | `task run:xr` | Launch `com.dsoyet.look`. |
 | `task test:xr` | Build, install, cold start, check focus and stereo logs, compare a MetaCam capture with all four source images, then stop Look. |
 
-Keep `dist/local.p12` for replacement installs. This local test key uses a public password. Exclude it and Android build files from Windows deployments. Test evidence goes to `dist/m3-YYYYMMDD-HHMMSS/`. See the [recorded result](evidence/m3/result.json) and [capture](evidence/m3/grid.png).
+Keep `dist/local.p12` for replacement installs. This local test key uses a public password. Exclude it and Android build files from Windows deployments. The smoke test writes `dist/grid-YYYYMMDD-HHMMSS/`. For the historical M3 run see the [recorded result](evidence/m3/result.json) and [capture](evidence/m3/grid.png).
 
-## Quest 3 M4–M5
+### Local files and Touch (M4–M5)
 
-M3 above describes the historical embedded demo. The current ARM64 build (API 30+) browses the NativeActivity external files directory, normally /sdcard/Android/data/com.dsoyet.look/files. Launch once, then push readable files there with adb push. Subdirectories must be traversable by the app. No storage permission is requested. The right Touch ray points at the fixed screen. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
+The current ARM64 build (API 30+) browses the NativeActivity external files directory, normally /sdcard/Android/data/com.dsoyet.look/files. Launch once, then push readable files there with adb push. Subdirectories must be traversable by the app. No storage permission is requested. The right Touch ray points at the fixed screen. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
 
 The Android entry shares Viewer, Grid, the Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries. Device image codecs and fonts supplement Rust decoding and glyphon. Use task build:xr, install:xr and run:xr as before. task test:xr expects an empty app files directory and removes only its four smoke fixtures. task test:xr-input uses a separate com.dsoyet.look.test package and its own sample directory, Meta XR Operator 207.0.1, Meta VR CLI and MetaCam. The test APK alone adds the Operator layer, experimental feature and INTERNET. Inspect dist/quest-* for captures and logs.
+
+### Video and VR180 (M6–M7)
+
+Open a local video from Grid. The right Trigger pauses and resumes. Move the stick horizontally to seek in Gallery's one-minute steps to a sync sample. B stops and returns to Grid. Press A to enter side-by-side VR180 with the left eye first, or hold Grip and press A from the window for right-first material. Press A again to return to the window. The user selects the layout. The front direction stays aligned with the initial spatial screen.
+
+Gallery uses the NDK extractor and a Qualcomm hardware MediaCodec decoder. The Vulkan renderer imports PRIVATE buffers, converts YCbCr in the sampler and draws directly into both OpenXR targets through the shared wgpu encoder. No software fallback, Android audio or animated video thumbnails are provided. The tested inputs are H.264 MP4. Container and codec availability depend on the headset.
+
+| Command | Unattended Quest check |
+| --- | --- |
+| `task test:xr-input` | Controller actions, navigation and 12 static previews |
+| `task test:xr-stereo` | Static teal L and orange R pattern with per-eye projections |
+| `task test:xr-video` | Local generated AVC samples, playback controls, VR180, window and swapped eye order |
+
+Use the separate test package only for these checks. Run one at a time. The scripts release simulated devices, remove their ADB forward, restore the prior experimental flag and stop the test activity. The test directory holds reproducible samples. The ordinary APK has neither the Operator layer nor its INTERNET permission.

@@ -769,8 +769,10 @@ dependencies = [
 [[package]]
 name = "gallery"
 version = "0.2.0"
-source = "git+https://github.com/dsoyet/gallery?rev=200cf9cde640844c7c55aa14f8e75dd79a26726b#200cf9cde640844c7c55aa14f8e75dd79a26726b"
+source = "git+https://github.com/dsoyet/gallery?rev=61ae44489c2341549a52c4e02f03658cb1aff324#61ae44489c2341549a52c4e02f03658cb1aff324"
 dependencies = [
+ "anyhow",
+ "ash",
  "bytemuck",
  "cc",
  "pollster",
@@ -3602,7 +3604,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 [[package]]
 name = "xr-runtime"
 version = "0.1.0"
-source = "git+https://github.com/dsoyet/xr?rev=3fab2bace1de2c590c98aa6cf254d45426e0ef1a#3fab2bace1de2c590c98aa6cf254d45426e0ef1a"
+source = "git+https://github.com/dsoyet/xr?rev=cb25255233c37f0f736ffec585d719fc2c42a42d#cb25255233c37f0f736ffec585d719fc2c42a42d"
 dependencies = [
  "android-activity",
  "anyhow",

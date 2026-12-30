@@ -14,8 +14,8 @@ struct Screen {
     let uv = array(vec2f(0,0), vec2f(1,0), vec2f(0,1),
                    vec2f(1,0), vec2f(1,1), vec2f(0,1))[i];
     // 2.4 x 1.8 metres, two metres in front of the initial binocular pose.
-    let xy = (uv - 0.5) * vec2f(2.4, -1.8);
-    return Vertex(params.mvp * vec4f(xy, -2, 1), uv);
+    let xy = (uv - 0.5) * vec2f(2, -2);
+    return Vertex(params.mvp * vec4f(xy, 0, 1), uv);
 }
 
 @fragment fn fs(v: Vertex) -> @location(0) vec4f {

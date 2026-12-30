@@ -25,6 +25,7 @@ use super::{Button, Duration, Host, Input, Instant, Key, Kind, Modifiers, Viewer
 pub(crate) struct Controls {
     pub pointer: Option<(f32, f32)>,
     pub stereo: bool,
+    pub swap: bool,
     tracked: bool,
     trigger: bool,
     pressed: bool,
@@ -112,6 +113,7 @@ impl Controls {
                 );
             } else if video {
                 self.stereo = !self.stereo;
+                self.swap = c.grip >= 0.5;
                 log::info!("VR180 enabled={}", self.stereo);
             } else if viewer.browsing() {
                 viewer.input(Input::Button(Button::Right, true));

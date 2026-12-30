@@ -24,6 +24,8 @@ pub fn cache_budget() -> u64 {
 }
 
 struct Display {
+    video: Cell<Option<gallery::android::Video>>,
+    extent: [u32; 2],
     target: TextureView,
     dirty: Cell<bool>,
 }
@@ -69,12 +71,19 @@ impl Host for Display {
     }
     fn play(
         &self,
-        _: &gpu::Gpu,
-        _: &Path,
-        _: gallery::Start,
+        gpu: &gpu::Gpu,
+        path: &Path,
+        start: gallery::Start,
         _: Notifier,
     ) -> Result<gallery::Player, &'static str> {
-        Err("Video unavailable")
+        log::info!("Video open {}", path.display());
+        let (player, video) = gallery::android::Video::open(path, start, &gpu.device, self.extent)
+            .map_err(|e| {
+                log::error!("Video open failed: {e:#}");
+                "Video unavailable"
+            })?;
+        self.video.set(Some(video));
+        Ok(player)
     }
 }
 
@@ -107,6 +116,8 @@ impl Browser {
                 )
                 .expect("Create Look Canvas");
                 let display = Display {
+                    video: Cell::new(None),
+                    extent: runtime.extent,
                     target: canvas.thumbnail_target(SIZE),
                     dirty: Cell::new(true),
                 };
@@ -131,6 +142,34 @@ impl Browser {
     }
     pub fn pointer(&self) -> Option<(f32, f32)> {
         self.controls.pointer
+    }
+    pub fn draw_video(&mut self, frame: &mut xr_runtime::Frame, anchor: glam::Mat4) -> bool {
+        let slot = self.viewer.host.video.get_mut();
+        let Some(video) = slot else { return false };
+        let stereo = self.controls.stereo.then_some(self.controls.swap);
+        let matrices =
+            super::xr_backend::projection::matrices(&frame.views, anchor, stereo.is_some());
+        let time = frame.predicted_display_time.as_nanos();
+        // The encoder is untouched. Gallery records both layers or neither.
+        // The runtime submits immediately after render and keeps the views alive.
+        let drawn = unsafe {
+            frame.with_eye_targets(|encoder, targets| {
+                video.draw(encoder, targets, matrices, stereo, time)
+            })
+        };
+        let state = video.state();
+        if matches!(
+            state,
+            gallery::State::Ended | gallery::State::Stopped | gallery::State::Failed(_)
+        ) {
+            log::info!("Video terminal {state:?}");
+            *slot = None;
+            self.viewer.event(Event::Video(state));
+        }
+        drawn.unwrap_or_else(|e| {
+            log::error!("Video draw: {e:#}");
+            false
+        })
     }
     pub fn update(&mut self, controller: Option<xr_runtime::Controller>, anchor: glam::Mat4) {
         for event in self.events.try_iter() {

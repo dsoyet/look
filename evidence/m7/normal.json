@@ -1,0 +1,36 @@
+{
+  "result": "pass",
+  "model": "Quest 3",
+  "gpu": "Adreno (TM) 740",
+  "backend": "Vulkan",
+  "session": "FOCUSED",
+  "swapchain": "1680x1760x2",
+  "visible": 4,
+  "apk_sha256": "baef3cf888bb2e188c556597c4c56b1ca2799176c7bdbf72c0258dc9adb7dc84",
+  "metacam": {
+    "bounds": [
+      157,
+      173,
+      889,
+      723
+    ],
+    "cells": {
+      "sun": {
+        "rgb_mae": 9.1,
+        "luma_rmse": 4.8
+      },
+      "peaks": {
+        "rgb_mae": 13.32,
+        "luma_rmse": 11.56
+      },
+      "sail": {
+        "rgb_mae": 15.39,
+        "luma_rmse": 12.06
+      },
+      "moon": {
+        "rgb_mae": 3.77,
+        "luma_rmse": 4.09
+      }
+    }
+  }
+}

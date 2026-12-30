@@ -82,3 +82,21 @@ CS64 与 Quest 3。XR 3fab2ba、Gallery 200cf9c、wgpu 31.0.1。普通 APK 的�
 同一固定屏幕逐项打开 JPEG、TXT、Rust 高亮、Markdown、PDF、DOCX、XLSX、PPTX、ZIP、RAR、CBZ、OBJ。[十二张 MetaCam 原图](evidence/m5/)已分别对照[文件和渲染类型](evidence/m5/result.json)及[预览日志](evidence/m5/preview.log)。验证代表样本，不推断所有编码变体或设备字体可用。
 
 Windows task build、task test（16 项，含 29 个格心与越界射线）、Clippy 通过。图片、文本、Grid、单选、多选与既有基线逐像素一致。树、动态缩略图、播放暂停继续、Stopped 后重新配置及恢复[通过](evidence/m4/windows.log)。沿用上节脚本与口径，JPEG/MP4/PDF/TXT 首帧中位 351.5/366.7/341.6/359.5 ms，2×2/4×4 整页 389.6/387.0 ms。Grid 拖动 P50/P95/P99 为 4.164/4.364/6.359 ms。图片输入到 Present 为 0.439/0.849/1.285 ms，较上节增加 0.059/0.128/0.176 ms。[1080p60 120 帧](evidence/m4/windows-play.json) 59.977 FPS，direct_srv=1，硬解，零上传、零复制、零丢帧。
+
+## M6 · 2026-12-30
+
+CS64、Quest 3 Adreno 740、Gallery 61ae444、XR cb25255、wgpu 31.0.1。以 task test:xr-video 生成本地 AVC MP4，使用右手射线打开普通窗口。[MetaCam 暂停画面](evidence/m6/paused.png)与[双眼合成画面](evidence/m6/flat.png)显示运动测试图。[日志](evidence/m6/play.log)中 c2.qti.avc.decoder 输出 PRIVATE AImage，AHB external=506，640×368 裁剪到 640×360。暂停和恢复位置同为 1,875,000 µs，Seek 前 3,125,000 µs，回到首个同步点后继续递增。停止时共 133 次采集和 1,078 次双眼绘制，成功返回 Grid。
+
+核对 [Gallery 导入代码](https://github.com/dsoyet/gallery/blob/61ae44489c2341549a52c4e02f03658cb1aff324/src/xr.c)和 [XR 接口](https://github.com/dsoyet/xr/blob/cb25255233c37f0f736ffec585d719fc2c42a42d/src/lib.rs)。AImageReader 同步获取等待生产方 Fence。使用运行时设备的 Vulkan 专用内存导入和不可变 YCbCr 采样器，通过 wgpu 原生命令编码器直接绘制至两个眼层。FOREIGN 所有权转换后由运行时提交，下一次修改或销毁前等待该 GPU 提交完成。视频路径没有 CPU 像素回读、上传、软件解码或中间图像复制。结论限于应用可见路径，未测量驱动内部行为。
+
+## M7 · 2026-12-30
+
+- 静态图先在 CS64 DX12 离屏核对[非对称视锥、旋转和背面裁剪](evidence/m7/offline.log)。Quest 测试构建按同一预测时刻两眼姿态和不同视场角计算射线。[姿态记录](evidence/m7/static.log)、[静态双眼图](evidence/m7/static.png)和[分眼颜色](evidence/m7/static.json)确认左青 L、右橙 R 及朝上箭头。
+- 1024×512 AVC 动态亮度 SBS 测试视频沿用 M6 硬解链，460 次采集、1,381 次双眼绘制。[沉浸](evidence/m7/stereo.png)、[返回窗口](evidence/m7/window.png)、[反向眼序](evidence/m7/swap.png)均有 ADB 双眼合成截图及[播放日志](evidence/m7/play.log)。[MetaCam](evidence/m7/vr180.png)仅作补充。[结构化结果](evidence/m7/result.json)包含每眼颜色和控制检查。未评估佩戴者立体感、真实物理转头或长时间性能。
+- 用相同源码工作树通过设备测试后，固定到已推送的两个 Git 提交。最终 [Release APK](evidence/m7/normal.json) 已安装，FOCUSED、1680×1760×2 及四格像素核对通过。包内只有 OpenXR 两项权限，无 Operator。模拟设备已释放、临时转发已移除、实验属性恢复原值，已卸载本次新增的 Look 测试包。保留普通应用，测试目录样本不写入普通应用。
+
+### 最终 Windows 复核
+
+固定依赖后 Look Release、16 项单测、Clippy 及 Android ARM64 Release 和全特性 Clippy 通过。Gallery Release、10 项单测、Clippy、task check:xr 通过。XR 为 Android 专用库，完成 ARM64 workspace Clippy、Release 示例与真机集成，无 Windows 单测。
+
+针对首轮图片拖动差异，使用既有 bench.py 在同一台 CS64 交替运行 c668381 和最终版各 3 次，每次 3 秒。[输入更新到 Present 各分位的三轮中位数](evidence/m7/windows-drag.json)分别为 0.365/0.703/1.122 ms 和 0.348/0.575/1.067 ms。首轮差异未复现。[最终版 1080p60](evidence/m7/windows-play.json) 提交 120 帧，59.978 FPS，P50/P95/P99 为 16.641/17.064/18.218 ms。D3D12VA 直接采样，零上传、零 GPU 复制、零丢帧及重复帧。结合 M4–M5 的 GUI、Surface 和短基准记录，未见明显退化。

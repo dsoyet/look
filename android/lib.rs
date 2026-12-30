@@ -1,6 +1,7 @@
 #![cfg(target_os = "android")]
 
 use super::*;
+pub(super) mod projection;
 use glam::{Mat4, Quat, Vec3};
 use wgpu::{
     BindGroup, BindGroupDescriptor, BindGroupEntry, BindingResource, Buffer, BufferDescriptor,
@@ -34,6 +35,8 @@ fn android_main(app: AndroidApp) {
 
 struct Screen {
     browser: platform::Browser,
+    #[cfg(feature = "stereo-test")]
+    test: projection::Test,
     pipeline: RenderPipeline,
     eyes: [(Buffer, BindGroup); 2],
     anchor: Option<Mat4>,
@@ -50,6 +53,7 @@ fn rotation(view: &xr::View) -> Quat {
 }
 
 impl Application for Screen {
+    const ANDROID_VIDEO: bool = true;
     const RIGHT_CONTROLLER: bool = true;
     fn new(gpu: &Gpu) -> Self {
         let dev = gpu.device;
@@ -113,6 +117,8 @@ impl Application for Screen {
             pipeline,
             eyes,
             browser,
+            #[cfg(feature = "stereo-test")]
+            test: projection::Test::new(gpu),
             anchor: None,
         }
     }
@@ -126,26 +132,25 @@ impl Application for Screen {
                 (position(&views[0]) + position(&views[1])) * 0.5,
             )
         });
+        #[cfg(feature = "stereo-test")]
+        if cfg!(feature = "stereo-test") {
+            self.test.draw(&mut frame, model);
+            return;
+        }
         self.browser.update(frame.controller, model);
+        if self.browser.draw_video(&mut frame, model) {
+            return;
+        }
         let (x, y) = self.browser.pointer().unwrap_or((-100., -100.));
-        for (i, view) in views.iter().enumerate() {
-            let f = view.fov;
-            let n = 0.05;
-            let projection = Mat4::frustum_rh(
-                n * f.angle_left.tan(),
-                n * f.angle_right.tan(),
-                n * f.angle_down.tan(),
-                n * f.angle_up.tan(),
-                n,
-                50.0,
-            );
-            let eye = Mat4::from_rotation_translation(rotation(view), position(view));
-            let matrix = projection * eye.inverse() * model;
+        for (i, matrix) in projection::matrices(&views, model, false)
+            .iter()
+            .enumerate()
+        {
             let (buffer, group) = &self.eyes[i];
             frame
                 .gpu
                 .queue
-                .write_buffer(buffer, 0, bytemuck::bytes_of(&matrix.to_cols_array()));
+                .write_buffer(buffer, 0, bytemuck::bytes_of(matrix));
             frame
                 .gpu
                 .queue

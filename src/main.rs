@@ -255,10 +255,6 @@ impl Scene {
 enum Event {
     DetectedVideo(u64),
     Grid(Box<grid::Message>),
-    #[cfg_attr(
-        target_os = "android",
-        allow(dead_code, reason = "Playback completion is supplied by M6")
-    )]
     Video(gallery::State),
     Ready,
     Neighbors(PathBuf, Vec<PathBuf>),

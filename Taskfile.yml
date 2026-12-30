@@ -160,10 +160,17 @@ tasks:
       - task: install:xr
       - uv run --no-project android/test.py
   build:xr-test:
+    env:
+      CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android30-clang.cmd'
     cmds:
       - task: build:xr
       - mkdir -p dist/operator/lib/arm64-v8a
       - cp dist/xr/lib/arm64-v8a/*.so dist/operator/lib/arm64-v8a/
+      - |
+        {{if eq .STEREO "1"}}
+        cargo build -p look-xr --release --locked --target aarch64-linux-android --features stereo-test
+        cp target/aarch64-linux-android/release/liblook_xr.so dist/operator/lib/arm64-v8a/
+        {{end}}
       - pwsh -NoProfile -File android/operator-package.ps1
       - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest dist/operator/AndroidManifest.xml -o dist/operator/base.apk'
       - jar uf dist/operator/base.apk -C dist/operator lib -C dist/operator assets -C dist META-INF/LICENSE
@@ -178,3 +185,16 @@ tasks:
       - task: install:xr-test
       - uv run --no-project android/preview_fixtures.py target/xr-previews
       - uv run --no-project python android/operator_test.py
+  test:xr-stereo:
+    cmds:
+      - task: build:xr-test
+        vars: {STEREO: "1"}
+      - task: install:xr-test
+      - uv run --no-project android/video_test.py --static
+  test:xr-video:
+    cmds:
+      - task: ffmpeg
+      - task: build:xr-test
+      - task: install:xr-test
+      - uv run --no-project android/preview_fixtures.py target/xr-previews
+      - uv run --no-project android/video_test.py

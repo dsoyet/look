@@ -1,0 +1,8 @@
+GPU: "NVIDIA GeForce RTX 4080 Laptop GPU"
+Projection: 18 asymmetric FOV ray checks, both flat upper-right corners passed
+front eye 0: tint=3944 white=130 black=0
+front eye 1: tint=3883 white=160 black=0
+yaw eye 0: tint=3887 white=131 black=64
+yaw eye 1: tint=3780 white=218 black=0
+back eye 0: tint=0 white=0 black=4096
+back eye 1: tint=0 white=0 black=4096

@@ -224,6 +224,11 @@ impl<H: Host> Viewer<H> {
                 if self.closing {
                     return;
                 }
+                #[cfg(target_os = "android")]
+                if state == State::Ended {
+                    self.restore();
+                    return;
+                }
                 if state != State::Ended {
                     self.host.recover(&self.gpu);
                 }

@@ -1,0 +1,50 @@
+12-30 18:12:29.081 22073 22093 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/6-stereo.mp4
+12-30 18:12:29.096 22073 22093 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=45000000
+12-30 18:12:29.132 22073 22093 I GalleryXR: AHB format=0 external=506 model=2 range=1 chroma=1,1 flags=8ff881
+12-30 18:12:29.151 22073 22093 I GalleryXR: import width=1024 height=512 layers=1 format=7fa30c06 usage=10000030410300
+12-30 18:12:29.151 22073 22093 I GalleryXR: AImage=1 pts_us=0 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:29.151 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=0 predicted_ns=6063716856919 eye_order=-1,-1
+12-30 18:12:29.956 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=791666 predicted_ns=6064536301480 eye_order=-1,-1
+12-30 18:12:30.359 22073 22093 I GalleryXR: AImage=30 pts_us=1208333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:30.428 22073 22093 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-30 18:12:30.788 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=120 PTS=1625000 predicted_ns=6065369637120 eye_order=0,1
+12-30 18:12:31.607 22073 22093 I GalleryXR: AImage=60 pts_us=2458333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:31.621 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=180 PTS=2458333 predicted_ns=6066202974897 eye_order=0,1
+12-30 18:12:32.454 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=240 PTS=3291666 predicted_ns=6067036312673 eye_order=0,1
+12-30 18:12:32.857 22073 22093 I GalleryXR: AImage=90 pts_us=3708333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:33.288 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=300 PTS=4125000 predicted_ns=6067869646072 eye_order=0,1
+12-30 18:12:34.107 22073 22093 I GalleryXR: AImage=120 pts_us=4958333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:34.121 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=360 PTS=4958333 predicted_ns=6068702979610 eye_order=0,1
+12-30 18:12:34.955 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=420 PTS=5791666 predicted_ns=6069536315182 eye_order=0,1
+12-30 18:12:35.357 22073 22093 I GalleryXR: AImage=150 pts_us=6208333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:35.788 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=480 PTS=6625000 predicted_ns=6070369650874 eye_order=0,1
+12-30 18:12:36.607 22073 22093 I GalleryXR: AImage=180 pts_us=7458333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:36.620 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=540 PTS=7458333 predicted_ns=6071202986357 eye_order=0,1
+12-30 18:12:37.455 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=600 PTS=8291666 predicted_ns=6072036321980 eye_order=0,1
+12-30 18:12:37.857 22073 22093 I GalleryXR: AImage=210 pts_us=8708333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:38.288 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=660 PTS=9125000 predicted_ns=6072869655448 eye_order=0,1
+12-30 18:12:39.107 22073 22093 I GalleryXR: AImage=240 pts_us=9958333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:39.121 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=720 PTS=9958333 predicted_ns=6073702991159 eye_order=0,1
+12-30 18:12:39.955 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=780 PTS=10791666 predicted_ns=6074536324557 eye_order=0,1
+12-30 18:12:40.357 22073 22093 I GalleryXR: AImage=270 pts_us=11208333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:40.788 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=840 PTS=11625000 predicted_ns=6075369657955 eye_order=0,1
+12-30 18:12:41.607 22073 22093 I GalleryXR: AImage=300 pts_us=12458333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:41.621 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=900 PTS=12458333 predicted_ns=6076202993596 eye_order=0,1
+12-30 18:12:42.384 22073 22093 I LookXR  : look_xr::shared::app::controls: VR180 enabled=false
+12-30 18:12:42.456 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=960 PTS=13291666 predicted_ns=6077036331425 eye_order=-1,-1
+12-30 18:12:42.859 22073 22093 I GalleryXR: AImage=330 pts_us=13708333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:43.289 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1020 PTS=14125000 predicted_ns=6077869664894 eye_order=-1,-1
+12-30 18:12:44.109 22073 22093 I GalleryXR: AImage=360 pts_us=14958333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:44.123 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1080 PTS=14958333 predicted_ns=6078702993932 eye_order=-1,-1
+12-30 18:12:44.900 22073 22093 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-30 18:12:44.955 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1140 PTS=15791666 predicted_ns=6079536332787 eye_order=1,0
+12-30 18:12:45.358 22073 22093 I GalleryXR: AImage=390 pts_us=16208333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:45.788 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1200 PTS=16625000 predicted_ns=6080369669504 eye_order=1,0
+12-30 18:12:46.608 22073 22093 I GalleryXR: AImage=420 pts_us=17458333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:46.621 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1260 PTS=17458333 predicted_ns=6081203002973 eye_order=1,0
+12-30 18:12:47.455 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1320 PTS=18291666 predicted_ns=6082036338595 eye_order=1,0
+12-30 18:12:47.857 22073 22093 I GalleryXR: AImage=450 pts_us=18708333 fence=acquireNextImage crop=0,0 1024x512
+12-30 18:12:48.288 22073 22093 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1380 PTS=19125000 predicted_ns=6082869671993 eye_order=1,0
+12-30 18:12:48.315 22073 22093 I LookXR  : look_xr::shared::platform: Video terminal Stopped
+12-30 18:12:48.326 22073 22093 I GalleryXR: close imported=460 rendered=1381
+12-30 18:12:48.330 22073 22093 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=3 page=0 visible=7 selected=0 tree=false
