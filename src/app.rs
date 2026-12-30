@@ -314,6 +314,7 @@ impl ApplicationHandler<Event> for App {
                     s.window.request_redraw()
                 }
             }
+            WindowEvent::Occluded(false) => s.window.request_redraw(),
             WindowEvent::RedrawRequested if s.player.is_none() && s.kind != Kind::Video => {
                 if let Some(g) = &mut s.grid
                     && g.visible
@@ -342,9 +343,7 @@ impl ApplicationHandler<Event> for App {
                     s.view.page,
                     s.view.y
                 );
-                if !s.gpu.draw(&s.scene, s.model.as_mut(), s.view) {
-                    s.window.request_redraw()
-                }
+                s.gpu.draw(&s.window, &s.scene, s.model.as_mut(), s.view);
             }
             WindowEvent::ModifiersChanged(m) => s.mods = m.state(),
             WindowEvent::Focused(false) => {
@@ -920,7 +919,7 @@ impl StateView {
             self.kind = Kind::Video;
             if self.grid.is_none() && self.id > 1 {
                 // Erase the previous viewer before handing ownership to Gallery.
-                self.gpu.draw(&self.scene, None, self.view);
+                self.gpu.draw(&self.window, &self.scene, None, self.view);
             }
             let proxy = self.proxy.clone();
             let g = &self.gpu;

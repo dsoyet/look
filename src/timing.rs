@@ -55,10 +55,14 @@ impl Timing {
         slice.map_async(MapMode::Read, move |r| {
             let _ = tx.send(r);
         });
-        if device.poll(PollType::Wait).is_err() || !matches!(rx.try_recv(), Ok(Ok(()))) {
+        if device.poll(PollType::wait_indefinitely()).is_err()
+            || !matches!(rx.try_recv(), Ok(Ok(())))
+        {
             return;
         }
-        let data = slice.get_mapped_range();
+        let Ok(data) = slice.get_mapped_range() else {
+            return;
+        };
         let ticks: &[u64] = bytemuck::cast_slice(&data);
         let mut values: Vec<_> = ticks
             .as_chunks::<2>()

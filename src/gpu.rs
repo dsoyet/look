@@ -6,6 +6,7 @@ use glyphon::{
 };
 use std::collections::HashMap;
 use wgpu::{util::DeviceExt, *};
+use winit::window::Window;
 pub const FORMAT: TextureFormat = TextureFormat::Bgra8Unorm;
 pub struct Gpu {
     pub device: Device,
@@ -111,21 +112,13 @@ impl Text {
                     return b;
                 }
                 let mut b = TextBuffer::new(&mut self.font, Metrics::new(size, size * 1.3));
-                b.set_size(
-                    &mut self.font,
-                    Some(l.rect[2].max(1.)),
-                    Some(l.rect[3].max(1.)),
-                );
-                b.set_wrap(
-                    &mut self.font,
-                    if l.wrap {
-                        Wrap::WordOrGlyph
-                    } else {
-                        Wrap::None
-                    },
-                );
+                b.set_size(Some(l.rect[2].max(1.)), Some(l.rect[3].max(1.)));
+                b.set_wrap(if l.wrap {
+                    Wrap::WordOrGlyph
+                } else {
+                    Wrap::None
+                });
                 b.set_rich_text(
-                    &mut self.font,
                     l.spans.iter().map(|s| {
                         let mut a = Attrs::new().color(TextColor::rgb(
                             (s.color >> 16) as _,
@@ -196,14 +189,14 @@ pub fn pipeline(d: &Device, src: &str, layout: VertexBufferLayout, depth: bool) 
             module: &shader,
             entry_point: Some("vs"),
             compilation_options: Default::default(),
-            buffers: &[layout],
+            buffers: &[Some(layout)],
         },
         primitive: Default::default(),
         multisample: Default::default(),
         depth_stencil: depth.then_some(DepthStencilState {
             format: TextureFormat::Depth32Float,
-            depth_write_enabled: true,
-            depth_compare: CompareFunction::Less,
+            depth_write_enabled: Some(true),
+            depth_compare: Some(CompareFunction::Less),
             stencil: Default::default(),
             bias: Default::default(),
         }),
@@ -217,7 +210,7 @@ pub fn pipeline(d: &Device, src: &str, layout: VertexBufferLayout, depth: bool) 
                 write_mask: ColorWrites::ALL,
             })],
         }),
-        multiview: None,
+        multiview_mask: None,
         cache: None,
     });
     trace!("pipeline");
@@ -239,6 +232,7 @@ pub fn texture(g: &Gpu, p: &RgbaImage, x: u32, y: u32, w: u32, h: u32) -> Textur
         format: TextureFormat::Rgba8Unorm,
         usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
     g.queue.write_texture(
         t.as_image_copy(),
@@ -401,9 +395,9 @@ pub struct Context(Instance, Adapter, Device, Queue);
 impl Context {
     pub fn new() -> Self {
         trace!("instance_begin");
-        let instance = Instance::new(&InstanceDescriptor {
+        let instance = Instance::new(InstanceDescriptor {
             backends: Backends::DX12,
-            ..Default::default()
+            ..InstanceDescriptor::new_without_display_handle()
         });
         trace!("instance_end");
         trace!("adapter_begin");
@@ -424,7 +418,7 @@ impl Context {
         trace!("queue");
         Self(instance, a, device, queue)
     }
-    pub fn attach(self, window: Arc<winit::window::Window>) -> Gpu {
+    pub fn attach(self, window: Arc<Window>) -> Gpu {
         let Self(instance, a, device, queue) = self;
         let size = window.inner_size();
         trace!("surface_begin");
@@ -450,7 +444,19 @@ impl Context {
     }
 }
 impl Gpu {
-    pub fn recover_surface(&mut self, window: Arc<winit::window::Window>) {
+    pub fn acquire(&mut self, window: &Arc<Window>) -> Option<SurfaceTexture> {
+        use CurrentSurfaceTexture::*;
+        match self.surface.get_current_texture() {
+            Success(frame) | Suboptimal(frame) => return Some(frame),
+            Timeout => {}
+            Occluded | Validation => return None,
+            Outdated => self.surface.configure(&self.device, &self.config),
+            Lost => self.recover_surface(window.clone()),
+        }
+        window.request_redraw();
+        None
+    }
+    pub fn recover_surface(&mut self, window: Arc<Window>) {
         // An interrupted session can drop an acquired frame without Present.
         // DXGI ResizeBuffers retains the exhausted latency semaphore. Replace
         // the swap chain only after Gallery has dropped its surface reference.
@@ -493,6 +499,7 @@ impl Gpu {
                 format: FORMAT,
                 usage: TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             })
             .create_view(&Default::default())
     }
@@ -548,10 +555,15 @@ impl Gpu {
         self.queue.submit([enc.finish()]);
         target
     }
-    pub fn draw(&mut self, s: &Scene, m: Option<&mut model::Renderer>, v: View) -> bool {
-        let Ok(frame) = self.surface.get_current_texture() else {
-            self.surface.configure(&self.device, &self.config);
-            return false;
+    pub fn draw(
+        &mut self,
+        window: &Arc<Window>,
+        s: &Scene,
+        m: Option<&mut model::Renderer>,
+        v: View,
+    ) {
+        let Some(frame) = self.acquire(window) else {
+            return;
         };
         trace!("acquire");
         let target = frame.texture.create_view(&Default::default());
@@ -572,11 +584,10 @@ impl Gpu {
             "submit input_us={}",
             input.map_or(0, |t| t.elapsed().as_micros())
         );
-        frame.present();
+        self.queue.present(frame);
         trace!(
             "present input_us={}",
             input.map_or(0, |t| t.elapsed().as_micros())
         );
-        true
     }
 }

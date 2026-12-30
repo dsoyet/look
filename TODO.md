@@ -25,6 +25,7 @@
 
 ## Compatibility
 
+- [ ] 排查全屏 Grid 的 HWND 刚可见时，外部进程调用 `SetWindowPos(HWND_TOPMOST, SWP_NOMOVE | SWP_NOSIZE)` 导致首次 `Surface::configure` 报 `Invalid surface` 并退出的问题。
 - [ ] 补充不同相机的真实 RAW 样本，检查预览提取成功率和方向。
 - [ ] 修复复杂 HEIF 辅助透明通道组合，对照参考图检查边缘及透明度。
 - [ ] 扩大特殊超大图片覆盖，验证极端宽高比和超纹理尺寸下的完整显示及内存上限。

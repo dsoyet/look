@@ -56,7 +56,7 @@ look <file> --fullscreen
 - 不复制 QuickLook 的界面设计。
 - 不创建多套独立窗口与 GUI 系统。
 
-统一使用 winit 0.30、wgpu 26、Windows DX12。
+统一使用 winit 0.30、wgpu 31.x、Windows DX12。
 
 不使用 Qt、WebView、Electron、WPF、GPUI 或其他 GUI 框架。
 
@@ -64,8 +64,7 @@ look <file> --fullscreen
 
 必须直接引用已经实现的 Gallery 播放库：
 
-[dependencies]
-gallery = { git = "https://github.com/dsoyet/gallery", rev = "bd8300e658868159ce085aef58dacc032d3d2671", default-features = false, features = ["thumbnails"] }
+通过 Git 依赖 `https://github.com/dsoyet/gallery`，在 Cargo.toml 用完整 rev 固定已通过 wgpu 31 验收的提交，关闭默认功能并启用 `thumbnails`。
 
 先阅读 Gallery 的 README.md、SPEC.md、src/lib.rs 和 example。
 
@@ -531,3 +530,9 @@ SPEC.md 记录完整项目规范。
 使用现有 wgpu 在选中格子内批量绘制四个浅蓝色 L 形角标，随缩略图尺寸和 DPI 缩放，允许细描边。禁止完整边框、填充、遮罩、勾选控件、工具栏、状态栏和数量提示。未选项无附加绘制，不改变底图、亮度、间距或布局。选择变化只请求重绘，不重新扫描、生成缩略图或解码，不为每项创建纹理，保证大量项目全选流畅。不新增线程、服务、GUI 框架、统一文件来源、压缩包功能、框选、文件拖拽、文件操作或相关菜单和面板。
 
 验收要求为 Release 构建及现有测试通过，验证单选、多选、取消、普通单击、Shift 范围、全选、Esc、跨页、目录切换与刷新、目录树输入优先级，不同尺寸及 DPI 的角标对齐。静态图片像素对比须仅角标及抗锯齿区域发生变化，清空后恢复原画面。回归图片预览、视频播放和翻页，提供未选择、单选及多选实机截图。
+
+## 十九、Windows wgpu 31 升级
+
+- 为后续 Quest 3 移植将 Look 从 wgpu 26 升级至与 XR、Gallery 一致的 31.x。优先使用兼容的上游 glyphon，必要时仅做最小适配。更新 Cargo.lock，确保 Look、Gallery 和 glyphon 共用同一 wgpu 版本。仅变更必要依赖及 API，不修改 Gallery、XR，不新增功能、不做无关重构、平台解耦、Android 移植或 OpenXR 集成。
+- 保持 Rust + winit + wgpu + DX12，单 Device、Queue 和 Surface，沿用 Gallery 硬解零拷贝和交换链独占、归还机制。保留全部文件预览、Grid、动态缩略图、目录树 Overlay、文件选择、四角标记与交互行为，以及 GPU 渲染、缓存、异步加载、资源管理和启动优化。保留现有构建、运行和测试命令。
+- 本次在 CS64 自动完成 Release 构建和现有单元测试，核对依赖树。用现有样本验证图片、文字、目录 Grid、动态视频缩略图、视频播放、目录树 Overlay 和文件选择四角标记，确认 D3D12VA 硬解、零拷贝及 Surface 交接。复用现有基准工具和升级前基线，记录启动首帧、Grid 渲染、交互延迟与视频播放对比，确认无明显退化。不重复历史完整验收、全格式遍历、长稳测试或专项优化。

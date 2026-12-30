@@ -7,10 +7,10 @@ edition = "2024"
 bench = ["gallery/bench"]
 
 [dependencies]
-gallery = { git = "https://github.com/dsoyet/gallery", rev = "24e78ef75ccd7a1817b3ef730282e554d9c1dd3c", default-features = false, features = ["thumbnails"] }
-wgpu = { version = "26", default-features = false, features = ["std","dx12","wgsl"] }
+gallery = { git = "https://github.com/dsoyet/gallery", rev = "63fa898337c25134ae2e3b3305dee0b95dbcbe21", default-features = false, features = ["thumbnails"] }
+wgpu = { version = "31", default-features = false, features = ["std","dx12","wgsl"] }
 winit = "0.30"
-glyphon = { git = "https://github.com/grovesNL/glyphon", rev = "724ab57edbd6c59ba219cd99cf89925d056392db" }
+glyphon = { git = "https://github.com/grovesNL/glyphon", rev = "8c1c2abdac42b08a4d835022809cd0be13d7fe06" }
 pollster = "0.4"
 anyhow = "1"
 bytemuck = {version="1", features=["derive"]}

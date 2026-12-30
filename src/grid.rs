@@ -941,9 +941,7 @@ impl Grid {
     }
     pub fn draw(&mut self, g: &mut gpu::Gpu, w: &Arc<Window>) {
         self.upload(g);
-        let Ok(frame) = g.surface.get_current_texture() else {
-            g.recover_surface(w.clone());
-            w.request_redraw();
+        let Some(frame) = g.acquire(w) else {
             return;
         };
         let view = frame.texture.create_view(&Default::default());
@@ -989,7 +987,7 @@ impl Grid {
         g.queue.submit([enc.finish()]);
         self.draw_tree(g, &view, w);
         w.pre_present_notify();
-        frame.present();
+        g.queue.present(frame);
         trace!(
             "grid page={} visible={} total={} frame={} cached={} idle={}",
             self.folder.pos,
