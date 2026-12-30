@@ -201,6 +201,44 @@ struct Entry {
     dir: bool,
     stamp: Stamp,
 }
+fn entries(
+    path: &Path,
+    #[cfg(target_os = "android")] cancel: &AtomicBool,
+) -> std::io::Result<Vec<Entry>> {
+    #[cfg(target_os = "android")]
+    if let Some(relative) = source::relative(path) {
+        return Ok(smb::list(relative, cancel)?
+            .into_iter()
+            .map(|e| {
+                let time = std::time::UNIX_EPOCH.checked_add(Duration::from_millis(e.modified));
+                Entry {
+                    path: path.join(e.name),
+                    dir: e.dir,
+                    stamp: time.map(|t| (t, e.bytes)),
+                }
+            })
+            .collect());
+    }
+    let mut files = vec![];
+    for entry in fs::read_dir(path)? {
+        let e = entry?;
+        #[cfg(target_os = "android")]
+        if !e.file_type().is_ok_and(|t| t.is_file() || t.is_dir()) {
+            continue;
+        }
+        let m = if e.file_type().is_ok_and(|t| t.is_symlink()) {
+            e.path().metadata().ok()
+        } else {
+            e.metadata().ok()
+        };
+        files.push(Entry {
+            path: e.path(),
+            dir: m.as_ref().is_some_and(|m| m.is_dir()),
+            stamp: m.and_then(|m| Some((m.modified().ok()?, m.len()))),
+        });
+    }
+    Ok(files)
+}
 struct Folder {
     path: PathBuf,
     id: u64,
@@ -322,19 +360,38 @@ fn mosaic(
 
 impl Batch {
     fn folder(&self, path: &Path) -> Option<Data> {
-        let paths: Vec<_> = fs::read_dir(path)
-            .ok()?
-            .take(64)
-            .take_while(|_| !self.job.stopped())
-            .flatten()
-            .filter(|e| {
-                e.file_type().is_ok_and(|t| {
-                    t.is_file() || (cfg!(windows) && t.is_symlink() && e.path().is_file())
-                })
-            })
-            .take(16)
-            .map(|e| e.path())
-            .collect();
+        let local = || -> Option<Vec<PathBuf>> {
+            Some(
+                fs::read_dir(path)
+                    .ok()?
+                    .take(64)
+                    .take_while(|_| !self.job.stopped())
+                    .flatten()
+                    .filter(|e| {
+                        e.file_type().is_ok_and(|t| {
+                            t.is_file() || (cfg!(windows) && t.is_symlink() && e.path().is_file())
+                        })
+                    })
+                    .take(16)
+                    .map(|e| e.path())
+                    .collect(),
+            )
+        };
+        #[cfg(windows)]
+        let paths = local()?;
+        #[cfg(target_os = "android")]
+        let paths = if let Some(relative) = source::relative(path) {
+            smb::list(relative, &self.job.stop)
+                .ok()?
+                .into_iter()
+                .take(64)
+                .filter(|e| !e.dir)
+                .take(16)
+                .map(|e| path.join(e.name))
+                .collect()
+        } else {
+            local()?
+        };
         let sample = |p: &Path, size| {
             let mut job = Job::thumbnail(self.job.proxy.clone(), size);
             job.stop = self.job.stop.clone();
@@ -420,7 +477,12 @@ impl Batch {
                 .map_err(anyhow::Error::from)
                 .and_then(|vm| {
                     vm.attach_current_thread(|_| {
-                        sampler.sample(path, first, frames, self.size, &j.stop)
+                        if let Some(relative) = source::relative(path) {
+                            let media = source::media(relative, &j.stop, Arc::default())?;
+                            sampler.sample_stream(media, first, frames, self.size, &j.stop)
+                        } else {
+                            sampler.sample(path, first, frames, self.size, &j.stop)
+                        }
                     })
                 });
             match samples {
@@ -531,6 +593,8 @@ pub struct Grid {
     workers: usize,
     #[cfg(target_os = "android")]
     root: PathBuf,
+    #[cfg(target_os = "android")]
+    scan_cancel: Arc<AtomicBool>,
     folder: Folder,
     parents: Vec<Folder>,
     serial: u64,
@@ -583,13 +647,19 @@ impl Grid {
                 }
             });
         }
+        #[cfg(target_os = "android")]
+        let root = path.clone();
+        #[cfg(target_os = "android")]
+        let path = source::root().map_or(path, Path::to_owned);
         let mut grid = Self {
             options: o,
             proxy,
             tx,
             workers,
             #[cfg(target_os = "android")]
-            root: path.clone(),
+            root,
+            #[cfg(target_os = "android")]
+            scan_cancel: Default::default(),
             folder: Folder::empty(0, path.clone()),
             tree: Default::default(),
             selection: Default::default(),
@@ -619,34 +689,24 @@ impl Grid {
     fn scan(&mut self, path: PathBuf) {
         self.serial += 1;
         let id = self.serial;
+        #[cfg(target_os = "android")]
+        let cancel = {
+            self.scan_cancel.store(true, Ordering::Relaxed);
+            self.scan_cancel = Arc::default();
+            self.scan_cancel.clone()
+        };
 
         let proxy = self.proxy.clone();
         let tx = self.tx.clone();
         let (workers, o, screen) = (self.workers, self.options, self.screen);
         schedule(Box::new(move || {
-            let mut files = vec![];
-            let Ok(entries) = fs::read_dir(&path) else {
+            #[cfg(target_os = "android")]
+            let result = entries(&path, &cancel);
+            #[cfg(windows)]
+            let result = entries(&path);
+            let Ok(mut files) = result else {
                 return send(&proxy, Reply::Failed(id));
             };
-            for entry in entries {
-                let Ok(e) = entry else {
-                    return send(&proxy, Reply::Failed(id));
-                };
-                #[cfg(target_os = "android")]
-                if !e.file_type().is_ok_and(|t| t.is_file() || t.is_dir()) {
-                    continue;
-                }
-                let m = if e.file_type().is_ok_and(|t| t.is_symlink()) {
-                    e.path().metadata().ok()
-                } else {
-                    e.metadata().ok()
-                };
-                files.push(Entry {
-                    path: e.path(),
-                    dir: m.as_ref().is_some_and(|m| m.is_dir()),
-                    stamp: m.and_then(|m| Some((m.modified().ok()?, m.len()))),
-                });
-            }
             files.sort_unstable_by(|a, b| a.path.cmp(&b.path));
             // Start the first decode wave while the host is still creating its DX12 device.
             let mut active = Active::new();
@@ -1131,10 +1191,29 @@ impl Grid {
                 })
                 .collect();
             let id = self.folder.id;
+            #[cfg(target_os = "android")]
+            let folder = self.folder.path.clone();
+            #[cfg(target_os = "android")]
+            let cancel = self.scan_cancel.clone();
             let proxy = self.proxy.clone();
             self.checking = self
                 .tx
                 .try_send(Box::new(move || {
+                    #[cfg(target_os = "android")]
+                    if source::relative(&folder).is_some() {
+                        let mut changes = vec![];
+                        if let Ok(remote) = entries(&folder, &cancel) {
+                            let metadata: HashMap<_, _> =
+                                remote.into_iter().map(|e| (e.path, e.stamp)).collect();
+                            for (i, p, t) in files {
+                                let new = metadata.get(&p).copied().flatten();
+                                if t != new {
+                                    changes.push((i, new));
+                                }
+                            }
+                        }
+                        return send(&proxy, Reply::Check(id, changes));
+                    }
                     let changes = files
                         .into_iter()
                         .filter_map(|(i, p, t)| {
@@ -1292,7 +1371,7 @@ impl Grid {
         #[cfg(windows)]
         let failed = c.failed;
         #[cfg(target_os = "android")]
-        let failed = c.failed && start.is_none();
+        let failed = c.failed && start.is_none() && source::relative(&path).is_none();
         self.serial += 1;
         self.suspend();
         Some(Open {
@@ -1302,6 +1381,11 @@ impl Grid {
         })
     }
     fn suspend(&mut self) {
+        #[cfg(target_os = "android")]
+        {
+            self.scan_cancel.store(true, Ordering::Relaxed);
+            self.scan_cancel = Arc::default();
+        }
         self.visible = false;
         self.press = None;
         self.rotate = None;
@@ -1330,6 +1414,8 @@ impl Grid {
 }
 impl Drop for Grid {
     fn drop(&mut self) {
+        #[cfg(target_os = "android")]
+        self.scan_cancel.store(true, Ordering::Relaxed);
         for j in self.active.values() {
             j.cancel()
         }

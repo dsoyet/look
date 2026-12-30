@@ -1,0 +1,11 @@
+   Compiling gallery v0.2.0 (https://github.com/dsoyet/gallery?rev=b3c16264c2a17c93cea3fc04312b4bed6b438d91#b3c16264)
+   Compiling xr-runtime v0.1.0 (https://github.com/dsoyet/xr?rev=4b4e2b9bc6d06ba1992658ba15ea9b1157bb7968#4b4e2b9b)
+    Finished `release` profile [optimized] target(s) in 20.34s
+    Finished `release` profile [optimized] target(s) in 2.17s
+   Compiling gallery v0.2.0 (https://github.com/dsoyet/gallery?rev=b3c16264c2a17c93cea3fc04312b4bed6b438d91#b3c16264)
+    Finished `release` profile [optimized] target(s) in 18.49s
+task: [test] cargo clippy --locked --all-features --all-targets -- -D warnings
+   Compiling gallery v0.2.0 (https://github.com/dsoyet/gallery?rev=b3c16264c2a17c93cea3fc04312b4bed6b438d91#b3c16264)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.21s
+    Finished `release` profile [optimized] target(s) in 2.71s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s

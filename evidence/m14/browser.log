@@ -1,0 +1,252 @@
+12-30 19:00:41.699 17504 17595 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:41.706 17504 17526 I LookXR  : look_xr::shared::grid: Scan path=/SMB/<source>/SMB entries=6
+12-30 19:00:41.722 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=134217728 frame=0
+12-30 19:00:41.740 17504 17593 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:00:41.740 17504 17594 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:00:41.772 17504 17594 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=30990
+12-30 19:00:42.075 17504 17594 I LookXR  : look_xr::shared::source: SMB media close bytes=786432 read_us=75454 cached_blocks=3
+12-30 19:00:42.087 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=0 pts_us=350000
+12-30 19:00:42.088 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=134217728 frame=0
+12-30 19:00:42.130 17504 17593 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=53475
+12-30 19:00:42.155 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:42.205 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=3684 reserved=3684 limit=134217728
+12-30 19:00:42.221 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=134217728 frame=0
+12-30 19:00:42.278 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=1632 reserved=1632 limit=134217728
+12-30 19:00:42.310 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=3 selected=0 tree=false cached=3 bytes=3686400 budget=134217728 frame=0
+12-30 19:00:42.369 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=12
+12-30 19:00:42.370 17504 17593 I LookXR  : look_xr::shared::source: SMB media close bytes=2359296 read_us=144073 cached_blocks=9
+12-30 19:00:42.372 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=350000
+12-30 19:00:42.373 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=4 bytes=4915200 budget=134217728 frame=0
+12-30 19:00:42.413 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=76 reserved=76 limit=134217728
+12-30 19:00:42.413 17504 17593 I LookXR  : look_xr::shared::source: SMB media size=45483234 cache_limit=8388608
+12-30 19:00:42.450 17504 17593 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=35451
+12-30 19:00:42.463 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=8801 reserved=8801 limit=134217728
+12-30 19:00:42.528 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=587 reserved=587 limit=134217728
+12-30 19:00:42.576 17504 17593 I LookXR  : look_xr::shared::source: SMB media close bytes=1048576 read_us=72418 cached_blocks=4
+12-30 19:00:42.581 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=5 bytes=6144000 budget=134217728 frame=0
+12-30 19:00:42.591 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=3110 reserved=3110 limit=134217728
+12-30 19:00:42.643 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=6 bytes=7372800 budget=134217728 frame=0
+12-30 19:00:42.697 17504 17593 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:00:42.697 17504 17594 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:00:42.731 17504 17593 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=33341
+12-30 19:00:43.293 17504 17593 I LookXR  : look_xr::shared::source: SMB media close bytes=7077888 read_us=320198 cached_blocks=27
+12-30 19:00:43.295 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=9 bytes=11059200 budget=134217728 frame=0
+12-30 19:00:43.335 17504 17593 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:00:43.336 17504 17594 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=41328
+12-30 19:00:44.270 17504 17594 I LookXR  : look_xr::shared::source: SMB media close bytes=2883584 read_us=179418 cached_blocks=11
+12-30 19:00:44.282 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=12 bytes=14745600 budget=134217728 frame=0
+12-30 19:00:44.313 17504 17593 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=40868
+12-30 19:00:44.324 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:44.369 17504 17594 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:00:44.895 17504 17593 I LookXR  : look_xr::shared::source: SMB media close bytes=5767168 read_us=290766 cached_blocks=22
+12-30 19:00:44.906 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=15 bytes=18432000 budget=134217728 frame=0
+12-30 19:00:44.935 17504 17594 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=36541
+12-30 19:00:44.946 17504 17593 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:00:45.308 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=1 pts_us=1050000
+12-30 19:00:45.308 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=1 pts_us=1050000
+12-30 19:00:45.309 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=15 bytes=18432000 budget=134217728 frame=1
+12-30 19:00:46.053 17504 17594 I LookXR  : look_xr::shared::source: SMB media close bytes=2621440 read_us=197049 cached_blocks=10
+12-30 19:00:46.059 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=18 bytes=22118400 budget=134217728 frame=1
+12-30 19:00:46.093 17504 17593 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=38016
+12-30 19:00:46.109 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:46.153 17504 17594 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:00:46.640 17504 17593 I LookXR  : look_xr::shared::source: SMB media close bytes=4194304 read_us=204584 cached_blocks=16
+12-30 19:00:46.643 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=21 bytes=25804800 budget=134217728 frame=1
+12-30 19:00:46.681 17504 17594 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=39232
+12-30 19:00:47.309 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=2 pts_us=1750000
+12-30 19:00:47.309 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=2 pts_us=1750000
+12-30 19:00:47.310 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=21 bytes=25804800 budget=134217728 frame=2
+12-30 19:00:47.774 17504 17593 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:47.981 17504 17594 I LookXR  : look_xr::shared::source: SMB media close bytes=2883584 read_us=188075 cached_blocks=11
+12-30 19:00:47.990 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=2
+12-30 19:00:49.309 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=3 pts_us=2450000
+12-30 19:00:49.309 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=3 pts_us=2450000
+12-30 19:00:49.310 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=3
+12-30 19:00:49.789 17504 17593 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:51.309 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=4 pts_us=3150000
+12-30 19:00:51.309 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=4 pts_us=3150000
+12-30 19:00:51.310 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=4
+12-30 19:00:51.805 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:53.323 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=5 pts_us=3850000
+12-30 19:00:53.323 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=5 pts_us=3850000
+12-30 19:00:53.324 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=5
+12-30 19:00:53.799 17504 17593 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:55.337 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=6 pts_us=4550000
+12-30 19:00:55.337 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=6 pts_us=4550000
+12-30 19:00:55.338 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=6
+12-30 19:00:55.814 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:57.351 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=7 pts_us=5250000
+12-30 19:00:57.351 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=7 pts_us=5250000
+12-30 19:00:57.352 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:00:57.824 17504 17593 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:00:57.853 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:00:58.129 17504 17526 I LookXR  : look_xr::shared::app: Preview path=/SMB/<source>/SMB/2.png kind=Document zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=0
+12-30 19:00:58.189 17504 17862 I LookXR  : look_xr::shared::source: SMB preview bytes=3684 reserved=3684 limit=134217728
+12-30 19:00:58.198 17504 17526 I LookXR  : look_xr::shared::app: Preview path=/SMB/<source>/SMB/2.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 19:01:06.726 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=7 pts_us=5250000
+12-30 19:01:06.726 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=7 pts_us=5250000
+12-30 19:01:06.727 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:01:06.806 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:07.171 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:01:07.448 17504 17526 I LookXR  : look_xr::shared::app: Preview path=/SMB/<source>/SMB/3.pdf kind=Document zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=0
+12-30 19:01:07.520 17504 17975 I LookXR  : look_xr::shared::source: SMB preview bytes=1632 reserved=1632 limit=134217728
+12-30 19:01:07.531 17504 17526 I LookXR  : look_xr::shared::app: Preview path=/SMB/<source>/SMB/3.pdf kind=Document zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 19:01:18.157 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=7 pts_us=5250000
+12-30 19:01:18.157 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=7 pts_us=5250000
+12-30 19:01:18.157 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:01:18.235 17504 17593 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:18.660 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=true cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:01:18.672 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:18.676 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=true cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:01:19.323 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:01:19.767 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=3600000
+12-30 19:01:19.768 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=3 page=0 visible=6 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=7
+12-30 19:01:19.833 17504 17594 I LookXR  : look_xr::shared::source: SMB media size=45483234 cache_limit=8388608
+12-30 19:01:19.865 17504 17594 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=31198
+12-30 19:01:20.154 17504 17594 I LookXR  : look_xr::shared::source: SMB media close bytes=2621440 read_us=153451 cached_blocks=10
+12-30 19:01:20.157 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=3 page=0 visible=6 selected=0 tree=false cached=27 bytes=31130880 budget=134217728 frame=7
+12-30 19:01:20.170 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=8 pts_us=5950000
+12-30 19:01:20.170 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=8 pts_us=5950000
+12-30 19:01:20.171 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=3 page=0 visible=6 selected=0 tree=false cached=27 bytes=31130880 budget=134217728 frame=8
+12-30 19:01:20.189 17504 17593 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=33651
+12-30 19:01:20.200 17504 17594 I LookXR  : look_xr::shared::source: SMB media size=45483234 cache_limit=8388608
+12-30 19:01:20.431 17504 17593 I LookXR  : look_xr::shared::source: SMB media close bytes=2359296 read_us=145943 cached_blocks=9
+12-30 19:01:20.435 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=3 page=0 visible=6 selected=0 tree=false cached=30 bytes=32770560 budget=134217728 frame=8
+12-30 19:01:20.473 17504 17594 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=40576
+12-30 19:01:20.489 17504 17593 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:20.696 17504 17594 I LookXR  : look_xr::shared::source: SMB media close bytes=2097152 read_us=136311 cached_blocks=8
+12-30 19:01:20.698 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=8 pts_us=61200000
+12-30 19:01:20.699 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=3 page=0 visible=6 selected=0 tree=false cached=33 bytes=34410240 budget=134217728 frame=8
+12-30 19:01:21.244 17504 18137 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=12
+12-30 19:01:21.254 17504 17526 I LookXR  : look_xr::shared::grid: Scan path=/SMB/<source>/SMB/4-docs entries=12
+12-30 19:01:21.254 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=0 selected=0 tree=false cached=0 bytes=34410240 budget=134217728 frame=0
+12-30 19:01:21.304 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=1011 reserved=55335 limit=134217728
+12-30 19:01:21.314 17504 17593 I LookXR  : look_xr::shared::source: SMB preview bytes=54324 reserved=54324 limit=134217728
+12-30 19:01:21.315 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=1 selected=0 tree=false cached=1 bytes=34955520 budget=134217728 frame=0
+12-30 19:01:21.338 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=2 selected=0 tree=false cached=2 bytes=35502080 budget=134217728 frame=0
+12-30 19:01:21.362 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=12
+12-30 19:01:21.378 17504 17593 I LookXR  : look_xr::shared::source: SMB preview bytes=3297 reserved=3297 limit=134217728
+12-30 19:01:21.407 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=81 reserved=3378 limit=134217728
+12-30 19:01:21.423 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=3 selected=0 tree=false cached=3 bytes=36048640 budget=134217728 frame=0
+12-30 19:01:21.451 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=4 selected=0 tree=false cached=4 bytes=36595200 budget=134217728 frame=0
+12-30 19:01:21.475 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=1632 reserved=1632 limit=134217728
+12-30 19:01:21.476 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=4 selected=0 tree=false cached=4 bytes=36595200 budget=134217728 frame=0
+12-30 19:01:21.489 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=5 selected=0 tree=false cached=5 bytes=37140480 budget=134217728 frame=0
+12-30 19:01:21.498 17504 17593 I LookXR  : look_xr::shared::source: SMB preview bytes=41629 reserved=41629 limit=134217728
+12-30 19:01:21.505 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=6 selected=0 tree=false cached=6 bytes=37687040 budget=134217728 frame=0
+12-30 19:01:21.531 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=5480 reserved=5480 limit=134217728
+12-30 19:01:21.548 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=7 selected=0 tree=false cached=7 bytes=38233600 budget=134217728 frame=0
+12-30 19:01:21.555 17504 17593 I LookXR  : look_xr::shared::source: SMB preview bytes=28528 reserved=28528 limit=134217728
+12-30 19:01:21.561 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=8 selected=0 tree=false cached=8 bytes=38778880 budget=134217728 frame=0
+12-30 19:01:21.598 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=3110 reserved=3110 limit=134217728
+12-30 19:01:21.603 17504 17593 I LookXR  : look_xr::shared::source: SMB preview bytes=587 reserved=587 limit=134217728
+12-30 19:01:21.604 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=9 selected=0 tree=false cached=9 bytes=39325440 budget=134217728 frame=0
+12-30 19:01:21.617 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=9 selected=0 tree=false cached=10 bytes=39872000 budget=134217728 frame=0
+12-30 19:01:21.649 17504 17594 I LookXR  : look_xr::shared::source: SMB preview bytes=8801 reserved=8801 limit=134217728
+12-30 19:01:21.657 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=9 selected=0 tree=false cached=11 bytes=40417280 budget=134217728 frame=0
+12-30 19:01:21.660 17504 17593 I LookXR  : look_xr::shared::source: SMB preview bytes=76 reserved=76 limit=134217728
+12-30 19:01:21.671 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB/4-docs n=3 page=0 visible=9 selected=0 tree=false cached=12 bytes=40963840 budget=134217728 frame=0
+12-30 19:01:22.865 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=350000
+12-30 19:01:22.865 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=0 pts_us=350000
+12-30 19:01:22.865 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=3600000
+12-30 19:01:22.865 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=3 page=0 visible=6 selected=0 tree=false cached=33 bytes=34410240 budget=134217728 frame=0
+12-30 19:01:22.943 17504 17594 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:23.157 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=3 page=0 visible=6 selected=0 tree=false cached=33 bytes=34410240 budget=134217728 frame=0
+12-30 19:01:23.296 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=4 page=0 visible=6 selected=0 tree=false cached=33 bytes=34410240 budget=134217728 frame=0
+12-30 19:01:24.712 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail click index=5 sample=0 pts_us=3600000
+12-30 19:01:24.712 17504 17526 I LookXR  : look_xr::shared::platform: Video open /SMB/<source>/SMB/5.mp4
+12-30 19:01:24.769 17504 18176 I LookXR  : look_xr::shared::source: SMB media size=45483234 cache_limit=8388608
+12-30 19:01:24.805 17504 18176 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=34363
+12-30 19:01:24.884 17504 18188 I GalleryXR: seek request_us=3600000 sync_us=3000000
+12-30 19:01:24.981 17504 17526 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=3600000 predicted_ns=8999541939443 eye_order=-1,-1
+12-30 19:01:24.981 17504 17526 I LookXR  : look_xr::shared::platform: SMB media first_draw bytes=1835008 elapsed_us=268636
+12-30 19:01:25.000 17504 17526 I GalleryXR: AV clock_us=3600000 pts_us=3600000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=8999569717279 mono_ns=8999563160782
+12-30 19:01:25.094 17504 17526 I GalleryXR: AV clock_us=3600000 pts_us=3600000 paused=0 source=priming played=0 written=4800 xruns=0 predicted_ns=8999680828380 mono_ns=8999658690635
+12-30 19:01:25.209 17504 17526 I GalleryXR: AV clock_us=3636083 pts_us=3633333 paused=0 source=timestamp played=1732 written=8640 xruns=0 predicted_ns=8999791939468 mono_ns=8999771205750
+12-30 19:01:25.314 17504 17526 I GalleryXR: AV clock_us=3696395 pts_us=3666666 paused=0 source=timestamp played=4627 written=14400 xruns=0 predicted_ns=8999903050712 mono_ns=8999878949928
+12-30 19:01:25.429 17504 17526 I GalleryXR: AV clock_us=3809145 pts_us=3800000 paused=0 source=timestamp played=10039 written=20160 xruns=0 predicted_ns=9000014161781 mono_ns=8999991632491
+12-30 19:01:25.545 17504 17526 I GalleryXR: AV clock_us=3926687 pts_us=3900000 paused=0 source=timestamp played=15681 written=25920 xruns=0 predicted_ns=9000125275058 mono_ns=9000109181878
+12-30 19:01:25.657 17504 17526 I GalleryXR: AV clock_us=4037729 pts_us=4033333 paused=0 source=timestamp played=21011 written=31680 xruns=0 predicted_ns=9000236386162 mono_ns=9000220499962
+12-30 19:01:25.767 17504 17526 I GalleryXR: AV clock_us=4149020 pts_us=4133333 paused=0 source=timestamp played=26353 written=37440 xruns=0 predicted_ns=9000347497372 mono_ns=9000331766379
+12-30 19:01:25.878 17504 17526 I GalleryXR: AV clock_us=4259958 pts_us=4233333 paused=0 source=timestamp played=31678 written=41280 xruns=0 predicted_ns=9000458608425 mono_ns=9000442476859
+12-30 19:01:25.991 17504 17526 I GalleryXR: AV clock_us=4371791 pts_us=4366666 paused=0 source=timestamp played=37046 written=47040 xruns=0 predicted_ns=9000569719512 mono_ns=9000554307807
+12-30 19:01:26.099 17504 17526 I GalleryXR: AV clock_us=4480666 pts_us=4466666 paused=0 source=timestamp played=42272 written=52800 xruns=0 predicted_ns=9000680830686 mono_ns=9000663180995
+12-30 19:01:26.212 17504 17526 I GalleryXR: AV clock_us=4593541 pts_us=4566666 paused=0 source=timestamp played=47690 written=58560 xruns=0 predicted_ns=9000791941773 mono_ns=9000776135173
+12-30 19:01:26.252 17504 17526 I GalleryXR: paused=1 position_us=4600000
+12-30 19:01:26.252 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9000833608445 mono_ns=9000816836375
+12-30 19:01:26.364 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9000944719618 mono_ns=9000928965605
+12-30 19:01:26.475 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9001055830707 mono_ns=9001040017647
+12-30 19:01:26.587 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9001166941880 mono_ns=9001151293283
+12-30 19:01:26.698 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9001278052968 mono_ns=9001262204701
+12-30 19:01:26.809 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9001389164125 mono_ns=9001373395285
+12-30 19:01:26.920 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9001500275247 mono_ns=9001484547900
+12-30 19:01:27.031 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9001611386335 mono_ns=9001595717338
+12-30 19:01:27.142 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9001722497509 mono_ns=9001706890526
+12-30 19:01:27.253 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=1 source=paused played=49005 written=58560 xruns=0 predicted_ns=9001833608596 mono_ns=9001817907204
+12-30 19:01:27.353 17504 17526 I GalleryXR: paused=0 position_us=4600000
+12-30 19:01:27.353 17504 17526 I GalleryXR: AV clock_us=4620937 pts_us=4600000 paused=0 source=priming played=49005 written=62400 xruns=0 predicted_ns=9001930830863 mono_ns=9001916053256
+12-30 19:01:27.462 17504 17526 I GalleryXR: AV clock_us=4831500 pts_us=4800000 paused=0 source=timestamp played=59112 written=68160 xruns=0 predicted_ns=9002041942020 mono_ns=9002026259621
+12-30 19:01:27.573 17504 17526 I GalleryXR: AV clock_us=4913562 pts_us=4900000 paused=0 source=timestamp played=63051 written=73920 xruns=0 predicted_ns=9002153055282 mono_ns=9002136087600
+12-30 19:01:27.684 17504 17526 I GalleryXR: AV clock_us=5026020 pts_us=5000000 paused=0 source=timestamp played=68449 written=79680 xruns=0 predicted_ns=9002264166366 mono_ns=9002248539799
+12-30 19:01:27.794 17504 17526 I GalleryXR: AV clock_us=5135229 pts_us=5133333 paused=0 source=timestamp played=73691 written=83520 xruns=0 predicted_ns=9002375277593 mono_ns=9002357746477
+12-30 19:01:27.906 17504 17526 I GalleryXR: AV clock_us=5248083 pts_us=5233333 paused=0 source=timestamp played=79108 written=89280 xruns=0 predicted_ns=9002486388628 mono_ns=9002470624300
+12-30 19:01:28.016 17504 17526 I GalleryXR: AV clock_us=5357937 pts_us=5333333 paused=0 source=timestamp played=84381 written=95040 xruns=0 predicted_ns=9002597499803 mono_ns=9002580455093
+12-30 19:01:28.129 17504 17526 I GalleryXR: AV clock_us=5469979 pts_us=5466666 paused=0 source=timestamp played=89759 written=100800 xruns=0 predicted_ns=9002708610907 mono_ns=9002692501614
+12-30 19:01:28.239 17504 17526 I GalleryXR: AV clock_us=5581145 pts_us=5566666 paused=0 source=timestamp played=95095 written=104640 xruns=0 predicted_ns=9002819722067 mono_ns=9002803683031
+12-30 19:01:28.350 17504 17526 I GalleryXR: AV clock_us=5692479 pts_us=5666666 paused=0 source=timestamp played=100439 written=110400 xruns=0 predicted_ns=9002930833169 mono_ns=9002914976324
+12-30 19:01:28.462 17504 17526 I GalleryXR: AV clock_us=5802708 pts_us=5800000 paused=0 source=timestamp played=105730 written=116160 xruns=0 predicted_ns=9003041944256 mono_ns=9003025239981
+12-30 19:01:28.574 17504 17526 I GalleryXR: AV clock_us=5915020 pts_us=5900000 paused=0 source=timestamp played=111121 written=121920 xruns=0 predicted_ns=9003153055431 mono_ns=9003137573690
+12-30 19:01:28.684 17504 17526 I GalleryXR: AV clock_us=6025979 pts_us=6000000 paused=0 source=timestamp played=116447 written=127680 xruns=0 predicted_ns=9003264168671 mono_ns=9003248484430
+12-30 19:01:28.794 17504 17526 I GalleryXR: AV clock_us=6135687 pts_us=6133333 paused=0 source=timestamp played=121713 written=131520 xruns=0 predicted_ns=9003375279847 mono_ns=9003358186264
+12-30 19:01:28.905 17504 17526 I GalleryXR: AV clock_us=6247166 pts_us=6233333 paused=0 source=timestamp played=127064 written=137280 xruns=0 predicted_ns=9003486391004 mono_ns=9003469678827
+12-30 19:01:29.018 17504 17526 I GalleryXR: AV clock_us=6360458 pts_us=6333333 paused=0 source=timestamp played=132502 written=143040 xruns=0 predicted_ns=9003597502109 mono_ns=9003582978109
+12-30 19:01:29.129 17504 17526 I GalleryXR: AV clock_us=6469625 pts_us=6466666 paused=0 source=timestamp played=137742 written=148800 xruns=0 predicted_ns=9003708613213 mono_ns=9003692318172
+12-30 19:01:29.239 17504 17526 I GalleryXR: AV clock_us=6581229 pts_us=6566666 paused=0 source=timestamp played=143099 written=152640 xruns=0 predicted_ns=9003819724371 mono_ns=9003803743704
+12-30 19:01:29.353 17504 17526 I GalleryXR: AV clock_us=6694437 pts_us=6666666 paused=0 source=timestamp played=148533 written=158400 xruns=0 predicted_ns=9003930835475 mono_ns=9003917025278
+12-30 19:01:29.463 17504 17526 I GalleryXR: AV clock_us=6803875 pts_us=6800000 paused=0 source=timestamp played=153786 written=164160 xruns=0 predicted_ns=9004041946561 mono_ns=9004026436278
+12-30 19:01:29.574 17504 17526 I GalleryXR: AV clock_us=6915000 pts_us=6900000 paused=0 source=timestamp played=159120 written=169920 xruns=0 predicted_ns=9004153057737 mono_ns=9004137513112
+12-30 19:01:29.684 17504 17526 I GalleryXR: AV clock_us=7026000 pts_us=7000000 paused=0 source=timestamp played=164448 written=175680 xruns=0 predicted_ns=9004264168823 mono_ns=9004248520102
+12-30 19:01:29.796 17504 17526 I GalleryXR: AV clock_us=7136395 pts_us=7133333 paused=0 source=timestamp played=169747 written=179520 xruns=0 predicted_ns=9004375279998 mono_ns=9004358890738
+12-30 19:01:29.836 17504 17526 I GalleryXR: Audio reset
+12-30 19:01:29.867 17504 18188 W LookXR  : look_xr::shared::smb: SMB read interrupted at 42205184, reconnecting
+12-30 19:01:29.944 17504 18188 I GalleryXR: seek request_us=67133333 sync_us=67000000
+12-30 19:01:30.002 17504 17526 I GalleryXR: AV clock_us=67133333 pts_us=67133333 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=9004569724426 mono_ns=9004565176436
+12-30 19:01:30.098 17504 17526 I GalleryXR: AV clock_us=67173666 pts_us=67166666 paused=0 source=timestamp played=1936 written=8640 xruns=0 predicted_ns=9004680835601 mono_ns=9004662988737
+12-30 19:01:30.212 17504 17526 I GalleryXR: AV clock_us=67204770 pts_us=67200000 paused=0 source=timestamp played=3429 written=14400 xruns=0 predicted_ns=9004791946707 mono_ns=9004773940832
+12-30 19:01:30.320 17504 17526 I GalleryXR: AV clock_us=67315333 pts_us=67300000 paused=0 source=timestamp played=8736 written=18240 xruns=0 predicted_ns=9004903057863 mono_ns=9004884506312
+12-30 19:01:30.433 17504 17526 I GalleryXR: AV clock_us=67428103 pts_us=67400000 paused=0 source=timestamp played=14149 written=24000 xruns=0 predicted_ns=9005014168969 mono_ns=9004997294917
+12-30 19:01:30.547 17504 17526 I GalleryXR: AV clock_us=67541249 pts_us=67533333 paused=0 source=timestamp played=19580 written=29760 xruns=0 predicted_ns=9005125280055 mono_ns=9005110420761
+12-30 19:01:30.655 17504 17526 I GalleryXR: AV clock_us=67650103 pts_us=67633333 paused=0 source=timestamp played=24805 written=35520 xruns=0 predicted_ns=9005236393386 mono_ns=9005219524210
+12-30 19:01:30.767 17504 17526 I GalleryXR: AV clock_us=67762770 pts_us=67733333 paused=0 source=timestamp played=30213 written=41280 xruns=0 predicted_ns=9005347504454 mono_ns=9005331963335
+12-30 19:01:30.878 17504 17526 I GalleryXR: AV clock_us=67872333 pts_us=67866666 paused=0 source=timestamp played=35472 written=45120 xruns=0 predicted_ns=9005458615717 mono_ns=9005441505482
+12-30 19:01:30.989 17504 17526 I GalleryXR: AV clock_us=67984749 pts_us=67966666 paused=0 source=timestamp played=40868 written=50880 xruns=0 predicted_ns=9005569726753 mono_ns=9005553936899
+12-30 19:01:31.099 17504 17526 I GalleryXR: AV clock_us=68094708 pts_us=68066666 paused=0 source=timestamp played=46146 written=56640 xruns=0 predicted_ns=9005680837912 mono_ns=9005663880452
+12-30 19:01:31.212 17504 17526 I GalleryXR: AV clock_us=68206041 pts_us=68200000 paused=0 source=timestamp played=51490 written=62400 xruns=0 predicted_ns=9005791949014 mono_ns=9005775221088
+12-30 19:01:31.323 17504 17526 I GalleryXR: AV clock_us=68318166 pts_us=68300000 paused=0 source=timestamp played=56872 written=68160 xruns=0 predicted_ns=9005903060101 mono_ns=9005887335943
+12-30 19:01:31.433 17504 17526 I GalleryXR: AV clock_us=68428083 pts_us=68400000 paused=0 source=timestamp played=62148 written=72000 xruns=0 predicted_ns=9006014171276 mono_ns=9005997250433
+12-30 19:01:31.546 17504 17526 I GalleryXR: AV clock_us=68540562 pts_us=68533333 paused=0 source=timestamp played=67547 written=77760 xruns=0 predicted_ns=9006125282363 mono_ns=9006109763100
+12-30 19:01:31.657 17504 17526 I GalleryXR: AV clock_us=68651937 pts_us=68633333 paused=0 source=timestamp played=72893 written=83520 xruns=0 predicted_ns=9006236395692 mono_ns=9006221123841
+12-30 19:01:31.767 17504 17526 I GalleryXR: AV clock_us=68762708 pts_us=68733333 paused=0 source=timestamp played=78210 written=89280 xruns=0 predicted_ns=9006347506779 mono_ns=9006331887706
+12-30 19:01:31.880 17504 17526 I GalleryXR: AV clock_us=68873687 pts_us=68866666 paused=0 source=timestamp played=83537 written=93120 xruns=0 predicted_ns=9006458617954 mono_ns=9006442877665
+12-30 19:01:31.989 17504 17526 I GalleryXR: AV clock_us=68984541 pts_us=68966666 paused=0 source=timestamp played=88858 written=98880 xruns=0 predicted_ns=9006569729058 mono_ns=9006553729030
+12-30 19:01:32.100 17504 17526 I GalleryXR: AV clock_us=69094999 pts_us=69066666 paused=0 source=timestamp played=94160 written=104640 xruns=0 predicted_ns=9006680840215 mono_ns=9006664170447
+12-30 19:01:32.213 17504 17526 I GalleryXR: AV clock_us=69206958 pts_us=69200000 paused=0 source=timestamp played=99534 written=110400 xruns=0 predicted_ns=9006791951319 mono_ns=9006776446344
+12-30 19:01:32.322 17504 17526 I GalleryXR: AV clock_us=69317228 pts_us=69300000 paused=0 source=timestamp played=104827 written=114240 xruns=0 predicted_ns=9006903062406 mono_ns=9006886635261
+12-30 19:01:32.433 17504 17526 I GalleryXR: AV clock_us=69427833 pts_us=69400000 paused=0 source=timestamp played=110136 written=120000 xruns=0 predicted_ns=9007014173582 mono_ns=9006997243605
+12-30 19:01:32.545 17504 17526 I GalleryXR: AV clock_us=69539145 pts_us=69533333 paused=0 source=timestamp played=115479 written=125760 xruns=0 predicted_ns=9007125284652 mono_ns=9007108322262
+12-30 19:01:32.655 17504 17526 I GalleryXR: AV clock_us=69650270 pts_us=69633333 paused=0 source=timestamp played=120813 written=131520 xruns=0 predicted_ns=9007236395844 mono_ns=9007219458888
+12-30 19:01:32.768 17504 17526 I GalleryXR: AV clock_us=69762833 pts_us=69733333 paused=0 source=timestamp played=126216 written=137280 xruns=0 predicted_ns=9007347506930 mono_ns=9007332029837
+12-30 19:01:32.878 17504 17526 I GalleryXR: AV clock_us=69871749 pts_us=69866666 paused=0 source=timestamp played=131444 written=141120 xruns=0 predicted_ns=9007458618087 mono_ns=9007440953650
+12-30 19:01:32.989 17504 17526 I GalleryXR: AV clock_us=69984624 pts_us=69966666 paused=0 source=timestamp played=136862 written=146880 xruns=0 predicted_ns=9007569729210 mono_ns=9007553807567
+12-30 19:01:33.100 17504 17526 I GalleryXR: AV clock_us=70095520 pts_us=70066666 paused=0 source=timestamp played=142185 written=152640 xruns=0 predicted_ns=9007680840349 mono_ns=9007664704349
+12-30 19:01:33.211 17504 17526 I GalleryXR: AV clock_us=70205937 pts_us=70200000 paused=0 source=timestamp played=147485 written=158400 xruns=0 predicted_ns=9007791951471 mono_ns=9007775131339
+12-30 19:01:33.266 17504 17526 I LookXR  : look_xr::shared::platform: Video terminal Stopped
+12-30 19:01:33.266 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=350000
+12-30 19:01:33.267 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=0 pts_us=350000
+12-30 19:01:33.267 17504 17526 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=3600000
+12-30 19:01:33.267 17504 17526 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=4 page=0 visible=6 selected=0 tree=false cached=33 bytes=34410240 budget=134217728 frame=0
+12-30 19:01:33.271 17504 18176 I GalleryXR: stream track=audio queue_peak=2272 limit=1048576 empty_events=0
+12-30 19:01:33.282 17504 18176 I GalleryXR: stream track=video queue_peak=727929 limit=12582912 empty_events=1
+12-30 19:01:33.283 17504 18176 I GalleryXR: close imported=197 rendered=597 decoded=225 dropped=4 preroll=22
+12-30 19:01:33.283 17504 18176 I LookXR  : look_xr::shared::source: SMB media close bytes=7734498 read_us=565127 cached_blocks=30
+12-30 19:01:33.349 17504 17593 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6

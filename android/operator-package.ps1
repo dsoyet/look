@@ -9,14 +9,8 @@ Copy-Item "$source/XrApiLayer_METAX_operator.json" $assets
 $android = $xml.manifest.GetNamespaceOfPrefix('android')
 $xml.manifest.package = 'com.dsoyet.look.test'
 $xml.manifest.application.label = 'Look Test'
-foreach ($tag in 'uses-permission','uses-feature') {
-    $node = $xml.CreateElement($tag)
-    if ($tag -eq 'uses-feature') {
-        $null = $node.SetAttribute('name', $android, 'com.oculus.experimental.enabled')
-        $null = $node.SetAttribute('required', $android, 'false')
-    } else {
-        $null = $node.SetAttribute('name', $android, 'android.permission.INTERNET')
-    }
-    $null = $xml.manifest.InsertBefore($node, $xml.manifest.application)
-}
+$node = $xml.CreateElement('uses-feature')
+$null = $node.SetAttribute('name', $android, 'com.oculus.experimental.enabled')
+$null = $node.SetAttribute('required', $android, 'false')
+$null = $xml.manifest.InsertBefore($node, $xml.manifest.application)
 $xml.Save("$PWD/dist/operator/AndroidManifest.xml")

@@ -9,12 +9,12 @@ path = "entry.rs"
 crate-type = ["cdylib"]
 
 [target.'cfg(target_os = "android")'.dependencies]
-xr-runtime = { git = "https://github.com/dsoyet/xr", rev = "cb25255233c37f0f736ffec585d719fc2c42a42d" }
+xr-runtime = { git = "https://github.com/dsoyet/xr", rev = "4b4e2b9bc6d06ba1992658ba15ea9b1157bb7968" }
 wgpu = { version = "=31.0.1", default-features = false, features = ["std", "vulkan", "wgsl"] }
 jni = "0.22"
 android_logger = "0.15"
 log = "0.4"
-gallery = { git = "https://github.com/dsoyet/gallery", rev = "31591e59ad9b47eb5b20d4f52324343f0b647d77", default-features = false, features = ["thumbnails", "xr"] }
+gallery = { git = "https://github.com/dsoyet/gallery", rev = "b3c16264c2a17c93cea3fc04312b4bed6b438d91", default-features = false, features = ["thumbnails", "xr"] }
 ndk-sys = { version="0.6", features=["bitmap"] }
 glyphon = { git = "https://github.com/grovesNL/glyphon", rev = "8c1c2abdac42b08a4d835022809cd0be13d7fe06" }
 anyhow = "1"

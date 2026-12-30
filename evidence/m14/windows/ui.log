@@ -1,0 +1,125 @@
+us=0 entry unix_us=1798628385051229
+us=379 instance_begin
+us=4039 window_begin
+us=13407 instance_end
+us=13431 adapter_begin
+us=52425 window scale=1.75
+us=56970 font_begin
+us=67174 decoded index=1 sample=0 ext=mp4 us_decode=11458
+us=67551 decoded index=0 sample=0 ext=jpg us_decode=11837
+us=68367 font_end
+us=68510 decoded index=3 sample=0 ext=txt us_decode=12776
+us=73382 decoded index=2 sample=0 ext=pdf us_decode=17658
+us=308019 adapter="NVIDIA GeForce RTX 4080 Laptop GPU"
+us=428425 queue
+us=429203 surface_begin
+us=429271 surface
+us=429836 device
+us=429964 configure
+us=434695 configured
+us=434735 resize w=2560 h=1600 prev=2560x1600
+us=436104 entries=8
+us=436618 decoded index=6 sample=0 ext=obj us_decode=396
+us=437603 grid_pipeline_begin
+us=444984 decoded index=4 sample=0 ext=docx us_decode=8803
+us=458750 audio_open id=0
+us=459319 decoded index=7 sample=0 ext=wav us_decode=23086
+us=461873 grid_pipeline
+us=462762 budget=805306368 workers=8
+us=463011 shader_begin
+us=463201 shader_end
+us=468240 pipeline
+us=468260 upload bytes=4096000
+us=468721 uploaded
+us=472741 tile index=2 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=472866 atlas_begin
+us=473403 atlas
+us=485303 decoded index=5 sample=0 ext=zip us_decode=49113
+us=494052 text_pipeline
+us=506561 tile index=3 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=507212 upload bytes=4096000
+us=507526 uploaded
+us=507740 tile index=0 sample=0 fallback=false video=false pts=0 bytes=4096000
+tex=1422x800 upload_bytes=4550400 vr=0
+us=509127 tile index=1 sample=0 fallback=false video=true pts=0 bytes=4550400
+us=512550 grid page=0 visible=4 total=4 frame=0 cached=4 idle=false
+us=512854 shader_begin
+us=513422 shader_end
+us=533338 decoded index=1 sample=7 ext=mp4 us_decode=24118
+us=536695 decoded index=1 sample=1 ext=mp4 us_decode=27506
+us=539900 decoded index=1 sample=4 ext=mp4 us_decode=30698
+us=540389 pipeline
+us=540406 mesh bytes=108
+us=540540 upload bytes=4
+us=540594 uploaded
+us=541587 tile index=6 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=543277 grid page=0 visible=4 total=4 frame=0 cached=5 idle=false
+us=543608 upload bytes=8294400
+us=545306 uploaded
+us=554873 tile index=4 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=555002 upload bytes=4
+us=555103 uploaded
+us=555466 tile index=7 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=556892 tile index=5 sample=0 fallback=false video=false pts=0 bytes=4096000
+tex=1422x800 upload_bytes=4550400 vr=0
+us=557633 tile index=1 sample=7 fallback=false video=true pts=30720 bytes=4550400
+us=558011 grid page=0 visible=4 total=4 frame=0 cached=9 idle=false
+tex=1422x800 upload_bytes=4550400 vr=0
+us=558660 tile index=1 sample=8 fallback=false video=true pts=30720 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=559168 tile index=1 sample=9 fallback=false video=true pts=30720 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=559687 tile index=1 sample=1 fallback=false video=true pts=0 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=560198 tile index=1 sample=2 fallback=false video=true pts=0 bytes=4550400
+us=561350 grid page=0 visible=4 total=4 frame=0 cached=13 idle=false
+tex=1422x800 upload_bytes=4550400 vr=0
+us=562936 tile index=1 sample=3 fallback=false video=true pts=15360 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=564263 tile index=1 sample=4 fallback=false video=true pts=15360 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=564933 tile index=1 sample=5 fallback=false video=true pts=15360 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=565450 tile index=1 sample=6 fallback=false video=true pts=15360 bytes=4550400
+us=568005 grid page=0 visible=4 total=4 frame=0 cached=17 idle=true
+us=1158465 grid page=0 visible=4 total=4 frame=1 cached=17 idle=true
+us=1758830 grid page=0 visible=4 total=4 frame=2 cached=17 idle=true
+us=2359373 grid page=0 visible=4 total=4 frame=3 cached=17 idle=true
+us=2733936 click index=1 sample=3 pts=15360
+us=2733953 switch
+us=2733957 open id=1 ext=mp4
+us=2734009 gallery
+format=103 direct_srv=1
+space_us=33651
+open_us=553 seek_decode_us=29611 render_us=3289 audio_wait_us=2
+first_us=33453 pts_error_ticks=0 hw=1 audio=0 fps=60.000 size=1920x1080 ring=2
+us=3134289 key=KeyQ down=true alt=false ctrl=false
+us=3134314 key=KeyQ down=false alt=false ctrl=false
+video=22 redraw=0 view_fps=0.000 peak_acquire_us=44 peak_draw_us=673
+gpu_draw n=22 p50_us=144 p95_us=165 p99_us=195 max_us=195
+first_ps_invocations=4096000
+peak_position_us=0 peak_refill_us=0
+peak_read_us=72 peak_decode_us=1380 peak_audio_us=0
+repeat=0 av_p95_us=-1 upload_bytes=0 gpu_copy_bytes=0 submit_fps=59.897
+submitted=22 drops=0 p50=16689 p95=17353 p99=17797 max_late_us=558 wall_us=400549
+us=3149849 video id=1 state=Stopped
+us=3150859 configure
+us=3154047 configured
+us=3154057 restore
+us=3154646 grid page=0 visible=4 total=4 frame=3 cached=17 idle=true
+us=3695049 click index=0 sample=0 pts=0
+us=3695067 switch
+us=3695071 open id=3 ext=jpg
+us=3695167 draw id=3 kind=Document labels=0 quads=0 photos=0 page=0 y=0
+us=3695198 acquire
+us=3695282 load id=3
+us=3695503 submit input_us=0
+us=3695945 present input_us=0
+us=3700607 ready id=3
+us=3701025 draw id=3 kind=Picture labels=0 quads=1 photos=1 page=0 y=0
+us=3701052 acquire
+us=3701062 upload bytes=8294400
+us=3701541 uploaded
+us=3701869 submit input_us=0
+us=3702062 present input_us=0
+us=4102100 gpu_draw n=2 p50_us=329.73 p95_us=329.73 p99_us=329.73

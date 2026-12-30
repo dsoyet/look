@@ -590,3 +590,17 @@ SPEC.md 记录完整项目规范。
 查询 Android MediaCodec Profile、Level、尺寸与帧率支持，在本机复用或生成参数确定的短样本。至少测试 AVC 1080p60、HEVC Main 与 Main10 4K60、Main10 8K30/60、AV1 4K60（8/10 位）、Main10 VR180 8K30/60。统一播放器按实际 AHB、Vulkan YCbCr、色彩范围与矩阵、有效裁剪、纹理尺寸和同步处理，保留可用的十位精度。记录硬解器、实际输出、首帧、解码与呈现 FPS、丢帧与重复帧、间隔 P50/P95/P99、GPU 和进程内存、应用像素读写与中间复制计数、有音轨同步误差。源帧、双眼提交和物理显示分开统计，明确不支持、非实时和不可测项，不降规格替代。
 
 各阶段保留截图、日志、结构化结果。主 Agent 串行使用 Quest，清理临时配置、输入及转发。CS64 验证 Release、单测、Clippy、受影响的 Grid、缩略图、音视频与 VR180、D3D12VA 直接采样、Surface 交接和原有同机短基准。验收通过后分阶段推送 main，依赖锁定已验收提交。不做耐久、压力或专项性能优化。
+
+## M11、M12、M14
+承接 M8–M10，保留所有历史要求和记录。仅使用 wgpu 31.0.1、原有单 Device/Queue 与 xr-runtime 帧循环。Windows 的 winit、DX12、D3D12VA、WinMM、Surface 所有权、文件快速路径及交互不变。Quest 保持 MediaCodec、AHardwareBuffer、Vulkan、AAudio、OpenXR 以及 8K60 Main10 VR180 直接采样。不增加应用框架、服务、转码、原始相机或广泛存储权限。本轮跳过 M13、专项优化、耐久测试、HDR、手势、空间窗口管理及环境感知。
+
+### M11 空间屏幕
+通过 xr-runtime 的 QUAD_EXTENT、Gpu::quad、Frame::quad 将 Grid、树和二维预览（图片、文字、PDF、Office 等）显示在 LOCAL 米制 Quad。复用 Canvas、glyphon、WGSL 和缓存，优先直绘，保持原布局、尺寸、位置、射线和 sRGB，静态内容复用已释放画面。视频保留 Projection。用 Quest 3 实际提交日志、MetaCam 和 Operator 核对纹理、颜色、资源与静态绘制上传次数、点击拖动缩放、目录切换、预览及 VR180 往返。截图不能替代光学和主观验收。
+
+### M12 混合现实
+默认黑底 VR。右摇杆按压切换 Frame::set_passthrough，无新增 GUI。通过 xr-runtime 可选 XR_FB_passthrough 在虚拟屏幕后合成真实环境，不可用回退 VR，进入 VR180 时暂停，退出恢复偏好。验收实际系统能力、创建启停和释放、Operator 切换与 MR 交互、MR → VR180 → MR、普通包权限。遵守隐私和授权限制，记录截图边界。
+
+### M14 网络来源
+Android 支持单个应用私有配置（服务器、共享、起始路径），安全存储凭据，不泄露至源码、日志、URL、Git 或证据。成熟 SMB2/3 库认证只读访问，禁用 SMB1、匿名或不安全降级，不改安全策略。以来源标识和路径、大小、修改时间区分缓存，后台枚举和随机读，支持超时、取消、断连恢复。复用树、选择、滚动、2/3/4 列 Grid、文件夹组合、可见优先的静态和动态预览与缓存，静态解析所需临时文件有容量上限。Gallery 使用长度和偏移读取接口供解复用及 Seek，有界缓冲压缩字节，禁止整片预下载、CPU 像素回读及额外 GPU 复制。
+在授权或隔离只读共享验证连接、目录进退、预览、动态缩略图对应 PTS 起播、普通视频及 VR180、暂停继续、Seek、音画同步、取消断连和缓存边界。4K60 与 8K60 HEVC Main10 短播记录吞吐、首帧、帧率、缓冲不足、丢帧，区分带宽与解码限制。
+各阶段单独保存证据，主 Agent 独占真机，普通包不含 Operator 或测试权限，清理测试资源。CS64 验证 Release、单测、Clippy、本地 Grid、图片文档、动态缩略图和视频、直接采样及 Surface 切换，用同机短基准比较首帧、Grid 间隔、交互及播放。必要验收通过再推送 main 并锁定已验收依赖。

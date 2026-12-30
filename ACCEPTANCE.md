@@ -161,3 +161,49 @@ CS64 与 Quest 3，Gallery [87e2ae0](https://github.com/dsoyet/gallery/commit/87
 - [界面回归](evidence/m10/accept.log)与同机历史图片、文本、四格、单选及多选截图逐像素一致。动态视频格发生变化，其余静态格保持不变。点击、暂停、继续及返回通过。[交接记录](evidence/m10/ui.log)含 direct_srv、Stopped、restore、重新配置和恢复 Grid。
 - [既有短基准](evidence/m10/bench.log)五轮 JPEG/MP4/PDF/TXT 首帧中位 302.8/325.9/297.0/311.9 ms，2×2 和 4×4 整页 346.3/358.3 ms。三轮图片拖动到 Present 的分位中位数 0.354/0.591/1.091 ms，M7 为 0.348/0.575/1.067 ms。Grid 首轮汇总 P99 7.403 ms 高于 M5 的 6.359 ms。[同机交替复测](evidence/m10/paired-grid.json)使用原 gridbench.py，动态 2×2 鼠标拖动各 3 秒、每版三轮。1a2a23d 的 P50/P95/P99 中位数 4.167/4.345/7.538 ms，当前版 4.164/4.358/6.375 ms，未复现退化。
 - [1080p60 120 帧](evidence/m10/31-paired-play.json)与 M7 同为 59.978 FPS，P50/P95/P99 为 16.686/17.225/18.140 ms。带音轨的 [30 FPS 样本](evidence/m10/audio.json)音画误差 P95 为 2.438 ms，包括 242 ms 音频启动等待的全段为 28.160 FPS。[Gallery 4K](evidence/m10/gallery-play.log)为 29.996 FPS，[8K VR180](evidence/m10/gallery-vr.log)为 59.952 FPS，均恢复预览。四条播放记录均为硬解直接采样，播放期间无上传、中间复制、丢帧或重复帧。
+
+## M11、M12、M14 · 2026-12-30
+
+CS64 从 Look 1ff25f9、Gallery 31591e5、XR cb25255 开始。集成测试用本地依赖，验收后锁定 [XR 4b4e2b9](https://github.com/dsoyet/xr/commit/4b4e2b9bc6d06ba1992658ba15ea9b1157bb7968) 和 [Gallery b3c1626](https://github.com/dsoyet/gallery/commit/b3c16264c2a17c93cea3fc04312b4bed6b438d91)，wgpu 31.0.1。[锁定构建](evidence/m14/locked.log)通过 Windows Release、16 项单测、Clippy、ARM64 普通和测试 APK、Android 全特性 Clippy。Gallery Windows Release、11 项测试、Clippy、check:xr 和 XR 的 M0 Release、workspace Clippy 通过。Quest 3 由单个执行者串行操作。
+
+### M11 · Quad
+
+- [实际提交](evidence/m11/quad.log)显示系统上限 8192×8192、32 层。1280×960 RGBA8 sRGB 交换链有 3 张图，使用可变 UNORM 视图直绘编码后的 Canvas。沿用一个 Vulkan 设备及队列、双眼 1680×1760 Projection。二维屏幕保持 2.4×1.8 米、距离 2 米。视频打开后改用 Projection，结束后重新提交 Quad。
+- [静态结果](evidence/m11/result.json)中，第 180 到 1080 帧约 12.5 秒，Quad 更新累计保持 4，Canvas 新上传 0。每帧仍向合成器声明已有图像。移动光标、预览加载及动态缩略图会更新内容。
+- Meta XR Operator 验证 [Grid](evidence/m11/grid.png)、[图片缩放拖动](evidence/m11/zoom.png)、[文字](evidence/m11/text.png)、[PDF](evidence/m11/pdf.png)、[树](evidence/m11/tree.png)、[进入目录](evidence/m11/docs.png)和 [VR180](evidence/m11/vr180.png)。图片放大至 1.14 后偏移从 (−33.0, −33.5) 变为 (−250.6, −148.7)。
+- 锁定提交后普通包通过 [MetaCam 颜色及布局检查](evidence/m11/normal.json)。[四格](evidence/m11/normal.png)有效范围 732×549，四格 RGB 平均绝对误差为 9.10、13.34、15.25、3.65，均在原阈值内。未实测不支持可变交换链的回退设备。截图不代表光学清晰度。
+
+### M12 · Passthrough
+
+- [运行时记录](evidence/m12/layers.log)确认 XR_FB_passthrough 扩展和系统能力均可用。Operator 右摇杆按压由黑底切换至 MR，点击打开图片并返回，普通视频以透明背景 Projection 叠在透视层上。A 进入 VR180 时暂停并释放透视，视频结束回到 Quad 后恢复 MR，再按摇杆关闭。两次启动、两次暂停和释放。
+- [状态及截图比较](evidence/m12/result.json)保留虚拟屏幕区域的平均差和顶部区域是否非黑。MetaCam 在 MR 中能捕获屏幕外背景，原始 MR 帧仅在 CS64 本地统计后删除，未上传现实环境图像。无法由此确认透视准确性、主观体验或其他系统的授权行为。[普通包清单](evidence/m12/permissions.log)只有两项 OpenXR 权限与联网权限，无相机、存储权限或 Operator 层。
+
+### M14 · 只读 SMB
+
+CS64 使用本轮创建的临时只读共享、独立限时账号和样本子目录。Quest 3 经局域网认证连接，协商 SMB 3.1.1，客户端强制签名。未修改防火墙或 SMB 安全策略。测试结束删除共享、账号、样本副本和测试包，释放模拟输入及本轮转发并恢复临时属性。普通包保留本地启动。
+
+- [浏览日志](evidence/m14/browser.log)及 [Grid](evidence/m14/grid.png)、[图片](evidence/m14/image.png)、[PDF](evidence/m14/pdf.png)验证三种密度、树、子目录进退、静态预览及视频格。[动态格](evidence/m14/rotate.log)第 3 号样本显示、点击与首帧均为 2,450,000 µs。换页与打开视频会取消过期任务。
+- [控制与中断](evidence/m14/browser.json)在 72 秒样本中暂停、继续后仅关闭临时账号的 SMB 会话。Seek 触发偏移 42,205,184 的读失败，重新认证并核对文件版本后继续至 70.2 秒，停止并返回 Grid。此段有 1 次视频队列耗尽、4 帧调度丢帧。未测试长期断网。取消不会抢占正在进行的 SMB 命令。
+- [离线短读测试](evidence/m14/m14-source-check.log)使用临时模拟来源验证分段读取、Seek、EOF、取消、淘汰及静态临时文件限制和清理。每个流上限 32×256 KiB，静态解析单文件 64 MiB、总计 128 MiB。压缩包队列每轨最多 32 包，视频 12 MiB、音频 1 MiB，另各允许一个有上限的在途包。
+
+| 网络 Main10 60 Hz | 打开至首帧 ms | 首帧读取 / 总字节 | 活跃读取 Mb/s | 全段 / 稳态 FPS | 音画绝对误差 P95 ms | 视频队列耗尽 / 丢帧 |
+|---|---:|---:|---:|---:|---:|---:|
+| [3840×2160](evidence/m14/main10.log) | 366.2 | 5,767,168 / 21,876,536 | 184.64 | 57.843 / 59.928 | 14.437 | 0 / 0 |
+| [7680×3840 SBS VR180](evidence/m14/vr60.log) | 710.4 | 1,835,008 / 8,934,987 | 151.35 | 57.831 / 59.961 | 14.541 | 0 / 0 |
+
+[完整数据](evidence/m14/streams.json)中 open_to_draw_ms 从 Look 发起打开算起，first_ms 从 Gallery 原生打开算起。活跃读取按压缩字节除以实际读调用耗时，不含鉴权、等待及空闲，不能外推链路峰值。全段按首末不同 PTS 的绘制时刻计，稳态排除首 0.5 秒。每段均从缩略图 883,333 µs 起播，420 帧全部解码，53 帧预滚，367 帧呈现，正常结束。均为 c2.qti.hevc.decoder、10 位 AHB 外部格式 654。两例未观察到持续网络或解码饥饿。4K 有一次音频 xrun，保留 M13 跟进。核对 SMB 只读路径和 Gallery 原生绘制路径，首帧无需完整下载，无服务端转码、应用 CPU 像素回读或中间 GPU 复制。未测驱动内部复制与物理扫描输出。
+
+### CS64 Windows 短回归
+
+[常规窗口](evidence/m14/windows/accept.log)通过 Grid、选择、树、图片、[PDF](evidence/m14/windows/pdf.png)、文字及动态格检查。[交接日志](evidence/m14/windows/ui.log)验证按显示 PTS 起播、暂停继续、Stopped、重新配置、恢复 Grid 和图片。外部强制 HWND_TOPMOST 时 [1ff25f9](evidence/m14/windows/1ff25f9-topmost.log) 与 [本版](evidence/m14/windows/M14-topmost.log) 均能复现 Invalid surface，仍属原 TODO。
+
+[本轮短基准](evidence/m14/windows/windows.json)和历史运行的绝对耗时有差异。[同机三轮交替](evidence/m14/windows/paired-windows.json)中基线 → 本版中位数如下，单位 ms。四格首屏慢 29.2 ms，两组范围重叠，未见跨场景一致退化。
+
+| 指标 | 1ff25f9 | M14 |
+|---|---:|---:|
+| JPEG / MP4 / PDF / TXT 首帧 | 399.8 / 386.0 / 346.0 / 361.3 | 374.6 / 389.1 / 353.7 / 360.4 |
+| 四格 / 十六格整页 | 454.0 / 504.3 | 483.2 / 488.2 |
+| Grid 帧间隔 P50 / P95 / P99 | 4.170 / 4.795 / 8.363 | 4.166 / 4.720 / 7.696 |
+| 图片输入到 Present P50 / P95 / P99 | 4.100 / 8.355 / 8.580 | 4.108 / 8.344 / 8.589 |
+
+[1080p60 的 120 帧](evidence/m14/windows/31-paired-play.json)为 59.987 FPS，间隔 16.667 / 17.125 / 17.353 ms。[WinMM 30 Hz 样本](evidence/m14/windows/audio.json)含启动为 28.928 FPS，音画误差 P95 为 2.437 ms。均为 D3D12VA 直接 SRV，播放上传、中间复制、重复与丢帧均为零。

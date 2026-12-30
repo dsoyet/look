@@ -31,6 +31,12 @@ mod platform;
 mod preview;
 mod scene;
 #[cfg(target_os = "android")]
+#[path = "../android/smb.rs"]
+mod smb;
+#[cfg(target_os = "android")]
+#[path = "../android/source.rs"]
+mod source;
+#[cfg(target_os = "android")]
 #[path = "../android/lib.rs"]
 mod xr_backend;
 use scene::*;
@@ -381,6 +387,14 @@ impl Job {
         data: Option<Vec<u8>>,
         rx: std::sync::mpsc::Receiver<()>,
     ) -> Result<()> {
+        #[cfg(target_os = "android")]
+        let staged = if data.is_none() {
+            source::stage(path, &self.stop)?
+        } else {
+            None
+        };
+        #[cfg(target_os = "android")]
+        let path = staged.as_ref().map_or(path, |p| p.path.as_path());
         let Some(e) = identify(path, data.as_deref())? else {
             ensure!(!self.thumbnail, "Unknown type");
             let v = *self.view.lock().unwrap();

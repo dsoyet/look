@@ -4,10 +4,21 @@ use app::Key;
 // The empty path is the virtual parent of the drive roots.
 pub(super) type Branches = Vec<(PathBuf, std::io::Result<Vec<PathBuf>>)>;
 
-fn children(path: &Path) -> std::io::Result<Vec<PathBuf>> {
+fn children(
+    path: &Path,
+    #[cfg(target_os = "android")] cancel: &AtomicBool,
+) -> std::io::Result<Vec<PathBuf>> {
     #[cfg(windows)]
     if path.as_os_str().is_empty() {
         return platform::roots();
+    }
+    #[cfg(target_os = "android")]
+    if let Some(relative) = source::relative(path) {
+        return Ok(smb::list(relative, cancel)?
+            .into_iter()
+            .filter(|e| e.dir)
+            .map(|e| path.join(e.name))
+            .collect());
     }
     let mut dirs = vec![];
     for e in fs::read_dir(path)? {
@@ -121,6 +132,8 @@ impl Grid {
         }
         let proxy = self.proxy.clone();
         let request = paths.clone();
+        #[cfg(target_os = "android")]
+        let cancel = self.scan_cancel.clone();
         #[cfg(windows)]
         let current = self.folder.path.clone();
         let work = Box::new(move || {
@@ -129,7 +142,7 @@ impl Grid {
                 .into_iter()
                 .map(|p| {
                     #[cfg(target_os = "android")]
-                    let dirs = children(&p);
+                    let dirs = children(&p, &cancel);
                     #[cfg(windows)]
                     let dirs = children(&p).map(|mut dirs| {
                         // Preserve the spelling used by the caller on Windows, including
@@ -214,13 +227,21 @@ impl Grid {
             .collect();
         #[cfg(target_os = "android")]
         let paths = {
-            self.tree
-                .branches
-                .insert(PathBuf::new(), Some(vec![self.root.clone()]));
+            let mut roots = vec![self.root.clone()];
+            if let Some(remote) = source::root() {
+                roots.push(remote.to_owned());
+            }
+            let root = roots
+                .iter()
+                .find(|p| self.folder.path.starts_with(p))
+                .unwrap()
+                .clone();
+            self.tree.branches.insert(PathBuf::new(), Some(roots));
+            self.tree.rebuild();
             self.folder
                 .path
                 .ancestors()
-                .take_while(|p| p.starts_with(&self.root))
+                .take_while(|p| p.starts_with(&root))
                 .map(Path::to_owned)
                 .collect()
         };

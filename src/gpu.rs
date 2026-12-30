@@ -276,6 +276,8 @@ pub fn texture(g: &Gpu, p: &RgbaImage, x: u32, y: u32, w: u32, h: u32) -> Textur
         },
         size,
     );
+    #[cfg(target_os = "android")]
+    log::info!("Canvas texture uploaded {w}x{h}");
     trace!("uploaded");
     t.create_view(&Default::default())
 }

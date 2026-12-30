@@ -152,7 +152,7 @@ Keep `dist/local.p12` for replacement installs. This local test key uses a publi
 
 The current ARM64 build (API 30+) browses the NativeActivity external files directory, normally /sdcard/Android/data/com.dsoyet.look/files. Launch once, then push readable files there with adb push. Subdirectories must be traversable by the app. No storage permission is requested. The right Touch ray points at the fixed screen. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
 
-The Android entry shares Viewer, Grid, the Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries. Device image codecs and fonts supplement Rust decoding and glyphon. Use task build:xr, install:xr and run:xr as before. task test:xr expects an empty app files directory and removes only its four smoke fixtures. task test:xr-input uses a separate com.dsoyet.look.test package and its own sample directory, Meta XR Operator 207.0.1, Meta VR CLI and MetaCam. The test APK alone adds the Operator layer, experimental feature and INTERNET. Inspect dist/quest-* for captures and logs.
+The Android entry shares Viewer, Grid, the Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries. Device image codecs and fonts supplement Rust decoding and glyphon. Use task build:xr, install:xr and run:xr as before. task test:xr expects an empty app files directory and removes only its four smoke fixtures. task test:xr-input uses a separate com.dsoyet.look.test package and its own sample directory, Meta XR Operator 207.0.1, Meta VR CLI and MetaCam. Only the test APK adds the Operator layer and experimental feature. Both builds use INTERNET for SMB. Inspect dist/quest-* for captures and logs.
 
 ### Video and VR180 (M6–M7)
 
@@ -166,7 +166,7 @@ Gallery uses the NDK extractor and a Qualcomm hardware MediaCodec decoder. The V
 | `task test:xr-stereo` | Static teal L and orange R pattern with per-eye projections |
 | `task test:xr-video` | Local generated AVC samples, playback controls, VR180, window and swapped eye order |
 
-Use the separate test package only for these checks. Run one at a time. The scripts release simulated devices, remove their ADB forward, restore the prior experimental flag and stop the test activity. The test directory holds reproducible samples. The ordinary APK has neither the Operator layer nor its INTERNET permission.
+Use the separate test package only for these checks. Run one at a time. The scripts release simulated devices, remove their ADB forward, restore the prior experimental flag and stop the test activity. The test directory holds reproducible samples. The ordinary APK excludes Operator.
 
 ### Audio, thumbnails and high-resolution playback (M8–M10)
 
@@ -199,3 +199,22 @@ Keep the headset connected to one runner. Each case removes the files it
 deployed and restores temporary settings. Captures, logs, timing summaries
 and memory samples are under `dist/quest-*`. The capability probe runs from
 the ADB shell. Neither APK bundles it.
+
+### Spatial display and mixed reality (M11–M12)
+
+Grid, the tree and static previews occupy a 2.4 × 1.8 m OpenXR Quad two metres ahead of the initial view. Canvas renders directly into a mutable view of the 1280 × 960 sRGB swapchain on Quest 3. A clean screen reuses the previous image. On a runtime without mutable views the retained Canvas is sampled into the sRGB target on changes. Flat and VR180 video use the projection layer.
+
+VR starts with a black background. Press the right thumbstick to toggle passthrough. While watching video, A enters or leaves VR180. Immersive video suspends the MR background and restores the preference on return. The runtime falls back to VR when passthrough is unavailable. No camera permission, camera image API or room model is used.
+
+### Read-only SMB on Quest (M14)
+
+1. Use an existing SMB2/3 share on a trusted LAN. Give a dedicated account read access. The client requires signing and NTLMv2 authentication. Do not enable guest access, SMB1 or an Internet-facing port. Signing alone does not provide confidentiality.
+2. Run `task build:xr` and `task install:xr`. Connect one authorized headset over USB. Run `task configure:smb` in an interactive terminal. Enter the server hostname or IPv4 address, share name, optional starting directory relative to the share (e.g. `Media/VR`), optional domain, username and password at the prompts. Use separate fields and forward slashes. The six UTF-8 fields and five separators must fit in 318 bytes. The helper restarts Look.
+3. Grid starts at the configured folder. A shows both the local root and SMB. Browse, select, scroll and preview as for local media. Click a rotating video tile to start from its displayed timestamp. Trigger pauses or resumes and stick X seeks. If the server stays offline, reopen the folder from the tree after connectivity returns.
+4. Run `task configure:smb` again to replace the source or `task configure:smb -- --forget` to clear it and return to local startup. Append `-- --test` for the separate Operator build, or `-- --test --forget` to clear that profile. Clear test profiles before running local fixture commands.
+
+The host encrypts the fields with the app's Android Keystore public key. ADB transfers only a public key and sealed data. The app imports the ciphertext into its private no-backup directory. Use a trusted host and USB connection. No password belongs in a command, URI or project file.
+
+The ARM64 build compiles [libsmb2](https://github.com/sahlberg/libsmb2/tree/0c773fceb7371c59c3cbbf84183ce0aa15f02e37) as a separate LGPL-2.1-or-later shared library using the existing NDK and uv-managed CMake and Ninja. The APK includes the license. The build keeps the pinned library source in target/libsmb2. See android/smb_build.py to rebuild it. No Windows networking backend changes.
+
+Static parser staging is limited to 64 MiB per file and 128 MiB total. Each open compressed media input caches up to 32 × 256 KiB. Audio and video have separate bounded packet queues. A failed read can reconnect once to the same file version. Cancellation is checked between SMB calls, with a four-second SMB command timeout. Name resolution and reconnects can extend wall time. No complete video download is required.

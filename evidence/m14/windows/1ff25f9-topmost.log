@@ -1,0 +1,117 @@
+us=0 entry unix_us=1798628490274763
+us=287 instance_begin
+us=3364 window_begin
+us=13298 instance_end
+us=13327 adapter_begin
+us=63816 window scale=1.75
+us=67191 font_begin
+us=74848 font_end
+us=74894 decoded index=3 sample=0 ext=txt us_decode=9268
+us=75122 decoded index=1 sample=0 ext=mp4 us_decode=9602
+us=77289 decoded index=0 sample=0 ext=jpg us_decode=11776
+us=84074 decoded index=2 sample=0 ext=pdf us_decode=18538
+us=393891 adapter="NVIDIA GeForce RTX 4080 Laptop GPU"
+us=501472 queue
+us=502081 surface_begin
+us=502134 surface
+us=502757 device
+us=502800 configure
+us=507575 configured
+us=507609 resize w=2560 h=1600 prev=2560x1600
+us=512938 entries=8
+us=513297 decoded index=6 sample=0 ext=obj us_decode=296
+us=514048 grid_pipeline_begin
+us=514400 decoded index=5 sample=0 ext=zip us_decode=1407
+us=520611 decoded index=4 sample=0 ext=docx us_decode=7628
+us=534998 grid_pipeline
+us=535831 budget=805306368 workers=8
+us=536016 shader_begin
+us=536199 shader_end
+us=539946 audio_open id=0
+us=540501 decoded index=7 sample=0 ext=wav us_decode=27492
+us=541872 pipeline
+us=541886 upload bytes=4096000
+us=542293 uploaded
+us=545574 tile index=2 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=545947 upload bytes=4096000
+us=546408 uploaded
+us=546589 tile index=0 sample=0 fallback=false video=false pts=0 bytes=4096000
+tex=1422x800 upload_bytes=4550400 vr=0
+us=547136 tile index=1 sample=0 fallback=false video=true pts=0 bytes=4550400
+us=547197 atlas_begin
+us=547763 atlas
+us=563254 text_pipeline
+us=569909 tile index=3 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=572827 grid page=0 visible=4 total=4 frame=0 cached=4 idle=false
+us=573040 shader_begin
+us=573557 shader_end
+us=592342 decoded index=1 sample=1 ext=mp4 us_decode=22388
+us=593372 decoded index=1 sample=4 ext=mp4 us_decode=23408
+us=593688 decoded index=1 sample=7 ext=mp4 us_decode=23709
+us=595731 pipeline
+us=595746 mesh bytes=108
+us=595876 upload bytes=4
+us=595913 uploaded
+us=596693 tile index=6 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=599034 grid page=0 visible=4 total=4 frame=0 cached=5 idle=false
+us=600481 upload bytes=4
+us=600544 uploaded
+us=601951 tile index=5 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=602005 upload bytes=8294400
+us=602747 uploaded
+us=607511 tile index=4 sample=0 fallback=false video=false pts=0 bytes=4096000
+us=607750 tile index=7 sample=0 fallback=false video=false pts=0 bytes=4096000
+tex=1422x800 upload_bytes=4550400 vr=0
+us=608314 tile index=1 sample=1 fallback=false video=true pts=0 bytes=4550400
+us=609441 grid page=0 visible=4 total=4 frame=0 cached=9 idle=false
+tex=1422x800 upload_bytes=4550400 vr=0
+us=610077 tile index=1 sample=2 fallback=false video=true pts=0 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=610638 tile index=1 sample=3 fallback=false video=true pts=15360 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=612097 tile index=1 sample=4 fallback=false video=true pts=15360 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=612725 tile index=1 sample=5 fallback=false video=true pts=15360 bytes=4550400
+us=613825 grid page=0 visible=4 total=4 frame=0 cached=13 idle=false
+tex=1422x800 upload_bytes=4550400 vr=0
+us=614776 tile index=1 sample=6 fallback=false video=true pts=15360 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=615363 tile index=1 sample=7 fallback=false video=true pts=30720 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=615932 tile index=1 sample=8 fallback=false video=true pts=30720 bytes=4550400
+tex=1422x800 upload_bytes=4550400 vr=0
+us=616703 tile index=1 sample=9 fallback=false video=true pts=30720 bytes=4550400
+us=619602 grid page=0 visible=4 total=4 frame=0 cached=17 idle=true
+us=1109505 grid page=0 visible=4 total=4 frame=1 cached=17 idle=true
+us=1610255 grid page=0 visible=4 total=4 frame=2 cached=17 idle=true
+us=2110327 grid page=0 visible=4 total=4 frame=3 cached=17 idle=true
+us=2610518 grid page=0 visible=4 total=4 frame=4 cached=17 idle=true
+us=2628279 click index=1 sample=4 pts=15360
+us=2628310 switch
+us=2628321 open id=1 ext=mp4
+us=2628366 gallery
+format=103 direct_srv=1
+space_us=35557
+open_us=619 seek_decode_us=30495 render_us=4243 audio_wait_us=2
+first_us=35357 pts_error_ticks=0 hw=1 audio=0 fps=60.000 size=1920x1080 ring=2
+us=3228239 key=KeyQ down=true alt=false ctrl=false
+us=3228261 key=KeyQ down=false alt=false ctrl=false
+video=34 redraw=0 view_fps=0.000 peak_acquire_us=96 peak_draw_us=1005
+gpu_draw n=34 p50_us=128 p95_us=155 p99_us=155 max_us=155
+first_ps_invocations=4096000
+peak_position_us=0 peak_refill_us=0
+peak_read_us=90 peak_decode_us=1287 peak_audio_us=0
+repeat=0 av_p95_us=-1 upload_bytes=0 gpu_copy_bytes=0 submit_fps=59.879
+submitted=34 drops=0 p50=16704 p95=17357 p99=18216 max_late_us=635 wall_us=602650
+us=3242882 video id=1 state=Stopped
+us=3244022 configure
+
+thread 'main' (22976) panicked at C:\ProgramData\Scoop\global\persist\rustup\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-31.0.1\src\backend\wgpu_core.rs:3117:18:
+wgpu error: Validation Error
+
+Caused by:
+  In Surface::configure
+    Invalid surface
+
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

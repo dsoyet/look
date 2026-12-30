@@ -1,0 +1,123 @@
+12-30 19:01:47.751 18453 18549 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:47.756 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=134217728 frame=0
+12-30 19:01:47.764 18453 18476 I LookXR  : look_xr::shared::grid: Scan path=/SMB/<source>/SMB entries=6
+12-30 19:01:47.765 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=134217728 frame=0
+12-30 19:01:47.793 18453 18547 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:01:47.793 18453 18548 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:01:47.827 18453 18547 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=32040
+12-30 19:01:48.138 18453 18547 I LookXR  : look_xr::shared::source: SMB media close bytes=2359296 read_us=130762 cached_blocks=9
+12-30 19:01:48.143 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=350000
+12-30 19:01:48.144 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=134217728 frame=0
+12-30 19:01:48.208 18453 18548 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=64871
+12-30 19:01:48.218 18453 18547 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:48.269 18453 18547 I LookXR  : look_xr::shared::source: SMB preview bytes=3684 reserved=3684 limit=134217728
+12-30 19:01:48.276 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=134217728 frame=0
+12-30 19:01:48.324 18453 18547 I LookXR  : look_xr::shared::source: SMB preview bytes=1632 reserved=1632 limit=134217728
+12-30 19:01:48.366 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=3 selected=0 tree=false cached=3 bytes=3686400 budget=134217728 frame=0
+12-30 19:01:48.436 18453 18547 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=12
+12-30 19:01:48.487 18453 18547 I LookXR  : look_xr::shared::source: SMB preview bytes=76 reserved=76 limit=134217728
+12-30 19:01:48.512 18453 18548 I LookXR  : look_xr::shared::source: SMB media close bytes=786432 read_us=95009 cached_blocks=3
+12-30 19:01:48.524 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=0 pts_us=350000
+12-30 19:01:48.524 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=4 bytes=4915200 budget=134217728 frame=0
+12-30 19:01:48.535 18453 18547 I LookXR  : look_xr::shared::source: SMB preview bytes=8801 reserved=8801 limit=134217728
+12-30 19:01:48.563 18453 18548 I LookXR  : look_xr::shared::source: SMB media size=45483234 cache_limit=8388608
+12-30 19:01:48.590 18453 18547 I LookXR  : look_xr::shared::source: SMB preview bytes=587 reserved=587 limit=134217728
+12-30 19:01:48.599 18453 18548 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=34097
+12-30 19:01:48.645 18453 18547 I LookXR  : look_xr::shared::source: SMB preview bytes=3110 reserved=3110 limit=134217728
+12-30 19:01:48.709 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=5 bytes=6144000 budget=134217728 frame=0
+12-30 19:01:48.728 18453 18548 I LookXR  : look_xr::shared::source: SMB media close bytes=1310720 read_us=69128 cached_blocks=5
+12-30 19:01:48.737 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=6 bytes=7372800 budget=134217728 frame=0
+12-30 19:01:48.776 18453 18548 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:01:48.776 18453 18547 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:01:48.814 18453 18548 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=36601
+12-30 19:01:49.752 18453 18548 I LookXR  : look_xr::shared::source: SMB media close bytes=2883584 read_us=173532 cached_blocks=11
+12-30 19:01:49.762 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=9 bytes=11059200 budget=134217728 frame=0
+12-30 19:01:49.799 18453 18547 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=45447
+12-30 19:01:49.806 18453 18548 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:01:49.900 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=9 bytes=11059200 budget=134217728 frame=0
+12-30 19:01:50.038 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=0 sample=4
+12-30 19:01:50.038 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=0 sample=1
+12-30 19:01:50.038 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=5 sample=0 pts_us=3600000
+12-30 19:01:50.039 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=1 visible=2 selected=0 tree=false cached=9 bytes=11059200 budget=134217728 frame=0
+12-30 19:01:50.061 18453 18547 I LookXR  : look_xr::shared::source: SMB media close bytes=1572864 read_us=118180 cached_blocks=6
+12-30 19:01:50.061 18453 18548 I LookXR  : look_xr::shared::source: SMB media close bytes=0 read_us=0 cached_blocks=0
+12-30 19:01:50.106 18453 18547 I LookXR  : look_xr::shared::source: SMB media size=45483234 cache_limit=8388608
+12-30 19:01:50.111 18453 18548 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:50.144 18453 18547 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=36327
+12-30 19:01:50.148 18453 18548 I LookXR  : look_xr::shared::source: SMB media size=45483234 cache_limit=8388608
+12-30 19:01:50.381 18453 18547 I LookXR  : look_xr::shared::source: SMB media close bytes=2359296 read_us=140478 cached_blocks=9
+12-30 19:01:50.386 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=1 visible=2 selected=0 tree=false cached=12 bytes=14745600 budget=134217728 frame=0
+12-30 19:01:50.419 18453 18548 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=36372
+12-30 19:01:50.437 18453 18547 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:50.478 18453 18547 I LookXR  : look_xr::shared::source: SMB media size=45483234 cache_limit=8388608
+12-30 19:01:50.483 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=5 sample=4
+12-30 19:01:50.483 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=5 sample=7
+12-30 19:01:50.483 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=0 pts_us=350000
+12-30 19:01:50.483 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=0 pts_us=350000
+12-30 19:01:50.484 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=12 bytes=14745600 budget=134217728 frame=0
+12-30 19:01:50.495 18453 18548 I LookXR  : look_xr::shared::source: SMB media close bytes=786432 read_us=62729 cached_blocks=3
+12-30 19:01:50.495 18453 18547 I LookXR  : look_xr::shared::source: SMB media close bytes=0 read_us=0 cached_blocks=0
+12-30 19:01:50.537 18453 18547 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:01:50.571 18453 18547 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=33073
+12-30 19:01:51.151 18453 18547 I LookXR  : look_xr::shared::source: SMB media close bytes=7077888 read_us=333290 cached_blocks=27
+12-30 19:01:51.165 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=15 bytes=18432000 budget=134217728 frame=0
+12-30 19:01:51.193 18453 18548 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=40213
+12-30 19:01:51.204 18453 18547 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:51.254 18453 18547 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:01:51.595 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=1 pts_us=1050000
+12-30 19:01:51.595 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=1 pts_us=1050000
+12-30 19:01:51.595 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=15 bytes=18432000 budget=134217728 frame=1
+12-30 19:01:51.746 18453 18548 I LookXR  : look_xr::shared::source: SMB media close bytes=5767168 read_us=286271 cached_blocks=22
+12-30 19:01:51.748 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=18 bytes=22118400 budget=134217728 frame=1
+12-30 19:01:51.786 18453 18547 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=38153
+12-30 19:01:51.791 18453 18548 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:01:52.803 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=2 pts_us=1750000
+12-30 19:01:52.803 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=2 pts_us=1750000
+12-30 19:01:52.804 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=18 bytes=22118400 budget=134217728 frame=2
+12-30 19:01:52.912 18453 18547 I LookXR  : look_xr::shared::source: SMB media close bytes=2621440 read_us=187434 cached_blocks=10
+12-30 19:01:52.915 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=21 bytes=25804800 budget=134217728 frame=2
+12-30 19:01:52.955 18453 18548 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=40903
+12-30 19:01:52.968 18453 18547 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:53.014 18453 18547 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:01:53.457 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=21 bytes=25804800 budget=134217728 frame=2
+12-30 19:01:53.512 18453 18548 I LookXR  : look_xr::shared::source: SMB media close bytes=4194304 read_us=218730 cached_blocks=16
+12-30 19:01:53.526 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=2
+12-30 19:01:53.557 18453 18547 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=43036
+12-30 19:01:54.012 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=3 pts_us=2450000
+12-30 19:01:54.012 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=3 pts_us=2450000
+12-30 19:01:54.013 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=3
+12-30 19:01:54.561 18453 18548 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:54.748 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail click index=0 sample=3 pts_us=2450000
+12-30 19:01:54.748 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail cancel index=1 sample=7
+12-30 19:01:54.748 18453 18476 I LookXR  : look_xr::shared::platform: Video open /SMB/<source>/SMB/0.mp4
+12-30 19:01:54.766 18453 18547 I LookXR  : look_xr::shared::source: SMB media close bytes=2621440 read_us=179629 cached_blocks=10
+12-30 19:01:54.790 18453 18721 I LookXR  : look_xr::shared::source: SMB media size=21876536 cache_limit=8388608
+12-30 19:01:54.833 18453 18721 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=41161
+12-30 19:01:54.906 18453 18723 I GalleryXR: seek request_us=2450000 sync_us=2000000
+12-30 19:01:55.066 18453 18476 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=2450000 predicted_ns=9029619820392 eye_order=-1,-1
+12-30 19:01:55.066 18453 18476 I LookXR  : look_xr::shared::platform: SMB media first_draw bytes=4194304 elapsed_us=317705
+12-30 19:01:55.083 18453 18476 I GalleryXR: AV clock_us=2450000 pts_us=2450000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=9029647598172 mono_ns=9029646258362
+12-30 19:01:55.186 18453 18476 I GalleryXR: AV clock_us=2450000 pts_us=2450000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=9029772598202 mono_ns=9029750800664
+12-30 19:01:55.293 18453 18476 I GalleryXR: AV clock_us=2482250 pts_us=2466666 paused=0 source=timestamp played=1548 written=10560 xruns=0 predicted_ns=9029883709306 mono_ns=9029857107654
+12-30 19:01:55.404 18453 18476 I GalleryXR: AV clock_us=2573666 pts_us=2566666 paused=0 source=timestamp played=5936 written=16320 xruns=0 predicted_ns=9029994820388 mono_ns=9029967059227
+12-30 19:01:55.516 18453 18476 I GalleryXR: AV clock_us=2685833 pts_us=2683333 paused=0 source=timestamp played=11320 written=22080 xruns=0 predicted_ns=9030105931569 mono_ns=9030079217155
+12-30 19:01:55.633 18453 18476 I GalleryXR: AV clock_us=2802500 pts_us=2800000 paused=0 source=timestamp played=16920 written=27840 xruns=0 predicted_ns=9030217042691 mono_ns=9030196216437
+12-30 19:01:55.748 18453 18476 I GalleryXR: AV clock_us=2917333 pts_us=2916666 paused=0 source=timestamp played=22432 written=33600 xruns=0 predicted_ns=9030328153779 mono_ns=9030311016917
+12-30 19:01:55.858 18453 18476 I GalleryXR: AV clock_us=3027062 pts_us=3016666 paused=0 source=timestamp played=27699 written=37440 xruns=0 predicted_ns=9030439264953 mono_ns=9030420744533
+12-30 19:01:55.926 18453 18476 I LookXR  : look_xr::shared::platform: Video terminal Stopped
+12-30 19:01:55.926 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=3 pts_us=2450000
+12-30 19:01:55.926 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=3 pts_us=2450000
+12-30 19:01:55.927 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=3
+12-30 19:01:55.931 18453 18721 I GalleryXR: stream track=audio queue_peak=1822 limit=1048576 empty_events=0
+12-30 19:01:55.954 18453 18721 I GalleryXR: stream track=video queue_peak=1954557 limit=12582912 empty_events=0
+12-30 19:01:55.955 18453 18721 I GalleryXR: close imported=39 rendered=62 decoded=67 dropped=0 preroll=27
+12-30 19:01:55.955 18453 18721 I LookXR  : look_xr::shared::source: SMB media close bytes=10223616 read_us=461304 cached_blocks=32
+12-30 19:01:55.983 18453 18548 I LookXR  : look_xr::shared::source: SMB media size=8934987 cache_limit=8388608
+12-30 19:01:55.995 18453 18547 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x311 entries=6
+12-30 19:01:56.015 18453 18548 I LookXR  : look_xr::shared::source: SMB media first_read bytes=262144 read_us=31284
+12-30 19:01:56.512 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=3
+12-30 19:01:57.137 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=0 sample=4 pts_us=3150000
+12-30 19:01:57.137 18453 18476 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=4 pts_us=3150000
+12-30 19:01:57.137 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=24 bytes=29491200 budget=134217728 frame=4
+12-30 19:01:57.300 18453 18548 I LookXR  : look_xr::shared::source: SMB media close bytes=2883584 read_us=176094 cached_blocks=11
+12-30 19:01:57.304 18453 18476 I LookXR  : look_xr::shared::grid: Grid path=/SMB/<source>/SMB n=2 page=0 visible=4 selected=0 tree=false cached=27 bytes=33177600 budget=134217728 frame=4

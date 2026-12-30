@@ -1,0 +1,10 @@
+package: com.dsoyet.look
+uses-permission: name='org.khronos.openxr.permission.OPENXR'
+uses-permission: name='org.khronos.openxr.permission.OPENXR_SYSTEM'
+uses-permission: name='android.permission.INTERNET'
+lib/arm64-v8a/libarchive-jni.so
+lib/arm64-v8a/liblook_xr.so
+lib/arm64-v8a/libopenxr_loader.so
+lib/arm64-v8a/libpdfium.so
+lib/arm64-v8a/libsmb2.so
+classes.dex

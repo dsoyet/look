@@ -1,0 +1,28 @@
+{
+  "method": "MetaCam and OpenXR Operator",
+  "pixels": [
+    1280,
+    960
+  ],
+  "metres": [
+    2.4,
+    1.8
+  ],
+  "swapchain": "RGBA8 sRGB",
+  "direct_view": "Rgba8Unorm",
+  "images": 3,
+  "static_interval_frames": [
+    180,
+    1080
+  ],
+  "quad_updates": [
+    "4",
+    "4",
+    "4",
+    "4",
+    "4"
+  ],
+  "static_texture_uploads": 0,
+  "zoom_1_14": true,
+  "child_directory": true
+}

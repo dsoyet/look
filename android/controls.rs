@@ -26,6 +26,8 @@ pub(crate) struct Controls {
     pub pointer: Option<(f32, f32)>,
     pub stereo: bool,
     pub swap: bool,
+    pub mixed_reality: bool,
+    stick_click: bool,
     tracked: bool,
     trigger: bool,
     pressed: bool,
@@ -87,11 +89,17 @@ impl Controls {
         // Wait for neutral on focus recovery. Mid-press tracking loss must never
         // synthesize a click on whichever file happens to be under the next ray.
         if !self.tracked {
+            self.stick_click = c.stick_click;
             self.a = c.a;
             self.b = c.b;
             self.trigger = c.trigger > 0.35;
             self.tracked = true;
         }
+        if c.stick_click && !self.stick_click && !self.stereo {
+            self.mixed_reality = !self.mixed_reality;
+            log::info!("MR requested={}", self.mixed_reality);
+        }
+        self.stick_click = c.stick_click;
         let back = c.b && !self.b;
         let action = c.a && !self.a;
         self.b = c.b;

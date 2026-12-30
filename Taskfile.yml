@@ -127,13 +127,29 @@ tasks:
       - tar.exe -xf target/xr-preview/pdfium.tgz -C target/xr-preview lib/libpdfium.so LICENSE licenses
       - tar.exe -xf target/xr-preview/archive.aar -C target/xr-preview jni/arm64-v8a/libarchive-jni.so
 
+  smb:xr:
+    internal: true
+    sources: [android/smb_build.py]
+    generates: [target/smb-android/lib/libsmb2.so]
+    cmds:
+      - uv run android/smb_build.py
+  configure:smb:
+    interactive: true
+    cmds:
+      - uv run android/configure_smb.py {{.CLI_ARGS}}
   build:xr:
     env:
       CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android30-clang.cmd'
     cmds:
-      - mkdir -p dist/xr/lib/arm64-v8a
+      - mkdir -p dist/xr/lib/arm64-v8a dist/META-INF
       - task: loader
       - task: preview:xr
+      - task: smb:xr
+      - cp target/smb-android/lib/libsmb2.so dist/xr/lib/arm64-v8a/
+      - cp target/libsmb2/LICENCE-LGPL-2.1.txt dist/META-INF/
+      - mkdir -p dist/dex
+      - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d dist/dex android/SourceConfig.java
+      - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 30 --output dist/dex dist/dex/com/dsoyet/look/SourceConfig.class; exit $LASTEXITCODE'
       - cp target/xr-preview/lib/libpdfium.so target/xr-preview/jni/arm64-v8a/libarchive-jni.so dist/xr/lib/arm64-v8a/
       - task: key
       - pwsh -NoProfile -Command 'if ((Get-FileHash dist/loader.aar).Hash -ne "0922D6C2AB25191437CC67658E853ABAE85D4E7E8987730B2F334E8053BA712E") { throw "Invalid loader" }'
@@ -142,7 +158,7 @@ tasks:
       - cargo build -p look-xr --release --locked --target aarch64-linux-android
       - cp target/aarch64-linux-android/release/liblook_xr.so dist/xr/lib/arm64-v8a/
       - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest android/AndroidManifest.xml -o dist/xr/base.apk'
-      - jar uf dist/xr/base.apk -C dist/xr lib -C dist META-INF/LICENSE
+      - jar uf dist/xr/base.apk -C dist/xr lib -C dist META-INF/LICENSE -C dist META-INF/LICENCE-LGPL-2.1.txt -C dist/dex classes.dex
       - '"{{.BT}}/zipalign.exe" -f 4 dist/xr/base.apk dist/xr/aligned.apk'
       - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/look-xr.apk dist/xr/aligned.apk
 
@@ -173,7 +189,7 @@ tasks:
         {{end}}
       - pwsh -NoProfile -File android/operator-package.ps1
       - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest dist/operator/AndroidManifest.xml -o dist/operator/base.apk'
-      - jar uf dist/operator/base.apk -C dist/operator lib -C dist/operator assets -C dist META-INF/LICENSE
+      - jar uf dist/operator/base.apk -C dist/operator lib -C dist/operator assets -C dist META-INF/LICENSE -C dist META-INF/LICENCE-LGPL-2.1.txt -C dist/dex classes.dex
       - '"{{.BT}}/zipalign.exe" -f 4 dist/operator/base.apk dist/operator/aligned.apk'
       - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/look-test.apk dist/operator/aligned.apk
   install:xr-test:
