@@ -19,6 +19,9 @@ use desktop as platform;
 mod document;
 mod gpu;
 mod grid;
+mod layout;
+mod scene;
+use scene::*;
 mod model;
 mod pdf;
 mod picture;
@@ -169,8 +172,6 @@ fn limited(r: impl Read, limit: u64) -> Result<Vec<u8>> {
     ensure!(b.len() as u64 <= limit, "File exceeds preview limit");
     Ok(b)
 }
-type Pic = Arc<RgbaImage>;
-type Rect = [f32; 4];
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 enum Kind {
     #[default]
@@ -182,87 +183,6 @@ enum Kind {
     Table,
     Archive,
     Model,
-}
-#[derive(Clone, Copy)]
-struct View {
-    w: f32,
-    h: f32,
-    x: f32,
-    y: f64,
-    z: f32,
-    width_fit: bool,
-    actual: bool,
-    page: usize,
-    selected: usize,
-    angles: [f32; 2],
-    #[cfg(feature = "bench")]
-    input: Option<Instant>,
-    tick: u64,
-    refine: bool,
-}
-impl View {
-    fn same_view(self, other: Self) -> bool {
-        (
-            self.w,
-            self.h,
-            self.x,
-            self.y,
-            self.z,
-            self.page,
-            self.width_fit,
-            self.actual,
-        ) == (
-            other.w,
-            other.h,
-            other.x,
-            other.y,
-            other.z,
-            other.page,
-            other.width_fit,
-            other.actual,
-        )
-    }
-    fn new(w: u32, h: u32) -> Self {
-        Self {
-            w: w as _,
-            h: h as _,
-            x: 0.,
-            y: 0.,
-            z: 1.,
-            width_fit: false,
-            actual: false,
-            page: 0,
-            selected: 0,
-            angles: [0.; 2],
-            #[cfg(feature = "bench")]
-            input: None,
-            tick: 0,
-            refine: false,
-        }
-    }
-    fn fit(&self, w: f32, h: f32) -> Rect {
-        let k = if self.actual {
-            1.
-        } else {
-            (self.w / w).min(self.h / h)
-        } * self.z;
-        let align = |t: f32| {
-            if self.actual && self.z == 1. {
-                t.round()
-            } else {
-                t
-            }
-        };
-        [
-            align((self.w - w * k) * 0.5 - self.x),
-            align((self.h - h * k) * 0.5 - self.y as f32),
-            w * k,
-            h * k,
-        ]
-    }
-    fn visible(&self, r: Rect) -> bool {
-        r[0] < self.w && r[1] < self.h && r[0] + r[2] > 0. && r[1] + r[3] > 0.
-    }
 }
 #[derive(Clone, Default, PartialEq, Eq, Hash)]
 struct Span {
@@ -289,24 +209,7 @@ struct Label {
     spans: Vec<Span>,
     wrap: bool,
 }
-#[derive(Default)]
-struct Scene {
-    layout: Option<pdf::Layout>,
-    blocks: Option<Arc<document::Layout>>,
-    quads: Vec<(Rect, Option<Pic>, u32)>,
-    labels: Vec<Label>,
-    #[cfg(feature = "bench")]
-    input: Option<Instant>,
-    height: f64,
-    pages: usize,
-    rows: usize,
-    delay: Option<Duration>,
-    refine: bool,
-}
 impl Scene {
-    fn pic(&mut self, r: Rect, p: Pic) {
-        self.quads.push((r, Some(p), 0xffffff))
-    }
     fn fill(&mut self, r: Rect, color: u32) {
         self.quads.push((r, None, color))
     }

@@ -1,3 +1,8 @@
+[workspace]
+members = ["android"]
+default-members = ["."]
+resolver = "3"
+
 [package]
 name = "look"
 version = "0.1.0"
@@ -6,7 +11,7 @@ edition = "2024"
 [features]
 bench = ["gallery/bench"]
 
-[dependencies]
+[target.'cfg(windows)'.dependencies]
 gallery = { git = "https://github.com/dsoyet/gallery", rev = "63fa898337c25134ae2e3b3305dee0b95dbcbe21", default-features = false, features = ["thumbnails"] }
 wgpu = { version = "31", default-features = false, features = ["std","dx12","wgsl"] }
 winit = "0.30"

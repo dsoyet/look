@@ -1,6 +1,6 @@
 use super::*;
 use image::{
-    AnimationDecoder, DynamicImage, Frames, ImageDecoder, ImageReader,
+    AnimationDecoder, Frames, ImageReader,
     codecs::{gif::GifDecoder, png::PngDecoder, webp::WebPDecoder},
 };
 use std::ffi::{CString, c_char, c_void};
@@ -47,16 +47,6 @@ pub fn single(v: View, p: Pic) -> Scene {
     let mut s = Scene::default();
     s.pic(v.fit(p.width() as _, p.height() as _), p);
     s
-}
-fn raster(r: impl BufRead + Seek) -> Result<Pic> {
-    let mut d = ImageReader::new(r).with_guessed_format()?.into_decoder()?;
-    ensure!(d.total_bytes() <= 768 << 20, "Image too large");
-    let orientation = d
-        .orientation()
-        .unwrap_or(image::metadata::Orientation::NoTransforms);
-    let mut im = DynamicImage::from_decoder(d)?;
-    im.apply_orientation(orientation);
-    Ok(Arc::new(im.into_rgba8()))
 }
 pub fn decode(bytes: &[u8], e: &str) -> Result<Pic> {
     if e != "svg" {

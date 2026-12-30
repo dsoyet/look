@@ -1,0 +1,18 @@
+--------- beginning of main
+12-30 17:50:21.507  8762  8783 I LookXR  : xr_runtime::runtime: Starting Look
+12-30 17:50:21.569  8762  8783 E libosutils: Failed to get real path of file '/sys/devices/soc0/oem_variant', err: No such file or directory
+12-30 17:50:21.620  8762  8783 I LookXR  : xr_runtime::gpu: wgpu AdapterInfo { name: "Adreno (TM) 740", vendor: 20803, device: 1124403968, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "Qualcomm Technologies Inc. Adreno Vulkan Driver", driver_info: "Driver Build: 3dbacedba8, I13e643cb5c, 1768227585\nDate: 01/12/26\nCompiler Version: E031.50.14.00\nDriver Branch: \n", backend: Vulkan, subgroup_min_size: 64, subgroup_max_size: 128, transient_saves_memory: Some(true), limit_bucket: None }
+12-30 17:50:21.657  8762  8783 E VrosSystemServiceRegistry: Package com.dsoyet.look is retrieving an HzOS SDK Manager (VolumetricWindowManager), but the client's manifest does not specify a minimum HzOS SDK version. Clients must fix this to continue to access this SDK in the future.
+12-30 17:50:21.695  8762  8783 I LookXR  : xr_runtime::runtime: Session created
+12-30 17:50:21.728  8762  8783 I LookXR  : look_xr: Look Canvas grid=2x2 images=4 size=[1280, 960]
+12-30 17:50:21.728  8762  8783 I LookXR  : xr_runtime::runtime: Stereo swapchain 1680x1760x2
+12-30 17:50:21.730  8762  8783 I LookXR  : xr_runtime::runtime: Session IDLE
+12-30 17:50:21.770  8762  8783 I LookXR  : xr_runtime::runtime: Session READY
+12-30 17:50:21.805  8762  8783 I LookXR  : xr_runtime::runtime: Stereo frames=1 elapsed=0.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.026042148, y: 0.43374774, z: 0.8990501, w: 0.053792037 }, position: Vector3f { x: 0.032025505, y: -0.002695907, z: 0.0037750993 } }
+12-30 17:50:21.806  8762  8783 I LookXR  : xr_runtime::runtime: Session SYNCHRONIZED
+12-30 17:50:21.809  8762  8783 I LookXR  : xr_runtime::runtime: Session VISIBLE
+12-30 17:50:21.809  8762  8783 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-30 17:50:24.279  8762  8783 I LookXR  : xr_runtime::runtime: Stereo frames=180 elapsed=2.47s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.025941, y: 0.43367314, z: 0.8990846, w: 0.05386675 }, position: Vector3f { x: 0.03433538, y: -0.002613478, z: 0.004339547 } }
+12-30 17:50:26.780  8762  8783 I LookXR  : xr_runtime::runtime: Stereo frames=360 elapsed=4.98s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.025871769, y: 0.43366215, z: 0.89909077, w: 0.053886384 }, position: Vector3f { x: 0.034542922, y: -0.0027509946, z: 0.0041780574 } }
+12-30 17:50:29.280  8762  8783 I LookXR  : xr_runtime::runtime: Stereo frames=540 elapsed=7.48s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.025891826, y: 0.43360502, z: 0.899117, w: 0.053898193 }, position: Vector3f { x: 0.03448332, y: -0.0031153806, z: 0.004087599 } }
+12-30 17:50:31.780  8762  8783 I LookXR  : xr_runtime::runtime: Stereo frames=720 elapsed=9.98s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.025882065, y: 0.43361077, z: 0.8991135, w: 0.053915814 }, position: Vector3f { x: 0.034677085, y: -0.0026245536, z: 0.004226958 } }

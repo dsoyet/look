@@ -544,3 +544,12 @@ SPEC.md 记录完整项目规范。
 - GPU 核心接受外部创建的 wgpu Device 和 Queue，向调用者指定的 TextureView 绘制，显式指定目标像素尺寸、纹理格式和颜色空间。绘制无需窗口或交换链。保留 Windows 现有颜色输出、DX12 初始化、Surface 配置、获取、恢复和呈现时序。
 - 保持 Gallery 视频独占及归还 Surface、D3D12VA 硬解和 GPU 零拷贝。保留所有文件预览、Grid、动态缩略图、目录树、文件选择和交互，以及异步加载、缓存、并行初始化与现有性能优化。仅建立必要边界，不增加额外运行时开销。保持 wgpu 31.0.1 和其他依赖版本、构建运行测试命令不变。不修改 Gallery 或 XR，不接入 Android、OpenXR、XR 输入或其他平台。
 - 本阶段仅在 CS64 Windows 自动验收。Release 构建、现有单元测试和 Clippy 通过，用外部设备、队列和离屏视图验证实际绘制结果。复用现有自动化样本验证图片、文字、Grid、目录树、文件选择、视频缩略图动态变化及播放和返回，核对硬解、零拷贝与 Surface 交接。对比现有 wgpu 31 基线的首帧、Grid 帧间隔、交互延迟及视频播放，确认无明显退化并记录结果。不重复历史完整验收，不做长稳、全格式或专项优化。
+
+## 二十一、M3 · Quest 3 原生静态 Grid
+
+- 在第二十节基础上新增独立 Android ARM64 NativeActivity 入口。使用 Rust、android-activity、OpenXR、wgpu 31.0.1 和 Vulkan，直接依赖 dsoyet/xr 的 M1 版本 xr-runtime（df5d896d17c87d250a9911489e3f141197b8d3b8）。由运行时负责设备、Session、Swapchain、双眼追踪、帧循环和 Projection Layer，不引入其他应用框架。
+- 内置四张固定测试图片，按行排列为 2×2。复用 Look 的图片解码、Grid 布局、GPU Canvas、纹理缓存和 WGSL，用运行时唯一的 Device 和 Queue 绘制离屏纹理。静态内容仅解码、上传、合成一次。双眼共享纹理，按各眼姿态和非对称投影绘制同一空间固定的二维屏幕。正常路径无 CPU 像素回读。
+- 条件编译隔离 Gallery、Windows 原生解码和平台依赖。保留 Windows winit + DX12 后端的功能、性能、依赖、零拷贝架构和现有命令。不修改 XR、Gallery，不做无关重构或升级。Android 暂不支持通用文件访问、目录切换、控制器交互、视频、音频、其他格式或透视。
+- 复用 XR 的 Loader、打包、签名与真机流程。提供 task build:xr、install:xr、run:xr、test:xr，分别构建 Release APK、安装、启动和无人值守验收。
+- 在 CS64 和 Quest 3 通过 ADB、Meta VR CLI 验证构建安装启动、FOCUSED、Vulkan GPU 和共享 Look 渲染路径。自动检查 MetaCam 截图中四张图的内容、颜色、顺序和布局，排除黑屏和缺图。日志确认正常双眼渲染且无严重 Vulkan/OpenXR 错误。保存截图、必要日志和结构化结果。Windows Release 构建及现有单元测试须通过。
+- 无需佩戴头显或模拟输入，不修改 Root、休眠、ADB 授权或全局 SDK 配置。不重复 XR M0、M0.1、M1 专项验收，不新增性能、长稳或全功能回归。

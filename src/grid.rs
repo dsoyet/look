@@ -1,10 +1,11 @@
 use super::*;
+use crate::layout::{cell_rect, subcell};
 mod selection;
 mod tree;
 use app::{Modifiers, Ui};
 use gallery::{
     schedule::{BATCH, PREVIEWS, plan},
-    thumbnails::{self, Renderer, Tile, cell_rect},
+    thumbnails::{self, Renderer, Tile},
 };
 use std::{
     collections::{HashMap, VecDeque},
@@ -226,17 +227,6 @@ struct Batch {
     key: Key,
     size: [u32; 2],
     items: VecDeque<Data>,
-}
-
-fn subcell(size: [u32; 2], count: usize, i: usize) -> ([u32; 2], [u32; 2]) {
-    if count == 1 {
-        return ([0, 0], size);
-    }
-    let (pos, mut extent) = cell_rect(size, 2, i);
-    if count == 2 {
-        extent[1] = size[1]
-    }
-    (pos, extent)
 }
 
 fn mosaic(

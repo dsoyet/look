@@ -1,4 +1,5 @@
 use super::*;
+#[cfg(windows)]
 use glyphon::{
     Attrs, Buffer as TextBuffer, Cache, Color as TextColor, Family, FontSystem, Metrics,
     Resolution, Shaping, Style, SwashCache, TextArea, TextAtlas, TextBounds, TextRenderer,
@@ -18,9 +19,11 @@ pub struct Gpu {
     pub device: Device,
     pub queue: Queue,
     target: Target,
+    #[cfg(windows)]
     #[cfg(feature = "bench")]
     pub timing: crate::timing::Timing,
     canvas: Option<Canvas>,
+    #[cfg(windows)]
     pub model_pipeline: std::sync::OnceLock<RenderPipeline>,
 }
 struct Canvas {
@@ -28,14 +31,17 @@ struct Canvas {
     sampler: Sampler,
     white: Pic,
     tiles: HashMap<(usize, u32, u32), (std::sync::Weak<RgbaImage>, BindGroup)>,
+    #[cfg(windows)]
     text: Option<Text>,
 }
+#[cfg(windows)]
 #[derive(Eq, PartialEq, Hash)]
 struct LayoutKey {
     metrics: [u32; 3],
     spans: Vec<Span>,
     wrap: bool,
 }
+#[cfg(windows)]
 struct Text {
     layouts: HashMap<LayoutKey, Arc<TextBuffer>>,
     font: FontSystem,
@@ -47,15 +53,18 @@ struct Text {
 }
 // One text renderer per process. The first decoded scene with labels can
 // scan system fonts while the window thread is still waiting for DX12.
+#[cfg(windows)]
 static FONTS: std::sync::LazyLock<Mutex<Option<FontSystem>>> = std::sync::LazyLock::new(|| {
     trace!("font_begin");
     let font = FontSystem::new();
     trace!("font_end");
     Mutex::new(Some(font))
 });
+#[cfg(windows)]
 pub fn prepare_fonts() {
     std::sync::LazyLock::force(&FONTS);
 }
+#[cfg(windows)]
 impl Text {
     fn new(g: &Gpu) -> Self {
         let mut font = FONTS.lock().unwrap().take().unwrap_or_else(FontSystem::new);
@@ -273,6 +282,7 @@ impl Canvas {
         Self {
             pipeline: None,
             sampler,
+            #[cfg(windows)]
             text: None,
             white: Arc::new(RgbaImage::from_pixel(1, 1, image::Rgba([255; 4]))),
             tiles: HashMap::new(),
@@ -345,6 +355,7 @@ impl Canvas {
                 }
             }
         }
+        #[cfg(windows)]
         let text = !s.labels.is_empty()
             && self
                 .text
@@ -371,6 +382,7 @@ impl Canvas {
                 start = end;
             }
         }
+        #[cfg(windows)]
         if text && let Some(t) = &mut self.text {
             let _ = t.renderer.render(&t.atlas, &t.viewport, &mut pass);
             t.atlas.trim()
@@ -403,23 +415,28 @@ impl Gpu {
         );
         ensure!(!target.size.contains(&0), "Empty render target");
         Ok(Self {
+            #[cfg(windows)]
             #[cfg(feature = "bench")]
             timing: crate::timing::Timing::new(&device),
             device,
             queue,
             target,
             canvas: None,
+            #[cfg(windows)]
             model_pipeline: Default::default(),
         })
     }
 
+    #[cfg(windows)]
     pub fn target(&self) -> Target {
         self.target
     }
+    #[cfg(windows)]
     pub fn resize(&mut self, size: [u32; 2]) {
         debug_assert!(!size.contains(&0));
         self.target.size = size;
     }
+    #[cfg(windows)]
     pub fn clear(&mut self) {
         if let Some(c) = &mut self.canvas {
             if let Some(t) = &mut c.text {
@@ -442,11 +459,17 @@ impl Gpu {
                 dimension: TextureDimension::D2,
                 format: self.target.format,
                 usage: TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT,
+                #[cfg(windows)]
                 view_formats: &[],
+                // Canvas writes encoded RGB. Sample through the sRGB view for
+                // linear output to the runtime's hardware sRGB attachments.
+                #[cfg(target_os = "android")]
+                view_formats: &[self.target.format.add_srgb_suffix()],
                 texture_binding_view_dimension: None,
             })
             .create_view(&Default::default())
     }
+    #[cfg(windows)]
     pub fn overlay(&mut self, target: &TextureView, v: View, labels: &[crate::Label]) {
         let mut canvas = self.canvas.take().unwrap_or_else(|| Canvas::new(self));
         let text = canvas.text.get_or_insert_with(|| Text::new(self));
@@ -478,6 +501,7 @@ impl Gpu {
         self.canvas = Some(canvas);
     }
 
+    #[cfg(windows)]
     pub fn thumbnail(&mut self, o: Output, [width, height]: [u32; 2]) -> TextureView {
         // An opaque raster already at cell size needs no intermediate render pass.
         if let Output::Scene(Kind::Picture, s) = &o
@@ -499,6 +523,7 @@ impl Gpu {
         self.queue.submit([enc.finish()]);
         target
     }
+    #[cfg(windows)]
     pub fn draw(
         &mut self,
         target: &TextureView,

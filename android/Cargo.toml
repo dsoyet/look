@@ -1,0 +1,19 @@
+[package]
+name = "look-xr"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+xr-runtime = { git = "https://github.com/dsoyet/xr", rev = "df5d896d17c87d250a9911489e3f141197b8d3b8" }
+wgpu = { version = "=31.0.1", default-features = false, features = ["std", "vulkan", "wgsl"] }
+android_logger = "0.15"
+log = "0.4"
+anyhow = "1"
+bytemuck = "1"
+glam = "0.30"
+image = { version = "0.25", default-features = false, features = ["png"] }

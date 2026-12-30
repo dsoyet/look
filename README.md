@@ -2,7 +2,9 @@
 
 Look is a read-only, borderless Windows x64 file viewer. It uses DX12 and one wgpu device. Gallery owns presentation exclusively during video playback.
 
-## Build and run
+The separate [Quest 3 app](#quest-3-m3) displays a static 2×2 grid using the same Look rendering core.
+
+## Windows build and run
 
 Install Rust stable for x86_64-pc-windows-msvc, MSVC C++ tools, a Windows SDK with `fxc.exe`, Task, PowerShell 7, curl.exe and Windows tar.
 
@@ -19,7 +21,7 @@ dist\look.exe D:\Documents --grid 2x2 --static
 
 `task deps` verifies downloaded FFmpeg 9.1, PDFium chromium/8230 and libarchive (LibArchive.Net 0.3.2) packages by SHA-256 and prepares them under `target/`. For direct Cargo commands set `$env:FFMPEG_DIR = (Resolve-Path target/ffmpeg-9.1-full_build-shared).Path`.
 
-Deploy the whole `dist/` directory, including the five FFmpeg DLLs, `pdfium.dll`, `archive.dll` and license files. Install the x64 MSVC runtime on the target machine. Review the bundled licenses before redistribution.
+Deploy the Windows files from `dist/`, including `look.exe`, the five FFmpeg DLLs, `pdfium.dll`, `archive.dll` and license files. Install the x64 MSVC runtime on the target machine. Review the bundled licenses before redistribution.
 
 ## Directory grid
 
@@ -130,3 +132,18 @@ host image writes and Gallery uploads, excluding glyphs and GPU render targets.
 Peak memory lists sampled working set and dedicated GPU memory. GPU utilization
 uses the process's Windows 3D engine counters when available. Timings end at
 application Present return. Physical scanout is unmeasured.
+
+## Quest 3 (M3)
+
+The Android NativeActivity embeds four test PNGs. The [M1 runtime](https://github.com/dsoyet/xr/commit/df5d896d17c87d250a9911489e3f141197b8d3b8) owns the OpenXR session, Vulkan device, queue, stereo swapchain and frame loop. Look decodes the images and draws the 1280×960 grid once using the shared layout, Canvas tile cache and WGSL. Each eye samples that texture using its predicted pose and asymmetric projection. The 2.4 × 1.8 m screen stays in LOCAL space two metres ahead of the initial binocular pose. No controller input, file access or playback is required.
+
+On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `aarch64-linux-android`, `ANDROID_HOME` with android-36 and build-tools 36.0.0, and `ANDROID_NDK_HOME` pointing to the NDK. Use one authorized Quest 3 or select it with `ANDROID_SERIAL`. The unattended test also uses uv and Meta VR CLI at `$env:XDG_DATA_HOME/metavr/bin/metavr.exe`.
+
+| Command | Action |
+| --- | --- |
+| `task build:xr` | Build and sign the ARM64 Release APK at `dist/look-xr.apk` with the SHA-256 checked Khronos OpenXR loader 1.1.67. |
+| `task install:xr` | Install or replace the APK via ADB. |
+| `task run:xr` | Launch `com.dsoyet.look`. |
+| `task test:xr` | Build, install, cold start, check focus and stereo logs, compare a MetaCam capture with all four source images, then stop Look. |
+
+Keep `dist/local.p12` for replacement installs. This local test key uses a public password. Exclude it and Android build files from Windows deployments. Test evidence goes to `dist/m3-YYYYMMDD-HHMMSS/`. See the [recorded result](evidence/m3/result.json) and [capture](evidence/m3/grid.png).

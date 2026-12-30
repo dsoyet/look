@@ -1,3 +1,20 @@
+# Look · M3 Quest 3 原生静态 Grid 验收
+
+2026-12-30 在 CS64 和 Quest 3 上通过。使用 [xr-runtime M1](https://github.com/dsoyet/xr/commit/df5d896d17c87d250a9911489e3f141197b8d3b8)、wgpu 31.0.1 和 Khronos Loader 1.1.67。
+
+| 检查 | 结果 |
+| --- | --- |
+| 构建与部署 | `task test:xr` 调用 `build:xr`、`install:xr`、`run:xr`。Release APK 签名和 ADB 安装成功，NativeActivity 冷启动返回 ok。APK 原生库仅有 arm64-v8a 的 liblook_xr.so 和 libopenxr_loader.so。见 [APK SHA-256 与验收结果](evidence/m3/result.json)。 |
+| 渲染路径 | [进程日志](evidence/m3/runtime.log)显示 Adreno (TM) 740、Vulkan、Session FOCUSED、1680×1760×2 交换链，双眼帧计数推进至 720。运行时在双眼 Projection Layer 提交成功后计数。未发现严重 Vulkan 或 OpenXR 错误。 |
+| 共享核心 | [Android 入口](android/lib.rs)直接编译 Windows 同用的 scene、layout、gpu 模块及 canvas.wgsl。只克隆运行时设备与队列句柄，初始化时解码四图，走 Canvas 纹理缓存，日志仅记录一次 1280×960 合成。每帧只更新双眼变换并采样同一纹理，无 CPU 像素回读。 |
+| Windows | `task build` Release 通过。`task test` 格式、Clippy 和 15 项单元测试全部通过，包括外部设备离屏绘制。Look、Gallery 和 glyphon 仍共用 wgpu 31.0.1。 |
+
+[自动检查](android/test.py)从 MetaCam 黑色背景中定位屏幕，验证宽度、4∶3 比例及横纵分隔线。归一化至 320×240 后，按左上、右上、左下、右下与四张 PNG 逐格比对。为容纳重采样和颜色转换，8 位 RGB 平均绝对误差上限为 21，亮度均方根误差上限为 18。实测最大值分别为 15.60 和 12.35。截图检查排列、内容与颜色，双眼提交由运行时日志验证。
+
+![Quest 3 MetaCam 实拍，日落、雪峰、帆船、月夜](evidence/m3/grid.png)
+
+系统另报 oem_variant 文件缺失及 VolumetricWindowManager 的最低 HzOS SDK 版本元数据缺失，两项均未阻断本次验收。全程使用 ADB 和 Meta VR CLI，无需佩戴头显或 Operator，不改变设备设置。未重复历史 XR 专项、性能基准、长稳或全功能回归。
+
 # Look · Windows wgpu 31 验收
 
 2026-12-30，CS64，RTX 4080 Laptop GPU，2560×1600，175% 缩放，DX12，FFmpeg 9.1。基线为 `c8cdb2f`（wgpu 26.0.1）。升级后使用 [Gallery 63fa8983](https://github.com/dsoyet/gallery/commit/63fa898337c25134ae2e3b3305dee0b95dbcbe21) 和 [glyphon 8c1c2abd](https://github.com/grovesNL/glyphon/commit/8c1c2abdac42b08a4d835022809cd0be13d7fe06)。`cargo tree --locked --all-features -i wgpu` 确认三者共用 wgpu 31.0.1。
