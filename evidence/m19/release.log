@@ -1,0 +1,30 @@
+task: [build:xr] cargo build -p look-xr --release --locked --target aarch64-linux-android
+Finished `release` profile [optimized] target(s) in 14.97s
+task: [build] cargo build --locked --release
+Finished `release` profile [optimized] target(s) in 14.13s
+task: [test] cargo fmt --check
+task: [test] cargo clippy --locked --all-features --all-targets -- -D warnings
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.82s
+Finished `release` profile [optimized] target(s) in 2.65s
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+task: [install:xr] adb install -r dist/look-xr.apk
+Performing Incremental Install
+Performing Streamed Install
+Success
+task: [run:xr] adb shell am start -W -n com.dsoyet.look/android.app.NativeActivity
+Starting: Intent { cmp=com.dsoyet.look/android.app.NativeActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.dsoyet.look/android.app.NativeActivity
+TotalTime: 1697
+WaitTime: 2695
+Complete
+12-31 02:35:07.851 20010 20084 I LookXR  : look_xr::shared::source: Public storage available=false
+12-31 02:35:08.279 20010 20084 I LookXR  : xr_runtime::gpu: wgpu AdapterInfo { name: "Adreno (TM) 740", vendor: 20803, device: 1124403968, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "Qualcomm Technologies Inc. Adreno Vulkan Driver", driver_info: "Driver Build: 3dbacedba8, I13e643cb5c, 1768227585\nDate: 01/12/26\nCompiler Version: E031.50.14.00\nDriver Branch: \n", backend: Vulkan, subgroup_min_size: 64, subgroup_max_size: 128, transient_saves_memory: Some(true), limit_bucket: None }
+12-31 02:35:08.792 20010 20084 I LookXR  : look_xr::shared::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look/files entries=0
+12-31 02:35:08.793 20010 20084 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look/files n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=67108864 frame=0 slot=0
+12-31 02:35:08.796 20010 20084 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=1 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=false
+12-31 02:35:08.796 20010 20084 I LookXR  : xr_runtime::runtime: Stereo frames=1 elapsed=0.00s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.10890878, y: -0.00080284476, z: 0.0065658204, w: -0.99402976 }, position: Vector3f { x: -0.032151226, y: 0.001476275, z: 0.00036644423 } }
+12-31 02:35:08.845 20010 20084 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-31 02:35:11.324 20010 20084 I LookXR  : xr_runtime::runtime: Stereo frames=180 elapsed=2.53s ViewStateFlags(15) left=Posef { orientation: Quaternionf { x: -0.10893889, y: -0.00079616904, z: 0.006589379, w: -0.9940264 }, position: Vector3f { x: -0.03455421, y: 0.0014200679, z: 0.00045019292 } }
+12-31 02:35:11.338 20010 20084 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=1 CompositionLayerPassthroughFB=false panels=1 cylinders=0 mesh=false projection_front=false

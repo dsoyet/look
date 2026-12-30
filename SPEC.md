@@ -629,3 +629,11 @@ Spatial 保存 LOCAL 中心、四元数、米制宽高、逻辑像素、曲率�
 
 ### 交付
 主执行者串行操作 Quest，保留必要日志、截图与结构化结果，恢复临时输入、转发及配置并卸载测试包。普通包无 Operator 或测试权限。不改 Root、休眠、ADB 授权、保护机制或全局 SDK。CS64 Release、单测、Clippy、GPU Grid、动态缩略图、播放、D3D12VA、WinMM、零拷贝、Surface 切换及短基准回归。每阶段必要验收通过后合并推送 main，依赖固定至通过验收的远端提交。M13、耐久与功耗温度专项留待后续。
+
+## M19 Quest 3 本地公共存储
+
+本节扩展 M14、M18 的本地来源。Quest 3 在现有最低 API 30 及以上通过 Android 特殊应用访问权限 MANAGE_EXTERNAL_STORAGE 浏览主共享存储。媒体分类权限无法覆盖任意目录和非媒体预览。用户在系统设置明确授权或撤销，冷启动用 Environment.isExternalStorageManager() 判断。系统授权范围包含写入能力，Look 对公共文件仅列举和读取，不提供写入、复制、移动、导入或删除。遵循系统目录限制，不跟随目录项符号链接，不使用 Root 或绕过授权。
+
+- 透明树统一列出已授权的 /sdcard、应用专属 files 和已配置的 SMB。可访问 Movies、Download、DCIM、Pictures 和用户自建目录。首窗优先原 SMB 启动配置，否则默认公共根。新窗默认本地。未授权或检查失败时本地回退 files，启动和 SMB 不受影响。
+- 复用本地路径、Grid、动态缩略图、目录树、独立窗口及预览，直接读原件，无需完整缓存或预下载。普通视频及 VR180 保持 MediaCodec → AHardwareBuffer → Vulkan → OpenXR 硬解零拷贝、音视频同步、暂停继续、Seek 和 HDR 处理。保持 Windows 功能、性能和零拷贝架构，不升级依赖，不做无关重构和优化。仅在兼容性阻塞时修改 Gallery 或 XR。
+- CS64 构建、安装、启动 Quest Release，使用 ADB、Meta VR CLI、Meta XR Operator 和 MetaCam 无人值守验收。仅测试包使用 Android 开发测试授权。ADB 部署独立公共样本，不操作用户原有文件。核对授权和未授权启动、树及三来源切换、目录导航、Grid、动态缩略图，打开图片、普通及 VR180 视频，验证原路径、无整文件复制、硬解与 GPU 直接采样、暂停继续和 Seek。Windows Release 和现有单测通过。保留必要截图、日志和结构化结果，清理测试数据、测试包、模拟输入、转发与临时配置，安装最新正式包。无需佩戴，不修改休眠或安全配置，不重复历史专项，M13 留在 TODO。

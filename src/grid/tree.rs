@@ -232,6 +232,9 @@ impl Grid {
         #[cfg(target_os = "android")]
         let paths = {
             let mut roots = vec![self.root.clone()];
+            if let Some(public) = source::public() {
+                roots.push(public.to_owned());
+            }
             if let Some(remote) = source::root() {
                 roots.push(remote.to_owned());
             }

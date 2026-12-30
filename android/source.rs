@@ -1,4 +1,4 @@
-//! App-private network source. Virtual paths participate in the existing Grid
+//! Local storage and app-private network source. Virtual paths participate in the existing Grid
 //! key (source, path, mtime, length). No SMB connection is made on the XR thread.
 use super::*;
 use gallery::android::ReadAt;
@@ -9,6 +9,7 @@ use std::{
 };
 
 static ROOT: OnceLock<PathBuf> = OnceLock::new();
+static PUBLIC: OnceLock<&Path> = OnceLock::new();
 const BLOCK: usize = 256 << 10;
 const BLOCKS: usize = 32;
 const PREVIEW_LIMIT: u64 = 64 << 20;
@@ -31,9 +32,30 @@ static STAGING: LazyLock<io::Result<PathBuf>> = LazyLock::new(|| {
 });
 
 pub fn init(app: &xr_runtime::AndroidApp) {
+    use jni::{JavaVM, jni_sig, jni_str};
+    // NativeActivity owns the VM throughout android_main. API 30 is our minimum.
+    let vm = unsafe { JavaVM::from_raw(app.vm_as_ptr().cast()) };
+    let granted = vm.attach_current_thread(|env| -> jni::errors::Result<_> {
+        env.call_static_method(
+            jni_str!("android/os/Environment"),
+            jni_str!("isExternalStorageManager"),
+            jni_sig!("()Z"),
+            &[],
+        )?
+        .z()
+    });
+    let path = Path::new("/sdcard");
+    if granted.unwrap_or(false) && fs::read_dir(path).is_ok() {
+        let _ = PUBLIC.set(path);
+    }
+    log::info!("Public storage available={}", public().is_some());
     if let Some(id) = smb::init(app) {
         let _ = ROOT.set(Path::new("/SMB").join(id).join("SMB"));
     }
+}
+
+pub fn public() -> Option<&'static Path> {
+    PUBLIC.get().copied()
 }
 
 pub fn root() -> Option<&'static Path> {

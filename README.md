@@ -148,9 +148,21 @@ On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `
 
 Keep `dist/local.p12` for replacement installs. This local test key uses a public password. Exclude it and Android build files from Windows deployments. The smoke test writes `dist/grid-YYYYMMDD-HHMMSS/`. For the historical M3 run see the [recorded result](evidence/m3/result.json) and [capture](evidence/m3/grid.png).
 
-### Local files and Touch (M4–M5)
+### Local files and Touch (M4–M5, M19)
 
-The current ARM64 build (API 30+) browses the NativeActivity external files directory, normally /sdcard/Android/data/com.dsoyet.look/files. Launch once, then push readable files there with adb push. Subdirectories must be traversable by the app. No storage permission is requested. The right Touch ray focuses the nearest window. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
+On Quest 3, open **All files access** in Android's special app access settings and select **Look**. If the headset menus hide this page, use an authorized ADB connection to open it on the headset. Select the Quest with `ANDROID_SERIAL` if multiple devices are connected.
+
+```sh
+adb shell am start -a android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION -d package:com.dsoyet.look
+```
+
+Choose whether to enable access on the system page. The command only opens settings. Android 11+ grants broad read/write access with [MANAGE_EXTERNAL_STORAGE](https://developer.android.com/training/data-storage/manage-all-files). Look uses it only to list and read shared files, including non-media formats. Android's restrictions on other apps' private directories still apply. Revoke access on the same page. After either change, fully close and relaunch Look (`adb shell am force-stop com.dsoyet.look`, then `task run:xr`).
+
+Press **A** in Grid to open the transparent tree. Select **sdcard** for `/sdcard/`, including Movies, Download, DCIM, Pictures and custom folders. Open originals in place without importing them. **files** is Look's own directory, normally `/sdcard/Android/data/com.dsoyet.look/files`. It works without a grant. A configured **SMB** folder still opens first. Otherwise Look starts at **sdcard** when available and **files** when unavailable. A second window follows the same local preference.
+
+The right Touch ray focuses the nearest window. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
+
+For older fixture tests that expect to launch in **files**, use a package with no public grant or SMB startup profile. For M19 development tests only, use `adb shell appops set --uid com.dsoyet.look.test MANAGE_EXTERNAL_STORAGE allow` on the separate Operator package. Replace `allow` with `default` to restore the default and cold start after each change.
 
 The Android entry shares Viewer, Grid, the Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries. Device image codecs and fonts supplement Rust decoding and glyphon. Use task build:xr, install:xr and run:xr as before. task test:xr expects an empty app files directory and removes only its four smoke fixtures. task test:xr-input uses a separate com.dsoyet.look.test package and its own sample directory, Meta XR Operator 207.0.1, Meta VR CLI and MetaCam. Only the test APK adds the Operator layer and experimental feature. Both builds use INTERNET for SMB. Inspect dist/quest-* for captures and logs.
 
@@ -209,7 +221,7 @@ VR starts with a black background. Press the right thumbstick to toggle passthro
 
 1. Use an existing SMB2/3 share on a trusted LAN. Give a dedicated account read access. The client requires signing and NTLMv2 authentication. Do not enable guest access, SMB1 or an Internet-facing port. Signing alone does not provide confidentiality.
 2. Run `task build:xr` and `task install:xr`. Connect one authorized headset over USB. Run `task configure:smb` in an interactive terminal. Enter the server hostname or IPv4 address, share name, optional starting directory relative to the share (e.g. `Media/VR`), optional domain, username and password at the prompts. Use separate fields and forward slashes. The six UTF-8 fields and five separators must fit in 318 bytes. The helper restarts Look.
-3. Grid starts at the configured folder. A shows both the local root and SMB. Browse, select, scroll and preview as for local media. Click a rotating video tile to start from its displayed timestamp. Trigger pauses or resumes and stick X seeks. If the server stays offline, reopen the folder from the tree after connectivity returns.
+3. Grid starts at the configured folder. A shows the available local roots and SMB. Browse, select, scroll and preview as for local media. Click a rotating video tile to start from its displayed timestamp. Trigger pauses or resumes and stick X seeks. If the server stays offline, reopen the folder from the tree after connectivity returns.
 4. Run `task configure:smb` again to replace the source or `task configure:smb -- --forget` to clear it and return to local startup. Append `-- --test` for the separate Operator build, or `-- --test --forget` to clear that profile. Clear test profiles before running local fixture commands.
 
 The host encrypts the fields with the app's Android Keystore public key. ADB transfers only a public key and sealed data. The app imports the ciphertext into its private no-backup directory. Use a trusted host and USB connection. No password belongs in a command, URI or project file.

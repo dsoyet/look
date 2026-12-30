@@ -267,3 +267,22 @@ Look、Gallery 的 Release 构建、Clippy 与测试通过。Look [25 项](evide
 JPEG 首帧增加 10.178 ms，Grid 拖动 P99 增加 0.672 ms，图片更新 P95 增加 0.050 ms。其余首帧指标有升有降。短样本无法证明完全没有性能变化。本轮不重跑已验收的本地与 SMB 8K60 Main10 专项。M13、音频 xrun、长播、功耗与温度留在 [TODO](TODO.md)。
 
 真机记录按阶段采集。手势序列完成后补充了跨窗按压期间的组合键保护、跳过渲染时的输入中断及后台任务收尾。M17、M18 使用包含这些调整的集成代码。依赖发布后以固定 SHA 重建并复查 Clippy、单元测试、[两种 APK 的清单与内容](evidence/m18/packages.json)。最终包未覆盖设备上原有的普通应用。
+
+## M19 · Quest 3 本地公共存储（2026-12-31）
+
+CS64 和 Quest 3（Android 14，API 34）常规验收通过。[结构化结果](evidence/m19/result.json) · [构建、正式包安装和启动](evidence/m19/release.log) · [授权说明](README.md#local-files-and-touch-m4m5-m19)
+
+### 授权和来源
+
+- 使用 `task build:xr-test` 构建两份 Release APK，核对 classes.dex 和 liblook_xr.so 逐字节相同。仅独立测试包包含 Operator。ADB 指定 Quest 3，Meta XR Operator 输入，Meta VR CLI 调用 MetaCam 截图。无人佩戴，未更改 Root、休眠或系统安全配置。
+- 默认未授权时[树中仅有 files](evidence/m19/denied.png)，[应用专属 Grid](evidence/m19/denied.log) 正常。仅对 com.dsoyet.look.test 使用开发测试 AppOps 授权，冷启动进入[公共根](evidence/m19/public-root.png)。ADB 在 /sdcard 创建独立的 !LookM19-a793-0 至 -7，覆盖首屏和相邻预取页。只操作本轮样本。Movies、Download、DCIM 和 Pictures 已核对目录存在，未进入用户媒体目录。
+- 临时只读 SMB 共享仅监听 CS64 回环地址，通过 ADB reverse 接入。授权后仍优先启动签名 SMB 2.0.2。[透明树](evidence/m19/sources.png)依次切到 files、sdcard，再按 B 逐级返回 files、SMB，[日志](evidence/m19/sources.log)确认路径和 Grid。恢复默认权限、冷启动后仍可[浏览 SMB 和 files](evidence/m19/smb-denied.png)，[公共根消失](evidence/m19/smb-denied.log)。此项验证来源切换与枚举，测试共享中的 PNG 显示通用文件图标，未复测 M14 的远程媒体播放。
+
+### 公共文件
+
+- 从首格进入 !LookM19-a793-0，再进入 Media。[Grid](evidence/m19/grid.png) 与[后续采样](evidence/m19/rotate.png)中的两个视频格均变化。打开[图片](evidence/m19/image.png)及两个视频。[路径与播放日志](evidence/m19/public.log)记录原始 /sdcard 路径。ADB 回读三份文件的 SHA-256 与部署源全部相同，测试包外部目录播放后占用 16 KiB。
+- [本地入口](android/platform.rs)调用固定版本 Gallery 的 [Video::open](https://github.com/dsoyet/gallery/blob/e7ed2fc31b667d9ef6c786c2fc9a6c526d034ca6/src/android.rs)，直接把原文件描述符和长度交给音视频读取器。缩略图沿用本地 sample，未进入 SMB 暂存或流式缓存。代码和运行日志共同确认无需整文件复制或预下载。两段均为 c2.qti.avc.decoder hardware=1，Vulkan AHB → XR 双眼直接采样，分别导入 338、126 帧。零拷贝指应用视频路径，未测驱动内部复制。
+- 普通视频按第 6 号缩略图 PTS 46.8 s 起播，[暂停](evidence/m19/paused.png)和继续均为 48.333333 s，摇杆[定位至开头](evidence/m19/seek.png)。第二段在 7.8 s 起播，切换 VR180 后记录 eye_order=0,1。首次截图时短片已结束，重新从较早样本起播，在 1.4 s 暂停取得 [VR180 画面](evidence/m19/vr.png)，[继续并返回](evidence/m19/vr.log)。首次两段播放中，非暂停 timestamp 音频时钟与画面 PTS 绝对差中位数分别为 15.948 和 13.666 ms。
+- Windows `task build`、`task test`（格式、Clippy、25 项单测）通过。未修改 Gallery、XR 或依赖，未重复 HDR、高分辨率和性能专项。M13 保留。
+
+清除模拟输入、端口映射、临时共享、测试包与公共样本，恢复实验属性。通过 `task install:xr` 安装正式包，核对设备与本地 APK SHA-256 相同。系统授权页可打开，正式包保持默认未授权。`task run:xr` 冷启动进入 FOCUSED，Adreno 740 Vulkan 双眼提交正常。

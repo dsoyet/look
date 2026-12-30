@@ -1,0 +1,66 @@
+{
+  "host": "CS64",
+  "device": "Quest 3",
+  "api": 34,
+  "date": "2026-12-31",
+  "apk_sha256_installed": "8c3a141ce27e29c537953c949703b3eb25ea85f29a25d46c83669c50dcaaa821",
+  "test_and_release_same_dex_and_native_library": true,
+  "release_operator": false,
+  "release_access": "default",
+  "release_session": "FOCUSED",
+  "windows_release": true,
+  "windows_tests_passed": 25,
+  "local_start": {
+    "default": "files",
+    "allow": "/sdcard"
+  },
+  "smb_start": [
+    "default",
+    "allow"
+  ],
+  "switch": [
+    "SMB",
+    "files",
+    "sdcard",
+    "files",
+    "SMB"
+  ],
+  "smb_dialect": "0x202",
+  "fixture_sha256_matches": 3,
+  "test_external_app_dir_kib_after_playback": 16,
+  "video_input": "File::open -> xr_video_open(fd) / xr_audio_open(fd)",
+  "gpu": "MediaCodec -> AHB -> Vulkan -> OpenXR",
+  "videos": [
+    {
+      "path": "/sdcard/!LookM19-a793-0/Media/1.mp4",
+      "hardware": "c2.qti.avc.decoder",
+      "first_pts_us": 46800000,
+      "av_timestamp_samples": 102,
+      "av_abs_median_us": 15948.0,
+      "imported": 338
+    },
+    {
+      "path": "/sdcard/!LookM19-a793-0/Media/2.mp4",
+      "hardware": "c2.qti.avc.decoder",
+      "first_pts_us": 7800000,
+      "av_timestamp_samples": 39,
+      "av_abs_median_us": 13666,
+      "imported": 126
+    }
+  ],
+  "flat_pause_and_resume_us": 48333333,
+  "seek_us": 0,
+  "vr180_eye_order": [
+    0,
+    1
+  ],
+  "vr_pause_and_resume_us": 1400000,
+  "cleanup": [
+    "test package",
+    "public fixtures",
+    "operator inputs",
+    "experimental property",
+    "ADB forward and reverse",
+    "loopback SMB fixture"
+  ]
+}

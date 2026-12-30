@@ -1,0 +1,425 @@
+12-31 02:32:00.362 17182 17204 I LookXR  : look_xr::shared::grid: Grid static=false interval_ms=3000
+12-31 02:32:00.366 17182 17204 I LookXR  : look_xr::shared::source: Public storage available=true
+12-31 02:32:00.367 17182 17204 I LookXR  : xr_runtime::runtime: Starting Look
+12-31 02:32:00.486 17182 17204 I LookXR  : xr_runtime::gpu: Android video enabled: AHB, FOREIGN, samplerYcbcrConversion
+12-31 02:32:00.553 17182 17204 I LookXR  : xr_runtime::runtime: Session created
+12-31 02:32:00.553 17182 17204 I LookXR  : xr_runtime::hands: XR_EXT_hand_tracking=true supported=true XR_FB_hand_tracking_aim=true created=[true, true]
+12-31 02:32:00.553 17182 17204 I LookXR  : xr_runtime::passthrough: Passthrough extension=true supported=true
+12-31 02:32:00.561 17182 17204 I LookXR  : xr_runtime::runtime: Panels limit=2 cylinder=true (XR_KHR_composition_layer_cylinder)
+12-31 02:32:00.574 17182 17204 I LookXR  : look_xr::shared::platform: Browser slot=0 shared_device=true shared_queue=true
+12-31 02:32:00.574 17182 17204 I LookXR  : look_xr::shared::xr_backend: Windows limit=2 cylinder=true
+12-31 02:32:00.583 17182 17204 I LookXR  : xr_runtime::runtime: Session IDLE
+12-31 02:32:00.621 17182 17204 I LookXR  : xr_runtime::runtime: Session READY
+12-31 02:32:00.643 17182 17204 I LookXR  : look_xr::shared::grid: Scan path=/sdcard entries=18
+12-31 02:32:00.644 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=67108864 frame=0 slot=0
+12-31 02:32:00.648 17182 17204 I LookXR  : xr_runtime::runtime: Session SYNCHRONIZED
+12-31 02:32:00.652 17182 17204 I LookXR  : xr_runtime::runtime: Session VISIBLE
+12-31 02:32:00.652 17182 17204 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-31 02:32:00.657 17182 17204 I LookXR  : look_xr::shared::gpu: Canvas texture uploaded 1x1
+12-31 02:32:00.681 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=2457600 budget=67108864 frame=0 slot=0
+12-31 02:32:00.681 17182 17204 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=0 active=Ok(false)
+12-31 02:32:00.681 17182 17204 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=1 active=Ok(false)
+12-31 02:32:00.682 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=4 selected=0 tree=false cached=4 bytes=4915200 budget=67108864 frame=0 slot=0
+12-31 02:32:00.689 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=4 selected=0 tree=false cached=6 bytes=7372800 budget=67108864 frame=0 slot=0
+12-31 02:32:00.704 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=4 selected=0 tree=false cached=8 bytes=9830400 budget=67108864 frame=0 slot=0
+12-31 02:32:02.981 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=4 selected=0 tree=false cached=8 bytes=9830400 budget=67108864 frame=0 slot=0
+12-31 02:32:03.256 17182 17204 I LookXR  : look_xr::shared::grid: Hit x=404.1 y=240.2 index=0 path=/sdcard/!LookM19-a793-0 grip=false
+12-31 02:32:03.270 17182 17204 I LookXR  : look_xr::shared::grid: Scan path=/sdcard/!LookM19-a793-0 entries=1
+12-31 02:32:03.271 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0 n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=9830400 budget=67108864 frame=0 slot=0
+12-31 02:32:03.334 17182 17269 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-31 02:32:03.366 17182 17269 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-31 02:32:03.421 17182 17269 I GalleryXR: thumb close decoded=1 rendered=1
+12-31 02:32:03.439 17182 17269 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-31 02:32:03.466 17182 17269 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-31 02:32:03.517 17182 17269 I GalleryXR: thumb close decoded=16 rendered=1
+12-31 02:32:03.520 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail mosaic index=0 videos=2
+12-31 02:32:03.521 17182 17204 I LookXR  : look_xr::shared::gpu: Canvas texture uploaded 320x240
+12-31 02:32:03.526 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0 n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=11059200 budget=67108864 frame=0 slot=0
+12-31 02:32:03.756 17182 17204 I LookXR  : look_xr::shared::grid: Hit x=404.2 y=240.2 index=0 path=/sdcard/!LookM19-a793-0/Media grip=false
+12-31 02:32:03.770 17182 17204 I LookXR  : look_xr::shared::grid: Scan path=/sdcard/!LookM19-a793-0/Media entries=3
+12-31 02:32:03.771 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=11059200 budget=67108864 frame=0 slot=0
+12-31 02:32:03.785 17182 17204 I LookXR  : look_xr::shared::gpu: Canvas texture uploaded 640x480
+12-31 02:32:03.785 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=12288000 budget=67108864 frame=0 slot=0
+12-31 02:32:03.800 17182 17269 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-31 02:32:03.836 17182 17269 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-31 02:32:03.878 17182 17269 I GalleryXR: thumb close decoded=19 rendered=1
+12-31 02:32:03.881 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=0 pts_us=3600000 size=640x480
+12-31 02:32:03.881 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=0 pts_us=3600000
+12-31 02:32:03.882 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=13516800 budget=67108864 frame=0 slot=0
+12-31 02:32:03.896 17182 17268 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-31 02:32:03.927 17182 17268 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-31 02:32:03.974 17182 17268 I GalleryXR: thumb close decoded=19 rendered=1
+12-31 02:32:03.979 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=0 pts_us=600000 size=640x480
+12-31 02:32:03.979 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=0 pts_us=600000
+12-31 02:32:03.979 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=3 bytes=14745600 budget=67108864 frame=0 slot=0
+12-31 02:32:03.997 17182 17268 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-31 02:32:04.031 17182 17268 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-31 02:32:04.099 17182 17268 I GalleryXR: thumb close decoded=33 rendered=3
+12-31 02:32:04.104 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=1 pts_us=1800000 size=640x480
+12-31 02:32:04.104 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=2 pts_us=3000000 size=640x480
+12-31 02:32:04.104 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=3 pts_us=4200000 size=640x480
+12-31 02:32:04.104 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=6 bytes=18432000 budget=67108864 frame=0 slot=0
+12-31 02:32:04.119 17182 17269 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-31 02:32:04.159 17182 17269 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-31 02:32:04.253 17182 17269 I GalleryXR: thumb close decoded=33 rendered=3
+12-31 02:32:04.256 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=1 pts_us=10800000 size=640x480
+12-31 02:32:04.256 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=2 pts_us=18000000 size=640x480
+12-31 02:32:04.256 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=3 pts_us=25200000 size=640x480
+12-31 02:32:04.257 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=9 bytes=22118400 budget=67108864 frame=0 slot=0
+12-31 02:32:04.283 17182 17268 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-31 02:32:04.313 17182 17268 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-31 02:32:04.461 17182 17268 I GalleryXR: thumb close decoded=57 rendered=3
+12-31 02:32:04.465 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=4 pts_us=32400000 size=640x480
+12-31 02:32:04.465 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=5 pts_us=39600000 size=640x480
+12-31 02:32:04.465 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=6 pts_us=46800000 size=640x480
+12-31 02:32:04.465 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=12 bytes=25804800 budget=67108864 frame=0 slot=0
+12-31 02:32:04.480 17182 17269 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-31 02:32:04.509 17182 17269 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-31 02:32:04.643 17182 17269 I GalleryXR: thumb close decoded=57 rendered=3
+12-31 02:32:04.645 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=4 pts_us=5400000 size=640x480
+12-31 02:32:04.645 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=5 pts_us=6600000 size=640x480
+12-31 02:32:04.645 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=6 pts_us=7800000 size=640x480
+12-31 02:32:04.646 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=15 bytes=29491200 budget=67108864 frame=0 slot=0
+12-31 02:32:04.663 17182 17268 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-31 02:32:04.682 17182 17268 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-31 02:32:04.780 17182 17268 I GalleryXR: thumb close decoded=21 rendered=3
+12-31 02:32:04.784 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=7 pts_us=54000000 size=640x480
+12-31 02:32:04.784 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=8 pts_us=61200000 size=640x480
+12-31 02:32:04.784 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=1 sample=9 pts_us=68400000 size=640x480
+12-31 02:32:04.785 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=18 bytes=33177600 budget=67108864 frame=0 slot=0
+12-31 02:32:04.801 17182 17269 I GalleryXR: thumb MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-31 02:32:04.818 17182 17269 I GalleryXR: thumb buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-31 02:32:04.923 17182 17269 I GalleryXR: thumb close decoded=21 rendered=3
+12-31 02:32:04.937 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=7 pts_us=9000000 size=640x480
+12-31 02:32:04.937 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=8 pts_us=10200000 size=640x480
+12-31 02:32:04.937 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail index=2 sample=9 pts_us=11400000 size=640x480
+12-31 02:32:04.937 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=0 slot=0
+12-31 02:32:07.117 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=1 pts_us=10800000
+12-31 02:32:07.117 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=1 pts_us=1800000
+12-31 02:32:07.118 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=1 slot=0
+12-31 02:32:10.131 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=2 pts_us=18000000
+12-31 02:32:10.131 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=2 pts_us=3000000
+12-31 02:32:10.131 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=2 slot=0
+12-31 02:32:13.145 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=3 pts_us=25200000
+12-31 02:32:13.145 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=3 pts_us=4200000
+12-31 02:32:13.145 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=3 slot=0
+12-31 02:32:16.158 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=4 pts_us=32400000
+12-31 02:32:16.158 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=4 pts_us=5400000
+12-31 02:32:16.159 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=4 slot=0
+12-31 02:32:19.172 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=5 pts_us=39600000
+12-31 02:32:19.172 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=5 pts_us=6600000
+12-31 02:32:19.173 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=5 slot=0
+12-31 02:32:22.186 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=6 pts_us=46800000
+12-31 02:32:22.186 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=6 pts_us=7800000
+12-31 02:32:22.186 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:22.964 17182 17204 I LookXR  : look_xr::shared::grid: Hit x=404.2 y=240.2 index=0 path=/sdcard/!LookM19-a793-0/Media/0.png grip=false
+12-31 02:32:22.964 17182 17204 I LookXR  : look_xr::shared::app: Preview path=/sdcard/!LookM19-a793-0/Media/0.png kind=Document zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=0
+12-31 02:32:22.977 17182 17204 I LookXR  : look_xr::shared::app: Preview path=/sdcard/!LookM19-a793-0/Media/0.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-31 02:32:22.978 17182 17204 I LookXR  : look_xr::shared::gpu: Canvas texture uploaded 640x480
+12-31 02:32:30.769 17182 17204 I LookXR  : look_xr::shared::app::controls: Back
+12-31 02:32:30.769 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=6 pts_us=46800000
+12-31 02:32:30.769 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=6 pts_us=7800000
+12-31 02:32:30.770 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:32.075 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:32.338 17182 17204 I LookXR  : look_xr::shared::grid: Hit x=1044.3 y=240.2 index=1 path=/sdcard/!LookM19-a793-0/Media/1.mp4 grip=false
+12-31 02:32:32.338 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail click index=1 sample=6 pts_us=46800000
+12-31 02:32:32.338 17182 17204 I LookXR  : look_xr::shared::platform: Video open /sdcard/!LookM19-a793-0/Media/1.mp4
+12-31 02:32:32.339 17182 17204 I GalleryXR: open mono_ns=25371399127315
+12-31 02:32:32.351 17182 17204 I GalleryXR: track standard=0 primaries=0 range=0 transfer=0
+12-31 02:32:32.364 17182 17204 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 960x540 duration_us=72000000 profile=8 level=512 fps=30.000
+12-31 02:32:32.382 17182 17204 I GalleryXR: seek request_us=46800000 sync_us=46000000
+12-31 02:32:32.480 17182 17204 I GalleryXR: buffer format=0x7fa30c06 bits=8 width=960 height=544 stride=1024 bytes=933888 standard=1 range=2
+12-31 02:32:32.480 17182 17204 I GalleryXR: color primaries=1 transfer=3 peak=1000 output=SDR
+12-31 02:32:32.523 17182 17204 I GalleryXR: AImage=1 pts_us=46800000 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:32.523 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=46800000 predicted_ns=25371568124940 eye_order=-1,-1
+12-31 02:32:32.546 17182 17204 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=46800000
+12-31 02:32:32.562 17182 17204 I GalleryXR: AV clock_us=46800000 pts_us=46800000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=25371609788606 mono_ns=25371617713483
+12-31 02:32:32.582 17182 17204 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-31 02:32:32.672 17182 17204 I GalleryXR: AV clock_us=46829125 pts_us=46800000 paused=0 source=timestamp played=1398 written=12480 xruns=0 predicted_ns=25371776447371 mono_ns=25371731645265
+12-31 02:32:32.782 17182 17204 I GalleryXR: AV clock_us=46935145 pts_us=46933333 paused=0 source=timestamp played=6487 written=16320 xruns=0 predicted_ns=25371887552252 mono_ns=25371840975171
+12-31 02:32:32.897 17182 17204 I GalleryXR: AV clock_us=47050895 pts_us=47033333 paused=0 source=timestamp played=12043 written=22080 xruns=0 predicted_ns=25371998657245 mono_ns=25371956713308
+12-31 02:32:33.008 17182 17204 I GalleryXR: AV clock_us=47162187 pts_us=47133333 paused=0 source=timestamp played=17385 written=27840 xruns=0 predicted_ns=25372109762152 mono_ns=25372068198319
+12-31 02:32:33.142 17182 17204 I GalleryXR: AV clock_us=47296083 pts_us=47266666 paused=0 source=timestamp played=23812 written=33600 xruns=0 predicted_ns=25372220865655 mono_ns=25372202095103
+12-31 02:32:33.255 17182 17204 I GalleryXR: AV clock_us=47407187 pts_us=47400000 paused=0 source=timestamp played=29145 written=39360 xruns=0 predicted_ns=25372331970629 mono_ns=25372313197823
+12-31 02:32:33.364 17182 17204 I GalleryXR: AV clock_us=47517791 pts_us=47500000 paused=0 source=timestamp played=34454 written=45120 xruns=0 predicted_ns=25372443074869 mono_ns=25372423824136
+12-31 02:32:33.393 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=47533333 predicted_ns=25372470846759 eye_order=-1,-1
+12-31 02:32:33.474 17182 17204 I GalleryXR: AV clock_us=47628166 pts_us=47600000 paused=0 source=timestamp played=39752 written=50880 xruns=0 predicted_ns=25372554175466 mono_ns=25372534193730
+12-31 02:32:33.586 17182 17204 I GalleryXR: AV clock_us=47739312 pts_us=47733333 paused=0 source=timestamp played=45087 written=54720 xruns=0 predicted_ns=25372665280372 mono_ns=25372645144939
+12-31 02:32:33.616 17182 17204 I GalleryXR: AImage=30 pts_us=47766666 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:33.698 17182 17204 I GalleryXR: AV clock_us=47851750 pts_us=47833333 paused=0 source=timestamp played=50484 written=60480 xruns=0 predicted_ns=25372776385283 mono_ns=25372757607659
+12-31 02:32:33.807 17182 17204 I GalleryXR: AV clock_us=47961520 pts_us=47933333 paused=0 source=timestamp played=55753 written=66240 xruns=0 predicted_ns=25372887490171 mono_ns=25372867369909
+12-31 02:32:33.921 17182 17204 I GalleryXR: AV clock_us=48073562 pts_us=48066666 paused=0 source=timestamp played=61131 written=72000 xruns=0 predicted_ns=25372998595145 mono_ns=25372979404504
+12-31 02:32:34.032 17182 17204 I GalleryXR: AV clock_us=48185916 pts_us=48166666 paused=0 source=timestamp played=66524 written=77760 xruns=0 predicted_ns=25373109700052 mono_ns=25373091754202
+12-31 02:32:34.141 17182 17204 I GalleryXR: AV clock_us=48295291 pts_us=48266666 paused=0 source=timestamp played=71774 written=81600 xruns=0 predicted_ns=25373220805031 mono_ns=25373201142547
+12-31 02:32:34.198 17182 17204 I GalleryXR: paused=1 position_us=48333333
+12-31 02:32:34.198 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25373276357416 mono_ns=25373257965833
+12-31 02:32:34.226 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=120 PTS=48333333 predicted_ns=25373304133665 eye_order=-1,-1
+12-31 02:32:34.310 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25373387462319 mono_ns=25373369561834
+12-31 02:32:34.421 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25373498560747 mono_ns=25373480558876
+12-31 02:32:34.532 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25373609665721 mono_ns=25373591495710
+12-31 02:32:34.643 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25373720770628 mono_ns=25373702706971
+12-31 02:32:34.754 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25373831875535 mono_ns=25373813934066
+12-31 02:32:34.865 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25373942980426 mono_ns=25373925143348
+12-31 02:32:34.976 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374054085333 mono_ns=25374036365442
+12-31 02:32:35.060 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=180 PTS=48333333 predicted_ns=25374137414055 eye_order=-1,-1
+12-31 02:32:35.088 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374165190222 mono_ns=25374147661443
+12-31 02:32:35.199 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374276295217 mono_ns=25374258749787
+12-31 02:32:35.310 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374387400106 mono_ns=25374369893809
+12-31 02:32:35.421 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374498507186 mono_ns=25374480881059
+12-31 02:32:35.532 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374609612089 mono_ns=25374591995654
+12-31 02:32:35.643 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374720716980 mono_ns=25374703015665
+12-31 02:32:35.754 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374831821955 mono_ns=25374814251561
+12-31 02:32:35.865 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25374942926862 mono_ns=25374925279177
+12-31 02:32:35.893 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=240 PTS=48333333 predicted_ns=25374970703029 eye_order=-1,-1
+12-31 02:32:35.976 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375054031773 mono_ns=25375036468459
+12-31 02:32:36.088 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375165136680 mono_ns=25375147450084
+12-31 02:32:36.199 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375276241567 mono_ns=25375258734835
+12-31 02:32:36.310 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375387346545 mono_ns=25375369808231
+12-31 02:32:36.421 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375498451449 mono_ns=25375480708451
+12-31 02:32:36.532 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375609556356 mono_ns=25375592237889
+12-31 02:32:36.643 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375720661266 mono_ns=25375703278108
+12-31 02:32:36.726 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=300 PTS=48333333 predicted_ns=25375803989972 eye_order=-1,-1
+12-31 02:32:36.754 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375831766154 mono_ns=25375814407703
+12-31 02:32:36.865 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25375942871128 mono_ns=25375925354328
+12-31 02:32:36.976 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376053976057 mono_ns=25376036494756
+12-31 02:32:37.087 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376165080942 mono_ns=25376147440132
+12-31 02:32:37.199 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376276185834 mono_ns=25376258542278
+12-31 02:32:37.310 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376387290756 mono_ns=25376369741404
+12-31 02:32:37.421 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376498395647 mono_ns=25376480849384
+12-31 02:32:37.532 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376609494163 mono_ns=25376591830905
+12-31 02:32:37.560 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=360 PTS=48333333 predicted_ns=25376637270360 eye_order=-1,-1
+12-31 02:32:37.643 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376720599085 mono_ns=25376703229354
+12-31 02:32:37.754 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376831703974 mono_ns=25376814361709
+12-31 02:32:37.865 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25376942808813 mono_ns=25376925519168
+12-31 02:32:37.977 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377053913771 mono_ns=25377036651210
+12-31 02:32:38.088 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377165018746 mono_ns=25377147730961
+12-31 02:32:38.199 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377276123653 mono_ns=25377258903680
+12-31 02:32:38.310 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377387228561 mono_ns=25377369926712
+12-31 02:32:38.393 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=420 PTS=48333333 predicted_ns=25377470557269 eye_order=-1,-1
+12-31 02:32:38.421 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377498333467 mono_ns=25377481161098
+12-31 02:32:38.532 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377609436204 mono_ns=25377592090015
+12-31 02:32:38.643 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377720541093 mono_ns=25377703198568
+12-31 02:32:38.754 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377831646090 mono_ns=25377814435558
+12-31 02:32:38.865 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25377942750993 mono_ns=25377925429007
+12-31 02:32:38.976 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378053855900 mono_ns=25378036500268
+12-31 02:32:39.088 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378164960807 mono_ns=25378147590904
+12-31 02:32:39.199 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378276065698 mono_ns=25378258891696
+12-31 02:32:39.226 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=480 PTS=48333333 predicted_ns=25378303841966 eye_order=-1,-1
+12-31 02:32:39.310 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378387170673 mono_ns=25378369848999
+12-31 02:32:39.421 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378498275583 mono_ns=25378481024583
+12-31 02:32:39.532 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378609382625 mono_ns=25378591972511
+12-31 02:32:39.643 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378720487550 mono_ns=25378702979397
+12-31 02:32:39.754 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378831592420 mono_ns=25378814117793
+12-31 02:32:39.865 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25378942697416 mono_ns=25378925194940
+12-31 02:32:39.976 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25379053802372 mono_ns=25379036424795
+12-31 02:32:40.060 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=540 PTS=48333333 predicted_ns=25379137130958 eye_order=-1,-1
+12-31 02:32:40.088 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25379164907300 mono_ns=25379147538243
+12-31 02:32:40.198 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25379276012134 mono_ns=25379258471535
+12-31 02:32:40.310 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25379387117025 mono_ns=25379369743838
+12-31 02:32:40.421 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25379498221929 mono_ns=25379480954110
+12-31 02:32:40.532 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25379609326907 mono_ns=25379592044381
+12-31 02:32:40.643 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=1 source=paused played=73791 written=83520 xruns=0 predicted_ns=25379720431814 mono_ns=25379703014132
+12-31 02:32:40.660 17182 17204 I GalleryXR: paused=0 position_us=48333333
+12-31 02:32:40.660 17182 17204 I GalleryXR: AV clock_us=48337312 pts_us=48333333 paused=0 source=priming played=73791 written=87360 xruns=0 predicted_ns=25379734320014 mono_ns=25379717929446
+12-31 02:32:40.768 17182 17204 I GalleryXR: AV clock_us=48559875 pts_us=48533333 paused=0 source=timestamp played=84474 written=95040 xruns=0 predicted_ns=25379845424920 mono_ns=25379828104509
+12-31 02:32:40.879 17182 17204 I GalleryXR: AV clock_us=48656645 pts_us=48633333 paused=0 source=timestamp played=89119 written=98880 xruns=0 predicted_ns=25379956529756 mono_ns=25379938677853
+12-31 02:32:40.893 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=600 PTS=48666666 predicted_ns=25379970417880 eye_order=-1,-1
+12-31 02:32:40.990 17182 17204 I GalleryXR: AV clock_us=48766895 pts_us=48766666 paused=0 source=timestamp played=94411 written=104640 xruns=0 predicted_ns=25380067634661 mono_ns=25380048933697
+12-31 02:32:41.100 17182 17204 I GalleryXR: AImage=60 pts_us=48866666 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:41.101 17182 17204 I GalleryXR: AV clock_us=48878062 pts_us=48866666 paused=0 source=timestamp played=99747 written=110400 xruns=0 predicted_ns=25380178739551 mono_ns=25380160113761
+12-31 02:32:41.212 17182 17204 I GalleryXR: AV clock_us=48989645 pts_us=48966666 paused=0 source=timestamp played=105103 written=116160 xruns=0 predicted_ns=25380289844529 mono_ns=25380271667105
+12-31 02:32:41.321 17182 17204 I GalleryXR: AV clock_us=49099166 pts_us=49066666 paused=0 source=timestamp played=110360 written=120000 xruns=0 predicted_ns=25380400949436 mono_ns=25380381212012
+12-31 02:32:41.435 17182 17204 I GalleryXR: AV clock_us=49212666 pts_us=49200000 paused=0 source=timestamp played=115808 written=125760 xruns=0 predicted_ns=25380512054343 mono_ns=25380494705825
+12-31 02:32:41.546 17182 17204 I GalleryXR: AV clock_us=49323562 pts_us=49300000 paused=0 source=timestamp played=121131 written=131520 xruns=0 predicted_ns=25380623157097 mono_ns=25380605614430
+12-31 02:32:41.655 17182 17204 I GalleryXR: AV clock_us=49433083 pts_us=49400000 paused=0 source=timestamp played=126388 written=137280 xruns=0 predicted_ns=25380734261985 mono_ns=25380715140118
+12-31 02:32:41.726 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=660 PTS=49500000 predicted_ns=25380803702650 eye_order=-1,-1
+12-31 02:32:41.771 17182 17204 I GalleryXR: AV clock_us=49545729 pts_us=49533333 paused=0 source=timestamp played=131795 written=143040 xruns=0 predicted_ns=25380845366891 mono_ns=25380827733619
+12-31 02:32:41.879 17182 17204 I GalleryXR: AV clock_us=49656729 pts_us=49633333 paused=0 source=timestamp played=137123 written=146880 xruns=0 predicted_ns=25380956471866 mono_ns=25380938734776
+12-31 02:32:41.992 17182 17204 I GalleryXR: AV clock_us=49769604 pts_us=49766666 paused=0 source=timestamp played=142541 written=152640 xruns=0 predicted_ns=25381067576773 mono_ns=25381051608120
+12-31 02:32:42.100 17182 17204 I GalleryXR: AImage=90 pts_us=49866666 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:42.103 17182 17204 I GalleryXR: AV clock_us=49878041 pts_us=49866666 paused=0 source=timestamp played=147746 written=158400 xruns=0 predicted_ns=25381178681680 mono_ns=25381160072662
+12-31 02:32:42.155 17182 17204 I GalleryXR: Audio reset
+12-31 02:32:42.163 17182 17204 I GalleryXR: seek request_us=0 sync_us=0
+12-31 02:32:42.256 17182 17204 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=0
+12-31 02:32:42.267 17182 17204 I GalleryXR: AV clock_us=0 pts_us=0 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=25381317562839 mono_ns=25381323816637
+12-31 02:32:42.275 17182 17204 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-31 02:32:42.357 17182 17204 I GalleryXR: AV clock_us=31395 pts_us=0 paused=0 source=timestamp played=1507 written=8640 xruns=0 predicted_ns=25381442555873 mono_ns=25381417410188
+12-31 02:32:42.470 17182 17204 I GalleryXR: AV clock_us=88041 pts_us=66666 paused=0 source=timestamp played=4226 written=14400 xruns=0 predicted_ns=25381553661448 mono_ns=25381530056397
+12-31 02:32:42.565 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=720 PTS=166666 predicted_ns=25381650877544 eye_order=-1,-1
+12-31 02:32:42.578 17182 17204 I GalleryXR: AV clock_us=195916 pts_us=166666 paused=0 source=timestamp played=9404 written=20160 xruns=0 predicted_ns=25381664766332 mono_ns=25381637947137
+12-31 02:32:42.691 17182 17204 I GalleryXR: AV clock_us=308125 pts_us=300000 paused=0 source=timestamp played=14790 written=25920 xruns=0 predicted_ns=25381775871315 mono_ns=25381750149596
+12-31 02:32:42.808 17182 17204 I GalleryXR: AV clock_us=426145 pts_us=400000 paused=0 source=timestamp played=20455 written=31680 xruns=0 predicted_ns=25381886975484 mono_ns=25381868206379
+12-31 02:32:42.922 17182 17204 I GalleryXR: AV clock_us=538458 pts_us=533333 paused=0 source=timestamp played=25846 written=35520 xruns=0 predicted_ns=25381998080463 mono_ns=25381980487484
+12-31 02:32:43.031 17182 17204 I GalleryXR: AV clock_us=649375 pts_us=633333 paused=0 source=timestamp played=31170 written=41280 xruns=0 predicted_ns=25382109185366 mono_ns=25382091402547
+12-31 02:32:43.141 17182 17204 I GalleryXR: AV clock_us=759250 pts_us=733333 paused=0 source=timestamp played=36444 written=47040 xruns=0 predicted_ns=25382220290277 mono_ns=25382201274433
+12-31 02:32:43.255 17182 17204 I GalleryXR: AV clock_us=872062 pts_us=866666 paused=0 source=timestamp played=41859 written=52800 xruns=0 predicted_ns=25382331395183 mono_ns=25382314086267
+12-31 02:32:43.316 17182 17204 I GalleryXR: AImage=120 pts_us=933333 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:43.363 17182 17204 I GalleryXR: AV clock_us=981208 pts_us=966666 paused=0 source=timestamp played=47098 written=56640 xruns=0 predicted_ns=25382442500071 mono_ns=25382423213882
+12-31 02:32:43.406 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=780 PTS=1000000 predicted_ns=25382484164466 eye_order=-1,-1
+12-31 02:32:43.475 17182 17204 I GalleryXR: AV clock_us=1092687 pts_us=1066666 paused=0 source=timestamp played=52449 written=62400 xruns=0 predicted_ns=25382553605046 mono_ns=25382534718528
+12-31 02:32:43.587 17182 17204 I GalleryXR: AV clock_us=1204145 pts_us=1200000 paused=0 source=timestamp played=57799 written=68160 xruns=0 predicted_ns=25382664707799 mono_ns=25382646162967
+12-31 02:32:43.699 17182 17204 I GalleryXR: AV clock_us=1316895 pts_us=1300000 paused=0 source=timestamp played=63211 written=73920 xruns=0 predicted_ns=25382775812706 mono_ns=25382758951884
+12-31 02:32:43.810 17182 17204 I GalleryXR: AV clock_us=1427500 pts_us=1400000 paused=0 source=timestamp played=68520 written=79680 xruns=0 predicted_ns=25382886917616 mono_ns=25382869548614
+12-31 02:32:43.921 17182 17204 I GalleryXR: AV clock_us=1537812 pts_us=1533333 paused=0 source=timestamp played=73815 written=83520 xruns=0 predicted_ns=25382998022485 mono_ns=25382979847114
+12-31 02:32:44.033 17182 17204 I GalleryXR: AV clock_us=1650833 pts_us=1633333 paused=0 source=timestamp played=79240 written=89280 xruns=0 predicted_ns=25383109127551 mono_ns=25383092886240
+12-31 02:32:44.144 17182 17204 I GalleryXR: AV clock_us=1762375 pts_us=1733333 paused=0 source=timestamp played=84594 written=95040 xruns=0 predicted_ns=25383220232385 mono_ns=25383204442137
+12-31 02:32:44.240 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=840 PTS=1833333 predicted_ns=25383317449166 eye_order=-1,-1
+12-31 02:32:44.255 17182 17204 I GalleryXR: AV clock_us=1872020 pts_us=1866666 paused=0 source=timestamp played=89857 written=100800 xruns=0 predicted_ns=25383331337363 mono_ns=25383314077669
+12-31 02:32:44.322 17182 17204 I GalleryXR: AImage=150 pts_us=1933333 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:44.365 17182 17204 I GalleryXR: AV clock_us=1982520 pts_us=1966666 paused=0 source=timestamp played=95161 written=104640 xruns=0 predicted_ns=25383442442203 mono_ns=25383424559867
+12-31 02:32:44.476 17182 17204 I GalleryXR: AV clock_us=2094145 pts_us=2066666 paused=0 source=timestamp played=100519 written=110400 xruns=0 predicted_ns=25383553547158 mono_ns=25383536247639
+12-31 02:32:44.586 17182 17204 I GalleryXR: AV clock_us=2203208 pts_us=2200000 paused=0 source=timestamp played=105754 written=116160 xruns=0 predicted_ns=25383664649841 mono_ns=25383645239420
+12-31 02:32:44.698 17182 17204 I GalleryXR: AV clock_us=2316437 pts_us=2300000 paused=0 source=timestamp played=111189 written=121920 xruns=0 predicted_ns=25383775754816 mono_ns=25383758488546
+12-31 02:32:44.807 17182 17204 I GalleryXR: AV clock_us=2424687 pts_us=2400000 paused=0 source=timestamp played=116385 written=127680 xruns=0 predicted_ns=25383886859727 mono_ns=25383866718192
+12-31 02:32:44.919 17182 17204 I GalleryXR: AV clock_us=2535354 pts_us=2533333 paused=0 source=timestamp played=121697 written=131520 xruns=0 predicted_ns=25383997964633 mono_ns=25383977388620
+12-31 02:32:45.032 17182 17204 I GalleryXR: AV clock_us=2649416 pts_us=2633333 paused=0 source=timestamp played=127172 written=137280 xruns=0 predicted_ns=25384109069521 mono_ns=25384091457069
+12-31 02:32:45.070 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=900 PTS=2666666 predicted_ns=25384150733900 eye_order=-1,-1
+12-31 02:32:45.143 17182 17204 I GalleryXR: AV clock_us=2761041 pts_us=2733333 paused=0 source=timestamp played=132530 written=143040 xruns=0 predicted_ns=25384220174428 mono_ns=25384203065101
+12-31 02:32:45.254 17182 17204 I GalleryXR: AV clock_us=2871333 pts_us=2866666 paused=0 source=timestamp played=137824 written=148800 xruns=0 predicted_ns=25384331279406 mono_ns=25384313374122
+12-31 02:32:45.323 17182 17204 I GalleryXR: AImage=180 pts_us=2933333 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:45.364 17182 17204 I GalleryXR: AV clock_us=2982437 pts_us=2966666 paused=0 source=timestamp played=143157 written=152640 xruns=0 predicted_ns=25384442384309 mono_ns=25384424482988
+12-31 02:32:45.476 17182 17204 I GalleryXR: AV clock_us=3093750 pts_us=3066666 paused=0 source=timestamp played=148500 written=158400 xruns=0 predicted_ns=25384553489216 mono_ns=25384535801540
+12-31 02:32:45.591 17182 17204 I GalleryXR: AV clock_us=3206520 pts_us=3200000 paused=0 source=timestamp played=153913 written=164160 xruns=0 predicted_ns=25384664594127 mono_ns=25384648553479
+12-31 02:32:45.697 17182 17204 I GalleryXR: AV clock_us=3314979 pts_us=3300000 paused=0 source=timestamp played=159119 written=169920 xruns=0 predicted_ns=25384775699014 mono_ns=25384757016510
+12-31 02:32:45.810 17182 17204 I GalleryXR: AV clock_us=3427500 pts_us=3400000 paused=0 source=timestamp played=164520 written=175680 xruns=0 predicted_ns=25384886803989 mono_ns=25384869524230
+12-31 02:32:45.906 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=960 PTS=3500000 predicted_ns=25384984020773 eye_order=-1,-1
+12-31 02:32:45.919 17182 17204 I GalleryXR: AV clock_us=3535854 pts_us=3533333 paused=0 source=timestamp played=169721 written=179520 xruns=0 predicted_ns=25384997908896 mono_ns=25384977902366
+12-31 02:32:46.031 17182 17204 I GalleryXR: AV clock_us=3649083 pts_us=3633333 paused=0 source=timestamp played=175156 written=185280 xruns=0 predicted_ns=25385109013803 mono_ns=25385091127533
+12-31 02:32:46.141 17182 17204 I GalleryXR: AV clock_us=3759062 pts_us=3733333 paused=0 source=timestamp played=180435 written=191040 xruns=0 predicted_ns=25385220118781 mono_ns=25385201130252
+12-31 02:32:46.254 17182 17204 I GalleryXR: AV clock_us=3869604 pts_us=3866666 paused=0 source=timestamp played=185741 written=196800 xruns=0 predicted_ns=25385331223601 mono_ns=25385311679743
+12-31 02:32:46.321 17182 17204 I GalleryXR: AImage=210 pts_us=3933333 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:46.365 17182 17204 I GalleryXR: AV clock_us=3981020 pts_us=3966666 paused=0 source=timestamp played=191089 written=200640 xruns=0 predicted_ns=25385442328508 mono_ns=25385423048816
+12-31 02:32:46.476 17182 17204 I GalleryXR: AV clock_us=4093750 pts_us=4066666 paused=0 source=timestamp played=196500 written=206400 xruns=0 predicted_ns=25385553433483 mono_ns=25385535805077
+12-31 02:32:46.590 17182 17204 I GalleryXR: AV clock_us=4207520 pts_us=4200000 paused=0 source=timestamp played=201961 written=212160 xruns=0 predicted_ns=25385664538390 mono_ns=25385649615141
+12-31 02:32:46.697 17182 17204 I GalleryXR: AV clock_us=4315291 pts_us=4300000 paused=0 source=timestamp played=207134 written=217920 xruns=0 predicted_ns=25385775643297 mono_ns=25385757336662
+12-31 02:32:46.739 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1020 PTS=4333333 predicted_ns=25385817307679 eye_order=-1,-1
+12-31 02:32:46.808 17182 17204 I GalleryXR: AV clock_us=4426166 pts_us=4400000 paused=0 source=timestamp played=212456 written=223680 xruns=0 predicted_ns=25385886748207 mono_ns=25385868203860
+12-31 02:32:46.920 17182 17204 I GalleryXR: AV clock_us=4537270 pts_us=4533333 paused=0 source=timestamp played=217789 written=227520 xruns=0 predicted_ns=25385997853233 mono_ns=25385979309601
+12-31 02:32:47.033 17182 17204 I GalleryXR: AV clock_us=4651062 pts_us=4633333 paused=0 source=timestamp played=223251 written=233280 xruns=0 predicted_ns=25386108958073 mono_ns=25386093131904
+12-31 02:32:47.142 17182 17204 I GalleryXR: AV clock_us=4759875 pts_us=4733333 paused=0 source=timestamp played=228474 written=239040 xruns=0 predicted_ns=25386220062976 mono_ns=25386201919779
+12-31 02:32:47.254 17182 17204 I GalleryXR: AV clock_us=4871083 pts_us=4866666 paused=0 source=timestamp played=233812 written=244800 xruns=0 predicted_ns=25386331167886 mono_ns=25386313133436
+12-31 02:32:47.321 17182 17204 I GalleryXR: AImage=240 pts_us=4933333 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:47.364 17182 17204 I GalleryXR: AV clock_us=4982312 pts_us=4966666 paused=0 source=timestamp played=239151 written=248640 xruns=0 predicted_ns=25386442272790 mono_ns=25386424378551
+12-31 02:32:47.474 17182 17204 I GalleryXR: AV clock_us=5091875 pts_us=5066666 paused=0 source=timestamp played=244410 written=254400 xruns=0 predicted_ns=25386553377681 mono_ns=25386533917677
+12-31 02:32:47.572 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1080 PTS=5166666 predicted_ns=25386650594533 eye_order=-1,-1
+12-31 02:32:47.584 17182 17204 I GalleryXR: AV clock_us=5201645 pts_us=5200000 paused=0 source=timestamp played=249679 written=260160 xruns=0 predicted_ns=25386664478348 mono_ns=25386643673573
+12-31 02:32:47.697 17182 17204 I GalleryXR: AV clock_us=5314291 pts_us=5300000 paused=0 source=timestamp played=255086 written=265920 xruns=0 predicted_ns=25386775583255 mono_ns=25386756329470
+12-31 02:32:47.806 17182 17204 I GalleryXR: AV clock_us=5424291 pts_us=5400000 paused=0 source=timestamp played=260366 written=269760 xruns=0 predicted_ns=25386886688161 mono_ns=25386866344533
+12-31 02:32:47.919 17182 17204 I GalleryXR: AV clock_us=5536604 pts_us=5533333 paused=0 source=timestamp played=265757 written=275520 xruns=0 predicted_ns=25386997793071 mono_ns=25386978637304
+12-31 02:32:48.033 17182 17204 I GalleryXR: AV clock_us=5650750 pts_us=5633333 paused=0 source=timestamp played=271236 written=281280 xruns=0 predicted_ns=25387108897975 mono_ns=25387092777837
+12-31 02:32:48.144 17182 17204 I GalleryXR: AV clock_us=5762166 pts_us=5733333 paused=0 source=timestamp played=276584 written=287040 xruns=0 predicted_ns=25387220002868 mono_ns=25387204229202
+12-31 02:32:48.256 17182 17204 I GalleryXR: AV clock_us=5871333 pts_us=5866666 paused=0 source=timestamp played=281824 written=292800 xruns=0 predicted_ns=25387331107841 mono_ns=25387313390567
+12-31 02:32:48.322 17182 17204 I GalleryXR: AImage=270 pts_us=5933333 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:48.364 17182 17204 I GalleryXR: AV clock_us=5981937 pts_us=5966666 paused=0 source=timestamp played=287133 written=296640 xruns=0 predicted_ns=25387442212751 mono_ns=25387423985005
+12-31 02:32:48.406 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1140 PTS=6000000 predicted_ns=25387483877061 eye_order=-1,-1
+12-31 02:32:48.475 17182 17204 I GalleryXR: AV clock_us=6093208 pts_us=6066666 paused=0 source=timestamp played=292474 written=302400 xruns=0 predicted_ns=25387553317655 mono_ns=25387535244599
+12-31 02:32:48.587 17182 17204 I GalleryXR: AV clock_us=6203562 pts_us=6200000 paused=0 source=timestamp played=297771 written=308160 xruns=0 predicted_ns=25387664422562 mono_ns=25387645591954
+12-31 02:32:48.696 17182 17204 I GalleryXR: AV clock_us=6314395 pts_us=6300000 paused=0 source=timestamp played=303091 written=313920 xruns=0 predicted_ns=25387775529607 mono_ns=25387756452851
+12-31 02:32:48.809 17182 17204 I GalleryXR: AV clock_us=6427312 pts_us=6400000 paused=0 source=timestamp played=308511 written=319680 xruns=0 predicted_ns=25387886634582 mono_ns=25387869358227
+12-31 02:32:48.921 17182 17204 I GalleryXR: AV clock_us=6536625 pts_us=6533333 paused=0 source=timestamp played=313758 written=323520 xruns=0 predicted_ns=25387997739562 mono_ns=25387978725633
+12-31 02:32:49.031 17182 17204 I GalleryXR: AV clock_us=6647958 pts_us=6633333 paused=0 source=timestamp played=319102 written=329280 xruns=0 predicted_ns=25388108844399 mono_ns=25388090017571
+12-31 02:32:49.143 17182 17204 I GalleryXR: AV clock_us=6761020 pts_us=6733333 paused=0 source=timestamp played=324529 written=335040 xruns=0 predicted_ns=25388219949372 mono_ns=25388203078416
+12-31 02:32:49.238 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1200 PTS=6833333 predicted_ns=25388317166205 eye_order=-1,-1
+12-31 02:32:49.253 17182 17204 I GalleryXR: AV clock_us=6869958 pts_us=6866666 paused=0 source=timestamp played=329758 written=340800 xruns=0 predicted_ns=25388331054176 mono_ns=25388312001969
+12-31 02:32:49.322 17182 17204 I GalleryXR: AImage=300 pts_us=6933333 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:49.364 17182 17204 I GalleryXR: AV clock_us=6982291 pts_us=6966666 paused=0 source=timestamp played=335150 written=344640 xruns=0 predicted_ns=25388442159172 mono_ns=25388424396563
+12-31 02:32:49.475 17182 17204 I GalleryXR: AV clock_us=7093375 pts_us=7066666 paused=0 source=timestamp played=340482 written=350400 xruns=0 predicted_ns=25388553264079 mono_ns=25388535404335
+12-31 02:32:49.590 17182 17204 I GalleryXR: AV clock_us=7205958 pts_us=7200000 paused=0 source=timestamp played=345886 written=356160 xruns=0 predicted_ns=25388664368982 mono_ns=25388648014814
+12-31 02:32:49.697 17182 17204 I GalleryXR: AV clock_us=7314812 pts_us=7300000 paused=0 source=timestamp played=351111 written=361920 xruns=0 predicted_ns=25388775473893 mono_ns=25388756854148
+12-31 02:32:49.809 17182 17204 I GalleryXR: AV clock_us=7427125 pts_us=7400000 paused=0 source=timestamp played=356502 written=367680 xruns=0 predicted_ns=25388886578780 mono_ns=25388869165722
+12-31 02:32:49.919 17182 17204 I GalleryXR: AV clock_us=7535770 pts_us=7533333 paused=0 source=timestamp played=361717 written=371520 xruns=0 predicted_ns=25388997683687 mono_ns=25388977807191
+12-31 02:32:50.030 17182 17204 I GalleryXR: AV clock_us=7648020 pts_us=7633333 paused=0 source=timestamp played=367105 written=377280 xruns=0 predicted_ns=25389108788646 mono_ns=25389090061994
+12-31 02:32:50.073 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1260 PTS=7666666 predicted_ns=25389150452899 eye_order=-1,-1
+12-31 02:32:50.140 17182 17204 I GalleryXR: AV clock_us=7757895 pts_us=7733333 paused=0 source=timestamp played=372379 written=383040 xruns=0 predicted_ns=25389219893553 mono_ns=25389199936172
+12-31 02:32:50.253 17182 17204 I GalleryXR: AV clock_us=7869833 pts_us=7866666 paused=0 source=timestamp played=377752 written=388800 xruns=0 predicted_ns=25389330998476 mono_ns=25389311880401
+12-31 02:32:50.319 17182 17204 I GalleryXR: AImage=330 pts_us=7933333 fence=acquireNextImage crop=0,0 960x540
+12-31 02:32:50.362 17182 17204 I GalleryXR: AV clock_us=7980187 pts_us=7966666 paused=0 source=timestamp played=383049 written=392640 xruns=0 predicted_ns=25389442103386 mono_ns=25389422215569
+12-31 02:32:50.474 17182 17204 I GalleryXR: AV clock_us=8091500 pts_us=8066666 paused=0 source=timestamp played=388392 written=398400 xruns=0 predicted_ns=25389553208274 mono_ns=25389533559226
+12-31 02:32:50.585 17182 17204 I GalleryXR: AV clock_us=8202250 pts_us=8200000 paused=0 source=timestamp played=393708 written=404160 xruns=0 predicted_ns=25389664313252 mono_ns=25389644267674
+12-31 02:32:50.598 17182 17204 I LookXR  : look_xr::shared::app::controls: Back
+12-31 02:32:50.598 17182 17204 I LookXR  : look_xr::shared::platform: Video terminal Stopped
+12-31 02:32:50.604 17182 17204 I GalleryXR: Audio close
+12-31 02:32:50.616 17182 17204 I GalleryXR: close imported=338 rendered=1297 decoded=367 dropped=3 preroll=24
+12-31 02:32:50.616 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=6 pts_us=46800000
+12-31 02:32:50.616 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=6 pts_us=7800000
+12-31 02:32:50.617 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:51.879 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:52.143 17182 17204 I LookXR  : look_xr::shared::grid: Hit x=404.1 y=720.2 index=2 path=/sdcard/!LookM19-a793-0/Media/2.mp4 grip=false
+12-31 02:32:52.143 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail click index=2 sample=6 pts_us=7800000
+12-31 02:32:52.143 17182 17204 I LookXR  : look_xr::shared::platform: Video open /sdcard/!LookM19-a793-0/Media/2.mp4
+12-31 02:32:52.143 17182 17204 I GalleryXR: open mono_ns=25391203498142
+12-31 02:32:52.154 17182 17204 I GalleryXR: track standard=0 primaries=0 range=0 transfer=0
+12-31 02:32:52.165 17182 17204 I GalleryXR: MediaCodec=c2.qti.avc.decoder hardware=1 video/avc 1024x512 duration_us=12000000 profile=8 level=512 fps=30.000
+12-31 02:32:52.180 17182 17204 I GalleryXR: seek request_us=7800000 sync_us=7000000
+12-31 02:32:52.272 17182 17204 I GalleryXR: buffer format=0x7fa30c06 bits=8 width=1024 height=512 stride=1024 bytes=802816 standard=1 range=2
+12-31 02:32:52.272 17182 17204 I GalleryXR: color primaries=1 transfer=3 peak=1000 output=SDR
+12-31 02:32:52.310 17182 17204 I GalleryXR: AImage=1 pts_us=7800000 fence=acquireNextImage crop=0,0 1024x512
+12-31 02:32:52.310 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=1 PTS=7800000 predicted_ns=25391358662357 eye_order=-1,-1
+12-31 02:32:52.325 17182 17204 I GalleryXR: Audio codec=c2.android.aac.decoder mime=audio/mp4a-latm origin_us=7800000
+12-31 02:32:52.333 17182 17204 I GalleryXR: AV clock_us=7800000 pts_us=7800000 paused=0 source=priming played=0 written=0 xruns=0 predicted_ns=25391400326028 mono_ns=25391390791077
+12-31 02:32:52.341 17182 17204 I GalleryXR: AAudio rate=48000 channels=2 encoding=2 device=1 capacity=4800
+12-31 02:32:52.410 17182 17204 I GalleryXR: AV clock_us=7829791 pts_us=7800000 paused=0 source=timestamp played=1430 written=8640 xruns=0 predicted_ns=25391511431674 mono_ns=25391469852700
+12-31 02:32:52.493 17182 17204 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-31 02:32:52.493 17182 17204 I LookXR  : look_xr::shared::xr_backend: Window immersive slot=0 focus=0 center=[1.1325654, 0.43494758, -1.4661566] rotation=[0.1052232, -0.32078803, 0.028922904, 0.9408436] width=2.4 curve=0 immersive=true
+12-31 02:32:52.517 17182 17204 I GalleryXR: AV clock_us=7855395 pts_us=7833333 paused=0 source=timestamp played=2659 written=12480 xruns=0 predicted_ns=25391622535917 mono_ns=25391577491565
+12-31 02:32:52.635 17182 17204 I GalleryXR: AV clock_us=7969583 pts_us=7966666 paused=0 source=timestamp played=8140 written=18240 xruns=0 predicted_ns=25391733641488 mono_ns=25391691619805
+12-31 02:32:52.757 17182 17204 I GalleryXR: AV clock_us=8095041 pts_us=8066666 paused=0 source=timestamp played=14162 written=24000 xruns=0 predicted_ns=25391844743576 mono_ns=25391817096172
+12-31 02:32:52.877 17182 17204 I GalleryXR: AV clock_us=8213625 pts_us=8200000 paused=0 source=timestamp played=19854 written=29760 xruns=0 predicted_ns=25391955847815 mono_ns=25391935687694
+12-31 02:32:52.985 17182 17204 I GalleryXR: AV clock_us=8323312 pts_us=8300000 paused=0 source=timestamp played=25119 written=35520 xruns=0 predicted_ns=25392066952759 mono_ns=25392045367705
+12-31 02:32:53.096 17182 17204 I GalleryXR: AV clock_us=8433375 pts_us=8433333 paused=0 source=timestamp played=30402 written=41280 xruns=0 predicted_ns=25392178031815 mono_ns=25392155406101
+12-31 02:32:53.125 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=60 PTS=8433333 predicted_ns=25392205804799 eye_order=0,1
+12-31 02:32:53.211 17182 17204 I GalleryXR: AV clock_us=8546708 pts_us=8533333 paused=0 source=timestamp played=35842 written=47040 xruns=0 predicted_ns=25392289120583 mono_ns=25392268741113
+12-31 02:32:53.320 17182 17204 I GalleryXR: AV clock_us=8657666 pts_us=8633333 paused=0 source=timestamp played=41168 written=50880 xruns=0 predicted_ns=25392400215866 mono_ns=25392379704405
+12-31 02:32:53.429 17182 17204 I GalleryXR: AImage=30 pts_us=8766666 fence=acquireNextImage crop=0,0 1024x512
+12-31 02:32:53.430 17182 17204 I GalleryXR: AV clock_us=8766833 pts_us=8766666 paused=0 source=timestamp played=46408 written=56640 xruns=0 predicted_ns=25392511315384 mono_ns=25392488883166
+12-31 02:32:53.543 17182 17204 I GalleryXR: AV clock_us=8879479 pts_us=8866666 paused=0 source=timestamp played=51815 written=62400 xruns=0 predicted_ns=25392622420276 mono_ns=25392601518333
+12-31 02:32:53.653 17182 17204 I GalleryXR: AV clock_us=8990750 pts_us=8966666 paused=0 source=timestamp played=57156 written=68160 xruns=0 predicted_ns=25392733525183 mono_ns=25392712782667
+12-31 02:32:53.764 17182 17204 I GalleryXR: AV clock_us=9101104 pts_us=9100000 paused=0 source=timestamp played=62453 written=72000 xruns=0 predicted_ns=25392844636552 mono_ns=25392823141793
+12-31 02:32:53.876 17182 17204 I GalleryXR: AV clock_us=9213666 pts_us=9200000 paused=0 source=timestamp played=67856 written=77760 xruns=0 predicted_ns=25392955757636 mono_ns=25392935704617
+12-31 02:32:53.959 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=120 PTS=9266666 predicted_ns=25393039097091 eye_order=0,1
+12-31 02:32:53.987 17182 17204 I GalleryXR: AV clock_us=9324937 pts_us=9300000 paused=0 source=timestamp played=73197 written=83520 xruns=0 predicted_ns=25393066876524 mono_ns=25393046984680
+12-31 02:32:54.100 17182 17204 I GalleryXR: AV clock_us=9436729 pts_us=9433333 paused=0 source=timestamp played=78563 written=89280 xruns=0 predicted_ns=25393177988970 mono_ns=25393158778389
+12-31 02:32:54.209 17182 17204 I GalleryXR: AV clock_us=9546145 pts_us=9533333 paused=0 source=timestamp played=83815 written=95040 xruns=0 predicted_ns=25393289098170 mono_ns=25393268172983
+12-31 02:32:54.320 17182 17204 I GalleryXR: AV clock_us=9658145 pts_us=9633333 paused=0 source=timestamp played=89191 written=98880 xruns=0 predicted_ns=25393400205302 mono_ns=25393380183723
+12-31 02:32:54.431 17182 17204 I GalleryXR: AImage=60 pts_us=9766666 fence=acquireNextImage crop=0,0 1024x512
+12-31 02:32:54.431 17182 17204 I GalleryXR: AV clock_us=9768520 pts_us=9766666 paused=0 source=timestamp played=94489 written=104640 xruns=0 predicted_ns=25393511310209 mono_ns=25393490554255
+12-31 02:32:54.543 17182 17204 I GalleryXR: AV clock_us=9880291 pts_us=9866666 paused=0 source=timestamp played=99854 written=110400 xruns=0 predicted_ns=25393622416189 mono_ns=25393602335777
+12-31 02:32:54.654 17182 17204 I GalleryXR: AV clock_us=9992020 pts_us=9966666 paused=0 source=timestamp played=105217 written=116160 xruns=0 predicted_ns=25393733521171 mono_ns=25393714067819
+12-31 02:32:54.761 17182 17204 I GalleryXR: AV clock_us=10099125 pts_us=10066666 paused=0 source=timestamp played=110358 written=120000 xruns=0 predicted_ns=25393844623834 mono_ns=25393821154236
+12-31 02:32:54.792 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=180 PTS=10100000 predicted_ns=25393872400101 eye_order=0,1
+12-31 02:32:54.876 17182 17204 I GalleryXR: AV clock_us=10212812 pts_us=10200000 paused=0 source=timestamp played=115815 written=125760 xruns=0 predicted_ns=25393955728810 mono_ns=25393934838622
+12-31 02:32:54.987 17182 17204 I GalleryXR: AV clock_us=10324437 pts_us=10300000 paused=0 source=timestamp played=121173 written=131520 xruns=0 predicted_ns=25394066833714 mono_ns=25394046493321
+12-31 02:32:55.095 17182 17204 I GalleryXR: AV clock_us=10433312 pts_us=10400000 paused=0 source=timestamp played=126399 written=137280 xruns=0 predicted_ns=25394177938621 mono_ns=25394155362030
+12-31 02:32:55.210 17182 17204 I GalleryXR: AV clock_us=10545645 pts_us=10533333 paused=0 source=timestamp played=131791 written=143040 xruns=0 predicted_ns=25394289043530 mono_ns=25394267684541
+12-31 02:32:55.320 17182 17204 I GalleryXR: AV clock_us=10658333 pts_us=10633333 paused=0 source=timestamp played=137200 written=146880 xruns=0 predicted_ns=25394400148401 mono_ns=25394380373354
+12-31 02:32:55.433 17182 17204 I GalleryXR: AImage=90 pts_us=10766666 fence=acquireNextImage crop=0,0 1024x512
+12-31 02:32:55.436 17182 17204 I GalleryXR: AV clock_us=10770812 pts_us=10766666 paused=0 source=timestamp played=142599 written=152640 xruns=0 predicted_ns=25394511254402 mono_ns=25394492853938
+12-31 02:32:55.546 17182 17204 I GalleryXR: AV clock_us=10882333 pts_us=10866666 paused=0 source=timestamp played=147952 written=158400 xruns=0 predicted_ns=25394622359380 mono_ns=25394604366762
+12-31 02:32:55.627 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=240 PTS=10933333 predicted_ns=25394705688015 eye_order=0,1
+12-31 02:32:55.653 17182 17204 I GalleryXR: AV clock_us=10990500 pts_us=10966666 paused=0 source=timestamp played=153144 written=164160 xruns=0 predicted_ns=25394733464287 mono_ns=25394712550471
+12-31 02:32:55.765 17182 17204 I GalleryXR: AV clock_us=11101416 pts_us=11100000 paused=0 source=timestamp played=158468 written=168000 xruns=0 predicted_ns=25394844569194 mono_ns=25394823465430
+12-31 02:32:55.876 17182 17204 I GalleryXR: AV clock_us=11212770 pts_us=11200000 paused=0 source=timestamp played=163813 written=173760 xruns=0 predicted_ns=25394955674119 mono_ns=25394935220076
+12-31 02:32:55.986 17182 17204 I GalleryXR: AV clock_us=11323854 pts_us=11300000 paused=0 source=timestamp played=169145 written=179520 xruns=0 predicted_ns=25395066778989 mono_ns=25395045901025
+12-31 02:32:56.099 17182 17204 I GalleryXR: AV clock_us=11436354 pts_us=11433333 paused=0 source=timestamp played=174545 written=185280 xruns=0 predicted_ns=25395177879660 mono_ns=25395158401192
+12-31 02:32:56.210 17182 17204 I GalleryXR: AV clock_us=11546937 pts_us=11533333 paused=0 source=timestamp played=179853 written=191040 xruns=0 predicted_ns=25395288972719 mono_ns=25395268975526
+12-31 02:32:56.320 17182 17204 I GalleryXR: AV clock_us=11658104 pts_us=11633333 paused=0 source=timestamp played=185189 written=194880 xruns=0 predicted_ns=25395400062541 mono_ns=25395380148402
+12-31 02:32:56.431 17182 17204 I GalleryXR: AImage=120 pts_us=11766666 fence=acquireNextImage crop=0,0 1024x512
+12-31 02:32:56.432 17182 17204 I GalleryXR: AV clock_us=11768833 pts_us=11766666 paused=0 source=timestamp played=190504 written=200640 xruns=0 predicted_ns=25395511157754 mono_ns=25395490970392
+12-31 02:32:56.459 17182 17204 I GalleryXR: wgpu Vulkan AHB -> XR x2 frame=300 PTS=11766666 predicted_ns=25395538932931 eye_order=0,1
+12-31 02:32:56.543 17182 17204 I GalleryXR: AV clock_us=11880416 pts_us=11866666 paused=0 source=timestamp played=195860 written=202112 xruns=0 predicted_ns=25395622255105 mono_ns=25395602445924
+12-31 02:32:56.654 17182 17204 I GalleryXR: AV clock_us=11991770 pts_us=11966666 paused=0 source=timestamp played=201205 written=202112 xruns=1 predicted_ns=25395733356849 mono_ns=25395713804216
+12-31 02:32:56.681 17182 17204 I GalleryXR: Audio drained played=202112 written=202112
+12-31 02:32:56.686 17182 17204 I LookXR  : look_xr::shared::platform: Video terminal Ended
+12-31 02:32:56.686 17182 17204 I GalleryXR: Audio close
+12-31 02:32:56.698 17182 17204 I GalleryXR: close imported=126 rendered=315 decoded=150 dropped=0 preroll=24
+12-31 02:32:56.698 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=6 pts_us=46800000
+12-31 02:32:56.698 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=6 pts_us=7800000
+12-31 02:32:56.699 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:56.710 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:58.823 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:58.837 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=6 slot=0
+12-31 02:32:59.711 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=1 sample=7 pts_us=54000000
+12-31 02:32:59.712 17182 17204 I LookXR  : look_xr::shared::grid: Thumbnail show index=2 sample=7 pts_us=9000000
+12-31 02:32:59.712 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0/Media n=2 page=0 visible=3 selected=0 tree=false cached=21 bytes=36864000 budget=67108864 frame=7 slot=0
+12-31 02:33:02.614 17182 17204 I LookXR  : look_xr::shared::app::controls: Back
+12-31 02:33:02.615 17182 17204 I LookXR  : look_xr::shared::grid: Grid path=/sdcard/!LookM19-a793-0 n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=11059200 budget=67108864 frame=7 slot=0

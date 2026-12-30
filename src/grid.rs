@@ -691,6 +691,7 @@ impl Grid {
         #[cfg(target_os = "android")]
         let path = source::root()
             .filter(|_| !proxy.local)
+            .or_else(source::public)
             .map_or(path, Path::to_owned);
         let mut grid = Self {
             options: o,

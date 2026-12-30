@@ -1,0 +1,24 @@
+12-31 02:31:47.260 16868 16898 I LookXR  : look_xr::shared::grid: Grid static=false interval_ms=3000
+12-31 02:31:47.262 16868 16898 I LookXR  : look_xr::shared::source: Public storage available=false
+12-31 02:31:47.264 16868 16898 I LookXR  : xr_runtime::runtime: Starting Look
+12-31 02:31:47.378 16868 16898 I LookXR  : xr_runtime::gpu: Android video enabled: AHB, FOREIGN, samplerYcbcrConversion
+12-31 02:31:47.440 16868 16898 I LookXR  : xr_runtime::runtime: Session created
+12-31 02:31:47.440 16868 16898 I LookXR  : xr_runtime::hands: XR_EXT_hand_tracking=true supported=true XR_FB_hand_tracking_aim=true created=[true, true]
+12-31 02:31:47.440 16868 16898 I LookXR  : xr_runtime::passthrough: Passthrough extension=true supported=true
+12-31 02:31:47.449 16868 16898 I LookXR  : xr_runtime::runtime: Panels limit=2 cylinder=true (XR_KHR_composition_layer_cylinder)
+12-31 02:31:47.462 16868 16898 I LookXR  : look_xr::shared::platform: Browser slot=0 shared_device=true shared_queue=true
+12-31 02:31:47.462 16868 16898 I LookXR  : look_xr::shared::xr_backend: Windows limit=2 cylinder=true
+12-31 02:31:47.471 16868 16898 I LookXR  : xr_runtime::runtime: Session IDLE
+12-31 02:31:47.482 16868 16898 I LookXR  : xr_runtime::runtime: Session READY
+12-31 02:31:47.513 16868 16898 I LookXR  : look_xr::shared::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files entries=1
+12-31 02:31:47.514 16868 16898 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=67108864 frame=0 slot=0
+12-31 02:31:47.518 16868 16898 I LookXR  : xr_runtime::runtime: Session SYNCHRONIZED
+12-31 02:31:47.521 16868 16898 I LookXR  : xr_runtime::runtime: Session VISIBLE
+12-31 02:31:47.521 16868 16898 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-31 02:31:47.522 16868 16898 I LookXR  : look_xr::shared::gpu: Canvas texture uploaded 640x480
+12-31 02:31:47.523 16868 16898 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:31:47.527 16868 16898 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=0 active=Ok(false)
+12-31 02:31:47.527 16868 16898 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=1 active=Ok(false)
+12-31 02:31:49.877 16868 16898 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:31:50.077 16868 16898 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=true cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:31:50.078 16868 16898 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=true cached=1 bytes=1228800 budget=67108864 frame=0 slot=0

@@ -1,0 +1,53 @@
+12-31 02:33:34.485 18445 18467 I LookXR  : look_xr::shared::grid: Grid static=false interval_ms=3000
+12-31 02:33:34.487 18445 18467 I LookXR  : look_xr::shared::source: Public storage available=true
+12-31 02:33:34.531 18445 18467 I LookXR  : xr_runtime::runtime: Starting Look
+12-31 02:33:34.630 18445 18467 I LookXR  : xr_runtime::gpu: Android video enabled: AHB, FOREIGN, samplerYcbcrConversion
+12-31 02:33:34.692 18445 18467 I LookXR  : xr_runtime::runtime: Session created
+12-31 02:33:34.692 18445 18467 I LookXR  : xr_runtime::hands: XR_EXT_hand_tracking=true supported=true XR_FB_hand_tracking_aim=true created=[true, true]
+12-31 02:33:34.692 18445 18467 I LookXR  : xr_runtime::passthrough: Passthrough extension=true supported=true
+12-31 02:33:34.703 18445 18467 I LookXR  : xr_runtime::runtime: Panels limit=2 cylinder=true (XR_KHR_composition_layer_cylinder)
+12-31 02:33:34.715 18445 18467 I LookXR  : look_xr::shared::platform: Browser slot=0 shared_device=true shared_queue=true
+12-31 02:33:34.715 18445 18467 I LookXR  : look_xr::shared::xr_backend: Windows limit=2 cylinder=true
+12-31 02:33:34.725 18445 18467 I LookXR  : xr_runtime::runtime: Session IDLE
+12-31 02:33:34.737 18445 18467 I LookXR  : xr_runtime::runtime: Session READY
+12-31 02:33:34.770 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=67108864 frame=0 slot=0
+12-31 02:33:34.774 18445 18467 I LookXR  : xr_runtime::runtime: Session SYNCHRONIZED
+12-31 02:33:34.776 18445 18467 I LookXR  : xr_runtime::runtime: Session VISIBLE
+12-31 02:33:34.777 18445 18467 I LookXR  : xr_runtime::runtime: Session FOCUSED
+12-31 02:33:34.782 18445 18467 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=0 active=Ok(false)
+12-31 02:33:34.782 18445 18467 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=1 active=Ok(false)
+12-31 02:33:34.933 18445 18531 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x202 entries=1
+12-31 02:33:34.937 18445 18467 I LookXR  : look_xr::shared::grid: Scan path=/SMB/d04e7b0d9527bb2f/SMB entries=1
+12-31 02:33:34.938 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=0 budget=67108864 frame=0 slot=0
+12-31 02:33:35.015 18445 18530 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x202 entries=1
+12-31 02:33:35.042 18445 18467 I LookXR  : look_xr::shared::gpu: Canvas texture uploaded 1x1
+12-31 02:33:35.068 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:33:36.997 18445 18530 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x202 entries=1
+12-31 02:33:37.133 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:33:37.302 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=1 selected=0 tree=true cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:33:37.352 18445 18529 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x202 entries=1
+12-31 02:33:37.366 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=1 selected=0 tree=true cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:33:39.032 18445 18530 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x202 entries=1
+12-31 02:33:41.034 18445 18529 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x202 entries=1
+12-31 02:33:43.040 18445 18530 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x202 entries=1
+12-31 02:33:44.841 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=1 selected=0 tree=true cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:33:45.021 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:33:45.034 18445 18467 I LookXR  : look_xr::shared::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files entries=1
+12-31 02:33:45.035 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:33:45.048 18445 18467 I LookXR  : look_xr::shared::gpu: Canvas texture uploaded 640x480
+12-31 02:33:45.048 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=2457600 budget=67108864 frame=0 slot=0
+12-31 02:33:45.606 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=true cached=1 bytes=2457600 budget=67108864 frame=0 slot=0
+12-31 02:33:45.618 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=true cached=1 bytes=2457600 budget=67108864 frame=0 slot=0
+12-31 02:33:46.827 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=true cached=1 bytes=2457600 budget=67108864 frame=0 slot=0
+12-31 02:33:46.979 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=2457600 budget=67108864 frame=0 slot=0
+12-31 02:33:46.992 18445 18467 I LookXR  : look_xr::shared::grid: Scan path=/sdcard entries=18
+12-31 02:33:46.993 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=0 selected=0 tree=false cached=0 bytes=2457600 budget=67108864 frame=0 slot=0
+12-31 02:33:47.008 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=2 selected=0 tree=false cached=2 bytes=4915200 budget=67108864 frame=0 slot=0
+12-31 02:33:47.021 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=4 selected=0 tree=false cached=4 bytes=7372800 budget=67108864 frame=0 slot=0
+12-31 02:33:47.035 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=4 selected=0 tree=false cached=6 bytes=9830400 budget=67108864 frame=0 slot=0
+12-31 02:33:47.049 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/sdcard n=2 page=0 visible=4 selected=0 tree=false cached=8 bytes=12288000 budget=67108864 frame=0 slot=0
+12-31 02:33:55.422 18445 18467 I LookXR  : look_xr::shared::app::controls: Back
+12-31 02:33:55.423 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=2457600 budget=67108864 frame=0 slot=0
+12-31 02:33:56.450 18445 18467 I LookXR  : look_xr::shared::app::controls: Back
+12-31 02:33:56.451 18445 18467 I LookXR  : look_xr::shared::grid: Grid path=/SMB/d04e7b0d9527bb2f/SMB n=2 page=0 visible=1 selected=0 tree=false cached=1 bytes=1228800 budget=67108864 frame=0 slot=0
+12-31 02:33:56.521 18445 18529 I LookXR  : look_xr::shared::smb: SMB signed dialect=0x202 entries=1
