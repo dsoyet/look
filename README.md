@@ -69,6 +69,12 @@ without changing the viewing direction or playback.
 
 Office rendering covers basic layouts. RAW preview prefers embedded JPEGs. Archive members open in memory with a 64 MiB limit per member and up to four levels of nesting. Encrypted members cannot be opened.
 
+## Platform boundary
+
+- `app::Viewer` owns navigation, jobs, input handling and playback state. It consumes `Input` and worker `Event` values and returns the next wake deadline from `tick`. Grid uses only the scale and redraw methods of `Ui`. The desktop implements `Host` with static dispatch. The platform's cloneable `Notifier` forwards worker events through the existing event loop.
+- `gpu::Gpu::new(device, queue, target)` accepts an existing wgpu device and queue. `gpu::Target` specifies pixel dimensions, attachment format and color space. The current shaders and Gallery output encoded sRGB values, so use `PredefinedColorSpace::Srgb` with a compatible non-sRGB attachment such as `Bgra8Unorm` or `Rgba8Unorm`. Call `resize` for a size change. Format and color space stay fixed for the lifetime of the pipelines. `Gpu::draw` submits to a caller-supplied single-sample `TextureView` matching the target. The caller owns presentation.
+- `desktop` owns winit, DX12 initialization, the Surface and frame scheduling. Device creation runs alongside window creation and initial loading. Grid uploads before frame acquisition and draws its overlays before presentation. During playback Gallery alone presents on the shared Surface. Look waits for the player to release it before recovery or resuming the viewer.
+
 ## Verify and benchmark
 
 Run on an interactive Windows desktop. Benchmarks require uv. Use `task fixtures LARGE=1` to also generate a 500-page PDF, a 100,000-row XLSX, a 100,000-entry ZIP and 100 MiB and 1 GiB logs. Generated inputs and the instrumented Release build stay under `target/`.

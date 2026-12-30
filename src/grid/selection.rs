@@ -87,7 +87,7 @@ impl Grid {
         self.selection.paths(&self.folder.files)
     }
 
-    pub fn select_all(&mut self, w: &Window) {
+    pub fn select_all(&mut self, w: &impl Ui) {
         let len = self.folder.files.len();
         if len > 0 {
             self.selection.range(len, 0, len - 1);
@@ -95,7 +95,7 @@ impl Grid {
         }
     }
 
-    pub fn clear_selection(&mut self, w: &Window) -> bool {
+    pub fn clear_selection(&mut self, w: &impl Ui) -> bool {
         if self.selection.is_empty() {
             return false;
         }

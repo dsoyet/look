@@ -183,9 +183,8 @@ impl Archive {
             && let Ok(Some(bytes)) = self.read(Some(i), j, false)
             && !j.stopped()
         {
-            let _ = j
-                .proxy
-                .send_event(Event::Member(j.id, self.items[i].path.clone(), bytes));
+            j.proxy
+                .send(Event::Member(j.id, self.items[i].path.clone(), bytes));
         }
         Ok(self.list(v))
     }

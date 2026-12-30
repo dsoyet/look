@@ -1,24 +1,12 @@
 use super::*;
-use winit::keyboard::KeyCode;
+use app::Key;
 
 // The empty path is the virtual parent of the drive roots.
 pub(super) type Branches = Vec<(PathBuf, std::io::Result<Vec<PathBuf>>)>;
 
 fn children(path: &Path) -> std::io::Result<Vec<PathBuf>> {
     if path.as_os_str().is_empty() {
-        unsafe extern "system" {
-            fn GetLogicalDrives() -> u32;
-        }
-        let mask = unsafe { GetLogicalDrives() };
-        if mask == 0 {
-            return Err(std::io::Error::last_os_error());
-        }
-        return Ok(('A'..='Z')
-            .enumerate()
-            .filter(|(i, _)| mask & (1 << i) != 0)
-            .map(|(_, c)| PathBuf::from(format!(r"{c}:\")))
-            .filter(|p| fs::read_dir(p).is_ok())
-            .collect());
+        return platform::roots();
     }
     let mut dirs = vec![];
     for e in fs::read_dir(path)? {
@@ -88,8 +76,8 @@ impl Tree {
         self.rows.iter().position(|(p, _)| *p == self.selected)
     }
 
-    fn layout(&mut self, [width, height]: [u32; 2], w: &Window) -> Layout {
-        let scale = w.scale_factor() as f32;
+    fn layout(&mut self, [width, height]: [u32; 2], w: &impl Ui) -> Layout {
+        let scale = w.scale_factor();
         let line = (34. * scale).round().min(height as f32).max(1.);
         let count = ((height as f32 * 0.84 / line) as usize)
             .max(1)
@@ -105,7 +93,7 @@ impl Tree {
         }
     }
 
-    fn reveal(&mut self, screen: [u32; 2], w: &Window) {
+    fn reveal(&mut self, screen: [u32; 2], w: &impl Ui) {
         if let Some(i) = self.index() {
             let n = self.layout(screen, w).count;
             self.offset = self.offset.clamp((i + 1).saturating_sub(n), i);
@@ -174,7 +162,7 @@ impl Grid {
         }
     }
 
-    pub(super) fn loaded(&mut self, branches: Branches, w: &Window) {
+    pub(super) fn loaded(&mut self, branches: Branches, w: &impl Ui) {
         let reveal = self.tree.index().is_none();
         for (path, result) in branches {
             if !matches!(self.tree.branches.get(&path), Some(None)) {
@@ -198,7 +186,7 @@ impl Grid {
         }
     }
 
-    pub fn toggle_tree(&mut self, w: &Window) {
+    pub fn toggle_tree(&mut self, w: &impl Ui) {
         self.press = None;
         self.tree.open = !self.tree.open;
         if self.tree.open {
@@ -212,7 +200,7 @@ impl Grid {
         w.request_redraw();
     }
 
-    pub(super) fn sync_tree(&mut self, w: &Window) {
+    pub(super) fn sync_tree(&mut self, w: &impl Ui) {
         self.tree.selected = self.folder.path.clone();
         self.tree.current = self.folder.path.clone();
         let mut paths = vec![PathBuf::new()];
@@ -221,7 +209,7 @@ impl Grid {
         self.tree.reveal(self.screen, w);
     }
 
-    pub fn tree_scroll(&mut self, delta: f32, w: &Window) {
+    pub fn tree_scroll(&mut self, delta: f32, w: &impl Ui) {
         let t = &mut self.tree;
         t.wheel -= delta * 3.;
         t.offset = t.offset.saturating_add_signed(t.wheel.trunc() as isize);
@@ -230,8 +218,8 @@ impl Grid {
         w.request_redraw();
     }
 
-    pub fn tree_key(&mut self, key: KeyCode, w: &Window) {
-        use KeyCode::*;
+    pub fn tree_key(&mut self, key: Key, w: &impl Ui) {
+        use Key::*;
         let t = &mut self.tree;
         match key {
             Escape => t.open = false,
@@ -268,7 +256,7 @@ impl Grid {
         w.request_redraw();
     }
 
-    pub fn tree_click(&mut self, (x, y): (f32, f32), w: &Window) {
+    pub fn tree_click(&mut self, (x, y): (f32, f32), w: &impl Ui) {
         let t = &mut self.tree;
         let l = t.layout(self.screen, w);
         let row = ((y - l.y) / l.line) as usize;
@@ -282,22 +270,22 @@ impl Grid {
         }
         t.selected = path.clone();
         let key = if x >= start + l.line * 0.75 {
-            KeyCode::Enter
+            Key::Enter
         } else if t.branches.contains_key(path) {
-            KeyCode::ArrowLeft
+            Key::ArrowLeft
         } else {
-            KeyCode::ArrowRight
+            Key::ArrowRight
         };
         self.tree_key(key, w);
     }
 
-    pub(super) fn draw_tree(&mut self, g: &mut gpu::Gpu, view: &wgpu::TextureView, w: &Window) {
+    pub(super) fn draw_tree(&mut self, g: &mut gpu::Gpu, view: &wgpu::TextureView, w: &impl Ui) {
         if !self.tree.open && self.notice.is_none() {
             return;
         }
         let [width, height] = self.screen;
         let mut labels = vec![];
-        let line = 34. * w.scale_factor() as f32;
+        let line = 34. * w.scale_factor();
         if self.notice.is_some() {
             label(
                 &mut labels,

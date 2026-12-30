@@ -14,6 +14,8 @@ macro_rules! trace {
 mod app;
 mod archive;
 mod audio;
+mod desktop;
+use desktop as platform;
 mod document;
 mod gpu;
 mod grid;
@@ -27,6 +29,7 @@ mod text;
 mod timing;
 use anyhow::{Context, Result, ensure};
 use image::RgbaImage;
+use platform::Notifier;
 use std::{
     fs::{self, File},
     io::{BufRead, BufReader, Cursor, Read, Seek, SeekFrom},
@@ -37,7 +40,6 @@ use std::{
     },
     time::{Duration, Instant},
 };
-use winit::event_loop::EventLoopProxy;
 
 fn main() -> Result<()> {
     trace!(
@@ -51,7 +53,7 @@ fn main() -> Result<()> {
         .context("Usage: look <file> [--fullscreen]")?;
     let path = std::path::absolute(path)?;
     let options = path.is_dir().then(grid::Options::parse).transpose()?;
-    app::run(
+    platform::run(
         path,
         options.is_some() || std::env::args_os().skip(2).any(|s| s == "--fullscreen"),
         options,
@@ -367,7 +369,7 @@ struct Job {
     thumbnail: bool,
     audio: audio::Control,
     id: u64,
-    proxy: EventLoopProxy<Event>,
+    proxy: Notifier,
     stop: Arc<AtomicBool>,
     view: Mutex<View>,
     out: Mutex<Option<Output>>,
@@ -396,7 +398,7 @@ impl Job {
         trace!("ready id={}", self.id);
         let notify = self.out.lock().unwrap().replace(o).is_none();
         if notify {
-            let _ = self.proxy.send_event(Event::Ready);
+            self.proxy.send(Event::Ready);
         }
     }
     fn show(&self, k: Kind, s: Scene) {
@@ -407,7 +409,7 @@ impl Job {
     }
     fn start(
         id: u64,
-        proxy: EventLoopProxy<Event>,
+        proxy: Notifier,
         path: PathBuf,
         data: Option<Vec<u8>>,
         view: View,
@@ -453,7 +455,7 @@ impl Job {
         };
         if e == "video" {
             ensure!(!self.thumbnail, "Video");
-            let _ = self.proxy.send_event(Event::DetectedVideo(self.id));
+            self.proxy.send(Event::DetectedVideo(self.id));
             return Ok(());
         }
         let mut render: Box<dyn FnMut(View) -> Result<(Kind, Scene)> + '_> =

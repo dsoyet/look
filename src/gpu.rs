@@ -6,15 +6,18 @@ use glyphon::{
 };
 use std::collections::HashMap;
 use wgpu::{util::DeviceExt, *};
-use winit::window::Window;
-pub const FORMAT: TextureFormat = TextureFormat::Bgra8Unorm;
+// Size can change without invalidating format-specific pipelines and atlases.
+#[derive(Clone, Copy)]
+pub struct Target {
+    pub size: [u32; 2],
+    pub format: TextureFormat,
+    pub color_space: PredefinedColorSpace,
+}
+
 pub struct Gpu {
     pub device: Device,
     pub queue: Queue,
-    instance: Instance,
-    pub surface: Arc<Surface<'static>>,
-    config: SurfaceConfiguration,
-    configured: bool,
+    target: Target,
     #[cfg(feature = "bench")]
     pub timing: crate::timing::Timing,
     canvas: Option<Canvas>,
@@ -70,7 +73,7 @@ impl Text {
             &g.device,
             &g.queue,
             &cache,
-            FORMAT,
+            g.target.format,
             glyphon::ColorMode::Web,
         );
         trace!("atlas");
@@ -175,7 +178,8 @@ impl Text {
             .is_ok()
     }
 }
-pub fn pipeline(d: &Device, src: &str, layout: VertexBufferLayout, depth: bool) -> RenderPipeline {
+pub fn pipeline(g: &Gpu, src: &str, layout: VertexBufferLayout, depth: bool) -> RenderPipeline {
+    let d = &g.device;
     trace!("shader_begin");
     let shader = d.create_shader_module(ShaderModuleDescriptor {
         label: None,
@@ -205,7 +209,7 @@ pub fn pipeline(d: &Device, src: &str, layout: VertexBufferLayout, depth: bool) 
             entry_point: Some("fs"),
             compilation_options: Default::default(),
             targets: &[Some(ColorTargetState {
-                format: FORMAT,
+                format: g.target.format,
                 blend: Some(BlendState::ALPHA_BLENDING),
                 write_mask: ColorWrites::ALL,
             })],
@@ -250,7 +254,7 @@ pub fn texture(g: &Gpu, p: &RgbaImage, x: u32, y: u32, w: u32, h: u32) -> Textur
 impl Canvas {
     fn pipeline(g: &Gpu) -> RenderPipeline {
         pipeline(
-            &g.device,
+            g,
             include_str!("canvas.wgsl"),
             VertexBufferLayout {
                 array_stride: 28,
@@ -389,92 +393,32 @@ pub fn attachment(target: &TextureView) -> RenderPassColorAttachment<'_> {
         },
     }
 }
-// DX12 adapter enumeration ignores the HWND. Only attach the surface on
-// the window thread once both the device and the physical size are ready.
-pub struct Context(Instance, Adapter, Device, Queue);
-impl Context {
-    pub fn new() -> Self {
-        trace!("instance_begin");
-        let instance = Instance::new(InstanceDescriptor {
-            backends: Backends::DX12,
-            ..InstanceDescriptor::new_without_display_handle()
-        });
-        trace!("instance_end");
-        trace!("adapter_begin");
-        let a = pollster::block_on(instance.request_adapter(&RequestAdapterOptions {
-            power_preference: PowerPreference::HighPerformance,
-            ..Default::default()
-        }))
-        .unwrap();
-        trace!("adapter={:?}", a.get_info().name);
-        let (device, queue) = pollster::block_on(a.request_device(&DeviceDescriptor {
-            #[cfg(feature = "bench")]
-            required_features: a.features()
-                & (Features::TIMESTAMP_QUERY | Features::TIMESTAMP_QUERY_INSIDE_ENCODERS),
-            required_limits: Limits::default().using_resolution(a.limits()),
-            ..Default::default()
-        }))
-        .unwrap();
-        trace!("queue");
-        Self(instance, a, device, queue)
-    }
-    pub fn attach(self, window: Arc<Window>) -> Gpu {
-        let Self(instance, a, device, queue) = self;
-        let size = window.inner_size();
-        trace!("surface_begin");
-        let surface = Arc::new(instance.create_surface(window).unwrap());
-        trace!("surface");
-        let mut config = surface
-            .get_default_config(&a, size.width.max(1), size.height.max(1))
-            .unwrap();
-        config.format = FORMAT;
-        config.desired_maximum_frame_latency = 1;
-        Gpu {
-            instance,
-            surface,
+impl Gpu {
+    pub fn new(device: Device, queue: Queue, target: Target) -> Result<Self> {
+        // Canvas, model and Gallery all output encoded sRGB. A hardware sRGB
+        // attachment would apply the transfer function a second time.
+        ensure!(
+            target.color_space == PredefinedColorSpace::Srgb && !target.format.has_srgb_suffix(),
+            "Expected a target accepting encoded sRGB values"
+        );
+        ensure!(!target.size.contains(&0), "Empty render target");
+        Ok(Self {
             #[cfg(feature = "bench")]
             timing: crate::timing::Timing::new(&device),
             device,
             queue,
-            config,
-            configured: false,
+            target,
             canvas: None,
             model_pipeline: Default::default(),
-        }
+        })
     }
-}
-impl Gpu {
-    pub fn acquire(&mut self, window: &Arc<Window>) -> Option<SurfaceTexture> {
-        use CurrentSurfaceTexture::*;
-        match self.surface.get_current_texture() {
-            Success(frame) | Suboptimal(frame) => return Some(frame),
-            Timeout => {}
-            Occluded | Validation => return None,
-            Outdated => self.surface.configure(&self.device, &self.config),
-            Lost => self.recover_surface(window.clone()),
-        }
-        window.request_redraw();
-        None
+
+    pub fn target(&self) -> Target {
+        self.target
     }
-    pub fn recover_surface(&mut self, window: Arc<Window>) {
-        // An interrupted session can drop an acquired frame without Present.
-        // DXGI ResizeBuffers retains the exhausted latency semaphore. Replace
-        // the swap chain only after Gallery has dropped its surface reference.
-        debug_assert_eq!(Arc::strong_count(&self.surface), 1);
-        self.surface = Arc::new(self.instance.create_surface(window).unwrap());
-        self.configured = false;
-        self.resize(self.config.width, self.config.height);
-    }
-    pub fn resize(&mut self, w: u32, h: u32) {
-        if self.configured && (self.config.width, self.config.height) == (w, h) {
-            return;
-        }
-        self.configured = true;
-        self.config.width = w;
-        self.config.height = h;
-        trace!("configure");
-        self.surface.configure(&self.device, &self.config);
-        trace!("configured");
+    pub fn resize(&mut self, size: [u32; 2]) {
+        debug_assert!(!size.contains(&0));
+        self.target.size = size;
     }
     pub fn clear(&mut self) {
         if let Some(c) = &mut self.canvas {
@@ -496,7 +440,7 @@ impl Gpu {
                 mip_level_count: 1,
                 sample_count: 1,
                 dimension: TextureDimension::D2,
-                format: FORMAT,
+                format: self.target.format,
                 usage: TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT,
                 view_formats: &[],
                 texture_binding_view_dimension: None,
@@ -557,36 +501,27 @@ impl Gpu {
     }
     pub fn draw(
         &mut self,
-        window: &Arc<Window>,
+        target: &TextureView,
         s: &Scene,
         m: Option<&mut model::Renderer>,
-        v: View,
+        mut v: View,
     ) {
-        let Some(frame) = self.acquire(window) else {
-            return;
-        };
-        trace!("acquire");
-        let target = frame.texture.create_view(&Default::default());
+        [v.w, v.h] = self.target.size.map(|x| x as f32);
         let mut enc = self.device.create_command_encoder(&Default::default());
         #[cfg(feature = "bench")]
         self.timing.mark(&mut enc);
         #[cfg(feature = "bench")]
         let input = if m.is_some() { v.input } else { s.input };
         if let Some(m) = m {
-            m.draw(self, &mut enc, &target, v)
+            m.draw(self, &mut enc, target, v)
         } else {
-            self.draw_canvas(&mut enc, attachment(&target), s, v);
+            self.draw_canvas(&mut enc, attachment(target), s, v);
         }
         #[cfg(feature = "bench")]
         self.timing.mark(&mut enc);
         self.queue.submit([enc.finish()]);
         trace!(
             "submit input_us={}",
-            input.map_or(0, |t| t.elapsed().as_micros())
-        );
-        self.queue.present(frame);
-        trace!(
-            "present input_us={}",
             input.map_or(0, |t| t.elapsed().as_micros())
         );
     }

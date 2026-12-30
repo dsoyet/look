@@ -324,7 +324,7 @@ impl Renderer {
             .model_pipeline
             .get_or_init(|| {
                 gpu::pipeline(
-                    d,
+                    g,
                     include_str!("model.wgsl"),
                     w::VertexBufferLayout {
                         array_stride: 32,

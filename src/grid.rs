@@ -1,6 +1,7 @@
 use super::*;
 mod selection;
 mod tree;
+use app::{Modifiers, Ui};
 use gallery::{
     schedule::{BATCH, PREVIEWS, plan},
     thumbnails::{self, Renderer, Tile, cell_rect},
@@ -9,7 +10,6 @@ use std::{
     collections::{HashMap, VecDeque},
     sync::mpsc,
 };
-use winit::window::Window;
 
 #[derive(Clone, Copy)]
 pub struct Options {
@@ -55,41 +55,12 @@ impl Options {
         Ok(o)
     }
 }
-unsafe extern "C" {
-    fn type_icon(name: *const u16, folder: bool, dst: *mut u8) -> bool;
-    fn cache_budget() -> u64;
-    fn free_memory() -> u64;
-}
-fn icon(path: &Path, dir: bool) -> Option<Pic> {
-    // Serialize Shell calls and keep association icons out of the hot path.
-    static ICONS: Mutex<Vec<(String, Pic)>> = Mutex::new(Vec::new());
-    let mut icons = ICONS.lock().unwrap();
-    let key = if dir {
-        "folder".to_owned()
-    } else {
-        format!("file.{}", ext(path))
-    };
-    if let Some((_, pic)) = icons.iter().find(|(k, _)| *k == key) {
-        return Some(pic.clone());
-    }
-    let mut pic = RgbaImage::new(64, 64);
-    let suffix: Vec<u16> = key.encode_utf16().chain([0]).collect();
-    if !unsafe { type_icon(suffix.as_ptr(), dir, pic.as_mut_ptr()) } {
-        return None;
-    }
-    let pic = Arc::new(pic);
-    if icons.len() >= 64 {
-        icons.remove(0);
-    }
-    icons.push((key, pic.clone()));
-    Some(pic)
-}
 fn fallback(path: &Path, dir: bool, v: View) -> Output {
     let mut s = Scene::default();
     let k = (v.h * 0.25).min(v.w * 0.45).min(96.);
     let x = (v.w - k) / 2.;
     let y = (v.h - k) / 2. - k * 0.4;
-    if let Some(pic) = icon(path, dir) {
+    if let Some(pic) = platform::icon(path, dir) {
         s.pic([x, y, k, k], pic)
     } else if dir {
         s.fill([x, y + k * 0.2, k, k * 0.66], 0xffc64a);
@@ -130,7 +101,7 @@ impl Job {
     pub(super) fn rows(&self) -> usize {
         self.view.lock().unwrap().h as usize / 18 + 4
     }
-    fn thumbnail(proxy: EventLoopProxy<Event>, [w, h]: [u32; 2]) -> Self {
+    fn thumbnail(proxy: Notifier, [w, h]: [u32; 2]) -> Self {
         Self {
             thumbnail: true,
             audio: Default::default(),
@@ -436,7 +407,7 @@ fn request(
     key: Key,
     size: [u32; 2],
     frames: usize,
-    proxy: &EventLoopProxy<Event>,
+    proxy: &Notifier,
 ) -> (Arc<Job>, Work) {
     let f = key.1;
     let (path, dir) = (e.path.clone(), e.dir);
@@ -484,8 +455,8 @@ enum Reply {
     Ready(Batch),
     Check(u64, Vec<(usize, Stamp)>),
 }
-fn send(proxy: &EventLoopProxy<Event>, r: Reply) {
-    let _ = proxy.send_event(Event::Grid(Box::new(Message(r))));
+fn send(proxy: &Notifier, r: Reply) {
+    proxy.send(Event::Grid(Box::new(Message(r))));
 }
 struct Press {
     origin: (f32, f32),
@@ -499,7 +470,7 @@ pub struct Open {
 }
 pub struct Grid {
     options: Options,
-    proxy: EventLoopProxy<Event>,
+    proxy: Notifier,
     tx: mpsc::SyncSender<Work>,
     workers: usize,
     folder: Folder,
@@ -526,12 +497,12 @@ pub struct Grid {
     pub returning: bool,
 }
 impl Grid {
-    pub fn new(path: PathBuf, o: Options, proxy: EventLoopProxy<Event>, screen: [u32; 2]) -> Self {
+    pub fn new(path: PathBuf, o: Options, proxy: Notifier, screen: [u32; 2]) -> Self {
         let workers = std::thread::available_parallelism()
             .map_or(2, usize::from)
             .div_ceil(2)
             .clamp(2, if o.n == 3 { 12 } else { 8 })
-            .min((unsafe { free_memory() } / (512 << 20)).max(1) as usize);
+            .min((platform::free_memory() / (512 << 20)).max(1) as usize);
         #[cfg(feature = "bench")]
         let workers = std::env::var("GRID_WORKERS")
             .ok()
@@ -710,7 +681,7 @@ impl Grid {
             self.active.insert(key, job);
         }
     }
-    pub fn message(&mut self, m: Message, w: &Window) {
+    pub fn message(&mut self, m: Message, w: &impl Ui) {
         match m.0 {
             Reply::Files(id, path, files, active) if id == self.serial => {
                 self.suspend();
@@ -830,12 +801,12 @@ impl Grid {
             }
         }
     }
-    fn upload(&mut self, g: &mut gpu::Gpu) {
+    pub fn upload(&mut self, g: &mut gpu::Gpu) {
         if self.renderer.is_none() {
             trace!("grid_pipeline_begin");
-            self.renderer = Some(Renderer::new(&g.device, &g.queue, gpu::FORMAT));
+            self.renderer = Some(Renderer::new(&g.device, &g.queue, g.target().format));
             trace!("grid_pipeline");
-            self.budget = unsafe { cache_budget() }.clamp(128 << 20, 768 << 20);
+            self.budget = platform::cache_budget().clamp(128 << 20, 768 << 20);
             #[cfg(feature = "bench")]
             if let Some(mib) = std::env::var("GRID_CACHE_MIB")
                 .ok()
@@ -939,12 +910,7 @@ impl Grid {
         self.trim();
         self.pump()
     }
-    pub fn draw(&mut self, g: &mut gpu::Gpu, w: &Arc<Window>) {
-        self.upload(g);
-        let Some(frame) = g.acquire(w) else {
-            return;
-        };
-        let view = frame.texture.create_view(&Default::default());
+    pub fn draw(&mut self, g: &mut gpu::Gpu, view: &wgpu::TextureView, w: &impl Ui) {
         let mut enc = g.device.create_command_encoder(&Default::default());
         self.shown.clear();
         let mut animated = false;
@@ -970,7 +936,7 @@ impl Grid {
         }
         {
             let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
-                color_attachments: &[Some(gpu::attachment(&view))],
+                color_attachments: &[Some(gpu::attachment(view))],
                 ..Default::default()
             });
             self.renderer.as_ref().unwrap().draw(
@@ -983,11 +949,11 @@ impl Grid {
                     .map(|(&i, &f)| (i, &self.folder.cache[&(i, f)].tile)),
             );
         }
-        self.draw_selection(g, &mut enc, &view, w.scale_factor() as f32);
+        self.draw_selection(g, &mut enc, view, w.scale_factor());
         g.queue.submit([enc.finish()]);
-        self.draw_tree(g, &view, w);
-        w.pre_present_notify();
-        g.queue.present(frame);
+        self.draw_tree(g, view, w);
+    }
+    pub fn presented(&self, w: &impl Ui) {
         trace!(
             "grid page={} visible={} total={} frame={} cached={} idle={}",
             self.folder.pos,
@@ -1001,7 +967,7 @@ impl Grid {
             w.request_redraw()
         }
     }
-    pub fn tick(&mut self, now: Instant, w: &Window) -> Option<Instant> {
+    pub fn tick(&mut self, now: Instant, w: &impl Ui) -> Option<Instant> {
         if !self.visible {
             return None;
         }
@@ -1011,7 +977,7 @@ impl Grid {
         }
         self.notice.into_iter().chain(self.tick_grid(now, w)).min()
     }
-    fn tick_grid(&mut self, now: Instant, w: &Window) -> Option<Instant> {
+    fn tick_grid(&mut self, now: Instant, w: &impl Ui) -> Option<Instant> {
         #[cfg(feature = "bench")]
         if let Some(start) = self.drive {
             self.navigate(0.5 + 0.499 * (start.elapsed().as_secs_f32() * 5.).cos(), w);
@@ -1065,7 +1031,7 @@ impl Grid {
             self.replan()
         }
     }
-    pub fn zoom(&mut self, action: app::Zoom, w: &Window) {
+    pub fn zoom(&mut self, action: app::Zoom, w: &impl Ui) {
         let n = match action {
             app::Zoom::Step(y) if y > 0. => (self.options.n - 1).max(2),
             app::Zoom::Step(y) if y < 0. => (self.options.n + 1).min(4),
@@ -1100,7 +1066,7 @@ impl Grid {
         self.replan();
         w.request_redraw()
     }
-    fn navigate(&mut self, p: f32, w: &Window) {
+    fn navigate(&mut self, p: f32, w: &impl Ui) {
         let last = self.folder.files.len().saturating_sub(1) / self.count();
         let next = p.clamp(0., last as f32);
         if next == self.folder.pos {
@@ -1115,7 +1081,7 @@ impl Grid {
         }
         w.request_redraw()
     }
-    pub fn turn(&mut self, dir: i32, w: &Window) {
+    pub fn turn(&mut self, dir: i32, w: &impl Ui) {
         self.press = None;
         self.navigate(self.folder.pos.round() + dir as f32, w)
     }
@@ -1124,9 +1090,9 @@ impl Grid {
             d.moved = true
         }
     }
-    pub fn motion(&mut self, p: (f32, f32), w: &Window) {
+    pub fn motion(&mut self, p: (f32, f32), w: &impl Ui) {
         if let Some(d) = &mut self.press {
-            d.moved |= (p.0 - d.origin.0).hypot(p.1 - d.origin.1) > 5. * w.scale_factor() as f32;
+            d.moved |= (p.0 - d.origin.0).hypot(p.1 - d.origin.1) > 5. * w.scale_factor();
             if d.moved {
                 let page = d.page + (d.origin.1 - p.1) / self.screen[1] as f32;
                 self.navigate(page, w)
@@ -1140,8 +1106,8 @@ impl Grid {
         &mut self,
         p: (f32, f32),
         down: bool,
-        mods: winit::keyboard::ModifiersState,
-        w: &Window,
+        mods: Modifiers,
+        w: &impl Ui,
     ) -> Option<Open> {
         if down {
             self.press = Some(Press {
@@ -1152,7 +1118,7 @@ impl Grid {
             return None;
         }
         let d = self.press.take()?;
-        if d.moved || (d.origin.0 - p.0).hypot(d.origin.1 - p.1) > 5. * w.scale_factor() as f32 {
+        if d.moved || (d.origin.0 - p.0).hypot(d.origin.1 - p.1) > 5. * w.scale_factor() {
             self.turn(0, w);
             return None;
         }
@@ -1161,9 +1127,8 @@ impl Grid {
             return None;
         }
         self.folder.anchor = i;
-        if mods.control_key() || mods.shift_key() || !self.selection.is_empty() {
-            self.selection
-                .click(&self.folder.files, i, mods.shift_key());
+        if mods.ctrl || mods.shift || !self.selection.is_empty() {
+            self.selection.click(&self.folder.files, i, mods.shift);
             w.request_redraw();
             return None;
         }
@@ -1196,7 +1161,7 @@ impl Grid {
         self.replan();
         self.shown.clear()
     }
-    pub fn back(&mut self, w: &Window) -> bool {
+    pub fn back(&mut self, w: &impl Ui) -> bool {
         if let Some(parent) = self.parents.pop() {
             self.serial += 1;
             self.suspend();
@@ -1208,7 +1173,7 @@ impl Grid {
             false
         }
     }
-    pub fn resume(&mut self, w: &Window) {
+    pub fn resume(&mut self, w: &impl Ui) {
         self.visible = true;
         self.returning = false;
         self.check = Instant::now();
