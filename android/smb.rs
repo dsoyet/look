@@ -22,8 +22,11 @@ struct Config {
 }
 
 static CONFIG: OnceLock<Config> = OnceLock::new();
+// Freeze path interpretation once the root resolves. Never reinterpret a
+// cached explicit-share path as a different share after a disconnect.
+static SERVER_ROOT: OnceLock<bool> = OnceLock::new();
 
-fn load(app: &AndroidApp) -> jni::errors::Result<Option<Vec<u8>>> {
+fn load(app: &AndroidApp, probe: &mut bool) -> jni::errors::Result<Option<Vec<u8>>> {
     use jni::{
         JValue, JavaVM, jni_sig, jni_str,
         objects::{JByteArray, JClass, JObject},
@@ -51,6 +54,14 @@ fn load(app: &AndroidApp) -> jni::errors::Result<Option<Vec<u8>>> {
             )?
             .l()?;
         let class = env.cast_local::<JClass>(class)?;
+        *probe = env
+            .call_static_method(
+                &class,
+                jni_str!("diagnosing"),
+                jni_sig!("(Landroid/app/Activity;)Z"),
+                &[JValue::Object(&activity)],
+            )?
+            .z()?;
         let value = env
             .call_static_method(
                 &class,
@@ -71,11 +82,44 @@ fn valid(name: &str) -> bool {
     !matches!(name, "" | "." | "..") && !name.contains(['/', '\\', ':', '\0'])
 }
 
+static CONFIG_ERROR: AtomicBool = AtomicBool::new(false);
+
+pub fn config_error() -> bool {
+    CONFIG_ERROR.load(Ordering::Relaxed)
+}
+
 pub fn init(app: &AndroidApp) -> Option<String> {
-    let data = load(app)
-        .map_err(|_| log::warn!("SMB configuration unavailable"))
-        .ok()??;
-    let parts = std::str::from_utf8(&data)
+    let mut probe = false;
+    let data = load(app, &mut probe);
+    if probe {
+        match data {
+            Err(_) => log::error!("SMB_CHECK FAIL Keystore read or decryption failed"),
+            Ok(None) => log::error!("SMB_CHECK FAIL no imported profile in this package"),
+            Ok(Some(data)) if configure(&data).is_some() => {
+                log::info!("SMB_CHECK Keystore OK");
+                std::thread::spawn(|| match diagnose() {
+                    Ok(()) => log::info!("SMB_CHECK PASS"),
+                    Err(e) => log::error!("SMB_CHECK FAIL {e}"),
+                });
+            }
+            Ok(Some(_)) => log::error!("SMB_CHECK FAIL invalid profile fields"),
+        }
+        // Do not race the diagnostic with normal browsing or cover jobs.
+        return None;
+    }
+    if let Ok(None) = data {
+        return None;
+    }
+    let profile = data.ok().flatten().and_then(|data| configure(&data));
+    if profile.is_none() {
+        log::warn!("SMB configuration unavailable");
+        CONFIG_ERROR.store(true, Ordering::Relaxed);
+    }
+    profile
+}
+
+fn configure(data: &[u8]) -> Option<String> {
+    let parts = std::str::from_utf8(data)
         .ok()?
         .split('\0')
         .collect::<Vec<_>>();
@@ -83,7 +127,8 @@ pub fn init(app: &AndroidApp) -> Option<String> {
         return None;
     };
     if !valid(server)
-        || !valid(share)
+        || (!share.is_empty() && !valid(share))
+        || (share.is_empty() && !root.is_empty())
         || user.is_empty()
         || password.is_empty()
         || (!root.is_empty() && !root.split('/').all(valid))
@@ -145,6 +190,9 @@ unsafe extern "C" {
         share: *const c_char,
         user: *const c_char,
     ) -> i32;
+    fn smb2_get_error(ctx: Handle) -> *const c_char;
+    fn smb2_get_nterror(ctx: Handle) -> i32;
+    fn smb2_get_fd(ctx: Handle) -> i32;
     fn smb2_get_dialect(ctx: Handle) -> u16;
     fn smb2_opendir(ctx: Handle, path: *const c_char) -> Handle;
     fn smb2_readdir(ctx: Handle, dir: Handle) -> *const Dirent;
@@ -170,11 +218,72 @@ fn check(cancel: &AtomicBool) -> Result<()> {
     }
 }
 
+const TIMEOUT: i32 = 4;
+
+impl Session {
+    fn failure(&self, fallback: &'static str) -> Error {
+        // Never emit library strings, which may contain server or account data.
+        let (msg, status) = unsafe {
+            (
+                CStr::from_ptr(smb2_get_error(self.0)).to_bytes(),
+                smb2_get_nterror(self.0) as u32,
+            )
+        };
+        let has = |s: &[u8]| msg.windows(s.len()).any(|x| x.eq_ignore_ascii_case(s));
+        let reason = if has(b"resolve") || has(b"invalid address") {
+            "SMB name resolution failed"
+        } else if has(b"timeout") || status == 0xc00000b5 {
+            "SMB command timed out"
+        } else if has(b"signature") || has(b"signing") || has(b"not signed") {
+            "SMB signed session required or signature invalid"
+        } else if has(b"tree connect") {
+            match status {
+                0xc00000cc => "SMB share not found",
+                0xc0000022 => "SMB share access denied",
+                _ => "SMB share connection failed",
+            }
+        } else if has(b"session setup") {
+            match status {
+                0xc0000234 => "SMB account locked",
+                0xc0000072 => "SMB account disabled",
+                0xc0000071 => "SMB password expired",
+                _ => "SMB NTLMv2 login failed. Check domain and account",
+            }
+        } else if has(b"negotiate") {
+            "SMB2/3 negotiation failed"
+        } else if has(b"socket") || has(b"connect failed") {
+            "SMB connection failed. Check LAN and TCP 445"
+        } else {
+            match status {
+                0xc0000022 => "SMB access denied",
+                0xc0000034 | 0xc000003a => "SMB path not found",
+                _ => fallback,
+            }
+        };
+        Error::other(format!("{reason} (status={status:#x})"))
+    }
+}
+
 fn connect(relative: &Path, cancel: &AtomicBool) -> Result<(Session, CString)> {
     check(cancel)?;
     let c = CONFIG.get().ok_or(ErrorKind::NotConnected)?;
+    let mut parts = relative.components();
+    let share;
+    let target = if SERVER_ROOT.get() == Some(&true) {
+        let Some(Component::Normal(name)) = parts.next() else {
+            return Err(ErrorKind::InvalidInput.into());
+        };
+        let name = name
+            .to_str()
+            .filter(|name| valid(name))
+            .ok_or(ErrorKind::InvalidInput)?;
+        share = CString::new(name)?;
+        share.as_c_str()
+    } else {
+        &c.share
+    };
     let mut path = c.root.clone();
-    for part in relative.components() {
+    for part in parts {
         let Component::Normal(name) = part else {
             return Err(ErrorKind::InvalidInput.into());
         };
@@ -188,25 +297,48 @@ fn connect(relative: &Path, cancel: &AtomicBool) -> Result<(Session, CString)> {
         path.push_str(name);
     }
     let path = CString::new(path)?;
+    let session = login(c, target, false)?;
+    check(cancel)?;
+    Ok((session, path))
+}
+
+fn login(c: &Config, share: &CStr, probe: bool) -> Result<Session> {
     unsafe {
         let p = smb2_init_context();
         if p.is_null() {
             return Err(Error::other("SMB initialization failed"));
         }
         let session = Session(p);
-        smb2_set_timeout(p, 4);
+        smb2_set_timeout(p, TIMEOUT);
         smb2_set_sign(p, 1);
         smb2_set_authentication(p, 1); // SMB2_SEC_NTLMSSP (NTLMv2)
         smb2_set_password(p, c.password.as_ptr());
         if !c.domain.is_empty() {
             smb2_set_domain(p, c.domain.as_ptr());
         }
-        let r = smb2_connect_share(p, c.server.as_ptr(), c.share.as_ptr(), c.user.as_ptr());
-        if r < 0 {
-            return Err(Error::from_raw_os_error(-r));
+        let r = smb2_connect_share(p, c.server.as_ptr(), share.as_ptr(), c.user.as_ptr());
+        if probe {
+            let dialect = smb2_get_dialect(p);
+            let tree = CStr::from_ptr(smb2_get_error(p))
+                .to_bytes()
+                .starts_with(b"Tree Connect");
+            if dialect != 0 {
+                log::info!("SMB_CHECK negotiation OK dialect={dialect:#x}");
+            }
+            if r == 0 || tree {
+                log::info!("SMB_CHECK NTLMv2 and required signing OK");
+            }
         }
-        check(cancel)?;
-        Ok((session, path))
+        if r < 0 {
+            if smb2_get_nterror(p) as u32 == 0xc00000cc {
+                return Err(Error::new(
+                    ErrorKind::NotFound,
+                    "SMB share not found (0xc00000cc)",
+                ));
+            }
+            return Err(session.failure("SMB session failed"));
+        }
+        Ok(session)
     }
 }
 
@@ -218,25 +350,127 @@ pub struct Entry {
 }
 
 pub fn list(relative: &Path, cancel: &AtomicBool) -> Result<Vec<Entry>> {
-    list_inner(relative, cancel).inspect_err(|error| {
+    list_inner(relative, cancel, false).inspect_err(|error| {
         if !cancel.load(Ordering::Relaxed) {
             log::warn!("SMB directory failed: {error}");
         }
     })
 }
 
-fn list_inner(relative: &Path, cancel: &AtomicBool) -> Result<Vec<Entry>> {
-    let (s, path) = connect(relative, cancel)?;
+fn list_inner(relative: &Path, cancel: &AtomicBool, probe: bool) -> Result<Vec<Entry>> {
+    if !relative.as_os_str().is_empty() {
+        let (s, path) = connect(relative, cancel)?;
+        return enumerate(s, path, cancel, probe);
+    }
+    check(cancel)?;
+    let c = CONFIG.get().ok_or(ErrorKind::NotConnected)?;
+    if !c.share.is_empty() && SERVER_ROOT.get() != Some(&true) {
+        match login(c, &c.share, probe) {
+            Ok(session) => {
+                if !SERVER_ROOT.get_or_init(|| false) {
+                    check(cancel)?;
+                    if probe {
+                        log::info!("SMB_CHECK explicit share OK");
+                    }
+                    return enumerate(session, CString::new(c.root.as_bytes())?, cancel, probe);
+                }
+            }
+            Err(e)
+                if e.kind() == ErrorKind::NotFound
+                    && c.root.is_empty()
+                    && SERVER_ROOT.get() != Some(&false) =>
+            {
+                if probe {
+                    log::info!("SMB_CHECK BAD_NETWORK_NAME 0xc00000cc. Using server root");
+                }
+                log::warn!("SMB configured share missing. Showing available disk shares");
+            }
+            Err(e) => return Err(e),
+        }
+    }
+    check(cancel)?;
+    let ipc = login(c, c"IPC$", probe)?;
+    let shares = disk_shares(&ipc)?;
+    if !SERVER_ROOT.get_or_init(|| true) {
+        return Err(Error::other("SMB share mapping changed. Reopen the folder"));
+    }
+    check(cancel)?;
+    log::info!("SMB disk shares={}", shares.len());
+    Ok(shares)
+}
+
+// srvsvc NetrShareEnum level 1 provides names and types without requesting
+// permissions or server paths. All pointers belong to the reply.
+fn disk_shares(ipc: &Session) -> Result<Vec<Entry>> {
+    #[repr(C)]
+    struct Share {
+        name: *const c_char,
+        kind: u32,
+        remark: *const c_char,
+    }
+    #[repr(C)]
+    struct Reply {
+        level: u32,
+        count: u32,
+        total: u32,
+        shares: *const Share,
+    }
+    unsafe extern "C" {
+        fn smb2_share_enum_sync(ctx: Handle, level: i32) -> *mut Reply;
+        fn smb2_free_data(ctx: Handle, data: Handle);
+    }
+    let mut shares = Vec::new();
+    unsafe {
+        let reply = smb2_share_enum_sync(ipc.0, 1);
+        let Some(list) = reply.as_ref() else {
+            return Err(ipc.failure("SMB share enumeration unavailable. Configure a share name"));
+        };
+        if list.level == 1 && !list.shares.is_null() {
+            for i in 0..list.count {
+                let entry = &*list.shares.add(i as usize);
+                // STYPE_DISKTREE only, excluding STYPE_SPECIAL (administrative) shares.
+                if entry.kind & 0x80000003 != 0 || entry.name.is_null() {
+                    continue;
+                }
+                let Ok(name) = CStr::from_ptr(entry.name).to_str() else {
+                    continue;
+                };
+                if valid(name) && !name.ends_with('$') {
+                    shares.push(Entry {
+                        name: name.to_owned(),
+                        dir: true,
+                        bytes: 0,
+                        modified: 0,
+                    });
+                }
+            }
+        }
+        smb2_free_data(ipc.0, reply.cast());
+    }
+    if shares.is_empty() {
+        return Err(Error::other(
+            "No visible SMB disk shares. Check account visibility",
+        ));
+    }
+    Ok(shares)
+}
+
+fn enumerate(s: Session, path: CString, cancel: &AtomicBool, probe: bool) -> Result<Vec<Entry>> {
     let mut entries = Vec::new();
     unsafe {
         let dir = smb2_opendir(s.0, path.as_ptr());
         if dir.is_null() {
-            return Err(Error::other("SMB directory unavailable"));
+            return Err(s.failure("SMB directory unavailable"));
         }
         while let Some(row) = smb2_readdir(s.0, dir).as_ref() {
             check(cancel)?;
             let st = &row.stat;
-            if st.kind > 1 || st.attrs & 0x400 != 0 || row.name.is_null() {
+            // Diagnostics never descend into hidden or system entries.
+            if st.kind > 1
+                || st.attrs & 0x400 != 0
+                || row.name.is_null()
+                || (probe && st.attrs & 0x06 != 0)
+            {
                 continue;
             }
             let Ok(name) = CStr::from_ptr(row.name).to_str() else {
@@ -294,7 +528,7 @@ fn open_reader(relative: &Path, cancel: &AtomicBool) -> Result<(Reader, Stat)> {
             || stat.kind != 0
             || stat.attrs & 0x400 != 0
         {
-            return Err(Error::other("SMB file unavailable"));
+            return Err(session.failure("SMB file unavailable"));
         }
         check(cancel)?;
         Ok((Reader { session, file }, stat))
@@ -320,6 +554,12 @@ impl File {
                 .min(256 << 10);
             let r = smb2_pread(p, reader.file, target.as_mut_ptr(), n as u32, offset);
             check(cancel)?;
+            // libsmb2 sync.c can return plain -1 when wait_for_reply aborts
+            // the socket. A live session or a server NTSTATUS may instead
+            // mean -EPERM. Never retry such denials as a network failure.
+            if r == -1 && smb2_get_fd(p) < 0 && matches!(smb2_get_nterror(p), 0 | -1) {
+                return Err(ErrorKind::BrokenPipe.into());
+            }
             if r < 0 {
                 return Err(Error::from_raw_os_error(-r));
             }
@@ -348,4 +588,193 @@ impl File {
             result => result,
         }
     }
+}
+
+// Visit at most twelve folders, never deeper than one directory within
+// a disk share. Skip system, hidden and potentially sensitive names.
+fn diagnostic_file(entries: &[Entry], cancel: &AtomicBool) -> Result<PathBuf> {
+    fn visible(entry: &&Entry) -> bool {
+        let name = entry.name.to_lowercase();
+        !name.starts_with(['.', '$', '@', '#'])
+            && ![
+                "password",
+                "passwd",
+                "credential",
+                "secret",
+                "private",
+                "wallet",
+                "token",
+                "key",
+                "vault",
+                "system volume information",
+                "密码",
+                "密钥",
+            ]
+            .iter()
+            .any(|s| name.contains(s))
+    }
+
+    fn candidate(entries: &[Entry]) -> Option<&Entry> {
+        entries
+            .iter()
+            .filter(visible)
+            .filter(|e| !e.dir && e.bytes > 1)
+            .filter_map(|entry| {
+                let path = Path::new(&entry.name);
+                let ext = super::ext(path);
+                if super::video(path) || super::picture::supported(&ext) {
+                    Some((0, entry))
+                } else if matches!(
+                    ext.as_str(),
+                    "pdf"
+                        | "docx"
+                        | "pptx"
+                        | "epub"
+                        | "srt"
+                        | "mp3"
+                        | "m4a"
+                        | "flac"
+                        | "wav"
+                        | "ass"
+                        | "zip"
+                        | "cbz"
+                        | "cbr"
+                        | "m3u"
+                        | "obj"
+                        | "glb"
+                        | "txt"
+                        | "md"
+                ) {
+                    Some((1, entry))
+                } else {
+                    None
+                }
+            })
+            .min_by_key(|&(rank, _)| rank)
+            .map(|(_, entry)| entry)
+    }
+
+    if let Some(entry) = candidate(entries) {
+        return Ok(PathBuf::from(&entry.name));
+    }
+    const LIMIT: usize = 12;
+    let mut pending: std::collections::VecDeque<_> = entries
+        .iter()
+        .filter(visible)
+        .filter(|e| e.dir)
+        .take(LIMIT)
+        .map(|e| PathBuf::from(&e.name))
+        .collect();
+    let mut last_error = None;
+    for _ in 0..LIMIT {
+        let Some(folder) = pending.pop_front() else {
+            break;
+        };
+        let files = match list_inner(&folder, cancel, true) {
+            Ok(files) => files,
+            Err(e) => {
+                log::info!("SMB_CHECK folder skipped {e}");
+                last_error = Some(e);
+                continue;
+            }
+        };
+        log::info!(
+            "SMB_CHECK directory open and enumeration OK entries={} files={}",
+            files.len(),
+            files.iter().filter(|e| !e.dir).count()
+        );
+        if let Some(entry) = candidate(&files) {
+            return Ok(folder.join(&entry.name));
+        }
+        if SERVER_ROOT.get() == Some(&true) && folder.components().count() == 1 {
+            pending.extend(
+                files
+                    .iter()
+                    .filter(visible)
+                    .filter(|e| e.dir)
+                    .take(LIMIT)
+                    .map(|dir| folder.join(&dir.name)),
+            );
+        }
+    }
+    Err(last_error.unwrap_or_else(|| Error::other("no eligible file in bounded search")))
+}
+
+// A diagnostic only touches its own read-only session and never traverses
+// arbitrary subtrees. Read the first and last bytes of one existing file.
+fn diagnose() -> Result<()> {
+    use std::net::{TcpStream, ToSocketAddrs};
+    use std::time::{Duration, Instant};
+    let config = CONFIG.get().ok_or(ErrorKind::NotConnected)?;
+    let server = config.server.to_str().map_err(|_| ErrorKind::InvalidData)?;
+    let started = Instant::now();
+    let addresses = (server, 445)
+        .to_socket_addrs()
+        .map_err(|_| Error::other("name resolution failed. Check LAN DNS or server address"))?;
+    if addresses.len() == 0 {
+        return Err(Error::other("no server addresses resolved"));
+    }
+    log::info!("SMB_CHECK name resolution OK addresses={}", addresses.len());
+    let timeout = Duration::from_secs(TIMEOUT as u64);
+    let mut result = Err(ErrorKind::TimedOut);
+    for addr in addresses {
+        result = TcpStream::connect_timeout(&addr, timeout)
+            .map(|_| ())
+            .map_err(|e| e.kind());
+        if result.is_ok() {
+            break;
+        }
+    }
+    result.map_err(|kind| {
+        Error::other(format!("TCP 445 {kind:?}. Check LAN routing and firewall"))
+    })?;
+    log::info!("SMB_CHECK TCP 445 OK command_timeout_s={TIMEOUT}");
+    let cancel = AtomicBool::new(false);
+    log::info!(
+        "SMB_CHECK profile explicit_share={} start_folder={}",
+        !config.share.is_empty(),
+        !config.root.is_empty()
+    );
+    let entries = list_inner(Path::new(""), &cancel, true)?;
+    if SERVER_ROOT.get() == Some(&true) {
+        log::info!("SMB_CHECK disk shares OK count={}", entries.len());
+    } else {
+        log::info!(
+            "SMB_CHECK start directory and enumeration OK entries={}",
+            entries.len()
+        );
+    }
+    let path = diagnostic_file(&entries, &cancel)?;
+    let file = open(&path, &cancel)?;
+    log::info!("SMB_CHECK file open OK");
+    let read = |at| {
+        let mut byte = [0];
+        if file.read_at(at, &mut byte, &cancel)? != 1 {
+            return Err(Error::other("short SMB read"));
+        }
+        Ok(byte[0])
+    };
+    let first = read(0)?;
+    log::info!("SMB_CHECK file read OK");
+    read(file.len() - 1)?;
+    log::info!("SMB_CHECK random access OK");
+    // Shutdown only our diagnostic connection, leaving ownership of its fd
+    // with libsmb2. Exercise the production one-retry path and version guard.
+    unsafe extern "C" {
+        fn shutdown(fd: i32, how: i32) -> i32;
+    }
+    {
+        let reader = file.reader.lock().map_err(|_| ErrorKind::BrokenPipe)?;
+        if unsafe { shutdown(smb2_get_fd(reader.session.0), 2) } != 0 {
+            return Err(Error::other("could not interrupt diagnostic connection"));
+        }
+    }
+    if read(0)? != first {
+        return Err(Error::other("file changed during reconnect"));
+    }
+    log::info!(
+        "SMB_CHECK reconnect OK total_ms={}",
+        started.elapsed().as_millis()
+    );
+    Ok(())
 }

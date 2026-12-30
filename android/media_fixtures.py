@@ -1,5 +1,8 @@
 """Create short Quest fixtures in dist/media. Reuse Gallery video streams where available."""
 
+raise SystemExit("Quest fixtures retired. Use task fixtures:xr-media for a read-only inventory.")
+
+
 import json
 import os
 import shutil

@@ -45,6 +45,9 @@ mod source;
 #[cfg(any(test, target_os = "android"))]
 #[path = "../android/spatial.rs"]
 mod spatial;
+#[cfg(any(test, target_os = "android"))]
+#[path = "../android/sphere.rs"]
+mod sphere;
 #[cfg(target_os = "android")]
 #[path = "../android/lib.rs"]
 mod xr_backend;

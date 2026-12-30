@@ -2,6 +2,8 @@ use super::layout::{cell_rect, subcell};
 use super::*;
 mod selection;
 mod tree;
+#[cfg(target_os = "android")]
+pub(crate) mod wall;
 use app::{Modifiers, Ui};
 #[cfg(target_os = "android")]
 use gallery::android::thumbnail::Picture;
@@ -19,10 +21,26 @@ use std::{
 #[derive(Clone, Copy)]
 pub struct Options {
     n: usize,
+    #[cfg(target_os = "android")]
+    sphere: bool,
     frames: usize,
     interval: Duration,
 }
 impl Options {
+    fn count(self) -> usize {
+        #[cfg(target_os = "android")]
+        if self.sphere {
+            return self.n * sphere::cols(self.n);
+        }
+        self.n.pow(2)
+    }
+    fn size(self, screen: [u32; 2], i: usize) -> [u32; 2] {
+        #[cfg(target_os = "android")]
+        if self.sphere {
+            return [960 / self.n as u32; 2];
+        }
+        cell_rect(screen, self.n, i).1
+    }
     #[cfg(target_os = "android")]
     pub fn spatial(fixed: bool, seconds: f32) -> Self {
         let interval = Duration::try_from_secs_f32(seconds)
@@ -31,7 +49,8 @@ impl Options {
             .unwrap_or(Duration::from_secs(3));
         log::info!("Grid static={fixed} interval_ms={}", interval.as_millis());
         Self {
-            n: 2,
+            n: 3,
+            sphere: true,
             frames: if fixed { 1 } else { PREVIEWS },
             interval,
         }
@@ -605,6 +624,8 @@ pub struct Message(Reply);
 enum Reply {
     Files(u64, PathBuf, Vec<Entry>, Active),
     Failed(u64),
+    #[cfg(target_os = "android")]
+    SmbFailed(u64, String),
     Branches(tree::Branches),
     Ready(Batch),
     Check(u64, Vec<(usize, Stamp)>),
@@ -637,6 +658,8 @@ pub struct Grid {
     tree: tree::Tree,
     selection: selection::Selection,
     notice: Option<Instant>,
+    #[cfg(target_os = "android")]
+    smb_notice: Option<String>,
     screen: [u32; 2],
     #[cfg(windows)]
     renderer: Option<Renderer>,
@@ -706,6 +729,8 @@ impl Grid {
             tree: Default::default(),
             selection: Default::default(),
             notice: None,
+            #[cfg(target_os = "android")]
+            smb_notice: None,
             parents: vec![],
             serial: 0,
             screen,
@@ -753,6 +778,12 @@ impl Grid {
                 #[cfg(windows)]
                 let result = entries(&path);
                 let Ok(mut files) = result else {
+                    #[cfg(target_os = "android")]
+                    if source::relative(&path).is_some()
+                        && let Err(error) = result
+                    {
+                        return send(&proxy, Reply::SmbFailed(id, error.to_string()));
+                    }
                     return send(&proxy, Reply::Failed(id));
                 };
                 files.sort_unstable_by(|a, b| a.path.cmp(&b.path));
@@ -779,10 +810,10 @@ impl Grid {
         );
     }
     fn count(&self) -> usize {
-        self.options.n.pow(2)
+        self.options.count()
     }
     fn size(&self, i: usize) -> [u32; 2] {
-        cell_rect(self.screen, self.options.n, i).1
+        self.options.size(self.screen, i)
     }
     fn range(&self) -> std::ops::Range<usize> {
         let p = self.folder.pos;
@@ -889,6 +920,15 @@ impl Grid {
                     self.parents.push(old);
                 }
                 self.notice = None;
+                #[cfg(target_os = "android")]
+                if id == 1 && !self.proxy.local && smb::config_error() {
+                    self.warn_smb("SMB configuration unreadable. Run task diagnose:smb".into());
+                } else if id == 2 && self.smb_notice.is_some() {
+                    // Keep the startup error visible after the local fallback loads.
+                    self.notice = Some(Instant::now() + Duration::from_secs(5));
+                } else {
+                    self.smb_notice = None;
+                }
                 self.frame = 0;
                 #[cfg(target_os = "android")]
                 log::info!(
@@ -911,6 +951,14 @@ impl Grid {
                 self.resume(w);
             }
             Reply::Failed(id) if id == self.serial => self.warn(),
+            #[cfg(target_os = "android")]
+            Reply::SmbFailed(id, reason) if id == self.serial => {
+                self.warn_smb(reason);
+                if id == 1 {
+                    self.scan(source::public().unwrap_or(&self.root).to_owned());
+                }
+                w.request_redraw();
+            }
             Reply::Branches(branches) => self.loaded(branches, w),
             Reply::Ready(b) => {
                 if !self
@@ -1177,8 +1225,7 @@ impl Grid {
         self.trim();
         self.pump()
     }
-    pub fn draw(&mut self, g: &mut gpu::Gpu, view: &wgpu::TextureView, w: &impl Ui) {
-        let mut enc = g.device.create_command_encoder(&Default::default());
+    fn choose_frames(&mut self) {
         #[cfg(target_os = "android")]
         let previous = self.shown.clone();
         self.shown.clear();
@@ -1210,6 +1257,10 @@ impl Grid {
         } else {
             self.rotate = None
         }
+    }
+    pub fn draw(&mut self, g: &mut gpu::Gpu, view: &wgpu::TextureView, w: &impl Ui) {
+        let mut enc = g.device.create_command_encoder(&Default::default());
+        self.choose_frames();
         {
             let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
                 color_attachments: &[Some(gpu::attachment(view))],
@@ -1351,16 +1402,19 @@ impl Grid {
         if n == self.options.n {
             return;
         }
-        self.press = None;
         self.options.n = n;
+        self.relayout(w);
+    }
+    fn relayout(&mut self, w: &impl Ui) {
+        self.press = None;
         for folder in self.parents.iter_mut().chain([&mut self.folder]) {
-            folder.pos = (folder.anchor / (n * n)) as f32;
+            folder.pos = (folder.anchor / self.options.count()) as f32;
             // A large cover can outlive batches sampled in a smaller layout.
             let stale: Vec<_> = folder
                 .cache
                 .iter()
                 .filter_map(|(&(i, f), c)| {
-                    (f != 0 && !c.covers(cell_rect(self.screen, n, i).1))
+                    (f != 0 && !c.covers(self.options.size(self.screen, i)))
                         .then_some((i, batch_start(f)))
                 })
                 .collect();
@@ -1410,6 +1464,10 @@ impl Grid {
         }
     }
     fn hit(&self, p: (f32, f32)) -> Option<usize> {
+        #[cfg(target_os = "android")]
+        if self.options.sphere {
+            return self.wall_cell(p);
+        }
         cell_at(self.screen, self.options.n, self.range(), p)
     }
     pub fn click(
@@ -1445,7 +1503,10 @@ impl Grid {
             mods.ctrl
         );
         self.folder.anchor = i;
-        if mods.ctrl || mods.shift || !self.selection.is_empty() {
+        let selecting = !self.selection.is_empty();
+        #[cfg(target_os = "android")]
+        let selecting = selecting && !self.options.sphere;
+        if mods.ctrl || mods.shift || selecting {
             self.selection.click(&self.folder.files, i, mods.shift);
             w.request_redraw();
             return None;

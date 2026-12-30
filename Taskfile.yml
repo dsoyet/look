@@ -133,6 +133,10 @@ tasks:
     generates: [target/smb-android/lib/libsmb2.so]
     cmds:
       - uv run android/smb_build.py
+  diagnose:smb:
+    desc: Check the installed Look SMB profile without changing it
+    cmds:
+      - uv run --no-project python android/diagnose_smb.py
   configure:smb:
     interactive: true
     cmds:
@@ -172,8 +176,8 @@ tasks:
 
   test:xr:
     cmds:
-      - task: build:xr
-      - uv run --no-project android/test.py --install
+      - task: build:xr-test
+      - uv run --no-project python android/real_test.py --install-test smoke
   build:xr-test:
     env:
       CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android30-clang.cmd'
@@ -194,23 +198,6 @@ tasks:
   install:xr-test:
     cmds:
       - uv run --no-project python android/quest.py install-test
-  test:xr-input:
-    cmds:
-      - task: build:xr-test
-      - uv run --no-project android/preview_fixtures.py target/xr-previews
-      - uv run --no-project python android/operator_test.py --install-test
-  test:xr-stereo:
-    cmds:
-      - task: build:xr-test
-        vars: {STEREO: "1"}
-      - uv run --no-project android/video_test.py --install-test --static
-  test:xr-video:
-    cmds:
-      - task: ffmpeg
-      - task: build:xr-test
-      - uv run --no-project android/preview_fixtures.py target/xr-previews
-      - uv run --no-project android/video_test.py --install-test
-
   codecs:xr:
     desc: Query hardware codec capabilities on the connected Quest
     cmds:
@@ -222,43 +209,29 @@ tasks:
       - mkdir -p dist/media
       - javac --release 11 -classpath "{{.ANDROID_HOME}}/platforms/android-36/android.jar" -d dist/media android/QuestCodecs.java
       - pwsh -NoProfile -Command '& "{{.BT}}/d8.bat" --lib "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --min-api 30 --output dist/media/codecs.jar dist/media/QuestCodecs.class; exit $LASTEXITCODE'
-  fixtures:xr-media:
-    cmds:
-      - task: ffmpeg
-      - uv run --no-project python android/media_fixtures.py
-  test:xr-media:
-    desc: Run serial media checks on a clean Look Test package
-    cmds:
-      - task: fixtures:xr-media
-      - task: build:xr-test
-      - task: build:codecs
-      - uv run --no-project android/media_test.py --install-test {{.CLI_ARGS}}
 
-  fixtures:xr-hdr:
+  fixtures:xr-media:
+    aliases: [fixtures:xr-hdr, fixtures:xr-windows]
+    desc: Count existing media in the Quest public folders without staging files
     cmds:
-      - task: ffmpeg
-      - uv run --no-project python android/hdr_fixtures.py
-  fixtures:xr-windows:
+      - uv run --no-project python android/real_test.py inventory
+  test:xr-media:
+    aliases: [test:xr-video, test:xr-stereo, test:xr-hdr]
+    desc: Exercise playback and seeking on existing Quest videos
     cmds:
-      - task: ffmpeg
-      - uv run --no-project python android/media_fixtures.py --windows
-  # Use the same isolated installation for these serial checks. The final
-  # case requires its own read-only test share, configured before launch.
-  test:xr-hdr:
+      - task: build:xr-test
+      - uv run --no-project python android/real_test.py --install-test playback {{.CLI_ARGS}}
+  test:xr-spatial:
+    aliases: [test:xr-input, test:xr-windows]
+    desc: Verify spherical browsing, selection, layout changes and windows
     cmds:
-      - task: fixtures:xr-hdr
-      - uv run --no-project android/hdr_test.py
+      - task: build:xr-test
+      - uv run --no-project python android/real_test.py --install-test spatial
   test:xr-hands:
     cmds:
-      - uv run --no-project python android/hand_test.py
-  test:xr-spatial:
-    cmds:
-      - task: fixtures:xr-windows
-      - uv run --no-project android/spatial_test.py
-  test:xr-windows:
-    cmds:
-      - uv run --no-project python android/windows_test.py
+      - task: build:xr-test
+      - uv run --no-project python android/real_test.py --install-test hands
   test:xr-lock:
     desc: Check one locked Operator interaction using the built Look Test APK
     cmds:
-      - uv run --no-project python android/lock_test.py --install-test
+      - uv run --no-project python android/real_test.py --install-test lock

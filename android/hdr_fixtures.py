@@ -1,5 +1,8 @@
 """Generate deterministic HEVC SBS charts with explicit YCbCr codes and tags."""
 
+raise SystemExit("Quest fixtures retired. Use task fixtures:xr-media for a read-only inventory.")
+
+
 import json
 import math
 import os

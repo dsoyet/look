@@ -110,7 +110,7 @@ pub(super) enum Zoom {
 }
 
 pub struct Viewer<H> {
-    grid: Option<grid::Grid>,
+    pub(super) grid: Option<grid::Grid>,
     start: Option<gallery::Start>,
     restore_window: bool,
     is_video: bool,

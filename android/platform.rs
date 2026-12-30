@@ -247,6 +247,66 @@ impl Browser {
             self.viewer.host.target = None;
         }
     }
+    pub fn browsing(&self) -> bool {
+        self.viewer.grid.as_ref().is_some_and(|g| g.visible)
+    }
+
+    pub fn prefers_sphere(&self) -> bool {
+        self.viewer.grid.as_ref().is_some_and(grid::Grid::sphere)
+    }
+
+    pub fn sphere(&self) -> bool {
+        self.browsing() && self.prefers_sphere()
+    }
+
+    pub fn set_sphere(&mut self, enabled: bool) {
+        self.viewer
+            .grid
+            .as_mut()
+            .unwrap()
+            .set_sphere(enabled, &self.viewer.host);
+    }
+
+    pub fn wall_hit(
+        &self,
+        tiles: &[sphere::Tile],
+        anchor: glam::Mat4,
+        origin: glam::Vec3,
+        aim: glam::Quat,
+    ) -> Option<(f32, f32)> {
+        let grid = self.viewer.grid.as_ref()?;
+        if grid.tree_open() {
+            return spatial::Spatial::new(anchor, 0)
+                .hit(origin, aim)
+                .map(|(_, p)| p);
+        }
+        if !aim.is_normalized() {
+            return None;
+        }
+        let local = anchor.inverse();
+        grid.wall_hit(
+            tiles,
+            local.transform_point3(origin),
+            local.transform_vector3(aim * glam::Vec3::NEG_Z),
+        )
+    }
+
+    pub fn draw_wall(
+        &mut self,
+        wall: &mut xr_backend::wall::Wall,
+        frame: &mut xr_runtime::Frame,
+        anchor: glam::Mat4,
+    ) -> anyhow::Result<()> {
+        wall.update(
+            frame.gpu.format,
+            self.viewer.grid.as_mut().unwrap(),
+            &mut self.viewer.gpu,
+            &self.viewer.host,
+            self.viewer.host.dirty.replace(false),
+        );
+        wall.draw(frame, anchor, self.pointer())
+    }
+
     pub fn playing(&self) -> bool {
         self.viewer.playing()
     }
@@ -331,6 +391,11 @@ impl Browser {
         let now = Instant::now();
         self.controls
             .update(&mut self.viewer, controller, hit, previous, now);
+        if let Some((video, _)) = self.viewer.host.video.get_mut() {
+            video.set_scrubbing(
+                controller.is_some_and(|c| c.stick[0].abs() >= 0.55 && c.trigger < 0.35),
+            );
+        }
         self.viewer.tick(now);
     }
 }

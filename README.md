@@ -135,7 +135,7 @@ application Present return. Physical scanout is unmeasured.
 
 ## Quest 3
 
-The M3 Android demo embedded four test PNGs. The [M1 runtime](https://github.com/dsoyet/xr/commit/df5d896d17c87d250a9911489e3f141197b8d3b8) owns the OpenXR session, Vulkan device, queue, stereo swapchain and frame loop. Look decodes the images and draws the 1280×960 grid once using the shared layout, Canvas tile cache and WGSL. Each eye samples that texture using its predicted pose and asymmetric projection. The 2.4 × 1.8 m screen stays in LOCAL space two metres ahead of the initial binocular pose. M4–M10 below supersede the demo.
+The default Grid is a spherical wall fixed in LOCAL space. Look shares one OpenXR session, Vulkan device, queue and stereo projection swapchain across browsing and playback.
 
 On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `aarch64-linux-android`, `ANDROID_HOME` with android-36 and build-tools 36.0.0, and `ANDROID_NDK_HOME` pointing to the NDK. Use one authorized Quest 3 or select it with `ANDROID_SERIAL`. The unattended test also uses uv and Meta VR CLI at `$env:XDG_DATA_HOME/metavr/bin/metavr.exe`.
 
@@ -144,9 +144,16 @@ On CS64 use Task, PowerShell 7, curl.exe, Windows tar, a JDK, Rust stable with `
 | `task build:xr` | Build and sign the ARM64 Release APK at `dist/look-xr.apk` with the SHA-256 checked Khronos OpenXR loader 1.1.67. |
 | `task install:xr` | Install or replace the APK via ADB. |
 | `task run:xr` | Launch `com.dsoyet.look`. |
-| `task test:xr` | Build, install, cold start, check focus and stereo logs, compare a MetaCam capture with all four source images, then stop Look. |
+| `task test:xr` | Cold-start the independent Operator build and open the existing Movies folder. |
+| `task diagnose:smb` | Check the installed production profile, signed connection, read access and recovery. |
 
-Keep `dist/local.p12` for replacement installs. This local test key uses a public password. Exclude it and Android build files from Windows deployments. The smoke test writes `dist/grid-YYYYMMDD-HHMMSS/`. For the historical M3 run see the [recorded result](evidence/m3/result.json) and [capture](evidence/m3/grid.png).
+Keep `dist/local.p12` for replacement installs. This local key uses a public password. Exclude it and Android files from Windows deployments.
+
+### Spherical browsing (M22)
+
+The wall spans a 120° × 70° envelope at 2 metres. Move stick X to change density between 2×3, **3×5** and 4×7 (rows × columns). Use stick Y or drag to scroll. Each equal square faces the sphere centre. Turning your head changes the eye matrices while the anchor stays fixed. Aim with Touch or a hand, then pull Trigger or pinch to open. Grip + Trigger marks multiple items with light blue corners. On the sphere you can open an item with the selection intact. B returns to the previous page.
+
+Grip + a short stick click cycles **Sphere → Quad → Cylinder → Sphere** in a single Grid. The tree is a transparent overlay. Ordinary previews keep their aspect ratio in a window. Opening a second window temporarily uses the window layouts. Close that window to restore the wall. Window transforms apply to panels.
 
 ### Local files and Touch (M4–M5, M19)
 
@@ -162,30 +169,19 @@ Press **A** in Grid to open the transparent tree. Select **sdcard** for `/sdcard
 
 The right Touch ray focuses the nearest window. Pull Trigger to open, hold to drag, hold Grip while clicking for selection, use A for the directory tree and B to dismiss or go back. Stick Y scrolls or zooms a picture. Stick X changes Grid density or zooms. A opens a selected archive member.
 
-For older fixture tests that expect to launch in **files**, use a package with no public grant or SMB startup profile. For M19 development tests only, use `adb shell appops set --uid com.dsoyet.look.test MANAGE_EXTERNAL_STORAGE allow` on the separate Operator package. Replace `allow` with `default` to restore the default and cold start after each change.
-
-The Android entry shares Viewer, Grid, the Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries. Device image codecs and fonts supplement Rust decoding and glyphon. Use task build:xr, install:xr and run:xr as before. task test:xr expects an empty app files directory and removes only its four smoke fixtures. task test:xr-input uses a separate com.dsoyet.look.test package and its own sample directory, Meta XR Operator 207.0.1, Meta VR CLI and MetaCam. Only the test APK adds the Operator layer and experimental feature. Both builds use INTERNET for SMB. Inspect dist/quest-* for captures and logs.
+Only the separate test APK includes the Operator layer. Look shares Viewer, Grid, Canvas and static readers with Windows. PDFium and libarchive ship as ARM64 libraries.
 
 ### Shared Quest 3 test lock
 
 Set `ANDROID_SERIAL` to the authorized Quest when multiple devices are connected. Existing Android commands use the [XR PowerShell 7.4+ tool](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/quest-test.ps1) automatically. [The launcher](android/quest.py) verifies the pinned SHA-256, preferring a matching sibling XR checkout and otherwise caching the exact GitHub version in `dist/`. This pin is independent of the Rust library.
 
-Local builds and fixture preparation can run in parallel. Each device task holds `Global\Quest3-XR-Test` through setup and cleanup. A combined test removes its newly installed Look Test package after checking its identity. Explicit installation and existing profiles remain available for multi-step checks. Use `QUEST3_TEST_TIMEOUT_SECONDS` to change the 300-second wait. On an interrupted run, follow [XR recovery guidance](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/README.md#shared-quest-3-test-lock-on-cs64) before retrying. Keep MetaCam muted.
+Local builds and offline checks can run in parallel. Each device task holds `Global\Quest3-XR-Test` through setup and cleanup. A combined test removes its newly installed Look Test package after checking its identity. Explicit installation and existing profiles remain available for multi-step checks. Use `QUEST3_TEST_TIMEOUT_SECONDS` to change the 300-second wait. On an interrupted run, follow [XR recovery guidance](https://github.com/dsoyet/xr/blob/815aa071a15a1db4cf6b16393103cc629efc65bb/README.md#shared-quest-3-test-lock-on-cs64) before retrying. Keep MetaCam muted.
 
 ### Video and VR180 (M6–M7)
 
-Open a local video from Grid. The right Trigger pauses and resumes. Move the stick horizontally to seek in Gallery's one-minute steps. The decoder prerolls from the preceding sync sample. B stops and returns to Grid. Press A to enter side-by-side VR180 with the left eye first, or hold Grip and press A from the window for right-first material. Press A again to return to the window. The user selects the layout. The front direction stays aligned with the initial spatial screen.
+Open a local video from Grid. The right Trigger pauses and resumes. Move the stick horizontally to seek in Gallery's one-minute steps. Hold the stick to preview sync samples near cumulative targets. On release, the decoder catches up to the final timestamp and primes audio. Long GOPs can take several seconds to settle. The previous valid image remains available to both eyes throughout the seek. B stops and returns to Grid. Press A to enter side-by-side VR180 with the left eye first, or hold Grip and press A from the window for right-first material. Press A again to return to the window. The user selects the layout. The front direction stays aligned with the initial spatial screen.
 
 Gallery uses the NDK extractor and a Qualcomm hardware MediaCodec decoder. The Vulkan renderer imports PRIVATE buffers, converts YCbCr in the sampler and draws directly into both OpenXR targets through the shared wgpu encoder. The Quest player requires hardware video decoding. See the measured AVC, HEVC and AV1 combinations below. Container and codec availability depend on the headset.
-
-| Command | Unattended Quest check |
-| --- | --- |
-| `task test:xr-lock` | Minimal cross-project lock check with the prebuilt test APK, an empty test slot, one Operator trigger and a muted MetaCam capture |
-| `task test:xr-input` | Controller actions, navigation and 12 static previews |
-| `task test:xr-stereo` | Static teal L and orange R pattern with per-eye projections |
-| `task test:xr-video` | Local generated AVC samples, playback controls, VR180, window and swapped eye order |
-
-Use the separate test package only for these checks. The scripts release simulated devices, remove their ADB forward, restore the prior experimental flag and stop the test activity. The test directory holds reproducible samples. The ordinary APK excludes Operator.
 
 ### Audio, thumbnails and high-resolution playback (M8–M10)
 
@@ -194,7 +190,7 @@ The playback clock follows the output timestamp or consumed frames. Silent
 clips and unavailable or exhausted audio use XR frame deltas. Pause holds
 the clock. Seek discards queued PCM and starts from the new video PTS.
 
-The 2×2, 3×3 and 4×4 grids load visible covers first, then up to ten frames
+Both spherical and panel grids load visible covers first, then up to ten frames
 per video. Tiles switch every three seconds. A folder can mix stills and
 video covers. Selecting a video opens at the PTS of the displayed sample.
 Sampling is silent and yields the single video decoder to playback. Gallery
@@ -209,27 +205,24 @@ while sampling the native YCbCr image. M15 maps PQ and HLG to the sRGB eye targe
 | Task | Purpose |
 | --- | --- |
 | `task codecs:xr` | Query regular hardware decoders, raw Android profile and level constants, color formats and size/rate support into `dist/media/codecs.json`. |
-| `task fixtures:xr-media` | Reuse matching Gallery fixtures from `../gallery/target` or `GALLERY_TARGET`. Generate missing streams on CS64 using the FFmpeg SDK and NVIDIA NVENC, then verify the streams with ffprobe. |
-| `task test:xr-media` | Build and install the Operator package and run M8, M9 and M10 serially. Append `-- m8`, `-- m9`, `-- m10` or a case such as `-- vr60` to select checks. |
-
-Use an empty external files directory in the separate Look Test package.
-Keep the headset connected to one runner. Each case removes the files it
-deployed and restores temporary settings. Captures, logs, timing summaries
-and memory samples are under `dist/quest-*`. The capability probe runs from
-the ADB shell. Neither APK bundles it.
+| `task fixtures:xr-media` | Count existing candidates in public media folders without generating or transferring any files. |
 
 ### Spatial display and mixed reality (M11–M12)
 
-Grid, the tree and static previews start on a 2.4 × 1.8 m OpenXR Quad two metres ahead of the initial view. Canvas renders directly into a mutable view of the 1280 × 960 sRGB swapchain on Quest 3. A clean screen reuses the previous image. On a runtime without mutable views the retained Canvas is sampled into the sRGB target on changes. Flat and VR180 video use the projection layer.
+In flat mode the Grid, tree and static previews use a 2.4 × 1.8 m OpenXR Quad two metres ahead of the initial view. Canvas renders directly into a mutable view of the 1280 × 960 sRGB swapchain on Quest 3. A clean screen reuses the previous image. On a runtime without mutable views the retained Canvas is sampled into the sRGB target on changes. Flat and VR180 video use the projection layer.
 
 VR starts with a black background. Press the right thumbstick to toggle passthrough. While watching video, A enters or leaves VR180. Immersive video suspends the MR background and restores the preference on return. The runtime falls back to VR when passthrough is unavailable. No camera permission, camera image API or room model is used.
 
-### Read-only SMB on Quest (M14)
+### Read-only SMB on Quest (M14, M20)
 
 1. Use an existing SMB2/3 share on a trusted LAN. Give a dedicated account read access. The client requires signing and NTLMv2 authentication. Do not enable guest access, SMB1 or an Internet-facing port. Signing alone does not provide confidentiality.
-2. Run `task build:xr` and `task install:xr`. Connect one authorized headset over USB. Run `task configure:smb` in an interactive terminal. Enter the server hostname or IPv4 address, share name, optional starting directory relative to the share (e.g. `Media/VR`), optional domain, username and password at the prompts. Use separate fields and forward slashes. The six UTF-8 fields and five separators must fit in 318 bytes. The helper restarts Look.
+2. Run `task build:xr` and `task install:xr`. Connect one authorized headset over USB. Run `task configure:smb` in an interactive terminal. Enter the server hostname or IPv4 address, optional share, optional domain, username and password at the prompts. **Leave Share blank** to list visible disk shares. No starting folder is needed. For a named share you can enter a folder relative to it, using forward slashes (e.g. `Media/VR`). The six UTF-8 fields and five separators must fit in 318 bytes. The helper restarts Look.
 3. Grid starts at the configured folder. A shows the available local roots and SMB. Browse, select, scroll and preview as for local media. Click a rotating video tile to start from its displayed timestamp. Trigger pauses or resumes and stick X seeks. If the server stays offline, reopen the folder from the tree after connectivity returns.
-4. Run `task configure:smb` again to replace the source or `task configure:smb -- --forget` to clear it and return to local startup. Append `-- --test` for the separate Operator build, or `-- --test --forget` to clear that profile. Clear test profiles before running local fixture commands.
+4. Run `task configure:smb` again to replace the source or `task configure:smb -- --forget` to clear it and return to local startup. Append `-- --test` for the separate Operator build, or `-- --test --forget` to clear that profile.
+
+After installing the current release, run `task diagnose:smb` to inspect the saved profile without re-entering credentials. It restarts Look, reports Keystore state, DNS, TCP 445, negotiation, authentication, signing, listing, first/last byte reads and one forced reconnect on its own socket. File discovery is bounded to 12 directory visits. A missing eligible file leaves access unverified.
+
+An older profile that receives `BAD_NETWORK_NAME` for a share without a start folder falls back to signed server-root enumeration. This keeps the saved profile and server settings intact. A server that blocks IPC$ share enumeration needs a valid explicit share. Other connection failures display a reason and keep local browsing available.
 
 The host encrypts the fields with the app's Android Keystore public key. ADB transfers only a public key and sealed data. The app imports the ciphertext into its private no-backup directory. Use a trusted host and USB connection. No password belongs in a command, URI or project file.
 
@@ -260,7 +253,7 @@ Start with an open hand. Aim with either hand, with the right hand preferred whe
 | Move and rotate the window | Hold Grip + stick click, move or turn the controller | Move two fists and rotate the line between them |
 | Move closer or farther | Grip + stick Y | Move both fists toward or away from you |
 | Resize the window | Grip + stick X | Pinch both index fingers and change their separation |
-| Toggle flat or curved | Grip + short stick click without dragging | Left fist + short right ring pinch |
+| Cycle Grid layout or toggle panel curvature | Grip + short stick click without dragging | Left fist + short right ring pinch |
 | Reset the window | Grip + B over the window | Left ring pinch with the pointer over the window |
 | Create a local window | Grip + A with ray outside both windows | Left fist + right middle pinch outside both |
 | Close the focused window | Grip + B with ray outside both windows | Left ring pinch outside both |
@@ -271,13 +264,14 @@ The first window uses the configured SMB folder if present. The second starts at
 
 ### Serial checks on Quest
 
-Select the authorized Quest with `ANDROID_SERIAL`. Use `task build:xr-test` and `task install:xr-test` once with a clean Look Test profile. Each command locks the device for its full run. Output goes to `dist/quest-*`. Keep personal content out of the test profile and captured view.
+Run on an authorized Quest 3. The launcher selects a single eureka headset or honors `ANDROID_SERIAL`. Use a clean Look Test slot. The test applies development storage access to the temporary package and removes it on exit. The production grant is unchanged. Tests use originals in Movies, read-only. Keep media, filenames and any required captures local. Missing formats remain uncovered. No dedicated samples, uploads, test accounts or temporary shares.
 
-| Check | Inputs and result |
-|---|---|
-| `task test:xr-hdr` | Generate and verify tagged HEVC charts, then compare window and VR180 MetaCam samples with the expected grey and colour values. |
-| `task test:xr-hands` | Verify trackers and inject simulated joints with XR Operator. Physical hand quality requires separate assessment. |
-| `task test:xr-spatial` | Measure transforms and ray hits, check curved browsing and MR/VR180 restoration. |
-| `task test:xr-windows` | With the test SMB source configured, exercise both windows, decoder exclusion, restoration and close. |
+| Task | Current coverage |
+| --- | --- |
+| `task test:xr-media` (also `test:xr-video`, `test:xr-stereo`, `test:xr-hdr`) | Playback, VR180, repeated and alternating seeks, paused convergence and resume. The aliases use existing material and do not assert chart calibration or HDR coverage. |
+| `task test:xr-spatial` (also `test:xr-input`, `test:xr-windows`) | Dynamic covers, marking, tree, densities, paging, three layouts, second window and MR/VR180 transitions. |
+| `task test:xr-hands` | Simulated hand aim and pinch into Movies. |
+| `task test:xr-lock` | One Operator navigation and muted local MetaCam capture using the prebuilt test APK. |
+| `task fixtures:xr-hdr`, `task fixtures:xr-windows` | Same read-only inventory as `fixtures:xr-media`. |
 
-For the final case only, `task fixtures:xr-windows` prepares `dist/xr-windows` with two test files. Expose just this fixture directory on an isolated read-only SMB share and point `task configure:smb -- --test` at it. The test supplies its own local subfolder. After the run, clear the test profile, remove the temporary share and uninstall `com.dsoyet.look.test`. Keep the ordinary APK separate.
+Playback infers candidates from the presence of 180 and 8K in names. To select known real clips append `-- --window-index N --stereo-index M` to the media task. Indices are zero-based positions in the sorted Movies Grid, including folders. The wall test needs a video on the first page. Summaries and numeric traces stay under `dist/quest-*`. Only publish reviewed, anonymous aggregates. See [acceptance](ACCEPTANCE.md) for measured codecs and gaps.

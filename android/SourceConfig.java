@@ -16,22 +16,32 @@ import javax.crypto.spec.PSource;
 /** The ADB staging area only contains a public key and sealed bytes. */
 public final class SourceConfig {
     private static final String KEY = "look-smb";
+    public static boolean diagnosing(Activity app) {
+        return app.getIntent().getBooleanExtra("smbDiagnose", false);
+    }
+
     public static byte[] load(Activity app) throws Exception {
         File config = new File(app.getNoBackupFilesDir(), KEY);
         boolean export = app.getIntent().getBooleanExtra("smbKey", false);
         boolean forget = app.getIntent().getBooleanExtra("smbForget", false);
         File cache = app.getExternalCacheDir();
         File pending = new File(cache, KEY + ".bin");
+        boolean probe = diagnosing(app);
+        if (probe) {
+            android.util.Log.i("LookXR", "SMB_CHECK config stored=" + config.isFile()
+                    + " pending=" + pending.isFile());
+            if (!config.isFile()) return null;
+        }
         if (!export && !forget && !config.exists() && !pending.exists()) return null;
         KeyStore store = KeyStore.getInstance("AndroidKeyStore");
         store.load(null);
-        if (forget) {
+        if (!probe && forget) {
             Files.deleteIfExists(config.toPath());
             Files.deleteIfExists(pending.toPath());
             store.deleteEntry(KEY);
             return null;
         }
-        if (export) {
+        if (!probe && export) {
             if (!store.containsAlias(KEY)) {
                 KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
                 generator.initialize(new KeyGenParameterSpec.Builder(KEY, KeyProperties.PURPOSE_DECRYPT)
@@ -44,7 +54,7 @@ public final class SourceConfig {
                     store.getCertificate(KEY).getPublicKey().getEncoded());
             return null;
         }
-        boolean importing = pending.isFile();
+        boolean importing = !probe && pending.isFile();
         File input = importing ? pending : config;
         if (input.length() != 384) throw new IllegalArgumentException();
         byte[] sealed = Files.readAllBytes(input.toPath());

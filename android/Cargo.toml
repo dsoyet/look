@@ -14,7 +14,7 @@ wgpu = { version = "=31.0.1", default-features = false, features = ["std", "vulk
 jni = "0.22"
 android_logger = "0.15"
 log = "0.4"
-gallery = { git = "https://github.com/dsoyet/gallery", rev = "e7ed2fc31b667d9ef6c786c2fc9a6c526d034ca6", default-features = false, features = ["thumbnails", "xr"] }
+gallery = { git = "https://github.com/dsoyet/gallery", rev = "10765cc4666751cd3827c009a9b5baafb3b3ea41", default-features = false, features = ["thumbnails", "xr"] }
 ndk-sys = { version="0.6", features=["bitmap"] }
 glyphon = { git = "https://github.com/grovesNL/glyphon", rev = "8c1c2abdac42b08a4d835022809cd0be13d7fe06" }
 anyhow = "1"

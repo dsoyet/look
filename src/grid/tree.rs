@@ -122,7 +122,17 @@ impl Grid {
         self.tree.open
     }
 
+    #[cfg(target_os = "android")]
+    pub(super) fn warn_smb(&mut self, reason: String) {
+        self.smb_notice = Some(reason);
+        self.notice = Some(Instant::now() + Duration::from_secs(5));
+    }
+
     pub(super) fn warn(&mut self) {
+        #[cfg(target_os = "android")]
+        {
+            self.smb_notice = None;
+        }
         self.notice = Some(Instant::now() + Duration::from_secs(2));
     }
 
@@ -194,9 +204,14 @@ impl Grid {
                 Ok(dirs) => {
                     self.tree.branches.insert(path, Some(dirs));
                 }
-                Err(_) => {
+                Err(_error) => {
                     self.tree.branches.remove(&path);
                     if self.tree.open {
+                        #[cfg(target_os = "android")]
+                        if source::relative(&path).is_some() {
+                            self.warn_smb(_error.to_string());
+                            continue;
+                        }
                         self.warn();
                     }
                 }
@@ -337,7 +352,10 @@ impl Grid {
             label(
                 &mut labels,
                 [line * 0.4, line * 0.2, width as f32, line],
+                #[cfg(windows)]
                 "Cannot open folder",
+                #[cfg(target_os = "android")]
+                self.smb_notice.as_deref().unwrap_or("Cannot open folder"),
                 0xff927d,
             );
         }
@@ -383,7 +401,7 @@ impl Grid {
     }
 }
 
-fn label(labels: &mut Vec<Label>, [x, y, width, h]: Rect, text: &str, color: u32) {
+pub(super) fn label(labels: &mut Vec<Label>, [x, y, width, h]: Rect, text: &str, color: u32) {
     let size = (h * 0.56).round();
     let top = y + ((h - size * 1.3) / 2.).round();
     for (dx, dy, c) in [

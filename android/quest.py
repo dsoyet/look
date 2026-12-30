@@ -1,4 +1,6 @@
 import hashlib
+import os
+import re
 import subprocess as sp
 import sys
 from pathlib import Path
@@ -8,6 +10,26 @@ def launch():
     """Re-enter this script only in the synchronous worker of the pinned XR tool."""
     import tempfile
     import urllib.request
+
+    if Path(sys.argv[0]).name not in {
+        "quest.py",
+        "real_test.py",
+        "configure_smb.py",
+        "diagnose_smb.py",
+    }:
+        raise SystemExit(
+            "Fixture-based Quest checks retired. Use task test:xr-media or test:xr-spatial."
+        )
+    if not os.environ.get("ANDROID_SERIAL"):
+        devices = adb("devices", "-l").splitlines()
+        matches = [
+            row.split()[0]
+            for row in devices
+            if re.search(r"\sdevice\s.*\bmodel:Quest_3\s+device:eureka\b", row)
+        ]
+        if len(matches) != 1:
+            raise RuntimeError("Select one authorized Quest 3 with ANDROID_SERIAL")
+        os.environ["ANDROID_SERIAL"] = matches[0]
 
     rev = "815aa071a15a1db4cf6b16393103cc629efc65bb"
     sha = "d6a10cb5473ac3f388fe172486af5e5e979903ef5dc459505f09036c7d7ea837"
@@ -54,7 +76,10 @@ def execute():
     import runpy
 
     script = sys.argv.pop(1)
-    if adb("shell", "getprop", "ro.product.model") != "Quest 3":
+    if (
+        adb("shell", "getprop", "ro.product.model") != "Quest 3"
+        or adb("shell", "getprop", "ro.product.device") != "eureka"
+    ):
         raise RuntimeError("Expected a Quest 3")
     setup = sys.argv[1:2]
     if setup == ["--install"]:
@@ -65,15 +90,24 @@ def execute():
     if setup == ["--install-test"]:
         sys.argv.pop(1)
         temporary = not adb("shell", "pm", "list", "packages", package)
-        if not temporary and Path(script).name == "lock_test.py":
+        if not temporary and Path(script).name == "real_test.py":
             raise RuntimeError(
                 "Existing Look Test preserved. Smoke check needs a clean device."
             )
     try:
         if setup == ["--install-test"]:
             install(True, replace=not temporary)
-            if Path(script).name == "media_test.py":
-                codecs()
+            if Path(script).name == "real_test.py":
+                adb(
+                    "shell",
+                    "cmd",
+                    "appops",
+                    "set",
+                    "--uid",
+                    package,
+                    "MANAGE_EXTERNAL_STORAGE",
+                    "allow",
+                )
         runpy.run_path(script, run_name="__quest__")
     finally:
         if temporary:
@@ -89,7 +123,9 @@ def execute():
 
 
 def adb(*args):
-    return sp.check_output(["adb", *args], text=True, timeout=90).strip()
+    return sp.check_output(
+        ["adb", *args], text=True, encoding="utf8", errors="replace", timeout=90
+    ).strip()
 
 
 def install(test, replace=True):

@@ -4,6 +4,9 @@
 # ///
 """Generate twelve small, ordered, local-only Quest preview samples."""
 
+raise SystemExit("Quest fixtures retired. Use task fixtures:xr-media for a read-only inventory.")
+
+
 import shutil
 import sys
 import zipfile

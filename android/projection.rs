@@ -1,27 +1,39 @@
 use glam::{Mat4, Quat, Vec3, Vec4};
 use xr_runtime::openxr::View;
 
+fn camera(view: &View) -> (Mat4, Mat4) {
+    let f = view.fov;
+    let near = 0.05;
+    let clip_from_eye = Mat4::frustum_rh(
+        near * f.angle_left.tan(),
+        near * f.angle_right.tan(),
+        near * f.angle_down.tan(),
+        near * f.angle_up.tan(),
+        near,
+        50.,
+    );
+    let p = view.pose.position;
+    let q = view.pose.orientation;
+    let eye = Mat4::from_rotation_translation(
+        Quat::from_xyzw(q.x, q.y, q.z, q.w),
+        Vec3::new(p.x, p.y, p.z),
+    );
+    (clip_from_eye, eye)
+}
+
+pub fn views(views: &[View; 2], anchor: Mat4) -> [[f32; 16]; 2] {
+    views.map(|v| {
+        let (clip, eye) = camera(&v);
+        (clip * eye.inverse() * anchor).to_cols_array()
+    })
+}
+
 /// Column-major, +Y up. For a screen, transform the unit quad (±1, ±1, 0, 1)
 /// into clip coordinates. For a hemisphere, unproject (ndc.x, ndc.y, 1, 1)
 /// into an anchor-space ray (-Z forward); ignore its homogeneous component.
 pub fn matrices(views: &[View; 2], anchor: Mat4, stereo: bool) -> [[f32; 16]; 2] {
     views.map(|view| {
-        let f = view.fov;
-        let near = 0.05;
-        let clip_from_eye = Mat4::frustum_rh(
-            near * f.angle_left.tan(),
-            near * f.angle_right.tan(),
-            near * f.angle_down.tan(),
-            near * f.angle_up.tan(),
-            near,
-            50.,
-        );
-        let p = view.pose.position;
-        let q = view.pose.orientation;
-        let eye = Mat4::from_rotation_translation(
-            Quat::from_xyzw(q.x, q.y, q.z, q.w),
-            Vec3::new(p.x, p.y, p.z),
-        );
+        let (clip_from_eye, eye) = camera(&view);
         let transform = if stereo {
             // Captured stereo already contains the eye separation. A direction
             // at infinity rotates with the head but does not translate with it.

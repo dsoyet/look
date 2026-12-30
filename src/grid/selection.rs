@@ -4,7 +4,7 @@ use super::*;
 // Only paths cross snapshot boundaries, never page or cell numbers.
 #[derive(Default)]
 pub(super) struct Selection {
-    marked: Vec<bool>,
+    pub(super) marked: Vec<bool>,
     pub(super) count: usize,
     anchor: Option<PathBuf>,
 }

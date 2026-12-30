@@ -43,11 +43,17 @@ def configure(server, share, path, domain, user, password, test=False):
         return
     fields = [server, share, path, domain, user, password]
     data = b"\0".join(x.encode() for x in fields)
+    names = [server]
+    if share:
+        names.append(share)
+    if path:
+        names.extend(path.split("/"))
     if (
-        not all([server, share, user, password])
+        not all([server, user, password])
+        or (path and not share)
         or any(
             part in ("", ".", "..") or ":" in part or "/" in part or "\\" in part
-            for part in [server, share, *(path.split("/") if path else [])]
+            for part in names
         )
         or any("\0" in x for x in fields)
         or len(data) > 318
@@ -85,10 +91,12 @@ if __name__ == "__quest__":
     if args.forget:
         configure(None, None, None, None, None, None, args.test)
     else:
+        server = input("Server: ")
+        share = input("Share (blank for all disk shares): ")
         configure(
-            input("Server: "),
-            input("Share: "),
-            input("Start folder: "),
+            server,
+            share,
+            input("Start folder (optional): ") if share else "",
             input("Domain (optional): "),
             input("User: "),
             getpass.getpass("Password: "),

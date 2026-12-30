@@ -4,6 +4,7 @@ use super::*;
 pub(super) mod projection;
 use glam::{Mat4, Quat, Vec3};
 mod panel;
+pub(super) mod wall;
 use sessions::{MAX_WINDOWS, Windows};
 use spatial::{Manipulator, Motion, Spatial};
 use xr_runtime::{AndroidApp, Application, Controller, Frame, Gpu, openxr as xr};
@@ -78,6 +79,8 @@ struct Screen {
     windows: Windows<platform::Browser>,
     shared: platform::Shared,
     panel: panel::Panel,
+    wall: wall::Wall,
+    restore_wall: Option<usize>,
     hands: hands::Hands,
     previous: Option<Controller>,
     grab: Option<Grab>,
@@ -128,6 +131,8 @@ impl Application for Screen {
             windows: Windows::new(gpu.panel_limit, Mat4::IDENTITY, browser),
             shared,
             panel: panel::Panel::new(gpu),
+            wall: wall::Wall::new(gpu),
+            restore_wall: None,
             hands: Default::default(),
             previous: None,
             grab: None,
@@ -143,14 +148,18 @@ impl Application for Screen {
 
     fn render(&mut self, mut frame: Frame) {
         let views = frame.views;
-        let anchor = *self.anchor.get_or_insert_with(|| {
+        let anchor = if let Some(anchor) = self.anchor {
+            anchor
+        } else {
             let model = Mat4::from_rotation_translation(
                 rotation(&views[0]).slerp(rotation(&views[1]), 0.5),
                 (position(&views[0]) + position(&views[1])) * 0.5,
             );
             self.windows.active().space = Spatial::new(model, 0);
+            self.anchor = Some(model);
+            self.trace_window("anchor");
             model
-        });
+        };
         #[cfg(feature = "stereo-test")]
         if cfg!(feature = "stereo-test") {
             if let Err(e) = frame.projection() {
@@ -171,6 +180,15 @@ impl Application for Screen {
         let immersive = self.windows.active().content.immersive();
         frame.set_passthrough(self.mr && !immersive);
 
+        if self.windows.active().content.sphere() {
+            let browser = &mut self.windows.active().content;
+            if let Err(e) = browser.draw_wall(&mut self.wall, &mut frame, anchor) {
+                log::error!("Sphere draw: {e:#}");
+            }
+            return;
+        }
+        self.wall.release();
+
         // The single native video pass owns the fresh eye encoder. Retained
         // panel draws use the session's separate panel encoder.
         let mut video = None;
@@ -190,7 +208,12 @@ impl Application for Screen {
             let Some(w) = &mut self.windows.slots[slot] else {
                 continue;
             };
-            if !w.space.visible || video == Some(slot) || (immersive && slot != focus) {
+            // A sphere has no retained Quad image to load while the first video frame is pending.
+            if !w.space.visible
+                || (w.content.prefers_sphere() && w.content.playing())
+                || video == Some(slot)
+                || (immersive && slot != focus)
+            {
                 continue;
             }
             if let Err(e) = self.panel.draw(&mut frame, slot, &w.space, &mut w.content) {
@@ -207,7 +230,8 @@ impl Screen {
         let old = self.windows.focus;
         let immersive = self.windows.active().content.immersive();
         let mut routed = controller;
-        let mut motion = if immersive { None } else { dual };
+        let sphere = self.windows.active().content.sphere();
+        let mut motion = if immersive || sphere { None } else { dual };
         let mut hit = None;
 
         if let Some(c) = controller {
@@ -219,7 +243,14 @@ impl Screen {
             let grip = c.grip >= 0.5;
             let stick = grip && c.stick.iter().any(|v| v.abs() >= 0.3);
             if !immersive && self.grab.is_none() && !self.moving {
-                hit = self.windows.point(origin, aim, c.trigger >= 0.35);
+                hit = if sphere {
+                    self.windows
+                        .active()
+                        .content
+                        .wall_hit(&self.wall.tiles, anchor, origin, aim)
+                } else {
+                    self.windows.point(origin, aim, c.trigger >= 0.35)
+                };
             }
             if !immersive && self.grab.is_none() && c.stick_click && !last.stick_click {
                 if grip {
@@ -229,10 +260,12 @@ impl Screen {
                         began: Instant::now(),
                         moved: false,
                     });
-                    self.motion.update(
-                        &mut self.windows.active().space,
-                        Some(Motion::Drag { origin, aim }),
-                    );
+                    if !sphere {
+                        self.motion.update(
+                            &mut self.windows.active().space,
+                            Some(Motion::Drag { origin, aim }),
+                        );
+                    }
                 } else {
                     self.mr = !self.mr;
                     log::info!("MR requested={}", self.mr);
@@ -243,17 +276,39 @@ impl Screen {
                 grab.moved |= origin.distance(grab.origin) > 0.025
                     || aim.angle_between(grab.aim).abs() > 0.035;
                 if c.stick_click && grip {
-                    motion = Some(if grab.moved {
-                        Motion::Drag { origin, aim }
-                    } else {
-                        Motion::Drag {
-                            origin: grab.origin,
-                            aim: grab.aim,
-                        }
-                    });
+                    if !sphere {
+                        motion = Some(if grab.moved {
+                            Motion::Drag { origin, aim }
+                        } else {
+                            Motion::Drag {
+                                origin: grab.origin,
+                                aim: grab.aim,
+                            }
+                        });
+                    }
                 } else {
                     if !grab.moved && grab.began.elapsed() < Duration::from_millis(500) {
-                        self.windows.active().space.toggle_curve();
+                        let single = self.windows.slots.iter().flatten().count() == 1;
+                        let w = self.windows.active();
+                        if sphere {
+                            w.content.set_sphere(false);
+                            w.space.curvature = 0.;
+                            log::info!("Layout Quad");
+                        } else if w.space.curvature > 0. && single && w.content.browsing() {
+                            w.space.curvature = 0.;
+                            w.content.set_sphere(true);
+                            log::info!("Layout Sphere");
+                        } else {
+                            w.space.toggle_curve();
+                            log::info!(
+                                "Layout {}",
+                                if w.space.curvature > 0. {
+                                    "Cylinder"
+                                } else {
+                                    "Quad"
+                                }
+                            );
+                        }
                     }
                     self.grab = None;
                 }
@@ -272,6 +327,9 @@ impl Screen {
                         self.trace_window("reset");
                     } else if let Some(slot) = self.windows.close() {
                         self.panel.release(frame, slot);
+                        if self.restore_wall.take() == Some(self.windows.focus) {
+                            self.windows.active().content.set_sphere(true);
+                        }
                         self.shared.canvas.prune();
                         log::info!("Window close slot={slot}");
                     }
@@ -287,10 +345,16 @@ impl Screen {
                             true,
                         )
                     }) {
+                        let previous = &mut self.windows.slots[old].as_mut().unwrap().content;
+                        if previous.prefers_sphere() {
+                            self.restore_wall = Some(old);
+                            previous.set_sphere(false);
+                        }
+                        self.windows.active().content.set_sphere(false);
                         self.trace_window("create");
                     }
                 }
-            } else if stick && !immersive {
+            } else if stick && !immersive && !sphere {
                 routed = None;
                 motion = Some(Motion::Stick(c.stick));
             }
