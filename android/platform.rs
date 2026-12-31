@@ -55,7 +55,9 @@ struct Display {
     #[cfg(feature = "mobile")]
     scale: f32,
     #[cfg(feature = "mobile")]
-    camera: Cell<Option<[f32; 2]>>,
+    camera: Cell<mobile::video_view::Camera>,
+    #[cfg(feature = "scroll-test")]
+    changed: Cell<Option<Instant>>,
 }
 
 impl Ui for Display {
@@ -135,7 +137,10 @@ impl Host for Display {
                 .to_string_lossy()
                 .to_ascii_lowercase();
             let vr = stem.contains("vr180") || stem.contains("180_lr") || stem.contains("180_sbs");
-            self.camera.set(vr.then_some([0.; 2]));
+            self.camera
+                .set(mobile::video_view::Camera::default().projection(vr));
+            #[cfg(feature = "scroll-test")]
+            self.changed.set(None);
             log::info!("Video open vr180={vr}");
         }
         self.opening.set(None);

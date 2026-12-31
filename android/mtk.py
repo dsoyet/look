@@ -95,6 +95,12 @@ def play(video):
     folder, index = video["folder"], video["index"]
     check(folder in ("Favorites", "Copy") and type(index) is int, "Invalid source")
     cues = cue_times(video)
+    import grid_order
+    import k80
+
+    names = grid_order.entries(k80, "/sdcard/Download/" + folder)
+    index = names.index(sorted(names)[index])
+    video = dict(video, index=index)
     shell(
         "am",
         "start",

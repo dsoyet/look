@@ -26,7 +26,7 @@ impl Selection {
             let anchor = self
                 .anchor
                 .as_ref()
-                .and_then(|p| files.binary_search_by(|e| e.path.cmp(p)).ok())
+                .and_then(|p| files.iter().position(|e| e.path == *p))
                 .unwrap_or(i);
             self.range(files.len(), anchor, i);
             self.anchor = Some(files[anchor].path.clone());
@@ -57,22 +57,16 @@ impl Selection {
         if self.is_empty() {
             return Self::default();
         }
-        let mut marks = vec![false; files.len()];
-        let mut count = 0;
-        let mut next = 0;
-        for path in paths {
-            while next < files.len() && files[next].path.as_path() < path {
-                next += 1;
-            }
-            if next < files.len() && files[next].path == path {
-                marks[next] = true;
-                count += 1;
-            }
-        }
+        let paths: std::collections::HashSet<_> = paths.collect();
+        let marks: Vec<_> = files
+            .iter()
+            .map(|e| paths.contains(e.path.as_path()))
+            .collect();
+        let count = marks.iter().filter(|&&v| v).count();
         let anchor = self
             .anchor
             .as_ref()
-            .filter(|p| count != 0 && files.binary_search_by(|e| e.path.cmp(p)).is_ok())
+            .filter(|p| count != 0 && files.iter().any(|e| e.path == **p))
             .cloned();
         Self {
             marked: marks,
@@ -205,6 +199,20 @@ mod tests {
         assert_eq!(s.marked, [false, false, false, false, true, true]);
         s = s.refreshed(s.paths(&next), &files[..4]);
         assert!(s.is_empty() && s.anchor.is_none());
+    }
+
+    #[test]
+    fn mixed_types_follow_display_order_through_refresh() {
+        let files = entries("v2.mp4 v10.mp4 a.jpg a.pdf");
+        let mut s = Selection::default();
+        s.click(&files, 1, false);
+        s.click(&files, 3, true);
+        assert_eq!(s.marked, [false, true, true, true]);
+        let next = entries("v1.mp4 v2.mp4 v10.mp4 a.pdf b.pdf");
+        s = s.refreshed(s.paths(&files), &next);
+        assert_eq!(s.marked, [false, false, true, true, false]);
+        s.click(&next, 0, true);
+        assert_eq!(s.marked, [true, true, true, false, false]);
     }
 
     #[test]

@@ -800,7 +800,7 @@ dependencies = [
 [[package]]
 name = "gallery"
 version = "0.2.0"
-source = "git+https://github.com/dsoyet/gallery?rev=7baa8f6ceb68792d1b259455a53c8937e7b1de9d#7baa8f6ceb68792d1b259455a53c8937e7b1de9d"
+source = "git+https://github.com/dsoyet/gallery?rev=1263af70026432136b32fbfa7e22cceb5b35e3ce#1263af70026432136b32fbfa7e22cceb5b35e3ce"
 dependencies = [
  "anyhow",
  "ash",

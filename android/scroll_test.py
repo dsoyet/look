@@ -538,9 +538,45 @@ def run(args):
         results["install"] = device.install(
             args.apk, TEST, test=True, authorize=args.suite != "settings"
         )
-        for folder in (
-            () if args.suite in ("fullscreen", "tablet", "settings") else args.folders
-        ):
+        if args.suite in ("folders", "pinch", "integrated"):
+            import folder_test
+            import pinch_test
+
+            for name, run_check in (
+                ("folders", folder_test.check),
+                ("pinch", pinch_test.check),
+            ):
+                if args.suite not in (name, "integrated"):
+                    continue
+                try:
+                    if name == "pinch" and args.eight_only:
+                        cases = {
+                            k: v
+                            for k, v in pinch_test.choose(device).items()
+                            if k.startswith("8k_")
+                        }
+                        if not cases:
+                            raise RuntimeError("No matching indexed clips")
+                        results[name] = run_check(device, cases)
+                    else:
+                        results[name] = run_check(device)
+                except (
+                    OSError,
+                    ValueError,
+                    RuntimeError,
+                    IndexError,
+                    subprocess.SubprocessError,
+                ) as e:
+                    results[name] = {
+                        "error": str(e)
+                        if isinstance(e, RuntimeError)
+                        else type(e).__name__
+                    }
+                finally:
+                    save()
+                    print(name, "complete", flush=True)
+                    device.adb("shell", "am", "force-stop", TEST)
+        for folder in args.folders if args.suite in ("scroll", "disk") else ():
             report = results[folder] = {}
             try:
                 if args.suite == "disk":
@@ -599,7 +635,15 @@ def run(args):
         save()
         print(path, flush=True)
     return int(
-        any("error" in results.get(folder, {}) for folder in ("Favorites", "Copy"))
+        any(
+            "error" in results.get(folder, {})
+            for folder in ("Favorites", "Copy", "folders", "pinch")
+        )
+        or any(
+            "error" in row
+            for row in results.get("pinch", {}).values()
+            if isinstance(row, dict)
+        )
     )
 
 
@@ -618,8 +662,18 @@ if __name__ == "__main__":
     parser.add_argument("--positions", type=int, nargs="+", default=[3, 7, 11, 15])
     parser.add_argument(
         "--suite",
-        choices=["scroll", "disk", "fullscreen", "tablet", "settings"],
+        choices=[
+            "scroll",
+            "disk",
+            "fullscreen",
+            "tablet",
+            "settings",
+            "integrated",
+            "folders",
+            "pinch",
+        ],
         default="scroll",
     )
+    parser.add_argument("--eight-only", action="store_true")
     parser.add_argument("--timing-only", action="store_true")
     raise SystemExit(run(parser.parse_args()))

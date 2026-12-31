@@ -251,7 +251,7 @@ impl Archive {
 }
 
 // Prefix each digit run with its significant length, without parsing bounded integers.
-fn natural_key(path: &Path) -> Vec<u32> {
+pub(super) fn natural_key(path: &Path) -> Vec<u32> {
     let name = path.to_string_lossy().to_lowercase();
     let mut key = Vec::new();
     let mut chars = name.chars().peekable();

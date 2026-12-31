@@ -164,6 +164,10 @@ def run(device, video, *, controls=True):
     try:
         if video["folder"] not in ("Copy", "Favorites") or video["index"] < 0:
             raise PlaybackError("Invalid test selection")
+        import grid_order
+
+        names = grid_order.entries(worker, "/sdcard/Download/" + video["folder"])
+        video = dict(video, index=names.index(sorted(names)[video["index"]]))
         bounded("shell", "am", "force-stop", pkg)
         pid = worker.start(
             pkg, "--es", "folder", video["folder"], "--ei", "index", str(video["index"])

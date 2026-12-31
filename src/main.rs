@@ -54,6 +54,9 @@ mod spatial;
 #[cfg(any(test, all(target_os = "android", not(feature = "mobile"))))]
 #[path = "../android/sphere.rs"]
 mod sphere;
+#[cfg(test)]
+#[path = "../mobile/video_view.rs"]
+mod video_view;
 #[cfg(all(target_os = "android", not(feature = "mobile")))]
 #[path = "../android/lib.rs"]
 mod xr_backend;
@@ -86,6 +89,13 @@ use std::{
 
 #[cfg(windows)]
 fn main() -> Result<()> {
+    #[cfg(feature = "bench")]
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|s| s == "--grid-order")
+    {
+        return grid::report_order();
+    }
     trace!(
         "entry unix_us={}",
         std::time::SystemTime::now()

@@ -14,6 +14,7 @@ pub(super) const INITIAL: u64 = if cfg!(all(target_os = "android", not(feature =
 };
 
 pub(super) struct Resident {
+    pub(super) folder: OnceLock<folder::State>,
     tile: Option<Tile>,
     ledger: Arc<Ledger>,
 }
@@ -36,6 +37,7 @@ impl Drop for Resident {
     }
 }
 pub(super) struct Ledger {
+    pub(super) catalog: folder::Catalog,
     resident: AtomicU64,
     count: AtomicU64,
     retiring: Arc<AtomicU64>,
@@ -53,6 +55,7 @@ struct State {
 impl Default for Ledger {
     fn default() -> Self {
         Self {
+            catalog: Default::default(),
             resident: AtomicU64::default(),
             count: AtomicU64::default(),
             retiring: Arc::default(),
@@ -90,6 +93,7 @@ impl Ledger {
         self.resident.fetch_add(tile.bytes, Ordering::Relaxed);
         self.count.fetch_add(1, Ordering::Relaxed);
         Arc::new(Resident {
+            folder: OnceLock::new(),
             tile: Some(tile),
             ledger: self.clone(),
         })

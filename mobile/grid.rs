@@ -122,7 +122,12 @@ impl Grid {
             return;
         }
         let old = self.count() as f32;
-        for folder in self.parents.iter_mut().chain([&mut self.folder]) {
+        for folder in self
+            .parents
+            .iter_mut()
+            .chain(self.history.iter_mut())
+            .chain([&mut self.folder])
+        {
             let first = folder.pos * old;
             folder.pos = (first / (n * n) as f32).min(limit(folder.files.len(), n));
         }

@@ -1,0 +1,966 @@
+{
+  "conditions": "Separate test packages. Device files unchanged. A and C begin on the parent. D returns after an actual tap and child swipe. elapsed_ms includes navigation to a lower row. work_us is measured on the thumbnail path. Screenshots compared locally only.",
+  "devices": {
+    "25053RP5CC": {
+      "test_apk_sha256": "ea4f1b31aa84a6853ad9cc0703d9efe2523d65885127f841072c805b90a74a5d",
+      "result": {
+        "cold_order": {
+          "entries": 14,
+          "groups": [
+            0,
+            0,
+            6,
+            0,
+            1,
+            0,
+            2,
+            0,
+            5
+          ],
+          "groups_match": true,
+          "violations": 0
+        },
+        "Copy": {
+          "expected_index": 1,
+          "A": {
+            "mosaic": [
+              {
+                "source": "cold",
+                "scanned": 1,
+                "children": 4,
+                "videos": 4,
+                "decoded": 4,
+                "composed": 4,
+                "verified": false,
+                "work_us": 3120050,
+                "hits": 0,
+                "elapsed_ms": 3165.81
+              }
+            ],
+            "columns": 3,
+            "page": 0.0
+          },
+          "child": {
+            "entries": 176,
+            "groups": [
+              58,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              116
+            ],
+            "groups_match": true,
+            "violations": 0,
+            "hit_matches": true,
+            "tap_to_scan_ms": 13.418,
+            "scan_to_first_ms": 1.017,
+            "swipe_submit": {
+              "frames": 96,
+              "span_ms": 783.273,
+              "fps": 121.29,
+              "interval_ms": {
+                "n": 95,
+                "maximum": 12.523,
+                "p50": 8.286,
+                "p95": 9.687,
+                "p99": 12.523
+              }
+            },
+            "page": 0.75581783
+          },
+          "D": {
+            "back_to_submit_ms": 4.775,
+            "same_page": true,
+            "first_visible": 9,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            },
+            "covers": {
+              "hits": 6,
+              "total": 9,
+              "percent": 66.67,
+              "dynamic": 0,
+              "videos": 0,
+              "dynamic_pct": null
+            },
+            "mosaic": [
+              {
+                "source": "memory",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 0,
+                "hits": 1,
+                "elapsed_ms": 0.115
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 344,
+                "hits": 1,
+                "elapsed_ms": 5.284
+              }
+            ]
+          },
+          "C": {
+            "mosaic": [
+              {
+                "source": "disk",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 14525,
+                "hits": 1,
+                "elapsed_ms": 64.461
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 531,
+                "hits": 1,
+                "elapsed_ms": 2003.374
+              }
+            ],
+            "columns": 3,
+            "page": 0.0,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            }
+          }
+        },
+        "Favorites": {
+          "expected_index": 3,
+          "A": {
+            "mosaic": [
+              {
+                "source": "cold",
+                "scanned": 1,
+                "children": 4,
+                "videos": 4,
+                "decoded": 4,
+                "composed": 4,
+                "verified": false,
+                "work_us": 3632724,
+                "hits": 0,
+                "elapsed_ms": 3693.299
+              },
+              {
+                "source": "memory",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 0,
+                "hits": 1,
+                "elapsed_ms": 7601.567
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 1466,
+                "hits": 1,
+                "elapsed_ms": 7608.432
+              }
+            ],
+            "columns": 3,
+            "page": 0.0
+          },
+          "child": {
+            "entries": 96,
+            "groups": [
+              48,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              48
+            ],
+            "groups_match": true,
+            "violations": 0,
+            "hit_matches": true,
+            "tap_to_scan_ms": 5.207,
+            "scan_to_first_ms": 786.1,
+            "swipe_submit": {
+              "frames": 96,
+              "span_ms": 781.858,
+              "fps": 121.51,
+              "interval_ms": {
+                "n": 95,
+                "maximum": 10.235,
+                "p50": 8.307,
+                "p95": 8.633,
+                "p99": 10.235
+              }
+            },
+            "page": 0.75027007
+          },
+          "D": {
+            "back_to_submit_ms": 1.851,
+            "same_page": true,
+            "first_visible": 9,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            },
+            "covers": {
+              "hits": 6,
+              "total": 9,
+              "percent": 66.67,
+              "dynamic": 0,
+              "videos": 0,
+              "dynamic_pct": null
+            },
+            "mosaic": [
+              {
+                "source": "memory",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 0,
+                "hits": 1,
+                "elapsed_ms": 0.073
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 970,
+                "hits": 1,
+                "elapsed_ms": 3.781
+              }
+            ]
+          },
+          "C": {
+            "mosaic": [
+              {
+                "source": "disk",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 10814,
+                "hits": 1,
+                "elapsed_ms": 67.832
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 460,
+                "hits": 1,
+                "elapsed_ms": 2003.211
+              }
+            ],
+            "columns": 3,
+            "page": 0.0,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            }
+          }
+        },
+        "restart_order": {
+          "entries": 14,
+          "groups": [
+            0,
+            0,
+            6,
+            0,
+            1,
+            0,
+            2,
+            0,
+            5
+          ],
+          "groups_match": true,
+          "violations": 0
+        }
+      }
+    },
+    "25060RK16C": {
+      "test_apk_sha256": "f7d56ac7d2da06584fa8901599587f8d9223e4c19f6b3292d3a8ec7e80dd8122",
+      "result": {
+        "cold_order": {
+          "entries": 31,
+          "groups": [
+            0,
+            0,
+            10,
+            0,
+            10,
+            0,
+            3,
+            0,
+            8
+          ],
+          "groups_match": true,
+          "violations": 0
+        },
+        "Copy": {
+          "expected_index": 1,
+          "A": {
+            "mosaic": [
+              {
+                "source": "cold",
+                "scanned": 1,
+                "children": 4,
+                "videos": 4,
+                "decoded": 4,
+                "composed": 4,
+                "verified": false,
+                "work_us": 1312702,
+                "hits": 0,
+                "elapsed_ms": 1313.293
+              }
+            ],
+            "columns": 2,
+            "page": 0.0
+          },
+          "child": {
+            "entries": 176,
+            "groups": [
+              58,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              116
+            ],
+            "groups_match": true,
+            "violations": 0,
+            "hit_matches": true,
+            "tap_to_scan_ms": 5.569,
+            "scan_to_first_ms": 1.614,
+            "swipe_submit": {
+              "frames": 94,
+              "span_ms": 777.559,
+              "fps": 119.61,
+              "interval_ms": {
+                "n": 93,
+                "maximum": 14.99,
+                "p50": 8.285,
+                "p95": 10.767,
+                "p99": 14.99
+              }
+            },
+            "page": 0.71794283
+          },
+          "D": {
+            "back_to_submit_ms": 1.5,
+            "same_page": true,
+            "first_visible": 4,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            },
+            "covers": {
+              "hits": 2,
+              "total": 4,
+              "percent": 50.0,
+              "dynamic": 0,
+              "videos": 0,
+              "dynamic_pct": null
+            },
+            "mosaic": [
+              {
+                "source": "memory",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 0,
+                "hits": 1,
+                "elapsed_ms": 0.127
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 724,
+                "hits": 1,
+                "elapsed_ms": 10.888
+              }
+            ]
+          },
+          "C": {
+            "mosaic": [
+              {
+                "source": "disk",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 20701,
+                "hits": 1,
+                "elapsed_ms": 20.815
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 240,
+                "hits": 1,
+                "elapsed_ms": 2002.258
+              }
+            ],
+            "columns": 2,
+            "page": 0.0,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            }
+          }
+        },
+        "Favorites": {
+          "expected_index": 3,
+          "A": {
+            "mosaic": [
+              {
+                "source": "cold",
+                "scanned": 1,
+                "children": 4,
+                "videos": 4,
+                "decoded": 4,
+                "composed": 4,
+                "verified": false,
+                "work_us": 1504614,
+                "hits": 0,
+                "elapsed_ms": 1547.249
+              },
+              {
+                "source": "memory",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 0,
+                "hits": 1,
+                "elapsed_ms": 5036.587
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 811,
+                "hits": 1,
+                "elapsed_ms": 5052.06
+              }
+            ],
+            "columns": 2,
+            "page": 0.0
+          },
+          "child": {
+            "entries": 96,
+            "groups": [
+              48,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              48
+            ],
+            "groups_match": true,
+            "violations": 0,
+            "hit_matches": true,
+            "tap_to_scan_ms": 5.356,
+            "scan_to_first_ms": 2.656,
+            "swipe_submit": {
+              "frames": 96,
+              "span_ms": 777.681,
+              "fps": 122.16,
+              "interval_ms": {
+                "n": 95,
+                "maximum": 11.235,
+                "p50": 8.304,
+                "p95": 9.608,
+                "p99": 11.235
+              }
+            },
+            "page": 0.7192618
+          },
+          "D": {
+            "back_to_submit_ms": 0.886,
+            "same_page": true,
+            "first_visible": 4,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            },
+            "covers": {
+              "hits": 2,
+              "total": 4,
+              "percent": 50.0,
+              "dynamic": 0,
+              "videos": 0,
+              "dynamic_pct": null
+            },
+            "mosaic": [
+              {
+                "source": "memory",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 0,
+                "hits": 1,
+                "elapsed_ms": 0.049
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 553,
+                "hits": 1,
+                "elapsed_ms": 9.954
+              }
+            ]
+          },
+          "C": {
+            "mosaic": [
+              {
+                "source": "disk",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 9548,
+                "hits": 1,
+                "elapsed_ms": 30.392
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 208,
+                "hits": 1,
+                "elapsed_ms": 2002.237
+              }
+            ],
+            "columns": 2,
+            "page": 0.0,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            }
+          }
+        },
+        "restart_order": {
+          "entries": 31,
+          "groups": [
+            0,
+            0,
+            10,
+            0,
+            10,
+            0,
+            3,
+            0,
+            8
+          ],
+          "groups_match": true,
+          "violations": 0
+        }
+      }
+    },
+    "25053RT47C": {
+      "test_apk_sha256": "ea4f1b31aa84a6853ad9cc0703d9efe2523d65885127f841072c805b90a74a5d",
+      "result": {
+        "cold_order": {
+          "entries": 32,
+          "groups": [
+            1,
+            0,
+            10,
+            0,
+            13,
+            0,
+            2,
+            0,
+            6
+          ],
+          "groups_match": true,
+          "violations": 0
+        },
+        "Copy": {
+          "expected_index": 3,
+          "A": {
+            "mosaic": [
+              {
+                "source": "cold",
+                "scanned": 1,
+                "children": 4,
+                "videos": 4,
+                "decoded": 4,
+                "composed": 4,
+                "verified": false,
+                "work_us": 2861377,
+                "hits": 0,
+                "elapsed_ms": 2902.85
+              }
+            ],
+            "columns": 2,
+            "page": 0.0
+          },
+          "child": {
+            "entries": 176,
+            "groups": [
+              58,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              116
+            ],
+            "groups_match": true,
+            "violations": 0,
+            "hit_matches": true,
+            "tap_to_scan_ms": 19.024,
+            "scan_to_first_ms": 13.182,
+            "swipe_submit": {
+              "frames": 95,
+              "span_ms": 772.165,
+              "fps": 121.74,
+              "interval_ms": {
+                "n": 94,
+                "maximum": 9.645,
+                "p50": 8.327,
+                "p95": 9.165,
+                "p99": 9.645
+              }
+            },
+            "page": 0.71846485
+          },
+          "D": {
+            "back_to_submit_ms": 2.271,
+            "same_page": true,
+            "first_visible": 4,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            },
+            "covers": {
+              "hits": 2,
+              "total": 4,
+              "percent": 50.0,
+              "dynamic": 1,
+              "videos": 1,
+              "dynamic_pct": 100.0
+            },
+            "mosaic": [
+              {
+                "source": "memory",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 0,
+                "hits": 1,
+                "elapsed_ms": 0.124
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 600,
+                "hits": 1,
+                "elapsed_ms": 3.151
+              }
+            ]
+          },
+          "C": {
+            "mosaic": [
+              {
+                "source": "disk",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 22390,
+                "hits": 1,
+                "elapsed_ms": 65.556
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 342,
+                "hits": 1,
+                "elapsed_ms": 2004.334
+              }
+            ],
+            "columns": 2,
+            "page": 0.0,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            }
+          }
+        },
+        "Favorites": {
+          "expected_index": 4,
+          "A": {
+            "mosaic": [
+              {
+                "source": "cold",
+                "scanned": 1,
+                "children": 4,
+                "videos": 4,
+                "decoded": 4,
+                "composed": 4,
+                "verified": false,
+                "work_us": 1588988,
+                "hits": 0,
+                "elapsed_ms": 13438.212
+              }
+            ],
+            "columns": 2,
+            "page": 0.7724
+          },
+          "child": {
+            "entries": 96,
+            "groups": [
+              48,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              48
+            ],
+            "groups_match": true,
+            "violations": 0,
+            "hit_matches": true,
+            "tap_to_scan_ms": 14.557,
+            "scan_to_first_ms": 2.572,
+            "swipe_submit": {
+              "frames": 95,
+              "span_ms": 772.875,
+              "fps": 121.62,
+              "interval_ms": {
+                "n": 94,
+                "maximum": 10.059,
+                "p50": 8.285,
+                "p95": 9.265,
+                "p99": 10.059
+              }
+            },
+            "page": 0.72002494
+          },
+          "D": {
+            "back_to_submit_ms": 2.492,
+            "same_page": true,
+            "first_visible": 6,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.0
+            },
+            "covers": {
+              "hits": 4,
+              "total": 6,
+              "percent": 66.67,
+              "dynamic": 0,
+              "videos": 0,
+              "dynamic_pct": null
+            },
+            "mosaic": [
+              {
+                "source": "memory",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 0,
+                "hits": 1,
+                "elapsed_ms": 0.148
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 898,
+                "hits": 1,
+                "elapsed_ms": 5.081
+              }
+            ]
+          },
+          "C": {
+            "mosaic": [
+              {
+                "source": "disk",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": false,
+                "work_us": 15702,
+                "hits": 1,
+                "elapsed_ms": 6433.203
+              },
+              {
+                "source": "verified",
+                "scanned": 0,
+                "children": 4,
+                "videos": 4,
+                "decoded": 0,
+                "composed": 0,
+                "verified": true,
+                "work_us": 1166,
+                "hits": 1,
+                "elapsed_ms": 8422.05
+              }
+            ],
+            "columns": 2,
+            "page": 0.7755,
+            "pixels": {
+              "changed_16_pct": 0.0,
+              "mean_abs_luma": 0.6
+            }
+          }
+        },
+        "restart_order": {
+          "entries": 32,
+          "groups": [
+            1,
+            0,
+            10,
+            0,
+            13,
+            0,
+            2,
+            0,
+            6
+          ],
+          "groups_match": true,
+          "violations": 0
+        }
+      },
+      "prior_copy_restart": {
+        "mosaic": [
+          {
+            "source": "children",
+            "scanned": 1,
+            "children": 4,
+            "videos": 4,
+            "decoded": 0,
+            "composed": 4,
+            "verified": false,
+            "work_us": 92376,
+            "hits": 4,
+            "elapsed_ms": 130.001
+          }
+        ],
+        "columns": 2,
+        "page": 0.0,
+        "pixels": {
+          "changed_16_pct": 0.0,
+          "mean_abs_luma": 0.0
+        }
+      }
+    }
+  }
+}

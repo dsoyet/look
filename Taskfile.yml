@@ -144,6 +144,10 @@ tasks:
     desc: Check remote thumbnail reuse with the installed Quest profile
     cmds:
       - uv run --no-project python -B android/diagnose_smb.py --cache
+  diagnose:smb-folders:
+    desc: Check folder order and persistent composites on the installed Quest profile
+    cmds:
+      - uv run --no-project python -B android/diagnose_smb.py --folders
   configure:smb:
     interactive: true
     cmds:
@@ -250,6 +254,12 @@ tasks:
   install:xr-test:
     cmds:
       - uv run --no-project python android/quest.py install-test
+  test:xr-index:
+    desc: Check the original M30 partial clip using only the container index and final GOP
+    cmds:
+      - mkdir -p target dist
+      - '"{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe" --target=aarch64-linux-android30 -O2 -Wall -Wextra -Werror android/sample_index.c -lmediandk -o target/m31-sample-index'
+      - uv run --no-project python -B android/quest.py sample-index
   codecs:xr:
     desc: Query hardware codec capabilities on the connected Quest
     cmds:
@@ -357,7 +367,7 @@ tasks:
       - pwsh -NoProfile -Command '& (uv run --no-project python -B android/quest.py --lock) -Project Look -Device 47301e5 -Action { $env:LOOK_HEVC_OWNER=$PID; uv run --no-project python -B android/hevc.py {{if eq .OVERLAY "1"}}--overlay{{end}} }'
 
   test:android-scroll:
-    desc: Measure an isolated scroll, disk or settings run with the instrumented mobile APK
+    desc: Check an isolated mobile build, including integrated folder and pinch tests
     requires: { vars: [DEVICE] }
     env:
       LOOK_DEVICE: '{{.DEVICE}}'

@@ -101,6 +101,7 @@ def execute():
         sys.argv.pop(1)
         install(False)
     temporary = False
+    baseline = False
     real_media = Path(script).name in {"real_test.py", "xr_startup.py"}
     package = "com.dsoyet.look.test"
     if setup == ["--install-test"]:
@@ -112,7 +113,14 @@ def execute():
             )
     try:
         if setup == ["--install-test"]:
-            install(True, replace=not temporary)
+            baseline = Path(script).name == "xr_startup.py" and sys.argv[1:] == [
+                "original",
+                "--baseline",
+            ]
+            if baseline:
+                print(adb("install", "target/m31-baseline.apk"), flush=True)
+            else:
+                install(True, replace=not temporary)
             if real_media:
                 adb(
                     "shell",
@@ -133,7 +141,14 @@ def execute():
                     Path("dist/look-test.apk").read_bytes()
                 ).hexdigest()
                 actual = adb("shell", "sha256sum", path.removeprefix("package:"))
-                if actual.split()[0] != digest:
+                allowed = {digest}
+                if baseline:
+                    allowed.add(
+                        hashlib.sha256(
+                            Path("target/m31-baseline.apk").read_bytes()
+                        ).hexdigest()
+                    )
+                if actual.split()[0] not in allowed:
                     raise RuntimeError("Unknown Look Test build. Preserving package.")
                 print("Test cleanup", adb("uninstall", package), flush=True)
 
@@ -151,6 +166,21 @@ def adb(*args):
 def install(test, replace=True):
     apk = "look-test" if test else "look-xr"
     print(adb("install", *(["-r"] if replace else []), f"dist/{apk}.apk"), flush=True)
+
+
+def sample_index():
+    import json
+    from uuid import uuid4
+
+    tool = "/data/local/tmp/look-index-" + uuid4().hex
+    adb("shell", f"test ! -e {tool} && test ! -L {tool}")
+    try:
+        adb("push", "target/m31-sample-index", tool)
+        adb("shell", "chmod", "700", tool)
+        data = json.loads(adb("shell", tool))
+        Path("dist/m31-index.json").write_text(json.dumps(data, indent=2) + "\n")
+    finally:
+        adb("shell", f"rm -f {tool} && test ! -e {tool}")
 
 
 def codecs():
@@ -183,6 +213,8 @@ elif __name__ == "__quest__":
                 "com.dsoyet.look/android.app.NativeActivity",
             )
         )
+    elif mode == "sample-index":
+        sample_index()
     elif mode == "codecs":
         codecs()
     elif mode in ("install", "install-test"):

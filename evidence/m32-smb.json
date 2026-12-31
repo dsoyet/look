@@ -1,0 +1,98 @@
+{
+  "folder": [
+    {
+      "selected": true,
+      "projection": true,
+      "order": [
+        [
+          "12",
+          "0,0,12,0,0,0,0,0,0",
+          "0"
+        ]
+      ],
+      "stream_opens": 0,
+      "first_reads": 0,
+      "codecs": 0,
+      "directories": 5,
+      "mosaics": [
+        {
+          "index": 0,
+          "source": "cold",
+          "scanned": 1,
+          "children": 4,
+          "videos": 0,
+          "decoded": 0,
+          "composed": 4,
+          "verified": 0,
+          "us": 643352,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "selected": true,
+      "projection": true,
+      "order": [
+        [
+          "12",
+          "0,0,12,0,0,0,0,0,0",
+          "0"
+        ]
+      ],
+      "stream_opens": 0,
+      "first_reads": 0,
+      "codecs": 0,
+      "directories": 4,
+      "mosaics": [
+        {
+          "index": 0,
+          "source": "disk",
+          "scanned": 0,
+          "children": 4,
+          "videos": 0,
+          "decoded": 0,
+          "composed": 0,
+          "verified": 0,
+          "us": 9546,
+          "hits": 1
+        },
+        {
+          "index": 0,
+          "source": "verified",
+          "scanned": 1,
+          "children": 4,
+          "videos": 0,
+          "decoded": 0,
+          "composed": 0,
+          "verified": 1,
+          "us": 65053,
+          "hits": 1
+        }
+      ]
+    }
+  ],
+  "video": [
+    {
+      "slots": 10,
+      "decoder_opens": 0,
+      "file_opens": 0,
+      "file_reads": 0,
+      "selected": true,
+      "projection": true,
+      "rotated": true,
+      "failed_batches": 0
+    },
+    {
+      "slots": 10,
+      "decoder_opens": 0,
+      "file_opens": 0,
+      "file_reads": 0,
+      "selected": true,
+      "projection": true,
+      "rotated": true,
+      "failed_batches": 0,
+      "same_pts": true
+    }
+  ],
+  "scope": "Existing production profile. Parent and selected folder are counted separately. The four previews in the selected folder were non-video. Video reuse uses one independent track with ten slots."
+}

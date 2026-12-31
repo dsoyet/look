@@ -52,17 +52,10 @@ def start_public(device, package, *extras):
 
 
 def smoke(device, package):
-    # Match the Grid's lexical indices, without copying media or printing names.
+    from grid_order import entries
+
     root = "/sdcard/Download/Favorites/"
-    names = sorted(
-        x.rsplit("/", 1)[-1]
-        for x in device.adb(
-            "shell",
-            f"find {root} -mindepth 1 -maxdepth 1 "
-            + r"\( -type f -o -type d \) -print0",
-        ).split("\0")
-        if x
-    )
+    names = entries(device, root)
     sizes = {}
     for line in device.adb(
         "shell", f"find {root} -maxdepth 1 -type f -exec stat -c '%s %n' {{}} +"

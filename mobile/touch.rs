@@ -13,6 +13,7 @@ fn key(v: &mut Viewport, key: Key, down: bool) {
         down,
         repeat: false,
     });
+    v.host.request_redraw();
 }
 
 fn modifier(v: &mut Viewport, ctrl: bool) {
@@ -38,6 +39,7 @@ pub(super) struct InputState {
     drag: bool,
     held: bool,
     pinch: Option<f32>,
+    video_pinch: Option<video_view::Pinch>,
     seek: Option<Key>,
     tracker: Option<Drag>,
     fling: Option<Fling>,
@@ -103,9 +105,11 @@ impl InputState {
             self.held = true;
             let action = self.zone(v);
             if action == Key::Space {
-                let camera = v.host.camera.get().is_none().then_some([0.; 2]);
-                v.host.camera.set(camera);
-                log::info!("Mobile touch=projection vr180={}", camera.is_some());
+                let camera = v.host.camera.get();
+                let vr = camera.vr.is_none();
+                v.host.camera.set(camera.projection(vr));
+                v.host.request_redraw();
+                log::info!("Mobile touch=projection vr180={vr}");
             } else {
                 if let Some((video, _)) = v.host.video.get_mut() {
                     video.set_scrubbing(true);
@@ -132,6 +136,11 @@ impl InputState {
         let slop = 7. * v.host.scale;
         let tree = v.browsing() && v.grid.as_ref().unwrap().tree_open();
         let (dx, dy) = (p.0 - last.0, p.1 - last.1);
+        if let Some(pinch) = &self.video_pinch {
+            let camera = pinch.update(v.host.extent, self.points[0].1, self.points[1].1);
+            Self::change(v, camera, now);
+            return;
+        }
         if let Some(old) = self.pinch {
             if self.points.len() != 2 || tree || v.playing() {
                 return;
@@ -179,15 +188,18 @@ impl InputState {
         } else if tree {
             v.input(Input::Wheel(0., dy / (102. * v.host.scale)));
         } else if v.playing() {
-            if let Some([yaw, pitch]) = v.host.camera.get() {
-                let k = 2. / v.host.extent[1] as f32;
-                v.host.camera.set(Some([
-                    (yaw - dx * k).clamp(-1.57, 1.57),
-                    (pitch + dy * k).clamp(-1.57, 1.57),
-                ]));
-            }
+            Self::change(v, v.host.camera.get().drag(v.host.extent, (dx, dy)), now);
         } else {
             v.input(Input::Motion(p));
+        }
+    }
+
+    fn change(v: &Viewport, camera: video_view::Camera, _now: Instant) {
+        if v.host.camera.get() != camera {
+            v.host.camera.set(camera);
+            #[cfg(feature = "scroll-test")]
+            v.host.changed.set(Some(_now));
+            v.host.request_redraw();
         }
     }
 
@@ -200,6 +212,9 @@ impl InputState {
         }
         match t.phase {
             TouchPhase::Started => {
+                if self.points.iter().any(|(id, _)| *id == t.id) {
+                    return;
+                }
                 self.points.push((t.id, p));
                 if self.points.len() == 1 {
                     self.start = p;
@@ -211,6 +226,24 @@ impl InputState {
                     } else {
                         self.deadline = Some(now + Duration::from_millis(450));
                     }
+                } else if self.points.len() == 2 && v.playing() {
+                    self.deadline = None;
+                    self.held = false;
+                    self.drag = true;
+                    if let Some(action) = self.seek.take() {
+                        key(v, action, false);
+                        if let Some((video, _)) = v.host.video.get_mut() {
+                            video.set_scrubbing(false);
+                        }
+                    }
+                    self.video_pinch = Some(video_view::Pinch::new(
+                        v.host.camera.get(),
+                        v.host.extent,
+                        self.points[0].1,
+                        p,
+                    ));
+                    #[cfg(feature = "scroll-test")]
+                    log::info!("M33 pinch first={} second={}", self.points[0].0, t.id);
                 } else if self.points.len() == 2 && !self.held {
                     if let Some(tracker) = self.tracker.take() {
                         if self.drag {
@@ -239,6 +272,11 @@ impl InputState {
                 }
                 self.points.swap_remove(i);
                 if !self.points.is_empty() {
+                    if self.video_pinch.take().is_some() {
+                        self.start = self.points[0].1;
+                        #[cfg(feature = "scroll-test")]
+                        log::info!("M33 remaining={}", self.points[0].0);
+                    }
                     return;
                 }
                 let mut fling = None;

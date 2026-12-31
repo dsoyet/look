@@ -11,7 +11,8 @@ use xr_runtime::{AndroidApp, Application, Controller, Frame, Gpu, openxr as xr};
 
 static ROOT: std::sync::OnceLock<(PathBuf, grid::Options)> = std::sync::OnceLock::new();
 
-pub(super) static SHARED_THUMBNAILS: AtomicBool = AtomicBool::new(false);
+pub(super) static SHARED_THUMBNAILS: std::sync::atomic::AtomicI32 =
+    std::sync::atomic::AtomicI32::new(0);
 fn options(app: &AndroidApp) -> jni::errors::Result<grid::Options> {
     use jni::{JValue, JavaVM, jni_sig, jni_str, objects::JObject};
     // NativeActivity owns both references throughout android_main.
@@ -39,8 +40,8 @@ fn options(app: &AndroidApp) -> jni::errors::Result<grid::Options> {
         let name = env.new_string("com.dsoyet.look.SharedThumbnails")?;
         let class = loader.load_class(env, &name)?;
         let shared = env
-            .call_static_method(&class, jni_str!("consume"), jni_sig!("()Z"), &[])?
-            .z()?;
+            .call_static_method(&class, jni_str!("consume"), jni_sig!("()I"), &[])?
+            .i()?;
         SHARED_THUMBNAILS.store(shared, Ordering::Relaxed);
         let key = env.new_string("static")?;
         let fixed = env

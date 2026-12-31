@@ -1,0 +1,2615 @@
+{
+  "conditions": "Two real Android pointers. End-to-end input_us samples use the latest transform-changing winit delivery to application present. Video updates count changes of submitted PTS. Session drops and AV samples include normal playback outside gestures. FrameTimeline not inferred from submission.",
+  "transfer_scope": "Production path inspected. No new readback, pixel upload or intermediate copy. No per-driver transfer counter.",
+  "devices": {
+    "25053RP5CC": {
+      "a": {
+        "apk_sha256": "4084d13630f93422f33fd8d06a4be676b657fdca151ce16ddfe1801a44d8232a",
+        "results": {
+          "flat": {
+            "extent": [
+              1920,
+              1080
+            ],
+            "profile": 2,
+            "hardware": true,
+            "codec": "video/avc",
+            "vr180": false,
+            "source_fps": 30.0,
+            "click_to_draw_ms": 1028.908,
+            "pts_delta_us": 0,
+            "surface_px": [
+              2136,
+              3200
+            ],
+            "playing_submits": {
+              "frames": 303,
+              "span_ms": 2691.207,
+              "fps": 112.22,
+              "interval_ms": {
+                "n": 302,
+                "maximum": 38.508,
+                "p50": 7.963,
+                "p95": 18.221,
+                "p99": 30.022
+              }
+            },
+            "video_updates": {
+              "frames": 81,
+              "span_ms": 2670.018,
+              "fps": 29.96,
+              "interval_ms": {
+                "n": 80,
+                "maximum": 48.644,
+                "p50": 33.899,
+                "p95": 43.682,
+                "p99": 48.644
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 383003,
+              "available_kib": 5094848
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 0.0
+            },
+            "spread": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.156,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 83.38,
+                "mean_abs_luma": 58.19
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1033.279,
+                "fps": 39.68,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 32.969,
+                  "p50": 25.087,
+                  "p95": 27.604,
+                  "p99": 32.969
+                }
+              }
+            },
+            "translate": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.396,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 55.65,
+                "mean_abs_luma": 29.87
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1023.948,
+                "fps": 40.04,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 26.525,
+                  "p50": 24.969,
+                  "p95": 25.528,
+                  "p99": 26.525
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.076,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 62.04,
+                "mean_abs_luma": 34.4
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 572.496,
+                "fps": 40.17,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 25.373,
+                  "p50": 24.959,
+                  "p95": 25.215,
+                  "p99": 25.373
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.6,
+                "x": 0.05287,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 65.34,
+                "mean_abs_luma": 38.92
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1027.054,
+                "fps": 39.92,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 28.371,
+                  "p50": 25.193,
+                  "p95": 27.696,
+                  "p99": 28.371
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 192,
+              "maximum": 23.715,
+              "p50": 1.945,
+              "p95": 8.814,
+              "p99": 15.378
+            },
+            "two_id_gestures": 5,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "anchor_error_px": 0.0,
+            "translate_error_px": 0.0,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 64,
+              "maximum": 31.85,
+              "p50": 17.3,
+              "p95": 29.483,
+              "p99": 31.85
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 0,
+            "resources": {
+              "imported": 138,
+              "rendered": 710,
+              "decoded": 142,
+              "dropped": 0,
+              "preroll": 2
+            },
+            "returned": true
+          },
+          "vr180": {
+            "extent": [
+              4096,
+              2048
+            ],
+            "profile": 8,
+            "hardware": true,
+            "codec": "video/avc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 183.052,
+            "pts_delta_us": 0,
+            "surface_px": [
+              2136,
+              3200
+            ],
+            "playing_submits": {
+              "frames": 247,
+              "span_ms": 2783.33,
+              "fps": 88.38,
+              "interval_ms": {
+                "n": 246,
+                "maximum": 52.017,
+                "p50": 10.172,
+                "p95": 21.357,
+                "p99": 29.593
+              }
+            },
+            "video_updates": {
+              "frames": 166,
+              "span_ms": 2783.33,
+              "fps": 59.28,
+              "interval_ms": {
+                "n": 165,
+                "maximum": 52.017,
+                "p50": 15.318,
+                "p95": 30.802,
+                "p99": 41.225
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 396808,
+              "available_kib": 4960840
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 52.41,
+                "mean_abs_luma": 21.47
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1027.221,
+                "fps": 39.91,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.865,
+                  "p50": 25.212,
+                  "p95": 26.825,
+                  "p99": 27.865
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 30.48,
+                "mean_abs_luma": 13.27
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 570.644,
+                "fps": 40.31,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 25.712,
+                  "p50": 25.101,
+                  "p95": 25.677,
+                  "p99": 25.712
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 25.47,
+                "mean_abs_luma": 11.81
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1027.434,
+                "fps": 39.91,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.525,
+                  "p50": 25.23,
+                  "p95": 26.886,
+                  "p99": 27.525
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 29.432,
+              "p50": 2.069,
+              "p95": 16.138,
+              "p99": 27.692
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 54,
+              "maximum": 16.258,
+              "p50": 7.62,
+              "p95": 15.466,
+              "p99": 16.258
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 1,
+            "resources": {
+              "imported": 281,
+              "rendered": 662,
+              "decoded": 354,
+              "dropped": 4,
+              "preroll": 67
+            },
+            "returned": true
+          },
+          "8k_main": {
+            "extent": [
+              8192,
+              4096
+            ],
+            "profile": 1,
+            "hardware": true,
+            "codec": "video/hevc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 222.255,
+            "pts_delta_us": 0,
+            "surface_px": [
+              2136,
+              3200
+            ],
+            "playing_submits": {
+              "frames": 218,
+              "span_ms": 2993.857,
+              "fps": 72.48,
+              "interval_ms": {
+                "n": 217,
+                "maximum": 49.736,
+                "p50": 12.117,
+                "p95": 27.662,
+                "p99": 37.491
+              }
+            },
+            "video_updates": {
+              "frames": 94,
+              "span_ms": 2985.515,
+              "fps": 31.15,
+              "interval_ms": {
+                "n": 93,
+                "maximum": 72.858,
+                "p50": 27.663,
+                "p95": 60.416,
+                "p99": 72.858
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 431766,
+              "available_kib": 4036352
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 74.69,
+                "mean_abs_luma": 56.57
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1024.837,
+                "fps": 40.01,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.906,
+                  "p50": 24.893,
+                  "p95": 27.081,
+                  "p99": 27.906
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 69.34,
+                "mean_abs_luma": 50.12
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 572.973,
+                "fps": 40.14,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 26.001,
+                  "p50": 24.793,
+                  "p95": 25.911,
+                  "p99": 26.001
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 68.51,
+                "mean_abs_luma": 52.65
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1025.242,
+                "fps": 39.99,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 28.246,
+                  "p50": 25.138,
+                  "p95": 26.904,
+                  "p99": 28.246
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 49.55,
+              "p50": 2.383,
+              "p95": 23.187,
+              "p99": 38.473
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 53,
+              "maximum": 1279.167,
+              "p50": 300.558,
+              "p95": 1211.283,
+              "p99": 1279.167
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 1,
+            "resources": {
+              "imported": 203,
+              "rendered": 1256,
+              "decoded": 452,
+              "dropped": 48,
+              "preroll": 201
+            },
+            "returned": true
+          },
+          "8k_main10": {
+            "extent": [
+              8192,
+              4096
+            ],
+            "profile": 2,
+            "hardware": true,
+            "codec": "video/hevc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 238.061,
+            "pts_delta_us": 0,
+            "surface_px": [
+              2136,
+              3200
+            ],
+            "playing_submits": {
+              "frames": 166,
+              "span_ms": 3137.221,
+              "fps": 52.59,
+              "interval_ms": {
+                "n": 165,
+                "maximum": 51.947,
+                "p50": 16.332,
+                "p95": 35.927,
+                "p99": 46.57
+              }
+            },
+            "video_updates": {
+              "frames": 78,
+              "span_ms": 3137.221,
+              "fps": 24.54,
+              "interval_ms": {
+                "n": 77,
+                "maximum": 78.376,
+                "p50": 36.769,
+                "p95": 73.014,
+                "p99": 78.376
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 481113,
+              "available_kib": 3774344
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 69.21,
+                "mean_abs_luma": 69.54
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1033.429,
+                "fps": 39.67,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 33.491,
+                  "p50": 25.194,
+                  "p95": 27.593,
+                  "p99": 33.491
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 19.52,
+                "mean_abs_luma": 16.7
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 570.51,
+                "fps": 40.31,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 25.639,
+                  "p50": 24.973,
+                  "p95": 25.607,
+                  "p99": 25.639
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 32.23,
+                "mean_abs_luma": 31.88
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1025.59,
+                "fps": 39.98,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.102,
+                  "p50": 24.931,
+                  "p95": 26.801,
+                  "p99": 27.102
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 51.6,
+              "p50": 2.099,
+              "p95": 32.582,
+              "p99": 39.349
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 42,
+              "maximum": 2154.775,
+              "p50": 611.266,
+              "p95": 2027.233,
+              "p99": 2154.775
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 1,
+            "resources": {
+              "imported": 171,
+              "rendered": 1558,
+              "decoded": 449,
+              "dropped": 45,
+              "preroll": 233
+            },
+            "returned": true
+          }
+        }
+      },
+      "b": {
+        "apk_sha256": "903680611343b2d7daceeb14d947d507098251540d872cd5cc8cb78283a2b961",
+        "results": {
+          "8k_main": {
+            "extent": [
+              8192,
+              4096
+            ],
+            "profile": 1,
+            "hardware": true,
+            "codec": "video/hevc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 341.245,
+            "pts_delta_us": 0,
+            "surface_px": [
+              2136,
+              3200
+            ],
+            "control_submits": {
+              "frames": 210,
+              "span_ms": 2398.749,
+              "fps": 87.13,
+              "interval_ms": {
+                "n": 209,
+                "maximum": 27.315,
+                "p50": 10.4,
+                "p95": 22.052,
+                "p99": 25.632
+              }
+            },
+            "control_updates": {
+              "frames": 76,
+              "span_ms": 2398.749,
+              "fps": 31.27,
+              "interval_ms": {
+                "n": 75,
+                "maximum": 61.547,
+                "p50": 27.679,
+                "p95": 60.639,
+                "p99": 61.547
+              }
+            },
+            "playing_submits": {
+              "frames": 227,
+              "span_ms": 2904.576,
+              "fps": 77.81,
+              "interval_ms": {
+                "n": 226,
+                "maximum": 40.689,
+                "p50": 11.208,
+                "p95": 25.863,
+                "p99": 40.551
+              }
+            },
+            "video_updates": {
+              "frames": 95,
+              "span_ms": 2904.576,
+              "fps": 32.36,
+              "interval_ms": {
+                "n": 94,
+                "maximum": 61.82,
+                "p50": 27.121,
+                "p95": 52.884,
+                "p99": 61.82
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 434269,
+              "available_kib": 4387800
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 72.19,
+                "mean_abs_luma": 52.61
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1020.754,
+                "fps": 40.17,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 28.456,
+                  "p50": 24.801,
+                  "p95": 27.66,
+                  "p99": 28.456
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 57.65,
+                "mean_abs_luma": 34.88
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 576.947,
+                "fps": 39.87,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 26.812,
+                  "p50": 24.945,
+                  "p95": 25.994,
+                  "p99": 26.812
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 57.14,
+                "mean_abs_luma": 34.34
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1023.405,
+                "fps": 40.06,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.17,
+                  "p50": 25.047,
+                  "p95": 26.264,
+                  "p99": 27.17
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 40.41,
+              "p50": 2.386,
+              "p95": 19.266,
+              "p99": 33.279
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 80,
+              "maximum": 2035.9,
+              "p50": 810.412,
+              "p95": 1942.9,
+              "p99": 2035.9
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 1,
+            "resources": {
+              "imported": 285,
+              "rendered": 1724,
+              "decoded": 639,
+              "dropped": 58,
+              "preroll": 296
+            },
+            "returned": true
+          },
+          "8k_main10": {
+            "extent": [
+              8192,
+              4096
+            ],
+            "profile": 2,
+            "hardware": true,
+            "codec": "video/hevc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 693.097,
+            "pts_delta_us": 0,
+            "surface_px": [
+              2136,
+              3200
+            ],
+            "control_submits": {
+              "frames": 113,
+              "span_ms": 2374.346,
+              "fps": 47.17,
+              "interval_ms": {
+                "n": 112,
+                "maximum": 41.794,
+                "p50": 20.171,
+                "p95": 36.041,
+                "p99": 41.7
+              }
+            },
+            "control_updates": {
+              "frames": 53,
+              "span_ms": 2356.987,
+              "fps": 22.06,
+              "interval_ms": {
+                "n": 52,
+                "maximum": 87.091,
+                "p50": 41.7,
+                "p95": 80.279,
+                "p99": 87.091
+              }
+            },
+            "playing_submits": {
+              "frames": 172,
+              "span_ms": 3005.015,
+              "fps": 56.9,
+              "interval_ms": {
+                "n": 171,
+                "maximum": 40.268,
+                "p50": 16.688,
+                "p95": 31.678,
+                "p99": 36.312
+              }
+            },
+            "video_updates": {
+              "frames": 71,
+              "span_ms": 3005.015,
+              "fps": 23.29,
+              "interval_ms": {
+                "n": 70,
+                "maximum": 98.644,
+                "p50": 39.994,
+                "p95": 77.96,
+                "p99": 98.644
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 480858,
+              "available_kib": 3606860
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 70.08,
+                "mean_abs_luma": 69.97
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1027.507,
+                "fps": 39.9,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 28.28,
+                  "p50": 25.124,
+                  "p95": 26.831,
+                  "p99": 28.28
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 19.35,
+                "mean_abs_luma": 16.46
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 569.842,
+                "fps": 40.36,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 25.802,
+                  "p50": 25.101,
+                  "p95": 25.479,
+                  "p99": 25.802
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 32.54,
+                "mean_abs_luma": 32.05
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1029.594,
+                "fps": 39.82,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 30.721,
+                  "p50": 25.073,
+                  "p95": 26.963,
+                  "p99": 30.721
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 36.047,
+              "p50": 2.069,
+              "p95": 26.296,
+              "p99": 34.727
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "error": "Video unavailable"
+          }
+        }
+      },
+      "c": {
+        "apk_sha256": "58ea3f7994b30906a17c2f487644d5b409370f42b60657ce79eac18c42e34420",
+        "results": {
+          "8k_main": {
+            "extent": [
+              8192,
+              4096
+            ],
+            "profile": 1,
+            "hardware": true,
+            "codec": "video/hevc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 355.756,
+            "pts_delta_us": 0,
+            "surface_px": [
+              2136,
+              3200
+            ],
+            "control_submits": {
+              "frames": 185,
+              "span_ms": 2382.479,
+              "fps": 77.23,
+              "interval_ms": {
+                "n": 184,
+                "maximum": 31.897,
+                "p50": 11.096,
+                "p95": 25.459,
+                "p99": 29.842
+              }
+            },
+            "control_updates": {
+              "frames": 77,
+              "span_ms": 2382.479,
+              "fps": 31.9,
+              "interval_ms": {
+                "n": 76,
+                "maximum": 69.035,
+                "p50": 26.422,
+                "p95": 54.739,
+                "p99": 69.035
+              }
+            },
+            "playing_submits": {
+              "frames": 231,
+              "span_ms": 2932.527,
+              "fps": 78.43,
+              "interval_ms": {
+                "n": 230,
+                "maximum": 50.95,
+                "p50": 11.377,
+                "p95": 24.534,
+                "p99": 31.092
+              }
+            },
+            "video_updates": {
+              "frames": 96,
+              "span_ms": 2932.527,
+              "fps": 32.4,
+              "interval_ms": {
+                "n": 95,
+                "maximum": 92.785,
+                "p50": 28.348,
+                "p95": 58.878,
+                "p99": 92.785
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 433635,
+              "available_kib": 4263752
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 72.79,
+                "mean_abs_luma": 52.39
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1026.822,
+                "fps": 39.93,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 29.658,
+                  "p50": 24.809,
+                  "p95": 27.93,
+                  "p99": 29.658
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 57.32,
+                "mean_abs_luma": 34.66
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 571.224,
+                "fps": 40.26,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 26.09,
+                  "p50": 24.991,
+                  "p95": 25.423,
+                  "p99": 26.09
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 56.75,
+                "mean_abs_luma": 33.98
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1021.038,
+                "fps": 40.16,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.582,
+                  "p50": 25.072,
+                  "p95": 26.869,
+                  "p99": 27.582
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 50.749,
+              "p50": 2.178,
+              "p95": 22.126,
+              "p99": 33.196
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_elapsed_ms": 8075.177,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 77,
+              "maximum": 1986.958,
+              "p50": 813.187,
+              "p95": 1917.492,
+              "p99": 1986.958
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 1,
+            "resources": {
+              "imported": 278,
+              "rendered": 1725,
+              "decoded": 631,
+              "dropped": 61,
+              "preroll": 292
+            },
+            "returned": true
+          },
+          "8k_main10": {
+            "extent": [
+              8192,
+              4096
+            ],
+            "profile": 2,
+            "hardware": true,
+            "codec": "video/hevc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 599.531,
+            "pts_delta_us": 0,
+            "surface_px": [
+              2136,
+              3200
+            ],
+            "control_submits": {
+              "frames": 113,
+              "span_ms": 2362.443,
+              "fps": 47.41,
+              "interval_ms": {
+                "n": 112,
+                "maximum": 47.797,
+                "p50": 20.987,
+                "p95": 35.186,
+                "p99": 43.544
+              }
+            },
+            "control_updates": {
+              "frames": 53,
+              "span_ms": 2362.443,
+              "fps": 22.01,
+              "interval_ms": {
+                "n": 52,
+                "maximum": 98.612,
+                "p50": 41.335,
+                "p95": 88.942,
+                "p99": 98.612
+              }
+            },
+            "playing_submits": {
+              "frames": 166,
+              "span_ms": 3161.869,
+              "fps": 52.18,
+              "interval_ms": {
+                "n": 165,
+                "maximum": 47.4,
+                "p50": 17.323,
+                "p95": 37.404,
+                "p99": 42.304
+              }
+            },
+            "video_updates": {
+              "frames": 71,
+              "span_ms": 3131.092,
+              "fps": 22.36,
+              "interval_ms": {
+                "n": 70,
+                "maximum": 96.679,
+                "p50": 40.602,
+                "p95": 87.101,
+                "p99": 96.679
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 480180,
+              "available_kib": 3458424
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 70.04,
+                "mean_abs_luma": 69.89
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1024.14,
+                "fps": 40.03,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.877,
+                  "p50": 24.92,
+                  "p95": 27.369,
+                  "p99": 27.877
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 19.32,
+                "mean_abs_luma": 16.46
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 572.467,
+                "fps": 40.18,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 25.686,
+                  "p50": 25.031,
+                  "p95": 25.343,
+                  "p99": 25.686
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.08353,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 32.55,
+                "mean_abs_luma": 32.03
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1021.601,
+                "fps": 40.13,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 28.575,
+                  "p50": 24.876,
+                  "p95": 26.769,
+                  "p99": 28.575
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 37.228,
+              "p50": 2.01,
+              "p95": 27.408,
+              "p99": 36.57
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_elapsed_ms": 13033.423,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 54,
+              "maximum": 3676.341,
+              "p50": 1576.067,
+              "p95": 3579.641,
+              "p99": 3676.341
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 0,
+            "resources": {
+              "imported": 210,
+              "rendered": 1940,
+              "decoded": 552,
+              "dropped": 54,
+              "preroll": 288
+            },
+            "returned": true
+          }
+        }
+      }
+    },
+    "25060RK16C": {
+      "a": {
+        "apk_sha256": "f7d56ac7d2da06584fa8901599587f8d9223e4c19f6b3292d3a8ec7e80dd8122",
+        "results": {
+          "flat": {
+            "extent": [
+              1920,
+              1080
+            ],
+            "profile": 2,
+            "hardware": true,
+            "codec": "video/avc",
+            "vr180": false,
+            "source_fps": 30.0,
+            "click_to_draw_ms": 385.412,
+            "pts_delta_us": 0,
+            "surface_px": [
+              1280,
+              2772
+            ],
+            "control_submits": {
+              "frames": 290,
+              "span_ms": 2398.146,
+              "fps": 120.51,
+              "interval_ms": {
+                "n": 289,
+                "maximum": 16.663,
+                "p50": 8.5,
+                "p95": 12.392,
+                "p99": 14.583
+              }
+            },
+            "control_updates": {
+              "frames": 73,
+              "span_ms": 2394.2,
+              "fps": 30.07,
+              "interval_ms": {
+                "n": 72,
+                "maximum": 42.257,
+                "p50": 33.316,
+                "p95": 40.075,
+                "p99": 42.257
+              }
+            },
+            "playing_submits": {
+              "frames": 322,
+              "span_ms": 2676.26,
+              "fps": 119.94,
+              "interval_ms": {
+                "n": 321,
+                "maximum": 21.385,
+                "p50": 8.491,
+                "p95": 13.306,
+                "p99": 19.016
+              }
+            },
+            "video_updates": {
+              "frames": 81,
+              "span_ms": 2652.015,
+              "fps": 30.17,
+              "interval_ms": {
+                "n": 80,
+                "maximum": 49.987,
+                "p50": 33.274,
+                "p95": 41.917,
+                "p99": 49.987
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 245679,
+              "available_kib": 5468368
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 0.0
+            },
+            "spread": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.156,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 62.85,
+                "mean_abs_luma": 44.8
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1021.283,
+                "fps": 40.15,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 26.483,
+                  "p50": 24.996,
+                  "p95": 26.033,
+                  "p99": 26.483
+                }
+              }
+            },
+            "translate": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.396,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 38.0,
+                "mean_abs_luma": 20.92
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1022.777,
+                "fps": 40.09,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 26.635,
+                  "p50": 24.843,
+                  "p95": 26.418,
+                  "p99": 26.635
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.076,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 42.47,
+                "mean_abs_luma": 24.16
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 573.606,
+                "fps": 40.1,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 26.902,
+                  "p50": 24.825,
+                  "p95": 26.701,
+                  "p99": 26.902
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.6,
+                "x": 0.05287,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 50.52,
+                "mean_abs_luma": 31.96
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1019.473,
+                "fps": 40.22,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.052,
+                  "p50": 24.845,
+                  "p95": 26.732,
+                  "p99": 27.052
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 192,
+              "maximum": 11.569,
+              "p50": 2.831,
+              "p95": 8.74,
+              "p99": 9.92
+            },
+            "two_id_gestures": 5,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "anchor_error_px": 0.0,
+            "translate_error_px": 0.0,
+            "seek_elapsed_ms": 122.384,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 98,
+              "maximum": 33.321,
+              "p50": 10.217,
+              "p95": 32.82,
+              "p99": 33.321
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 0,
+            "resources": {
+              "imported": 194,
+              "rendered": 984,
+              "decoded": 197,
+              "dropped": 0,
+              "preroll": 1
+            },
+            "returned": true
+          },
+          "vr180": {
+            "extent": [
+              4096,
+              2048
+            ],
+            "profile": 8,
+            "hardware": true,
+            "codec": "video/avc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 130.284,
+            "pts_delta_us": 0,
+            "surface_px": [
+              1280,
+              2772
+            ],
+            "control_submits": {
+              "frames": 289,
+              "span_ms": 2385.247,
+              "fps": 120.74,
+              "interval_ms": {
+                "n": 288,
+                "maximum": 18.698,
+                "p50": 7.818,
+                "p95": 12.955,
+                "p99": 15.968
+              }
+            },
+            "control_updates": {
+              "frames": 144,
+              "span_ms": 2385.247,
+              "fps": 59.95,
+              "interval_ms": {
+                "n": 143,
+                "maximum": 28.649,
+                "p50": 16.622,
+                "p95": 24.81,
+                "p99": 28.053
+              }
+            },
+            "playing_submits": {
+              "frames": 297,
+              "span_ms": 2511.814,
+              "fps": 117.84,
+              "interval_ms": {
+                "n": 296,
+                "maximum": 30.623,
+                "p50": 7.939,
+                "p95": 13.568,
+                "p99": 22.731
+              }
+            },
+            "video_updates": {
+              "frames": 151,
+              "span_ms": 2511.814,
+              "fps": 59.72,
+              "interval_ms": {
+                "n": 150,
+                "maximum": 37.132,
+                "p50": 16.416,
+                "p95": 24.972,
+                "p99": 31.743
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 435745,
+              "available_kib": 5275304
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 51.81,
+                "mean_abs_luma": 20.35
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1022.058,
+                "fps": 40.12,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 26.053,
+                  "p50": 24.912,
+                  "p95": 25.543,
+                  "p99": 26.053
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.05778,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 20.23,
+                "mean_abs_luma": 10.35
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 572.092,
+                "fps": 40.2,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 26.538,
+                  "p50": 24.712,
+                  "p95": 26.134,
+                  "p99": 26.538
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.05778,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 25.28,
+                "mean_abs_luma": 11.69
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1018.883,
+                "fps": 40.24,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.137,
+                  "p50": 24.981,
+                  "p95": 25.994,
+                  "p99": 27.137
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 16.449,
+              "p50": 2.613,
+              "p95": 10.481,
+              "p99": 15.434
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_elapsed_ms": 805.573,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 97,
+              "maximum": 23.199,
+              "p50": 8.344,
+              "p95": 16.379,
+              "p99": 23.199
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 1,
+            "resources": {
+              "imported": 394,
+              "rendered": 1010,
+              "decoded": 583,
+              "dropped": 1,
+              "preroll": 186
+            },
+            "returned": true
+          },
+          "8k_main": {
+            "extent": [
+              8192,
+              4096
+            ],
+            "profile": 1,
+            "hardware": true,
+            "codec": "video/hevc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 110.592,
+            "pts_delta_us": 0,
+            "surface_px": [
+              1280,
+              2772
+            ],
+            "control_submits": {
+              "frames": 282,
+              "span_ms": 2387.909,
+              "fps": 117.68,
+              "interval_ms": {
+                "n": 281,
+                "maximum": 29.649,
+                "p50": 7.876,
+                "p95": 13.849,
+                "p99": 15.831
+              }
+            },
+            "control_updates": {
+              "frames": 144,
+              "span_ms": 2387.909,
+              "fps": 59.89,
+              "interval_ms": {
+                "n": 143,
+                "maximum": 29.649,
+                "p50": 16.636,
+                "p95": 25.051,
+                "p99": 27.663
+              }
+            },
+            "playing_submits": {
+              "frames": 285,
+              "span_ms": 2770.277,
+              "fps": 102.52,
+              "interval_ms": {
+                "n": 284,
+                "maximum": 21.188,
+                "p50": 9.319,
+                "p95": 17.071,
+                "p99": 20.417
+              }
+            },
+            "video_updates": {
+              "frames": 167,
+              "span_ms": 2765.009,
+              "fps": 60.04,
+              "interval_ms": {
+                "n": 166,
+                "maximum": 32.245,
+                "p50": 16.871,
+                "p95": 24.895,
+                "p99": 29.934
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 1171112,
+              "available_kib": 4430588
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 71.33,
+                "mean_abs_luma": 43.93
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1025.745,
+                "fps": 39.97,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 29.113,
+                  "p50": 24.765,
+                  "p95": 28.567,
+                  "p99": 29.113
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.05778,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 44.35,
+                "mean_abs_luma": 22.37
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 573.232,
+                "fps": 40.12,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 25.549,
+                  "p50": 25.01,
+                  "p95": 25.491,
+                  "p99": 25.549
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.05778,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 47.85,
+                "mean_abs_luma": 28.29
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1020.035,
+                "fps": 40.19,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.096,
+                  "p50": 25.022,
+                  "p95": 26.166,
+                  "p99": 27.096
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 20.364,
+              "p50": 2.542,
+              "p95": 11.581,
+              "p99": 18.256
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_elapsed_ms": 986.341,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 94,
+              "maximum": 16.591,
+              "p50": 5.117,
+              "p95": 16.366,
+              "p99": 16.591
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 1,
+            "resources": {
+              "imported": 409,
+              "rendered": 1011,
+              "decoded": 491,
+              "dropped": 0,
+              "preroll": 80
+            },
+            "returned": true
+          },
+          "8k_main10": {
+            "extent": [
+              8192,
+              4096
+            ],
+            "profile": 2,
+            "hardware": true,
+            "codec": "video/hevc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 182.606,
+            "pts_delta_us": 0,
+            "surface_px": [
+              1280,
+              2772
+            ],
+            "control_submits": {
+              "frames": 268,
+              "span_ms": 2396.138,
+              "fps": 111.43,
+              "interval_ms": {
+                "n": 267,
+                "maximum": 20.679,
+                "p50": 8.996,
+                "p95": 15.74,
+                "p99": 18.71
+              }
+            },
+            "control_updates": {
+              "frames": 145,
+              "span_ms": 2396.138,
+              "fps": 60.1,
+              "interval_ms": {
+                "n": 144,
+                "maximum": 29.184,
+                "p50": 17.056,
+                "p95": 23.394,
+                "p99": 28.42
+              }
+            },
+            "playing_submits": {
+              "frames": 251,
+              "span_ms": 2761.01,
+              "fps": 90.55,
+              "interval_ms": {
+                "n": 250,
+                "maximum": 24.72,
+                "p50": 12.033,
+                "p95": 18.512,
+                "p99": 21.53
+              }
+            },
+            "video_updates": {
+              "frames": 166,
+              "span_ms": 2755.841,
+              "fps": 59.87,
+              "interval_ms": {
+                "n": 165,
+                "maximum": 35.941,
+                "p50": 16.612,
+                "p95": 23.438,
+                "p99": 28.947
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 1665319,
+              "available_kib": 3602532
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 69.96,
+                "mean_abs_luma": 71.35
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1021.982,
+                "fps": 40.12,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 28.231,
+                  "p50": 24.87,
+                  "p95": 26.488,
+                  "p99": 28.231
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.05778,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 14.84,
+                "mean_abs_luma": 13.34
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 574.867,
+                "fps": 40.01,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 28.722,
+                  "p50": 25.055,
+                  "p95": 27.08,
+                  "p99": 28.722
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.05778,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 30.33,
+                "mean_abs_luma": 29.59
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1020.637,
+                "fps": 40.17,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.218,
+                  "p50": 24.981,
+                  "p95": 26.103,
+                  "p99": 27.218
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 19.76,
+              "p50": 2.974,
+              "p95": 14.342,
+              "p99": 18.491
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_elapsed_ms": 1576.139,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 88,
+              "maximum": 16.653,
+              "p50": 9.299,
+              "p95": 16.312,
+              "p99": 16.653
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 0,
+            "resources": {
+              "imported": 420,
+              "rendered": 1021,
+              "decoded": 570,
+              "dropped": 0,
+              "preroll": 147
+            },
+            "returned": true
+          }
+        }
+      }
+    },
+    "25053RT47C": {
+      "a": {
+        "apk_sha256": "4084d13630f93422f33fd8d06a4be676b657fdca151ce16ddfe1801a44d8232a",
+        "results": {
+          "flat": {
+            "extent": [
+              1920,
+              1080
+            ],
+            "profile": 2,
+            "hardware": true,
+            "codec": "video/avc",
+            "vr180": false,
+            "source_fps": 30.0,
+            "click_to_draw_ms": 579.105,
+            "pts_delta_us": 0,
+            "surface_px": [
+              1280,
+              2772
+            ],
+            "playing_submits": {
+              "frames": 312,
+              "span_ms": 2694.248,
+              "fps": 115.43,
+              "interval_ms": {
+                "n": 311,
+                "maximum": 55.049,
+                "p50": 7.985,
+                "p95": 19.182,
+                "p99": 29.401
+              }
+            },
+            "video_updates": {
+              "frames": 81,
+              "span_ms": 2678.291,
+              "fps": 29.87,
+              "interval_ms": {
+                "n": 80,
+                "maximum": 71.518,
+                "p50": 34.31,
+                "p95": 49.054,
+                "p99": 71.518
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 124086,
+              "available_kib": 6580352
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 0.0
+            },
+            "spread": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.156,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 62.89,
+                "mean_abs_luma": 43.87
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1038.032,
+                "fps": 39.5,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 33.435,
+                  "p50": 25.085,
+                  "p95": 27.208,
+                  "p99": 33.435
+                }
+              }
+            },
+            "translate": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.396,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 39.59,
+                "mean_abs_luma": 21.46
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1025.167,
+                "fps": 39.99,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 26.424,
+                  "p50": 25.079,
+                  "p95": 26.036,
+                  "p99": 26.424
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 2.3,
+                "x": 0.076,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 44.35,
+                "mean_abs_luma": 24.84
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 574.098,
+                "fps": 40.06,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 26.019,
+                  "p50": 25.025,
+                  "p95": 25.773,
+                  "p99": 26.019
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.6,
+                "x": 0.05287,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.0
+              },
+              "pixels": {
+                "changed_16_pct": 50.46,
+                "mean_abs_luma": 30.56
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1021.971,
+                "fps": 40.12,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 26.821,
+                  "p50": 24.955,
+                  "p95": 26.384,
+                  "p99": 26.821
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 192,
+              "maximum": 20.542,
+              "p50": 2.674,
+              "p95": 11.501,
+              "p99": 17.062
+            },
+            "two_id_gestures": 5,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "anchor_error_px": 0.0,
+            "translate_error_px": 0.0,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 69,
+              "maximum": 36.029,
+              "p50": 21.375,
+              "p95": 31.679,
+              "p99": 36.029
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 0,
+            "resources": {
+              "imported": 146,
+              "rendered": 778,
+              "decoded": 158,
+              "dropped": 0,
+              "preroll": 10
+            },
+            "returned": true
+          },
+          "vr180": {
+            "extent": [
+              4096,
+              2048
+            ],
+            "profile": 8,
+            "hardware": true,
+            "codec": "video/avc",
+            "vr180": true,
+            "source_fps": 60.0,
+            "click_to_draw_ms": 340.624,
+            "pts_delta_us": 0,
+            "surface_px": [
+              1280,
+              2772
+            ],
+            "playing_submits": {
+              "frames": 301,
+              "span_ms": 2824.42,
+              "fps": 106.22,
+              "interval_ms": {
+                "n": 300,
+                "maximum": 58.686,
+                "p50": 7.684,
+                "p95": 21.42,
+                "p99": 31.15
+              }
+            },
+            "video_updates": {
+              "frames": 165,
+              "span_ms": 2824.42,
+              "fps": 58.07,
+              "interval_ms": {
+                "n": 164,
+                "maximum": 58.686,
+                "p50": 15.407,
+                "p95": 36.48,
+                "p99": 57.416
+              }
+            },
+            "actual_present": null,
+            "playing_memory": {
+              "pss_kib": 126679,
+              "available_kib": 6269832
+            },
+            "initial": {
+              "zoom": 1.0,
+              "x": 0.0,
+              "y": 0.0,
+              "yaw": 0.0,
+              "pitch": 0.0,
+              "fov": 1.465
+            },
+            "spread": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.0,
+                "pitch": 0.0,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 51.92,
+                "mean_abs_luma": 20.4
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1018.612,
+                "fps": 40.25,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 27.932,
+                  "p50": 25.058,
+                  "p95": 27.662,
+                  "p99": 27.932
+                }
+              }
+            },
+            "handoff": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.05778,
+                "pitch": 0.03128,
+                "fov": 0.74555
+              },
+              "pixels": {
+                "changed_16_pct": 20.58,
+                "mean_abs_luma": 10.42
+              },
+              "submits": {
+                "frames": 24,
+                "span_ms": 570.578,
+                "fps": 40.31,
+                "interval_ms": {
+                  "n": 23,
+                  "maximum": 26.652,
+                  "p50": 25.053,
+                  "p95": 26.11,
+                  "p99": 26.652
+                }
+              }
+            },
+            "shrink": {
+              "view": {
+                "zoom": 1.0,
+                "x": 0.0,
+                "y": 0.0,
+                "yaw": 0.05778,
+                "pitch": 0.03128,
+                "fov": 1.02424
+              },
+              "pixels": {
+                "changed_16_pct": 25.3,
+                "mean_abs_luma": 11.64
+              },
+              "submits": {
+                "frames": 42,
+                "span_ms": 1027.334,
+                "fps": 39.91,
+                "interval_ms": {
+                  "n": 41,
+                  "maximum": 28.772,
+                  "p50": 24.985,
+                  "p95": 26.037,
+                  "p99": 28.772
+                }
+              }
+            },
+            "idle_draws": 0,
+            "input_to_submit_ms": {
+              "n": 150,
+              "maximum": 22.616,
+              "p50": 3.055,
+              "p95": 9.596,
+              "p99": 18.225
+            },
+            "two_id_gestures": 4,
+            "unexpected_seeks": 0,
+            "unexpected_flushes": 0,
+            "paused_pts_held": true,
+            "seek_retained": true,
+            "resume_retained": true,
+            "av_abs_ms": {
+              "n": 66,
+              "maximum": 17.308,
+              "p50": 8.853,
+              "p95": 15.711,
+              "p99": 17.308
+            },
+            "opens": 1,
+            "initializations": 1,
+            "seek_count": 1,
+            "caption_updates": 1,
+            "resources": {
+              "imported": 298,
+              "rendered": 770,
+              "decoded": 386,
+              "dropped": 3,
+              "preroll": 83
+            },
+            "returned": true
+          },
+          "8k_main": {
+            "uncovered": "Codec rejects 8192-wide HEVC"
+          },
+          "8k_main10": {
+            "uncovered": "Codec rejects 8192-wide HEVC"
+          }
+        }
+      }
+    }
+  }
+}

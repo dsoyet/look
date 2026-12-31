@@ -64,6 +64,8 @@ def collect(stream, events):
             (
                 "M27 ",
                 "M30 ",
+                "M31 ",
+                "M32 ",
                 "M21 ",
                 "MediaCodec=",
                 "thumb MediaCodec=",
@@ -110,7 +112,7 @@ def wait(events, pattern, start=0, limit=8):
 
 @contextmanager
 def session(name):
-    folder = entries("/sdcard").index("Movies")
+    folder = entries("/sdcard", legacy=name.startswith("before")).index("Movies")
     with operator() as c:
         pid = adb("shell", "pidof", PKG)
         stream = subprocess.Popen(
@@ -448,7 +450,17 @@ def cache_pass(name, total):
                         if (m := re.match(r"Thumbnail index=(\d+) sample=(\d+) ", text))
                     ]
                     keys = {(i, f) for i, f in records if i // 15 == number}
-                    if (
+                    terminal = any(
+                        (int(m[3]) and int(m[3]) <= int(m[1]) + int(m[2]))
+                        for _, _, text in events[complete:]
+                        if (
+                            m := re.match(
+                                r"M31 grid .*valid=(\d+) failed=(\d+) target=(\d+)",
+                                text,
+                            )
+                        )
+                    )
+                    if terminal or (
                         keys
                         and len(keys) == 10 * len({i for i, f in keys})
                         and all(
@@ -474,12 +486,13 @@ def cache_pass(name, total):
             for t, _, m in events[origin : complete + 1]
         )
         result["preplay"] = len(events)
-        page(1, len(events), 1)
-        point(c, 25, 3)
+        target = original_position()
+        page(target // 15, len(events), target // 15)
+        point(c, target, 3)
         mark = len(events)
         tap(c)
-        hit = wait(events, "^Hit 25$", mark)
-        click = wait(events, "Thumbnail click index=25 ", hit)
+        hit = wait(events, f"^Hit {target}$", mark)
+        click = wait(events, f"Thumbnail click index={target} ", hit)
         first = wait(events, "AHB -> XR x2 frame=1 ", click, 15)
         submit = wait(
             events,
@@ -499,7 +512,7 @@ def cache_pass(name, total):
         wait(events, "eye_order=0,1", submit, 8)
         mark = len(events)
         tap(c, "B")
-        wait(events, "Sphere rows=3 cols=5 page=1 ", mark)
+        wait(events, f"Sphere rows=3 cols=5 page={target // 15} ", mark)
         mark = len(events)
         tap(c, "B")
         wait(events, "Sphere rows=3 cols=5 page=0 ", mark)
@@ -600,14 +613,112 @@ def verify_restores(cold, restart):
         )
 
 
+def original_position():
+    names = entries("/sdcard/Movies")
+    return names.index(sorted(names)[25])
+
+
+def original_clip(name, idx, partial):
+    from xr_report import frames
+
+    with session(name) as (c, events):
+        home = wait(events, "^Movies$")
+        turn(c, idx // 15)
+        plan = wait(events, rf"^M27 plan rows=3 page={idx // 15} ", home, 5)
+        first = wait(events, rf"^Thumbnail index={idx} sample=0 ", home, 40)
+        if partial:
+            try:
+                wait(events, rf"^Thumbnail index={idx} sample=6 ", home, 21)
+            except TimeoutError:
+                wait(events, rf"^Thumbnail index={idx} sample=3 ", home, 10)
+            time.sleep(2)
+        else:
+            wait(events, rf"^Thumbnail index={idx} sample=7 ", home, 45)
+            wait(events, rf"^M31 slot index={idx} sample=9 ", home, 12)
+        wait(events, rf"^Thumbnail show index={idx} sample=[1-9]", home, 9)
+        time.sleep(0.7)
+        ready = len(events)
+        point(c, idx, 3)
+        tap(c)
+        hit = wait(events, f"^Hit {idx}$", ready)
+        click = wait(events, f"Thumbnail click index={idx} ", hit)
+        first_video = wait(events, "AHB -> XR x2 frame=1 ", click, 12)
+        submit = wait(
+            events,
+            "Submitted CompositionLayerProjection=true .*projection_front=true",
+            first_video,
+        )
+        exact = wait(events, "M27 settled", max(click, first_video - 30), 12)
+        assert any(
+            "MediaCodec=" in m
+            and "hardware=1 video/hevc 8192x4096 duration_us=819285133 profile=2" in m
+            for _, _, m in events[hit:submit]
+        ), "Wrong target"
+        tap(c, "B")
+        wait(events, f"Sphere rows=3 cols=5 page={idx // 15} ", submit)
+        report = {
+            "index": idx,
+            "cpu": frames(events[plan:hit]),
+            "first_cover_ms": (events[first][0] - events[home][0]) / 1000,
+            "click_to_stereo_ms": (events[submit][0] - events[hit][0]) / 1000,
+            "pts_us": int(events[click][2].split("=")[-1]),
+            "settled_us": int(events[exact][2].split("=")[-1]),
+        }
+        assert report["pts_us"] == report["settled_us"]
+        samples = {}
+        for _, _, m in events[home:ready]:
+            if found := re.match(
+                rf"Thumbnail index={idx} sample=(\d+) pts_us=(\d+)", m
+            ):
+                samples[int(found[1])] = int(found[2])
+        assert len(set(samples.values())) == len(samples)
+        from sample_report import summarize
+
+        report.update(summarize(events, idx))
+        report["samples"] = samples
+        print(
+            name,
+            len(samples),
+            "usable slots",
+            report["click_to_stereo_ms"],
+            "ms",
+            flush=True,
+        )
+        (OUT / (name + "-summary.json")).write_text(json.dumps(report, indent=2))
+        return report
+
+
 if __name__ == "__quest__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("suite", choices=["grid", "play", "shared", "all", "cache"])
+    parser.add_argument(
+        "suite", choices=["grid", "play", "shared", "all", "cache", "original"]
+    )
     parser.add_argument(
         "--clips", type=int, nargs=4, metavar=("FLAT_A", "FLAT_B", "SBS_A", "SBS_B")
     )
     parser.add_argument("--disk", action="store_true")
+    parser.add_argument("--baseline", action="store_true")
     args = parser.parse_args(sys.argv[1:])
+    if args.suite == "original":
+        if args.baseline:
+            original_clip("before", 25, True)
+            print(adb("install", "-r", "dist/look-test.apk"), flush=True)
+        target = original_position()
+        repaired = original_clip("after", target, False)
+        warm = original_clip("restart", target, False)
+        if (
+            set(repaired["samples"]) != set(range(8))
+            or warm["restored"] != repaired["samples"]
+            or warm["initialized"]
+            or warm["decoded"]
+        ):
+            raise RuntimeError(
+                "Partial cache did not restore the eight accessible timestamps"
+            )
+        if not {8, 9}.issubset(
+            {f["sample"] for f in warm["faults"] if f["deferred"] == "true"}
+        ):
+            raise RuntimeError("Missing slot cooldown was not retained")
     if args.suite == "cache":
         total = len(entries("/sdcard/Movies"))
         cold = cache_pass("cold", total)

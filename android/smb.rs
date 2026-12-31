@@ -457,14 +457,31 @@ fn disk_shares(ipc: &Session) -> Result<Vec<Entry>> {
     Ok(shares)
 }
 
+pub fn preview(relative: &Path, cancel: &AtomicBool) -> Result<Vec<Entry>> {
+    let (session, path) = connect(relative, cancel)?;
+    limited(session, path, cancel, false, 64)
+}
+
 fn enumerate(s: Session, path: CString, cancel: &AtomicBool, probe: bool) -> Result<Vec<Entry>> {
+    limited(s, path, cancel, probe, usize::MAX)
+}
+
+fn limited(
+    s: Session,
+    path: CString,
+    cancel: &AtomicBool,
+    probe: bool,
+    limit: usize,
+) -> Result<Vec<Entry>> {
     let mut entries = Vec::new();
     unsafe {
         let dir = smb2_opendir(s.0, path.as_ptr());
         if dir.is_null() {
             return Err(s.failure("SMB directory unavailable"));
         }
-        while let Some(row) = smb2_readdir(s.0, dir).as_ref() {
+        while entries.len() < limit
+            && let Some(row) = smb2_readdir(s.0, dir).as_ref()
+        {
             check(cancel)?;
             let st = &row.stat;
             // Diagnostics never descend into hidden or system entries.
@@ -593,6 +610,40 @@ impl File {
     }
 }
 
+pub(crate) fn visible(name: &str) -> bool {
+    let name = name.to_lowercase();
+    !name.starts_with(['.', '$', '@', '#'])
+        && ![
+            "password",
+            "passwd",
+            "credential",
+            "secret",
+            "private",
+            "wallet",
+            "token",
+            "key",
+            "vault",
+            "system volume information",
+            "密码",
+            "密钥",
+        ]
+        .iter()
+        .any(|s| name.contains(s))
+}
+
+#[cfg(not(feature = "mobile"))]
+pub(crate) fn diagnostic_parent(cancel: &AtomicBool) -> Result<PathBuf> {
+    let entries = list(Path::new(""), cancel)?;
+    if SERVER_ROOT.get() == Some(&true) {
+        return entries
+            .iter()
+            .find(|e| e.dir && visible(&e.name))
+            .map(|e| PathBuf::from(&e.name))
+            .ok_or_else(|| Error::other("No eligible share"));
+    }
+    Ok(PathBuf::new())
+}
+
 // Visit at most twelve folders, never deeper than one directory within
 // a disk share. Skip system, hidden and potentially sensitive names.
 pub(crate) fn diagnostic_file(
@@ -600,31 +651,10 @@ pub(crate) fn diagnostic_file(
     cancel: &AtomicBool,
     video_only: bool,
 ) -> Result<PathBuf> {
-    fn visible(entry: &&Entry) -> bool {
-        let name = entry.name.to_lowercase();
-        !name.starts_with(['.', '$', '@', '#'])
-            && ![
-                "password",
-                "passwd",
-                "credential",
-                "secret",
-                "private",
-                "wallet",
-                "token",
-                "key",
-                "vault",
-                "system volume information",
-                "密码",
-                "密钥",
-            ]
-            .iter()
-            .any(|s| name.contains(s))
-    }
-
     fn candidate(entries: &[Entry], video_only: bool) -> Option<&Entry> {
         entries
             .iter()
-            .filter(visible)
+            .filter(|e| visible(&e.name))
             .filter(|e| !e.dir && e.bytes > 1)
             .filter_map(|entry| {
                 let path = Path::new(&entry.name);
@@ -670,7 +700,7 @@ pub(crate) fn diagnostic_file(
     const LIMIT: usize = 12;
     let mut pending: std::collections::VecDeque<_> = entries
         .iter()
-        .filter(visible)
+        .filter(|e| visible(&e.name))
         .filter(|e| e.dir)
         .take(LIMIT)
         .map(|e| PathBuf::from(&e.name))
@@ -700,7 +730,7 @@ pub(crate) fn diagnostic_file(
             pending.extend(
                 files
                     .iter()
-                    .filter(visible)
+                    .filter(|e| visible(&e.name))
                     .filter(|e| e.dir)
                     .take(LIMIT)
                     .map(|dir| folder.join(&dir.name)),

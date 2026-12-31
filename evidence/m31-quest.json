@@ -1,0 +1,2355 @@
+{
+  "method": {
+    "times": "Milliseconds from the Movies scan, per-slot measurements in microseconds. Worker time is summed per codec session. CPU samples and OpenXR prediction are separate. Click to first submitted foreground stereo projection starts at hit.",
+    "order": "Per scan count then nine group sizes then order violations. Before used lexical order. Candidate index mapped by actual filename on CS64 and verified by track metadata.",
+    "slots": "Zero-based, requested ten independent original segments. Negative index results denote unavailable sync samples.",
+    "scope": "Cold uses a fresh test application. Upgrade and its first restart used the same application data as the seven-slot baseline. The pressure correction was then tested on a new cold and restart pair.",
+    "zero_copy": "Direct AHB import and existing Vulkan projection. No new playback transfers in code, no independent driver counters."
+  },
+  "index": {
+    "length": 3011526644,
+    "boxes": [
+      {
+        "type": "ftyp",
+        "start": 0,
+        "declared_length": 20
+      },
+      {
+        "type": "moov",
+        "start": 20,
+        "declared_length": 793298
+      },
+      {
+        "type": "mdat",
+        "start": 793318,
+        "declared_length": 3711836096
+      }
+    ],
+    "probe": {
+      "m30_position": 25,
+      "hevc_main10_8192": true,
+      "track_us": 819285133,
+      "movie_us": 819328000,
+      "first_us": 0,
+      "slots": [
+        {
+          "target": 40964256,
+          "previous": 40040000,
+          "next": 45045000,
+          "closest": 40040000
+        },
+        {
+          "target": 122892769,
+          "previous": 119119000,
+          "next": 124124000,
+          "closest": 124124000
+        },
+        {
+          "target": 204821283,
+          "previous": 204787916,
+          "next": 209792916,
+          "closest": 204787916
+        },
+        {
+          "target": 286749796,
+          "previous": 283866916,
+          "next": 288871916,
+          "closest": 288871916
+        },
+        {
+          "target": 368678309,
+          "previous": 364430733,
+          "next": 369435733,
+          "closest": 369435733
+        },
+        {
+          "target": 450606823,
+          "previous": 448514733,
+          "next": 453519733,
+          "closest": 448514733
+        },
+        {
+          "target": 532535336,
+          "previous": 528611416,
+          "next": 533616416,
+          "closest": 533616416
+        },
+        {
+          "target": 614463849,
+          "previous": 612695416,
+          "next": 617700416,
+          "closest": 612695416,
+          "sync_us": [
+            573656416,
+            578661416,
+            583666416,
+            588671416,
+            592675416,
+            597680416,
+            602685416,
+            607690416,
+            612695416,
+            617700416,
+            622705416,
+            627710416,
+            632715416,
+            637720416,
+            642725416,
+            647730416
+          ]
+        },
+        {
+          "target": 696392363,
+          "previous": -1,
+          "next": -1,
+          "closest": -1,
+          "sync_us": []
+        },
+        {
+          "target": 778320876,
+          "previous": -1,
+          "next": -1,
+          "closest": -1,
+          "sync_us": []
+        }
+      ],
+      "last_sync_us": 647730416,
+      "last_us": 650716733,
+      "eos": 1,
+      "tail_steps": 176
+    },
+    "missing_bytes": 701102770
+  },
+  "earlier_checks": {
+    "baseline_waited_for_last_batch": {
+      "index": 25,
+      "intervals": {
+        "cpu_ms": {
+          "n": 3679,
+          "maximum": 26.211,
+          "p50": 13.893,
+          "p95": 14.138,
+          "p99": 14.452
+        },
+        "predicted_ms": {
+          "n": 3679,
+          "maximum": 27.776,
+          "p50": 13.888,
+          "p95": 13.888,
+          "p99": 13.895
+        }
+      },
+      "target_plan_ms": 369.131,
+      "first_visible_ms": 390.228,
+      "target_cover_ms": 2556.699,
+      "last_insert_ms": 16057.003,
+      "all_visible_ms": 3501.674,
+      "published": {
+        "0": 40040000,
+        "1": 119119000,
+        "2": 204787916,
+        "3": 283866916,
+        "4": 364430733,
+        "5": 448514733,
+        "6": 528611416
+      },
+      "restored": {},
+      "rotated": [
+        0,
+        1,
+        2,
+        3,
+        0
+      ],
+      "faults": [],
+      "initialized": 3,
+      "decoded": 7,
+      "seeks": 7,
+      "flushes": 4,
+      "worker_ms": 1106.029,
+      "cancelled_jobs": 0,
+      "min_budget_bytes": 0,
+      "min_available_bytes": 1315532800,
+      "evictions": 168
+    },
+    "baseline_merged_batch_failed": {
+      "index": 25,
+      "intervals": {
+        "cpu_ms": {
+          "n": 3037,
+          "maximum": 31.877,
+          "p50": 13.889,
+          "p95": 14.16,
+          "p99": 14.477
+        },
+        "predicted_ms": {
+          "n": 3037,
+          "maximum": 27.776,
+          "p50": 13.888,
+          "p95": 13.888,
+          "p99": 13.897
+        }
+      },
+      "target_plan_ms": 326.524,
+      "first_visible_ms": 347.281,
+      "target_cover_ms": 2180.817,
+      "last_insert_ms": 6374.703,
+      "all_visible_ms": 3181.465,
+      "jobs": [
+        {
+          "start_ms": 2000.84,
+          "start_slot": 0,
+          "width": 320,
+          "attempts": [
+            {
+              "request": {
+                "slot": 0,
+                "lo": 0,
+                "hi": 81928513,
+                "target": 40964256
+              },
+              "seek": {
+                "slot": 0,
+                "flush": 0,
+                "flush_us": 0,
+                "seek_us": 15458,
+                "code": 0,
+                "landed": 40040000,
+                "flags": 1
+              },
+              "result": {
+                "slot": 0,
+                "result": 1,
+                "stage": "import",
+                "kind": 0,
+                "code": 0,
+                "input": 10,
+                "first_in": 40040000,
+                "last_in": 40173466,
+                "eos": 0,
+                "decoded": 1,
+                "first_out": 40040000,
+                "last_out": 40040000,
+                "drained": 0,
+                "waiting": 0,
+                "pts": 40040000,
+                "first_us": 61943,
+                "elapsed_us": 107249
+              },
+              "submit_us": 2980,
+              "gpu_us": 247,
+              "gpu": {
+                "slot": 0,
+                "ok": 1
+              }
+            }
+          ],
+          "hardware": true,
+          "decoded": 1,
+          "rendered": 1,
+          "close_ms": 2175.684,
+          "elapsed_ms": 174.844
+        },
+        {
+          "start_ms": 5959.041,
+          "start_slot": 1,
+          "width": 320,
+          "attempts": [
+            {
+              "request": {
+                "slot": 1,
+                "lo": 81928513,
+                "hi": 163857026,
+                "target": 122892769
+              },
+              "seek": {
+                "slot": 1,
+                "flush": 0,
+                "flush_us": 0,
+                "seek_us": 13370,
+                "code": 0,
+                "landed": 119119000,
+                "flags": 1
+              },
+              "result": {
+                "slot": 1,
+                "result": 1,
+                "stage": "import",
+                "kind": 0,
+                "code": 0,
+                "input": 11,
+                "first_in": 119119000,
+                "last_in": 119302516,
+                "eos": 0,
+                "decoded": 1,
+                "first_out": 119119000,
+                "last_out": 119119000,
+                "drained": 0,
+                "waiting": 0,
+                "pts": 119119000,
+                "first_us": 60253,
+                "elapsed_us": 105388
+              },
+              "submit_us": 914,
+              "gpu_us": 369,
+              "gpu": {
+                "slot": 1,
+                "ok": 1
+              }
+            },
+            {
+              "request": {
+                "slot": 2,
+                "lo": 163857026,
+                "hi": 245785539,
+                "target": 204821283
+              },
+              "seek": {
+                "slot": 2,
+                "flush": 1,
+                "flush_us": 41513,
+                "seek_us": 10247,
+                "code": 0,
+                "landed": 204787916,
+                "flags": 1
+              },
+              "result": {
+                "slot": 2,
+                "result": 1,
+                "stage": "import",
+                "kind": 0,
+                "code": 0,
+                "input": 11,
+                "first_in": 204787916,
+                "last_in": 204954750,
+                "eos": 0,
+                "decoded": 1,
+                "first_out": 204787916,
+                "last_out": 204787916,
+                "drained": 0,
+                "waiting": 0,
+                "pts": 204787916,
+                "first_us": 96041,
+                "elapsed_us": 96981
+              },
+              "submit_us": 13664,
+              "gpu_us": 396,
+              "gpu": {
+                "slot": 2,
+                "ok": 1
+              }
+            },
+            {
+              "request": {
+                "slot": 3,
+                "lo": 245785539,
+                "hi": 327714053,
+                "target": 286749796
+              },
+              "seek": {
+                "slot": 3,
+                "flush": 1,
+                "flush_us": 65645,
+                "seek_us": 11952,
+                "code": 0,
+                "landed": 283866916,
+                "flags": 1
+              },
+              "result": {
+                "slot": 3,
+                "result": 1,
+                "stage": "import",
+                "kind": 0,
+                "code": 0,
+                "input": 11,
+                "first_in": 283866916,
+                "last_in": 284033750,
+                "eos": 0,
+                "decoded": 1,
+                "first_out": 283866916,
+                "last_out": 283866916,
+                "drained": 0,
+                "waiting": 0,
+                "pts": 283866916,
+                "first_us": 120421,
+                "elapsed_us": 121277
+              },
+              "submit_us": 2702,
+              "gpu_us": 334,
+              "gpu": {
+                "slot": 3,
+                "ok": 1
+              }
+            }
+          ],
+          "hardware": true,
+          "decoded": 3,
+          "rendered": 3,
+          "close_ms": 6362.653,
+          "elapsed_ms": 403.612
+        },
+        {
+          "start_ms": 15847.242,
+          "start_slot": 4,
+          "width": 320,
+          "attempts": [
+            {
+              "request": {
+                "slot": 4,
+                "lo": 327714053,
+                "hi": 409642566,
+                "target": 368678309
+              },
+              "seek": {
+                "slot": 4,
+                "flush": 0,
+                "flush_us": 0,
+                "seek_us": 14502,
+                "code": 0,
+                "landed": 364430733,
+                "flags": 1
+              },
+              "result": {
+                "slot": 4,
+                "result": 1,
+                "stage": "import",
+                "kind": 0,
+                "code": 0,
+                "input": 11,
+                "first_in": 364430733,
+                "last_in": 364597566,
+                "eos": 0,
+                "decoded": 1,
+                "first_out": 364430733,
+                "last_out": 364430733,
+                "drained": 0,
+                "waiting": 0,
+                "pts": 364430733,
+                "first_us": 62948,
+                "elapsed_us": 113054
+              },
+              "submit_us": 13075,
+              "gpu_us": 336,
+              "gpu": {
+                "slot": 4,
+                "ok": 1
+              }
+            },
+            {
+              "request": {
+                "slot": 5,
+                "lo": 409642566,
+                "hi": 491571079,
+                "target": 450606823
+              },
+              "seek": {
+                "slot": 5,
+                "flush": 1,
+                "flush_us": 84681,
+                "seek_us": 9765,
+                "code": 0,
+                "landed": 448514733,
+                "flags": 1
+              },
+              "result": {
+                "slot": 5,
+                "result": 1,
+                "stage": "import",
+                "kind": 0,
+                "code": 0,
+                "input": 11,
+                "first_in": 448514733,
+                "last_in": 448681566,
+                "eos": 0,
+                "decoded": 1,
+                "first_out": 448514733,
+                "last_out": 448514733,
+                "drained": 0,
+                "waiting": 0,
+                "pts": 448514733,
+                "first_us": 134188,
+                "elapsed_us": 135050
+              },
+              "submit_us": 3234,
+              "gpu_us": 710,
+              "gpu": {
+                "slot": 5,
+                "ok": 1
+              }
+            },
+            {
+              "request": {
+                "slot": 6,
+                "lo": 491571079,
+                "hi": 573499593,
+                "target": 532535336
+              },
+              "seek": {
+                "slot": 6,
+                "flush": 1,
+                "flush_us": 31639,
+                "seek_us": 5981,
+                "code": 0,
+                "landed": 528611416,
+                "flags": 1
+              },
+              "result": {
+                "slot": 6,
+                "result": 1,
+                "stage": "import",
+                "kind": 0,
+                "code": 0,
+                "input": 11,
+                "first_in": 528611416,
+                "last_in": 528761566,
+                "eos": 0,
+                "decoded": 1,
+                "first_out": 528611416,
+                "last_out": 528611416,
+                "drained": 0,
+                "waiting": 0,
+                "pts": 528611416,
+                "first_us": 70253,
+                "elapsed_us": 71032
+              },
+              "submit_us": 10699,
+              "gpu_us": 210,
+              "gpu": {
+                "slot": 6,
+                "ok": 1
+              }
+            },
+            {
+              "request": {
+                "slot": 7,
+                "lo": 573499593,
+                "hi": 655428106,
+                "target": 614463849
+              },
+              "seek": {
+                "slot": 7,
+                "flush": 1,
+                "flush_us": 61010,
+                "seek_us": 6902,
+                "code": 0,
+                "landed": 612695416,
+                "flags": 1
+              },
+              "result": {
+                "slot": 7,
+                "result": 1,
+                "stage": "import",
+                "kind": 0,
+                "code": 0,
+                "input": 11,
+                "first_in": 612695416,
+                "last_in": 612928983,
+                "eos": 0,
+                "decoded": 1,
+                "first_out": 612695416,
+                "last_out": 612695416,
+                "drained": 0,
+                "waiting": 0,
+                "pts": 612695416,
+                "first_us": 105404,
+                "elapsed_us": 106326
+              },
+              "submit_us": 4334,
+              "gpu_us": 224,
+              "gpu": {
+                "slot": 7,
+                "ok": 1
+              }
+            },
+            {
+              "request": {
+                "slot": 8,
+                "lo": 655428106,
+                "hi": 737356619,
+                "target": 696392363
+              },
+              "seek": {
+                "slot": 8,
+                "flush": 1,
+                "flush_us": 13973,
+                "seek_us": 2719,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              "result": {
+                "slot": 8,
+                "result": -1,
+                "stage": "seek",
+                "kind": 6,
+                "code": 0,
+                "input": 0,
+                "first_in": -1,
+                "last_in": -1,
+                "eos": 0,
+                "decoded": 0,
+                "first_out": -1,
+                "last_out": -1,
+                "drained": 0,
+                "waiting": 0,
+                "pts": -1,
+                "first_us": -1,
+                "elapsed_us": 16709
+              }
+            }
+          ],
+          "hardware": true,
+          "decoded": 4,
+          "rendered": 4,
+          "close_ms": 16377.277,
+          "elapsed_ms": 530.035
+        }
+      ],
+      "published": {
+        "0": 40040000,
+        "1": 119119000,
+        "2": 204787916,
+        "3": 283866916
+      },
+      "restored": {},
+      "rotated": [
+        0
+      ],
+      "faults": [],
+      "initialized": 3,
+      "decoded": 8,
+      "seeks": 9,
+      "flushes": 6,
+      "worker_ms": 1108.491,
+      "mosaics": [],
+      "order": [],
+      "cancelled_jobs": 0,
+      "min_budget_bytes": 0,
+      "min_available_bytes": 1078198272,
+      "evictions": 151
+    },
+    "first_restart_under_pressure_waited_for_slot_7": {
+      "index": 24,
+      "intervals": {
+        "cpu_ms": {
+          "n": 3292,
+          "maximum": 27.998,
+          "p50": 13.891,
+          "p95": 14.045,
+          "p99": 14.146
+        },
+        "predicted_ms": {
+          "n": 3292,
+          "maximum": 27.776,
+          "p50": 13.888,
+          "p95": 13.888,
+          "p99": 13.895
+        }
+      },
+      "target_plan_ms": 318.954,
+      "first_visible_ms": 523.697,
+      "target_cover_ms": 647.554,
+      "last_insert_ms": 859.975,
+      "page_ready_ms": 716.729,
+      "all_visible_ms": 716.74,
+      "published": {
+        "0": 40040000,
+        "1": 119119000,
+        "2": 204787916,
+        "3": 283866916
+      },
+      "restored": {
+        "0": 40040000,
+        "1": 119119000,
+        "2": 204787916,
+        "3": 283866916
+      },
+      "rotated": [
+        0
+      ],
+      "faults": [],
+      "initialized": 0,
+      "decoded": 0,
+      "seeks": 0,
+      "flushes": 0,
+      "worker_ms": 0,
+      "cancelled_jobs": 1,
+      "min_budget_bytes": 0,
+      "min_available_bytes": 1298558976,
+      "evictions": 75
+    }
+  },
+  "baseline": {
+    "index": 25,
+    "intervals": {
+      "cpu_ms": {
+        "n": 1342,
+        "maximum": 18.647,
+        "p50": 13.89,
+        "p95": 14.304,
+        "p99": 14.788
+      },
+      "predicted_ms": {
+        "n": 1342,
+        "maximum": 13.899,
+        "p50": 13.888,
+        "p95": 13.889,
+        "p99": 13.893
+      }
+    },
+    "target_plan_ms": 330.556,
+    "first_visible_ms": 352.101,
+    "target_cover_ms": 2166.619,
+    "last_insert_ms": 16233.863,
+    "all_visible_ms": 3125.357,
+    "jobs": [
+      {
+        "start_ms": 1987.268,
+        "start_slot": 0,
+        "width": 320,
+        "attempts": [
+          {
+            "request": {
+              "slot": 0,
+              "lo": 0,
+              "hi": 81928513,
+              "target": 40964256
+            },
+            "seek": {
+              "slot": 0,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 15731,
+              "code": 0,
+              "landed": 40040000,
+              "flags": 1
+            },
+            "result": {
+              "slot": 0,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 10,
+              "first_in": 40040000,
+              "last_in": 40173466,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 40040000,
+              "last_out": 40040000,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 40040000,
+              "first_us": 62335,
+              "elapsed_us": 101135
+            },
+            "submit_us": 3411,
+            "gpu_us": 160,
+            "gpu": {
+              "slot": 0,
+              "ok": 1
+            }
+          }
+        ],
+        "hardware": true,
+        "decoded": 1,
+        "rendered": 1,
+        "close_ms": 2164.194,
+        "elapsed_ms": 176.926
+      },
+      {
+        "start_ms": 5738.748,
+        "start_slot": 1,
+        "width": 320,
+        "attempts": [
+          {
+            "request": {
+              "slot": 1,
+              "lo": 81928513,
+              "hi": 163857026,
+              "target": 122892769
+            },
+            "seek": {
+              "slot": 1,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 13974,
+              "code": 0,
+              "landed": 119119000,
+              "flags": 1
+            },
+            "result": {
+              "slot": 1,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 119119000,
+              "last_in": 119302516,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 119119000,
+              "last_out": 119119000,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 119119000,
+              "first_us": 61052,
+              "elapsed_us": 106165
+            },
+            "submit_us": 13943,
+            "gpu_us": 253,
+            "gpu": {
+              "slot": 1,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 2,
+              "lo": 163857026,
+              "hi": 245785539,
+              "target": 204821283
+            },
+            "seek": {
+              "slot": 2,
+              "flush": 1,
+              "flush_us": 54185,
+              "seek_us": 10130,
+              "code": 0,
+              "landed": 204787916,
+              "flags": 1
+            },
+            "result": {
+              "slot": 2,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 204787916,
+              "last_in": 204954750,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 204787916,
+              "last_out": 204787916,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 204787916,
+              "first_us": 108439,
+              "elapsed_us": 109407
+            },
+            "submit_us": 1142,
+            "gpu_us": 336,
+            "gpu": {
+              "slot": 2,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 3,
+              "lo": 245785539,
+              "hi": 327714053,
+              "target": 286749796
+            },
+            "seek": {
+              "slot": 3,
+              "flush": 1,
+              "flush_us": 42212,
+              "seek_us": 9573,
+              "code": 0,
+              "landed": 283866916,
+              "flags": 1
+            },
+            "result": {
+              "slot": 3,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 283866916,
+              "last_in": 284033750,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 283866916,
+              "last_out": 283866916,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 283866916,
+              "first_us": 94361,
+              "elapsed_us": 95265
+            },
+            "submit_us": 1058,
+            "gpu_us": 328,
+            "gpu": {
+              "slot": 3,
+              "ok": 1
+            }
+          }
+        ],
+        "hardware": true,
+        "decoded": 3,
+        "rendered": 3,
+        "close_ms": 6128.943,
+        "elapsed_ms": 390.195
+      },
+      {
+        "start_ms": 15181.771,
+        "start_slot": 4,
+        "width": 320,
+        "attempts": [
+          {
+            "request": {
+              "slot": 4,
+              "lo": 327714053,
+              "hi": 409642566,
+              "target": 368678309
+            },
+            "seek": {
+              "slot": 4,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 15200,
+              "code": 0,
+              "landed": 364430733,
+              "flags": 1
+            },
+            "result": {
+              "slot": 4,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 364430733,
+              "last_in": 364597566,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 364430733,
+              "last_out": 364430733,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 364430733,
+              "first_us": 64456,
+              "elapsed_us": 108063
+            },
+            "submit_us": 12874,
+            "gpu_us": 483,
+            "gpu": {
+              "slot": 4,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 5,
+              "lo": 409642566,
+              "hi": 491571079,
+              "target": 450606823
+            },
+            "seek": {
+              "slot": 5,
+              "flush": 1,
+              "flush_us": 81727,
+              "seek_us": 9779,
+              "code": 0,
+              "landed": 448514733,
+              "flags": 1
+            },
+            "result": {
+              "slot": 5,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 448514733,
+              "last_in": 448681566,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 448514733,
+              "last_out": 448514733,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 448514733,
+              "first_us": 130998,
+              "elapsed_us": 132039
+            },
+            "submit_us": 6077,
+            "gpu_us": 168,
+            "gpu": {
+              "slot": 5,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 6,
+              "lo": 491571079,
+              "hi": 573499593,
+              "target": 532535336
+            },
+            "seek": {
+              "slot": 6,
+              "flush": 1,
+              "flush_us": 48281,
+              "seek_us": 6700,
+              "code": 0,
+              "landed": 528611416,
+              "flags": 1
+            },
+            "result": {
+              "slot": 6,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 528611416,
+              "last_in": 528761566,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 528611416,
+              "last_out": 528611416,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 528611416,
+              "first_us": 87052,
+              "elapsed_us": 87988
+            },
+            "submit_us": 8340,
+            "gpu_us": 269,
+            "gpu": {
+              "slot": 6,
+              "ok": 1
+            }
+          }
+        ],
+        "hardware": true,
+        "decoded": 3,
+        "rendered": 3,
+        "close_ms": 15602.729,
+        "elapsed_ms": 420.958
+      }
+    ],
+    "published": {
+      "0": 40040000,
+      "1": 119119000,
+      "2": 204787916,
+      "3": 283866916,
+      "4": 364430733,
+      "5": 448514733,
+      "6": 528611416
+    },
+    "restored": {
+      "4": 364430733,
+      "5": 448514733,
+      "6": 528611416
+    },
+    "rotated": [
+      0,
+      1,
+      2,
+      3,
+      0
+    ],
+    "faults": [],
+    "initialized": 3,
+    "decoded": 7,
+    "seeks": 7,
+    "flushes": 4,
+    "worker_ms": 988.079,
+    "click_to_stereo_ms": 180.41,
+    "pts_us": 40040000,
+    "settled_us": 40040000,
+    "cpu": {
+      "cpu_ms": {
+        "n": 1318,
+        "maximum": 18.647,
+        "p50": 13.89,
+        "p95": 14.304,
+        "p99": 14.776
+      },
+      "predicted_ms": {
+        "n": 1318,
+        "maximum": 13.899,
+        "p50": 13.888,
+        "p95": 13.889,
+        "p99": 13.893
+      }
+    },
+    "mosaics": [],
+    "order": [],
+    "cancelled_jobs": 0,
+    "min_budget_bytes": 0,
+    "min_available_bytes": 1249841152,
+    "evictions": 217
+  },
+  "upgrade": {
+    "index": 24,
+    "intervals": {
+      "cpu_ms": {
+        "n": 456,
+        "maximum": 27.454,
+        "p50": 13.884,
+        "p95": 14.331,
+        "p99": 14.724
+      },
+      "predicted_ms": {
+        "n": 456,
+        "maximum": 27.776,
+        "p50": 13.888,
+        "p95": 13.898,
+        "p99": 13.9
+      }
+    },
+    "target_plan_ms": 347.169,
+    "first_visible_ms": 790.385,
+    "target_cover_ms": 916.874,
+    "last_insert_ms": 5318.812,
+    "page_ready_ms": 986.304,
+    "all_visible_ms": 986.311,
+    "last_fault_ms": 5313.195,
+    "jobs": [
+      {
+        "start_ms": 5042.807,
+        "start_slot": 7,
+        "width": 320,
+        "attempts": [
+          {
+            "request": {
+              "slot": 7,
+              "lo": 573499593,
+              "hi": 655428106,
+              "target": 614463849,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 7,
+                "mode": 2,
+                "query": 614463849,
+                "code": 0,
+                "landed": 612695416,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 7,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 9226,
+              "code": 0,
+              "landed": 612695416,
+              "flags": 1
+            },
+            "result": {
+              "slot": 7,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 612695416,
+              "last_in": 612928983,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 612695416,
+              "last_out": 612695416,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 612695416,
+              "first_us": 61519,
+              "elapsed_us": 103090
+            },
+            "submit_us": 5614,
+            "gpu_us": 366,
+            "gpu": {
+              "slot": 7,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 8,
+              "lo": 655428106,
+              "hi": 737356619,
+              "target": 696392363,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 8,
+                "mode": 2,
+                "query": 696392363,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              {
+                "slot": 8,
+                "mode": 1,
+                "query": 696392363,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              {
+                "slot": 8,
+                "mode": 0,
+                "query": 696392364,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              }
+            ],
+            "seek": {
+              "slot": 8,
+              "flush": 1,
+              "flush_us": 96669,
+              "seek_us": 3132,
+              "code": -10006,
+              "landed": -1,
+              "flags": 0
+            },
+            "result": {
+              "slot": 8,
+              "result": -1,
+              "stage": "seek",
+              "kind": 9,
+              "code": -10006,
+              "input": 0,
+              "first_in": -1,
+              "last_in": -1,
+              "eos": 0,
+              "decoded": 0,
+              "first_out": -1,
+              "last_out": -1,
+              "drained": 0,
+              "waiting": 0,
+              "pts": -1,
+              "first_us": -1,
+              "elapsed_us": 99812
+            }
+          },
+          {
+            "request": {
+              "slot": 9,
+              "lo": 737356619,
+              "hi": 819285133,
+              "target": 778320876,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 9,
+                "mode": 2,
+                "query": 778320876,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              {
+                "slot": 9,
+                "mode": 1,
+                "query": 778320876,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              {
+                "slot": 9,
+                "mode": 0,
+                "query": 778320877,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              }
+            ],
+            "seek": {
+              "slot": 9,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 1555,
+              "code": -10006,
+              "landed": -1,
+              "flags": 0
+            },
+            "result": {
+              "slot": 9,
+              "result": -1,
+              "stage": "seek",
+              "kind": 9,
+              "code": -10006,
+              "input": 0,
+              "first_in": -1,
+              "last_in": -1,
+              "eos": 0,
+              "decoded": 0,
+              "first_out": -1,
+              "last_out": -1,
+              "drained": 0,
+              "waiting": 0,
+              "pts": -1,
+              "first_us": -1,
+              "elapsed_us": 1563
+            }
+          }
+        ],
+        "hardware": true,
+        "decoded": 1,
+        "rendered": 1,
+        "close_ms": 5310.441,
+        "elapsed_ms": 267.634
+      }
+    ],
+    "published": {
+      "0": 40040000,
+      "1": 119119000,
+      "2": 204787916,
+      "3": 283866916,
+      "4": 364430733,
+      "5": 448514733,
+      "6": 528611416,
+      "7": 612695416
+    },
+    "restored": {
+      "0": 40040000,
+      "1": 119119000,
+      "2": 204787916,
+      "3": 283866916,
+      "4": 364430733,
+      "5": 448514733,
+      "6": 528611416
+    },
+    "rotated": [
+      0,
+      1
+    ],
+    "faults": [
+      {
+        "index": 24,
+        "sample": 8,
+        "reason": "Seek",
+        "attempts": 1,
+        "delay_ms": 120000,
+        "deferred": "false"
+      },
+      {
+        "index": 24,
+        "sample": 9,
+        "reason": "Seek",
+        "attempts": 1,
+        "delay_ms": 120000,
+        "deferred": "false"
+      }
+    ],
+    "initialized": 1,
+    "decoded": 1,
+    "seeks": 3,
+    "flushes": 1,
+    "worker_ms": 267.634,
+    "click_to_stereo_ms": 246.101,
+    "pts_us": 119119000,
+    "settled_us": 119119000,
+    "cpu": {
+      "cpu_ms": {
+        "n": 431,
+        "maximum": 27.454,
+        "p50": 13.884,
+        "p95": 14.367,
+        "p99": 14.724
+      },
+      "predicted_ms": {
+        "n": 431,
+        "maximum": 27.776,
+        "p50": 13.888,
+        "p95": 13.898,
+        "p99": 13.9
+      }
+    },
+    "mosaics": [
+      {
+        "index": 4,
+        "source": "cold",
+        "scanned": 1,
+        "children": 1,
+        "videos": 0,
+        "decoded": 0,
+        "composed": 1,
+        "verified": 0,
+        "us": 38976,
+        "hits": 0
+      },
+      {
+        "index": 6,
+        "source": "children",
+        "scanned": 1,
+        "children": 4,
+        "videos": 4,
+        "decoded": 0,
+        "composed": 4,
+        "verified": 0,
+        "us": 61989,
+        "hits": 4
+      }
+    ],
+    "order": [
+      [
+        10,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        36,
+        32,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ]
+    ],
+    "cancelled_jobs": 2,
+    "min_budget_bytes": 0,
+    "min_available_bytes": 1237819392,
+    "evictions": 170
+  },
+  "cold": {
+    "index": 24,
+    "intervals": {
+      "cpu_ms": {
+        "n": 1851,
+        "maximum": 41.009,
+        "p50": 13.896,
+        "p95": 14.328,
+        "p99": 15.271
+      },
+      "predicted_ms": {
+        "n": 1851,
+        "maximum": 41.664,
+        "p50": 13.888,
+        "p95": 13.889,
+        "p99": 13.899
+      }
+    },
+    "target_plan_ms": 319.847,
+    "first_visible_ms": 644.767,
+    "target_cover_ms": 2222.973,
+    "last_insert_ms": 24651.839,
+    "page_ready_ms": 3389.56,
+    "all_visible_ms": 3389.571,
+    "last_fault_ms": 24647.245,
+    "jobs": [
+      {
+        "start_ms": 2029.316,
+        "start_slot": 0,
+        "width": 320,
+        "attempts": [
+          {
+            "request": {
+              "slot": 0,
+              "lo": 0,
+              "hi": 81928513,
+              "target": 40964256,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 0,
+                "mode": 2,
+                "query": 40964256,
+                "code": 0,
+                "landed": 40040000,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 0,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 15878,
+              "code": 0,
+              "landed": 40040000,
+              "flags": 1
+            },
+            "result": {
+              "slot": 0,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 10,
+              "first_in": 40040000,
+              "last_in": 40173466,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 40040000,
+              "last_out": 40040000,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 40040000,
+              "first_us": 68508,
+              "elapsed_us": 109263
+            },
+            "submit_us": 12126,
+            "gpu_us": 562,
+            "gpu": {
+              "slot": 0,
+              "ok": 1
+            }
+          }
+        ],
+        "hardware": true,
+        "decoded": 1,
+        "rendered": 1,
+        "close_ms": 2214.418,
+        "elapsed_ms": 185.102
+      },
+      {
+        "start_ms": 5946.143,
+        "start_slot": 1,
+        "width": 320,
+        "attempts": [
+          {
+            "request": {
+              "slot": 1,
+              "lo": 81928513,
+              "hi": 163857026,
+              "target": 122892769,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 1,
+                "mode": 2,
+                "query": 122892769,
+                "code": 0,
+                "landed": 124124000,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 1,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 14613,
+              "code": 0,
+              "landed": 124124000,
+              "flags": 1
+            },
+            "result": {
+              "slot": 1,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 124124000,
+              "last_in": 124340883,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 124124000,
+              "last_out": 124124000,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 124124000,
+              "first_us": 62049,
+              "elapsed_us": 107035
+            },
+            "submit_us": 13167,
+            "gpu_us": 323,
+            "gpu": {
+              "slot": 1,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 2,
+              "lo": 163857026,
+              "hi": 245785539,
+              "target": 204821283,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 2,
+                "mode": 2,
+                "query": 204821283,
+                "code": 0,
+                "landed": 204787916,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 2,
+              "flush": 1,
+              "flush_us": 52049,
+              "seek_us": 12978,
+              "code": 0,
+              "landed": 204787916,
+              "flags": 1
+            },
+            "result": {
+              "slot": 2,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 204787916,
+              "last_in": 204954750,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 204787916,
+              "last_out": 204787916,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 204787916,
+              "first_us": 108359,
+              "elapsed_us": 109328
+            },
+            "submit_us": 1265,
+            "gpu_us": 200,
+            "gpu": {
+              "slot": 2,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 3,
+              "lo": 245785539,
+              "hi": 327714053,
+              "target": 286749796,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 3,
+                "mode": 2,
+                "query": 286749796,
+                "code": 0,
+                "landed": 288871916,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 3,
+              "flush": 1,
+              "flush_us": 54762,
+              "seek_us": 10805,
+              "code": 0,
+              "landed": 288871916,
+              "flags": 1
+            },
+            "result": {
+              "slot": 3,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 288871916,
+              "last_in": 289038750,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 288871916,
+              "last_out": 288871916,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 288871916,
+              "first_us": 108562,
+              "elapsed_us": 109444
+            },
+            "submit_us": 945,
+            "gpu_us": 338,
+            "gpu": {
+              "slot": 3,
+              "ok": 1
+            }
+          }
+        ],
+        "hardware": true,
+        "decoded": 3,
+        "rendered": 3,
+        "close_ms": 6351.885,
+        "elapsed_ms": 405.742
+      },
+      {
+        "start_ms": 15544.996,
+        "start_slot": 4,
+        "width": 320,
+        "attempts": [
+          {
+            "request": {
+              "slot": 4,
+              "lo": 327714053,
+              "hi": 409642566,
+              "target": 368678309,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 4,
+                "mode": 2,
+                "query": 368678309,
+                "code": 0,
+                "landed": 369435733,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 4,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 15429,
+              "code": 0,
+              "landed": 369435733,
+              "flags": 1
+            },
+            "result": {
+              "slot": 4,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 369435733,
+              "last_in": 369652616,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 369435733,
+              "last_out": 369435733,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 369435733,
+              "first_us": 76788,
+              "elapsed_us": 110380
+            },
+            "submit_us": 8528,
+            "gpu_us": 287,
+            "gpu": {
+              "slot": 4,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 5,
+              "lo": 409642566,
+              "hi": 491571079,
+              "target": 450606823,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 5,
+                "mode": 2,
+                "query": 450606823,
+                "code": 0,
+                "landed": 448514733,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 5,
+              "flush": 1,
+              "flush_us": 70135,
+              "seek_us": 9427,
+              "code": 0,
+              "landed": 448514733,
+              "flags": 1
+            },
+            "result": {
+              "slot": 5,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 448514733,
+              "last_in": 448681566,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 448514733,
+              "last_out": 448514733,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 448514733,
+              "first_us": 118559,
+              "elapsed_us": 119767
+            },
+            "submit_us": 4360,
+            "gpu_us": 441,
+            "gpu": {
+              "slot": 5,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 6,
+              "lo": 491571079,
+              "hi": 573499593,
+              "target": 532535336,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 6,
+                "mode": 2,
+                "query": 532535336,
+                "code": 0,
+                "landed": 533616416,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 6,
+              "flush": 1,
+              "flush_us": 23986,
+              "seek_us": 11677,
+              "code": 0,
+              "landed": 533616416,
+              "flags": 1
+            },
+            "result": {
+              "slot": 6,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 533616416,
+              "last_in": 533766566,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 533616416,
+              "last_out": 533616416,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 533616416,
+              "first_us": 79394,
+              "elapsed_us": 80304
+            },
+            "submit_us": 1730,
+            "gpu_us": 438,
+            "gpu": {
+              "slot": 6,
+              "ok": 1
+            }
+          }
+        ],
+        "hardware": true,
+        "decoded": 3,
+        "rendered": 3,
+        "close_ms": 15943.999,
+        "elapsed_ms": 399.003
+      },
+      {
+        "start_ms": 24417.47,
+        "start_slot": 7,
+        "width": 320,
+        "attempts": [
+          {
+            "request": {
+              "slot": 7,
+              "lo": 573499593,
+              "hi": 655428106,
+              "target": 614463849,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 7,
+                "mode": 2,
+                "query": 614463849,
+                "code": 0,
+                "landed": 612695416,
+                "flags": 1
+              }
+            ],
+            "seek": {
+              "slot": 7,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 11574,
+              "code": 0,
+              "landed": 612695416,
+              "flags": 1
+            },
+            "result": {
+              "slot": 7,
+              "result": 1,
+              "stage": "import",
+              "kind": 0,
+              "code": 0,
+              "input": 11,
+              "first_in": 612695416,
+              "last_in": 612928983,
+              "eos": 0,
+              "decoded": 1,
+              "first_out": 612695416,
+              "last_out": 612695416,
+              "drained": 0,
+              "waiting": 0,
+              "pts": 612695416,
+              "first_us": 57558,
+              "elapsed_us": 100267
+            },
+            "submit_us": 8739,
+            "gpu_us": 309,
+            "gpu": {
+              "slot": 7,
+              "ok": 1
+            }
+          },
+          {
+            "request": {
+              "slot": 8,
+              "lo": 655428106,
+              "hi": 737356619,
+              "target": 696392363,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 8,
+                "mode": 2,
+                "query": 696392363,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              {
+                "slot": 8,
+                "mode": 1,
+                "query": 696392363,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              {
+                "slot": 8,
+                "mode": 0,
+                "query": 696392364,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              }
+            ],
+            "seek": {
+              "slot": 8,
+              "flush": 1,
+              "flush_us": 60453,
+              "seek_us": 1833,
+              "code": -10006,
+              "landed": -1,
+              "flags": 0
+            },
+            "result": {
+              "slot": 8,
+              "result": -1,
+              "stage": "seek",
+              "kind": 9,
+              "code": -10006,
+              "input": 0,
+              "first_in": -1,
+              "last_in": -1,
+              "eos": 0,
+              "decoded": 0,
+              "first_out": -1,
+              "last_out": -1,
+              "drained": 0,
+              "waiting": 0,
+              "pts": -1,
+              "first_us": -1,
+              "elapsed_us": 62297
+            }
+          },
+          {
+            "request": {
+              "slot": 9,
+              "lo": 737356619,
+              "hi": 819285133,
+              "target": 778320876,
+              "retry": 0
+            },
+            "candidates": [
+              {
+                "slot": 9,
+                "mode": 2,
+                "query": 778320876,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              {
+                "slot": 9,
+                "mode": 1,
+                "query": 778320876,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              },
+              {
+                "slot": 9,
+                "mode": 0,
+                "query": 778320877,
+                "code": -10006,
+                "landed": -1,
+                "flags": 0
+              }
+            ],
+            "seek": {
+              "slot": 9,
+              "flush": 0,
+              "flush_us": 0,
+              "seek_us": 1367,
+              "code": -10006,
+              "landed": -1,
+              "flags": 0
+            },
+            "result": {
+              "slot": 9,
+              "result": -1,
+              "stage": "seek",
+              "kind": 9,
+              "code": -10006,
+              "input": 0,
+              "first_in": -1,
+              "last_in": -1,
+              "eos": 0,
+              "decoded": 0,
+              "first_out": -1,
+              "last_out": -1,
+              "drained": 0,
+              "waiting": 0,
+              "pts": -1,
+              "first_us": -1,
+              "elapsed_us": 1374
+            }
+          }
+        ],
+        "hardware": true,
+        "decoded": 1,
+        "rendered": 1,
+        "close_ms": 24646.083,
+        "elapsed_ms": 228.613
+      }
+    ],
+    "published": {
+      "0": 40040000,
+      "1": 124124000,
+      "2": 204787916,
+      "3": 288871916,
+      "4": 369435733,
+      "5": 448514733,
+      "6": 533616416,
+      "7": 612695416
+    },
+    "restored": {},
+    "rotated": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      4,
+      5,
+      6
+    ],
+    "faults": [
+      {
+        "index": 24,
+        "sample": 8,
+        "reason": "Seek",
+        "attempts": 1,
+        "delay_ms": 120000,
+        "deferred": "false"
+      },
+      {
+        "index": 24,
+        "sample": 9,
+        "reason": "Seek",
+        "attempts": 1,
+        "delay_ms": 120000,
+        "deferred": "false"
+      }
+    ],
+    "initialized": 4,
+    "decoded": 8,
+    "seeks": 10,
+    "flushes": 5,
+    "worker_ms": 1218.46,
+    "click_to_stereo_ms": 244.654,
+    "pts_us": 533616416,
+    "settled_us": 533616416,
+    "cpu": {
+      "cpu_ms": {
+        "n": 1828,
+        "maximum": 41.009,
+        "p50": 13.895,
+        "p95": 14.331,
+        "p99": 15.271
+      },
+      "predicted_ms": {
+        "n": 1828,
+        "maximum": 41.664,
+        "p50": 13.888,
+        "p95": 13.889,
+        "p99": 13.899
+      }
+    },
+    "mosaics": [
+      {
+        "index": 4,
+        "source": "cold",
+        "scanned": 1,
+        "children": 1,
+        "videos": 0,
+        "decoded": 0,
+        "composed": 1,
+        "verified": 0,
+        "us": 58168,
+        "hits": 0
+      },
+      {
+        "index": 6,
+        "source": "cold",
+        "scanned": 1,
+        "children": 4,
+        "videos": 4,
+        "decoded": 4,
+        "composed": 4,
+        "verified": 0,
+        "us": 1159249,
+        "hits": 0
+      }
+    ],
+    "order": [
+      [
+        10,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        36,
+        32,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ]
+    ],
+    "cancelled_jobs": 1,
+    "min_budget_bytes": 0,
+    "min_available_bytes": 1093283840,
+    "evictions": 242
+  },
+  "restart": {
+    "index": 24,
+    "intervals": {
+      "cpu_ms": {
+        "n": 339,
+        "maximum": 46.815,
+        "p50": 13.884,
+        "p95": 14.416,
+        "p99": 19.267
+      },
+      "predicted_ms": {
+        "n": 339,
+        "maximum": 55.555,
+        "p50": 13.888,
+        "p95": 13.899,
+        "p99": 13.9
+      }
+    },
+    "target_plan_ms": 319.276,
+    "first_visible_ms": 518.662,
+    "target_cover_ms": 642.444,
+    "last_insert_ms": 1360.851,
+    "page_ready_ms": 711.689,
+    "all_visible_ms": 711.701,
+    "last_fault_ms": 1343.714,
+    "page_terminal_ms": 2597.823,
+    "jobs": [],
+    "published": {
+      "0": 40040000,
+      "1": 124124000,
+      "2": 204787916,
+      "3": 288871916,
+      "4": 369435733,
+      "5": 448514733,
+      "6": 533616416,
+      "7": 612695416
+    },
+    "restored": {
+      "0": 40040000,
+      "1": 124124000,
+      "2": 204787916,
+      "3": 288871916,
+      "4": 369435733,
+      "5": 448514733,
+      "6": 533616416,
+      "7": 612695416
+    },
+    "rotated": [
+      0,
+      1
+    ],
+    "faults": [
+      {
+        "index": 24,
+        "sample": 8,
+        "reason": "Seek",
+        "attempts": 1,
+        "delay_ms": 109000,
+        "deferred": "true"
+      },
+      {
+        "index": 24,
+        "sample": 9,
+        "reason": "Seek",
+        "attempts": 1,
+        "delay_ms": 109000,
+        "deferred": "true"
+      }
+    ],
+    "initialized": 0,
+    "decoded": 0,
+    "seeks": 0,
+    "flushes": 0,
+    "worker_ms": 0,
+    "click_to_stereo_ms": 189.384,
+    "pts_us": 124124000,
+    "settled_us": 124124000,
+    "cpu": {
+      "cpu_ms": {
+        "n": 316,
+        "maximum": 46.815,
+        "p50": 13.881,
+        "p95": 14.467,
+        "p99": 19.267
+      },
+      "predicted_ms": {
+        "n": 316,
+        "maximum": 55.555,
+        "p50": 13.888,
+        "p95": 13.899,
+        "p99": 13.9
+      }
+    },
+    "mosaics": [
+      {
+        "index": 4,
+        "source": "disk",
+        "scanned": 0,
+        "children": 1,
+        "videos": 0,
+        "decoded": 0,
+        "composed": 0,
+        "verified": 0,
+        "us": 5342,
+        "hits": 1
+      },
+      {
+        "index": 6,
+        "source": "disk",
+        "scanned": 0,
+        "children": 4,
+        "videos": 4,
+        "decoded": 0,
+        "composed": 0,
+        "verified": 0,
+        "us": 66425,
+        "hits": 1
+      },
+      {
+        "index": 6,
+        "source": "verified",
+        "scanned": 0,
+        "children": 4,
+        "videos": 4,
+        "decoded": 0,
+        "composed": 0,
+        "verified": 1,
+        "us": 47,
+        "hits": 1
+      },
+      {
+        "index": 4,
+        "source": "verified",
+        "scanned": 0,
+        "children": 1,
+        "videos": 0,
+        "decoded": 0,
+        "composed": 0,
+        "verified": 1,
+        "us": 269,
+        "hits": 1
+      }
+    ],
+    "order": [
+      [
+        10,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        36,
+        32,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ]
+    ],
+    "cancelled_jobs": 1,
+    "min_budget_bytes": 0,
+    "min_available_bytes": 1212661760,
+    "evictions": 198
+  }
+}

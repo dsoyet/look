@@ -15,6 +15,8 @@ mod immersive;
 mod storage;
 #[path = "touch.rs"]
 mod touch;
+#[path = "video_view.rs"]
+pub(super) mod video_view;
 
 #[derive(Default)]
 struct Launch {
@@ -211,6 +213,8 @@ impl Screen {
             dirty: Cell::new(true),
             scale,
             camera: Cell::default(),
+            #[cfg(feature = "scroll-test")]
+            changed: Cell::default(),
         };
         let viewer = Viewer::new(
             root,
@@ -298,14 +302,17 @@ impl Screen {
         if let Some((video, _)) = v.host.video.get_mut() {
             // The single host queue owns this frame from acquisition through presentation.
             let mut failure = None;
-            let drawn =
-                unsafe { video.draw_surface(&frame.texture, &v.gpu.queue, v.host.camera.get()) }
-                    .unwrap_or_else(|error| {
-                        log::error!("Video draw: {error:#}");
-                        failure = Some(decoder_message(&error));
-                        false
-                    });
-            if drawn {
+            let camera = v.host.camera.get();
+            let drawn = unsafe {
+                video.draw_surface_view(&frame.texture, &v.gpu.queue, camera.vr, camera.flat)
+            }
+            .unwrap_or_else(|error| {
+                log::error!("Video draw: {error:#}");
+                failure = Some(decoder_message(&error));
+                None
+            });
+            if let Some(aspect) = drawn {
+                v.host.camera.set(camera.fitted(v.host.extent, aspect));
                 if let Some(pts) = video.presented_us()
                     && let Some(captions) = v.host.captions.get_mut()
                     && captions.composite(
@@ -336,6 +343,20 @@ impl Screen {
             }
             let state = video.state();
             v.gpu.queue.present(frame);
+            #[cfg(feature = "scroll-test")]
+            if let Some(pts) = video.presented_us() {
+                let [zoom, x, y] = camera.flat;
+                let [yaw, pitch, fov] = camera.vr.unwrap_or_default();
+                let latency = v
+                    .host
+                    .changed
+                    .take()
+                    .map_or(-1, |at| at.elapsed().as_micros() as i64);
+                log::info!(
+                    "M33 present pts={pts} state={state:?} zoom={zoom} x={x} y={y} yaw={yaw} pitch={pitch} fov={fov} gen={} input_us={latency}",
+                    video.generation()
+                );
+            }
             if matches!(
                 state,
                 gallery::State::Ended | gallery::State::Stopped | gallery::State::Failed(_)
@@ -508,7 +529,13 @@ impl ApplicationHandler for Look {
         if let Some(at) = [tick, hold, sample].into_iter().flatten().min() {
             events.set_control_flow(ControlFlow::WaitUntil(at));
         }
-        if v.host.dirty.get() || v.playing() || s.touch.animating() {
+        let advancing = v
+            .host
+            .video
+            .get_mut()
+            .as_ref()
+            .is_some_and(|(video, _)| video.needs_surface_frame());
+        if v.host.dirty.get() || advancing || s.touch.animating() {
             s.window.request_redraw();
         }
     }

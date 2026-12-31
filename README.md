@@ -26,7 +26,7 @@ Deploy the Windows files from `dist/`, including `look.exe`, the five FFmpeg DLL
 ## Directory grid
 
 A directory opens fullscreen with four cells. Use `--grid 3x3` for nine or `--grid 4x4` for sixteen. Every direct
-entry has a cell, sorted by path. Folders combine up to four previews with the folder name. Unavailable previews show an icon and name. Drag vertically, use the wheel, arrows or Page Up/Down, then click a folder
+entry has a cell. Videos come first, followed by images, folders, documents, text and code, audio, archives and comics, 3D models, then subtitles and other files. Within each group, names sort in case-insensitive natural order with deterministic ties. Folders combine up to four previews with the folder name. Unavailable previews show an icon and name. Drag vertically, use the wheel, arrows or Page Up/Down, then click a folder
 or a loaded file. Q or Esc returns one level and exits at the root. F toggles
 fullscreen. A file argument still opens the single-file viewer.
 
@@ -218,7 +218,7 @@ Selecting a tile on the Quest wall immediately isolates it while the player open
 
 The Gallery planner prioritizes visible covers, the current and upcoming rotation, then adjacent covers in scroll order. Look keeps ten samples at the default three-second interval. On Android and Quest a sync sample near the midpoint is usable only inside the same time slice. Two low-priority batches can share a local decoder session. A click preempts sampling. Compatible views reuse versioned GPU tiles and their actual timestamps. Both windows share a GPU budget, a disk store and a decoder. See [thumbnail caching](#thumbnail-caching-m304m309).
 
-Use `task test:xr-startup -- all --clips A B C D` with four zero-based Movies positions including folders. Choose two ordinary 4K videos and two 8K Main10 VR180 videos in the current sorted directory. The test expects at least three 3×5 pages. Use `grid`, `shared` or `play` instead of `all` for one suite. Only `play` and `all` need the four positions. Use the same positions and files for comparisons. The isolated package enables timing. Local results under `dist/quest-*` distinguish application callbacks, predictions, the first two-eye video submission, exact convergence and the advancing audio clock. See [measurements and limitations](ACCEPTANCE.md). For a short check of the actual Release native library in an Operator wrapper, use `task test:xr-media -- --quick`.
+Build the host comparator once with `task bench-build`. Use `task test:xr-startup -- all --clips A B C D` with four zero-based Movies positions including folders. Choose two ordinary 4K videos and two 8K Main10 VR180 videos in the current sorted directory. The test expects at least three 3×5 pages. Use `grid`, `shared` or `play` instead of `all` for one suite. Only `play` and `all` need the four positions. Use the same positions and files for comparisons. The isolated package enables timing. Local results under `dist/quest-*` distinguish application callbacks, predictions, the first two-eye video submission, exact convergence and the advancing audio clock. See [measurements and limitations](ACCEPTANCE.md). For a short check of the actual Release native library in an Operator wrapper, use `task test:xr-media -- --quick`.
 
 ### Spatial display and mixed reality (M11–M12)
 
@@ -357,3 +357,26 @@ Place sidecars next to the video on local storage or in the configured SMB folde
 The player reads SRT, ASS, SSA and WebVTT up to 8 MiB per file, including UTF-8, UTF-16, GBK, GB18030 and Big5. It supports line breaks, overlapping cues and basic text styles. There is no online lookup, embedded or picture subtitle decoding, karaoke or language picker. The text follows the accepted frame PTS during seeks. Windows draws within Gallery's Surface ownership. Phones and tablets overlay the final Surface. Quest uses a retained transparent layer near the bottom of the window or a head-relative stereo-visible quad in VR180.
 
 For a real sidecar on the headset, `task test:xr-media -- --window-index N --capture-caption` limits playback to the selected flat video, requires muted MetaCam and removes its temporary capture immediately. The optional `task build:xr-test CAPTIONS=1` builds an Operator-only text probe in `dist/look-test.apk` for devices without suitable sidecars. It uses synthetic text in memory over real video. Report such runs separately from automatic discovery. The regular Quest Release APK never enables the probe.
+
+## Sparse samples and folder previews (M31–M32.2)
+
+The Grid uses the same order on Windows, Android, Quest and SMB. Sorting uses direct directory entries and filename extensions only. A directory can contain text or an ambiguous extension such as TS. Look avoids probing the payload to decide its position. The navigation tree keeps its original order.
+
+On Android and Quest each video sample is independently usable. A long GOP or unreadable tail can leave fewer than ten pictures. The tile cycles through the available timestamps while lower-priority work fills gaps. Play starts at the displayed timestamp. Reopening the directory can reuse earlier pictures even if an adjacent seek failed. Failed slots have their own bounded cooldown. A new file version gets a fresh attempt.
+
+A folder progressively shows up to four direct children, with videos first. Each video contributes just the cover slot. A complete directory index takes precedence over a limited listing. Without one Look inspects up to 64 entries and limits candidate work. A very large folder can therefore show a different selection after the first visit. A compatible child texture can also serve the open Grid.
+
+The final labeled image has a separate, checksummed record in the existing Gallery store. The worker displays a stored image before validating the folder and selected child versions. A temporarily stale preview can remain visible during validation or a network outage. Open operations still use the real source. The local store can contain the selected children's basenames for metadata checks along with the final image. SMB records use opaque source identifiers. Treat both stores as private. The existing thumbnail cleanup entry removes these records as well.
+
+## Mobile video gestures (M33)
+
+Spread two fingers to zoom in and pinch to zoom out. Flat video fits the display at 1× and supports up to 8×. Move the midpoint to pan or lift one finger and continue dragging. In VR180 the same gesture changes the vertical field of view from the default 1.465 radians within 30–120 degrees. Drag with one finger to turn. Pause, resume and seek preserve the transform. A paused image redraws in response to input.
+
+### Focused checks
+
+Run `task bench-build` before automated device checks that target a cell. The scripts use the test-only Windows comparator to map device metadata to the same Grid positions. Directory names stay on the host. The released executable has no comparator command.
+
+- `task test:xr-index` checks the M30 regression track without copying media. `task test:xr-startup -- original` measures it on the wall across process restarts. Add `--baseline` only with the matching signed, instrumented M30 test APK at `target/m31-baseline.apk` for an in-place test upgrade.
+- `task diagnose:smb-folders` checks folder reuse with the installed Quest profile. It uses the same permission guard as the remote sample check.
+- `task build:android-scroll-test` followed by `task test:android-scroll DEVICE=$serial -- --phase after --suite integrated` checks folder previews and injects independent MotionEvent contacts into a fresh test package. The suites `folders` and `pinch` can also run separately.
+- `uv run --script windows_folders.py --help` lists inputs for isolated Windows folder measurements. See [the acceptance record](ACCEPTANCE.md) for timing boundaries and limitations.

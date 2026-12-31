@@ -36,10 +36,13 @@ def shell(*args):
 
 
 def entries(folder):
-    raw = shell(
-        f"find /sdcard/Download/{folder}/ -mindepth 1 -maxdepth 1 \\( -type f -o -type d \\) -print0"
-    )
-    return sorted(x.rsplit("/", 1)[-1] for x in raw.split("\0") if x)
+    import sys
+    from types import SimpleNamespace
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "android"))
+    from grid_order import entries as grid_entries
+
+    return grid_entries(SimpleNamespace(adb=adb), "/sdcard/Download/" + folder)
 
 
 def log():

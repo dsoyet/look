@@ -38,14 +38,9 @@ def cache(device, pid, events, folder):
         out["format_trials"] = compare[0]
     if writes := [line for _, line in events if "M30 disk " in line]:
         out["l2"] = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", writes[-1])}
-    names = sorted(
-        x.rsplit("/", 1)[-1]
-        for x in device.adb(
-            "shell",
-            r"find /sdcard/Download/ -mindepth 1 -maxdepth 1 \( -type f -o -type d \) -print0",
-        ).split("\0")
-        if x
-    )
+    from grid_order import entries
+
+    names = entries(device, "/sdcard/Download")
     if folder not in names:
         out["round_trip"] = "No directory entry"
         return out

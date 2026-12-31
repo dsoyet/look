@@ -1,0 +1,105 @@
+{
+  "gallery": "1263af70026432136b32fbfa7e22cceb5b35e3ce",
+  "xr": "3ebcedf146730d062c6741477a679c15a035a77b",
+  "wgpu": "31.0.1",
+  "packages": {
+    "gallery": {
+      "file": "gallery-windows-x64.zip",
+      "sha256": "324d79c6e4d1715816e0cae5cbdfbf058a2ca0972324354da046885e43257378",
+      "exe_sha256": "6343efecf4f40bad96f8e6a1721fc1382c3aec69581ce05b04c3f4f202df6e04",
+      "bytes": 58508045
+    },
+    "look": {
+      "file": "look-windows-x64.zip",
+      "sha256": "9a0c663bc2da169a9b5f8683053722406c429f2faffa4311cebd30b4eb2433a3",
+      "exe_sha256": "c6beed27145b7928512621942644257e575f3503b7f27c618cd572580d9c0203",
+      "bytes": 68208337
+    },
+    "android": {
+      "file": "look-android.apk",
+      "sha256": "4d59e2ae46f2b49e549772bbee77f1fb7d65a3ad74ecebef54b2c1816ad28422",
+      "signature_verified": true,
+      "test_layer_or_probe": false,
+      "bytes": 14017285
+    },
+    "xr": {
+      "file": "look-xr.apk",
+      "sha256": "edf741533026f89d7873746c7ea048494c4e1d9fa60af1121ab65134c93dfc70",
+      "signature_verified": true,
+      "test_layer_or_probe": false,
+      "bytes": 14513040
+    }
+  },
+  "tests": {
+    "look": 45,
+    "gallery": 26,
+    "test_packages": "Independent ARM64 test builds only. Operator removed after each run."
+  },
+  "devices": [
+    {
+      "device": "25053RP5CC",
+      "sha256": "4d59e2ae46f2b49e549772bbee77f1fb7d65a3ad74ecebef54b2c1816ad28422",
+      "probe_free": true,
+      "installation": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 1307,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "sha_match": true,
+      "retained_identity": true,
+      "retained_permission": true,
+      "no_test_package": true,
+      "secure_locked": false,
+      "download_grid": true
+    },
+    {
+      "device": "25053RT47C",
+      "sha256": "4d59e2ae46f2b49e549772bbee77f1fb7d65a3ad74ecebef54b2c1816ad28422",
+      "probe_free": true,
+      "installation": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1798,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "sha_match": true,
+      "retained_identity": true,
+      "retained_permission": true,
+      "no_test_package": true,
+      "secure_locked": false,
+      "download_grid": true
+    },
+    {
+      "device": "25060RK16C",
+      "sha256": "4d59e2ae46f2b49e549772bbee77f1fb7d65a3ad74ecebef54b2c1816ad28422",
+      "probe_free": true,
+      "installation": {
+        "model": "25060RK16C",
+        "root_uid": 0,
+        "elapsed_ms": 1720,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "sha_match": true,
+      "retained_identity": true,
+      "retained_permission": true,
+      "no_test_package": true,
+      "secure_locked": false,
+      "download_grid": true
+    },
+    {
+      "device": "quest",
+      "sha256": "edf741533026f89d7873746c7ea048494c4e1d9fa60af1121ab65134c93dfc70",
+      "probe_free": true,
+      "sha_match": true,
+      "retained_identity": true,
+      "retained_permission": true,
+      "no_test_package": true,
+      "stereo_grid": true,
+      "original_smb_profile": true
+    }
+  ]
+}

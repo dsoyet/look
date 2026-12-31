@@ -21,12 +21,11 @@ VIDEO = (".mp4", ".webm", ".mkv", ".m4v", ".mov")
 PICTURE = (".jpg", ".jpeg", ".png", ".webp", ".heic")
 
 
-def entries(path):
-    raw = adb(
-        "shell",
-        f"find {path}/ -mindepth 1 -maxdepth 1 \\( -type f -o -type d \\) -print0",
-    )
-    return sorted(x.rsplit("/", 1)[-1] for x in raw.split("\0") if x)
+def entries(path, legacy=False):
+    import grid_order
+    import quest
+
+    return grid_order.entries(quest, path, legacy=legacy)
 
 
 def angles(index):
