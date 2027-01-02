@@ -1,7 +1,9 @@
 use super::*;
 use image::ImageDecoder;
+#[cfg(windows)]
 use std::os::windows::ffi::OsStrExt;
 
+#[cfg(windows)]
 unsafe extern "C" {
     fn read_jpeg(path: *const u16, w: u32, h: u32, rect: Region, dst: *mut u8) -> bool;
 }
@@ -22,6 +24,22 @@ pub struct Large {
     h: u32,
     overview: u32,
     detail: Option<(u32, Region, Pic)>,
+}
+
+fn crop(path: &Path, width: u32, height: u32, rect: Region, out: &mut RgbaImage) -> Result<()> {
+    #[cfg(windows)]
+    {
+        let name: Vec<_> = path.as_os_str().encode_wide().chain([0]).collect();
+        ensure!(
+            unsafe { read_jpeg(name.as_ptr(), width, height, rect, out.as_mut_ptr()) },
+            "JPEG crop failed"
+        );
+        Ok(())
+    }
+    #[cfg(target_os = "android")]
+    {
+        preview::crop(path, [width, height], [rect.x, rect.y], out)
+    }
 }
 
 impl Large {
@@ -77,7 +95,6 @@ impl Large {
                     j,
                 )?
             } else {
-                let name: Vec<_> = path.as_os_str().encode_wide().chain([0]).collect();
                 let rect = Region {
                     x: (width - tw) / 2,
                     y: (height - th) / 2,
@@ -85,10 +102,7 @@ impl Large {
                     h: th,
                 };
                 let mut out = RgbaImage::new(tw, th);
-                ensure!(
-                    unsafe { read_jpeg(name.as_ptr(), width, height, rect, out.as_mut_ptr()) },
-                    "JPEG crop failed"
-                );
+                crop(path, width, height, rect, &mut out)?;
                 Arc::new(out)
             };
             large.w = pic.width();
@@ -159,20 +173,13 @@ impl Large {
                 }
             }
         } else {
-            let path: Vec<_> = self.path.as_os_str().encode_wide().chain([0]).collect();
-            // The checked output allocation matches WICRect and the 4-byte stride.
-            ensure!(
-                unsafe {
-                    read_jpeg(
-                        path.as_ptr(),
-                        self.w.div_ceil(step),
-                        self.h.div_ceil(step),
-                        r,
-                        out.as_mut_ptr(),
-                    )
-                },
-                "JPEG region failed"
-            );
+            crop(
+                &self.path,
+                self.w.div_ceil(step),
+                self.h.div_ceil(step),
+                r,
+                &mut out,
+            )?;
         }
         Ok(Arc::new(out))
     }

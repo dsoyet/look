@@ -1,27 +1,15 @@
 #![cfg(target_os = "android")]
 
-use anyhow::{Result, ensure};
+use super::*;
 use glam::{Mat4, Quat, Vec3};
-use image::RgbaImage;
-use scene::*;
-use std::{io::Cursor, sync::Arc};
 use wgpu::{
     BindGroup, BindGroupDescriptor, BindGroupEntry, BindingResource, Buffer, BufferDescriptor,
-    BufferUsages, Color, FilterMode, FragmentState, PredefinedColorSpace, RenderPipeline,
-    RenderPipelineDescriptor, SamplerDescriptor, TextureFormat, TextureView, TextureViewDescriptor,
-    VertexState, include_wgsl,
+    BufferUsages, Color, FilterMode, FragmentState, RenderPipeline, RenderPipelineDescriptor,
+    SamplerDescriptor, VertexState, include_wgsl,
 };
 use xr_runtime::{AndroidApp, Application, Frame, Gpu, openxr as xr};
 
-macro_rules! trace {
-    ($($arg:tt)*) => { log::debug!($($arg)*) };
-}
-#[path = "../src/gpu.rs"]
-mod gpu;
-#[path = "../src/layout.rs"]
-mod layout;
-#[path = "../src/scene.rs"]
-mod scene;
+static ROOT: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
 #[unsafe(no_mangle)]
 fn android_main(app: AndroidApp) {
@@ -31,61 +19,21 @@ fn android_main(app: AndroidApp) {
             .with_max_level(log::LevelFilter::Info),
     );
     std::panic::set_hook(Box::new(|panic| log::error!("{panic}")));
+    if let Some(dir) = app.internal_data_path() {
+        let _ = preview::TEMP.set(dir);
+    }
+    let Some(dir) = app.external_data_path() else {
+        log::error!("External storage unavailable");
+        return;
+    };
+    let _ = ROOT.set(dir);
     if let Err(err) = xr_runtime::run::<Screen>(app, "Look") {
         log::error!("{err:#}");
     }
 }
 
-fn grid(runtime: &Gpu) -> Result<TextureView> {
-    const IMAGES: [&[u8]; 4] = [
-        include_bytes!("sun.png"),
-        include_bytes!("peaks.png"),
-        include_bytes!("sail.png"),
-        include_bytes!("moon.png"),
-    ];
-    let size = [1280, 960];
-    let mut canvas = gpu::Gpu::new(
-        runtime.device.clone(),
-        runtime.queue.clone(),
-        gpu::Target {
-            size,
-            format: TextureFormat::Rgba8Unorm,
-            color_space: PredefinedColorSpace::Srgb,
-        },
-    )?;
-    let mut scene = Scene::default();
-    for (i, bytes) in IMAGES.iter().enumerate() {
-        let pic = raster(Cursor::new(bytes))?;
-        let ([x, y], [w, h]) = layout::subcell(size, IMAGES.len(), i);
-        let mut rect = View::new(w, h).fit(pic.width() as _, pic.height() as _);
-        rect[0] += x as f32;
-        rect[1] += y as f32;
-        scene.pic(rect, pic);
-    }
-    let target = canvas.thumbnail_target(size);
-    // One initialization submit before the runtime starts its frame loop.
-    let mut enc = canvas.device.create_command_encoder(&Default::default());
-    canvas.draw_canvas(
-        &mut enc,
-        gpu::attachment(&target),
-        &scene,
-        View::new(size[0], size[1]),
-    );
-    ensure!(
-        canvas.queue.submit([enc.finish()]).is_some(),
-        "Canvas submission failed"
-    );
-    log::info!(
-        "Look Canvas grid=2x2 images={} size={size:?}",
-        scene.quads.len()
-    );
-    Ok(target.texture().create_view(&TextureViewDescriptor {
-        format: Some(TextureFormat::Rgba8UnormSrgb),
-        ..Default::default()
-    }))
-}
-
 struct Screen {
+    browser: platform::Browser,
     pipeline: RenderPipeline,
     eyes: [(Buffer, BindGroup); 2],
     anchor: Option<Mat4>,
@@ -102,6 +50,7 @@ fn rotation(view: &xr::View) -> Quat {
 }
 
 impl Application for Screen {
+    const RIGHT_CONTROLLER: bool = true;
     fn new(gpu: &Gpu) -> Self {
         let dev = gpu.device;
         let shader = dev.create_shader_module(include_wgsl!("screen.wgsl"));
@@ -126,7 +75,8 @@ impl Application for Screen {
             multiview_mask: None,
             cache: None,
         });
-        let texture = grid(gpu).expect("Static grid");
+        let browser = platform::Browser::new(gpu, ROOT.get().unwrap().clone());
+        let texture = browser.texture();
         let sampler = dev.create_sampler(&SamplerDescriptor {
             mag_filter: FilterMode::Linear,
             min_filter: FilterMode::Linear,
@@ -135,7 +85,7 @@ impl Application for Screen {
         let eyes = std::array::from_fn(|_| {
             let buffer = dev.create_buffer(&BufferDescriptor {
                 label: None,
-                size: 64,
+                size: 80,
                 usage: BufferUsages::UNIFORM | BufferUsages::COPY_DST,
                 mapped_at_creation: false,
             });
@@ -162,6 +112,7 @@ impl Application for Screen {
         Self {
             pipeline,
             eyes,
+            browser,
             anchor: None,
         }
     }
@@ -175,6 +126,8 @@ impl Application for Screen {
                 (position(&views[0]) + position(&views[1])) * 0.5,
             )
         });
+        self.browser.update(frame.controller, model);
+        let (x, y) = self.browser.pointer().unwrap_or((-100., -100.));
         for (i, view) in views.iter().enumerate() {
             let f = view.fov;
             let n = 0.05;
@@ -193,6 +146,10 @@ impl Application for Screen {
                 .gpu
                 .queue
                 .write_buffer(buffer, 0, bytemuck::bytes_of(&matrix.to_cols_array()));
+            frame
+                .gpu
+                .queue
+                .write_buffer(buffer, 64, bytemuck::bytes_of(&[x, y]));
             let mut pass = frame.begin_eye(i, Color::BLACK);
             pass.set_pipeline(&self.pipeline);
             pass.set_bind_group(0, group, &[]);

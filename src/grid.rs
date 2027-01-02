@@ -3,8 +3,10 @@ use crate::layout::{cell_rect, subcell};
 mod selection;
 mod tree;
 use app::{Modifiers, Ui};
+#[cfg(windows)]
+use gallery::schedule::PREVIEWS;
 use gallery::{
-    schedule::{BATCH, PREVIEWS, plan},
+    schedule::{BATCH, plan},
     thumbnails::{self, Renderer, Tile},
 };
 use std::{
@@ -19,6 +21,15 @@ pub struct Options {
     interval: Duration,
 }
 impl Options {
+    #[cfg(target_os = "android")]
+    pub fn spatial() -> Self {
+        Self {
+            n: 2,
+            frames: 1,
+            interval: Duration::from_secs(3),
+        }
+    }
+    #[cfg(windows)]
     pub fn parse() -> Result<Self> {
         let mut o = Self {
             n: 2,
@@ -105,6 +116,7 @@ impl Job {
     fn thumbnail(proxy: Notifier, [w, h]: [u32; 2]) -> Self {
         Self {
             thumbnail: true,
+            #[cfg(windows)]
             audio: Default::default(),
             id: 0,
             proxy,
@@ -217,6 +229,7 @@ impl Cached {
     }
 }
 enum Data {
+    #[cfg(windows)]
     Video(thumbnails::Picture),
     Content(Output, bool),
     Mosaic(PathBuf, Vec<Data>),
@@ -241,6 +254,7 @@ fn mosaic(
     for (i, part) in parts.into_iter().enumerate() {
         let ([x, y], extent) = subcell(size, count, i);
         let tile = match part {
+            #[cfg(windows)]
             Data::Video(p) => r.upload(&p),
             Data::Content(o, false) => r.tile(&g.thumbnail(o, extent), extent),
             _ => unreachable!(),
@@ -297,8 +311,9 @@ impl Batch {
             .take_while(|_| !self.job.stopped())
             .flatten()
             .filter(|e| {
-                e.file_type()
-                    .is_ok_and(|t| t.is_file() || (t.is_symlink() && e.path().is_file()))
+                e.file_type().is_ok_and(|t| {
+                    t.is_file() || (cfg!(windows) && t.is_symlink() && e.path().is_file())
+                })
             })
             .take(16)
             .map(|e| e.path())
@@ -365,15 +380,20 @@ impl Batch {
     }
     fn file(&mut self, path: &Path, frames: usize) {
         let j = &self.job;
+        #[cfg(windows)]
         let e = ext(path);
+        #[cfg(target_os = "android")]
+        let _ = frames;
         let known = video(path);
         if self.key.1 == 0
             && !known
             && let Ok(o) = j.content(path)
         {
             self.items.push_back(Data::Content(o, false));
+            #[cfg(windows)]
             return;
         }
+        #[cfg(windows)]
         if !j.stopped() && (known || thumbnails::video_header(path)) {
             for p in thumbnails::sample(path, self.key.1, frames, self.size, Some(&j.stop)) {
                 self.items.push_back(p.map_or(Data::Miss, Data::Video))
@@ -463,6 +483,8 @@ pub struct Grid {
     proxy: Notifier,
     tx: mpsc::SyncSender<Work>,
     workers: usize,
+    #[cfg(target_os = "android")]
+    root: PathBuf,
     folder: Folder,
     parents: Vec<Folder>,
     serial: u64,
@@ -488,6 +510,9 @@ pub struct Grid {
 }
 impl Grid {
     pub fn new(path: PathBuf, o: Options, proxy: Notifier, screen: [u32; 2]) -> Self {
+        #[cfg(target_os = "android")]
+        let workers = 2;
+        #[cfg(windows)]
         let workers = std::thread::available_parallelism()
             .map_or(2, usize::from)
             .div_ceil(2)
@@ -517,6 +542,8 @@ impl Grid {
             proxy,
             tx,
             workers,
+            #[cfg(target_os = "android")]
+            root: path.clone(),
             folder: Folder::empty(0, path.clone()),
             tree: Default::default(),
             selection: Default::default(),
@@ -559,6 +586,10 @@ impl Grid {
                 let Ok(e) = entry else {
                     return send(&proxy, Reply::Failed(id));
                 };
+                #[cfg(target_os = "android")]
+                if !e.file_type().is_ok_and(|t| t.is_file() || t.is_dir()) {
+                    continue;
+                }
                 let m = if e.file_type().is_ok_and(|t| t.is_symlink()) {
                     e.path().metadata().ok()
                 } else {
@@ -687,6 +718,12 @@ impl Grid {
                 }
                 self.notice = None;
                 self.frame = 0;
+                #[cfg(target_os = "android")]
+                log::info!(
+                    "Scan path={} entries={}",
+                    self.folder.path.display(),
+                    files.len()
+                );
                 trace!("entries={}", files.len());
                 self.folder.files = files;
                 for (key, j) in active {
@@ -828,6 +865,7 @@ impl Grid {
             let size = b.size;
             let item = b.items.pop_front().unwrap();
             bytes += match &item {
+                #[cfg(windows)]
                 Data::Video(p) => p.upload_bytes(),
                 Data::Content(Output::Scene(_, s), _) => s
                     .quads
@@ -840,6 +878,7 @@ impl Grid {
                 Data::Miss => 0,
             };
             let c = match item {
+                #[cfg(windows)]
                 Data::Video(p) => Some(Cached {
                     tile: renderer.upload(&p),
                     video: true,
@@ -851,7 +890,8 @@ impl Grid {
                 Data::Content(o, failed) => Some(Cached {
                     tile: renderer.tile(&g.thumbnail(o, size), size),
                     failed,
-                    retry: if failed
+                    retry: if cfg!(windows)
+                        && failed
                         && !self.folder.files[i].dir
                         && thumbnails::video_extension(&ext(&self.folder.files[i].path))
                         && !self
@@ -944,6 +984,16 @@ impl Grid {
         self.draw_tree(g, view, w);
     }
     pub fn presented(&self, w: &impl Ui) {
+        #[cfg(target_os = "android")]
+        log::info!(
+            "Grid path={} n={} page={} visible={} selected={} tree={}",
+            self.folder.path.display(),
+            self.options.n,
+            self.folder.pos,
+            self.shown.len(),
+            self.selection.count,
+            self.tree_open()
+        );
         trace!(
             "grid page={} visible={} total={} frame={} cached={} idle={}",
             self.folder.pos,
@@ -1116,6 +1166,14 @@ impl Grid {
         if self.hit(d.origin) != Some(i) {
             return None;
         }
+        #[cfg(target_os = "android")]
+        log::info!(
+            "Hit x={:.1} y={:.1} index={i} path={} grip={}",
+            p.0,
+            p.1,
+            self.folder.files[i].path.display(),
+            mods.ctrl
+        );
         self.folder.anchor = i;
         if mods.ctrl || mods.shift || !self.selection.is_empty() {
             self.selection.click(&self.folder.files, i, mods.shift);
@@ -1130,12 +1188,18 @@ impl Grid {
         }
         let f = *self.shown.get(&i)?;
         let c = self.folder.cache.get(&(i, f))?;
+        #[cfg(target_os = "android")]
+        let start = video(&path).then_some(gallery::Start::At(Duration::ZERO));
+        #[cfg(windows)]
         let start = c.video.then_some(gallery::Start::Frame {
             pts: c.tile.pts,
             audio_origin_us: (c.tile.audio_origin != i64::MIN).then_some(c.tile.audio_origin),
         });
         trace!("click index={i} sample={f} pts={}", c.tile.pts);
+        #[cfg(windows)]
         let failed = c.failed;
+        #[cfg(target_os = "android")]
+        let failed = c.failed && start.is_none();
         self.serial += 1;
         self.suspend();
         Some(Open {

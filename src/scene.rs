@@ -10,25 +10,17 @@ pub(crate) struct View {
     pub(crate) x: f32,
     pub(crate) y: f64,
     pub(crate) z: f32,
-    #[cfg(windows)]
     pub(crate) width_fit: bool,
     pub(crate) actual: bool,
-    #[cfg(windows)]
     pub(crate) page: usize,
-    #[cfg(windows)]
     pub(crate) selected: usize,
-    #[cfg(windows)]
     pub(crate) angles: [f32; 2],
-    #[cfg(windows)]
     #[cfg(feature = "bench")]
     pub(crate) input: Option<Instant>,
-    #[cfg(windows)]
     pub(crate) tick: u64,
-    #[cfg(windows)]
     pub(crate) refine: bool,
 }
 impl View {
-    #[cfg(windows)]
     pub(crate) fn same_view(self, other: Self) -> bool {
         (
             self.w,
@@ -57,21 +49,14 @@ impl View {
             x: 0.,
             y: 0.,
             z: 1.,
-            #[cfg(windows)]
             width_fit: false,
             actual: false,
-            #[cfg(windows)]
             page: 0,
-            #[cfg(windows)]
             selected: 0,
-            #[cfg(windows)]
             angles: [0.; 2],
-            #[cfg(windows)]
             #[cfg(feature = "bench")]
             input: None,
-            #[cfg(windows)]
             tick: 0,
-            #[cfg(windows)]
             refine: false,
         }
     }
@@ -101,25 +86,16 @@ impl View {
 }
 #[derive(Default)]
 pub(crate) struct Scene {
-    #[cfg(windows)]
     pub(crate) layout: Option<pdf::Layout>,
-    #[cfg(windows)]
     pub(crate) blocks: Option<Arc<document::Layout>>,
     pub(crate) quads: Vec<(Rect, Option<Pic>, u32)>,
-    #[cfg(windows)]
     pub(crate) labels: Vec<Label>,
-    #[cfg(windows)]
     #[cfg(feature = "bench")]
     pub(crate) input: Option<Instant>,
-    #[cfg(windows)]
     pub(crate) height: f64,
-    #[cfg(windows)]
     pub(crate) pages: usize,
-    #[cfg(windows)]
     pub(crate) rows: usize,
-    #[cfg(windows)]
     pub(crate) delay: Option<Duration>,
-    #[cfg(windows)]
     pub(crate) refine: bool,
 }
 impl Scene {

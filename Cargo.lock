@@ -769,6 +769,16 @@ dependencies = [
 [[package]]
 name = "gallery"
 version = "0.2.0"
+dependencies = [
+ "bytemuck",
+ "cc",
+ "wgpu",
+ "windows",
+]
+
+[[package]]
+name = "gallery"
+version = "0.2.0"
 source = "git+https://github.com/dsoyet/gallery?rev=63fa898337c25134ae2e3b3305dee0b95dbcbe21#63fa898337c25134ae2e3b3305dee0b95dbcbe21"
 dependencies = [
  "bytemuck",
@@ -1209,7 +1219,7 @@ dependencies = [
  "chardetng",
  "csv",
  "encoding_rs",
- "gallery",
+ "gallery 0.2.0 (git+https://github.com/dsoyet/gallery?rev=63fa898337c25134ae2e3b3305dee0b95dbcbe21)",
  "glam",
  "gltf",
  "glyphon",
@@ -1236,12 +1246,31 @@ version = "0.1.0"
 dependencies = [
  "android_logger",
  "anyhow",
+ "base64 0.22.1",
  "bytemuck",
+ "chardetng",
+ "csv",
+ "encoding_rs",
+ "gallery 0.2.0",
  "glam",
+ "gltf",
+ "glyphon",
  "image",
+ "libloading 0.8.9",
  "log",
+ "ndk-sys",
+ "percent-encoding",
+ "png 0.18.1",
+ "pulldown-cmark",
+ "quick-xml 0.38.4",
+ "resvg",
+ "roxmltree 0.21.3",
+ "syntect",
+ "tempfile",
+ "tobj",
  "wgpu",
  "xr-runtime",
+ "zip",
 ]
 
 [[package]]
@@ -3583,7 +3612,6 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 [[package]]
 name = "xr-runtime"
 version = "0.1.0"
-source = "git+https://github.com/dsoyet/xr?rev=df5d896d17c87d250a9911489e3f141197b8d3b8#df5d896d17c87d250a9911489e3f141197b8d3b8"
 dependencies = [
  "android-activity",
  "anyhow",

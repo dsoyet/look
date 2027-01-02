@@ -1,4 +1,4 @@
-#![cfg_attr(not(feature = "bench"), windows_subsystem = "windows")]
+#![cfg_attr(all(windows, not(feature = "bench")), windows_subsystem = "windows")]
 #[cfg(feature = "bench")]
 static START: std::sync::LazyLock<Instant> = std::sync::LazyLock::new(Instant::now);
 macro_rules! trace {
@@ -13,14 +13,26 @@ macro_rules! trace {
 }
 mod app;
 mod archive;
+#[cfg(windows)]
 mod audio;
+#[cfg(windows)]
 mod desktop;
+#[cfg(windows)]
 use desktop as platform;
 mod document;
 mod gpu;
 mod grid;
 mod layout;
+#[cfg(target_os = "android")]
+#[path = "../android/platform.rs"]
+mod platform;
+#[cfg(target_os = "android")]
+#[path = "../android/preview.rs"]
+mod preview;
 mod scene;
+#[cfg(target_os = "android")]
+#[path = "../android/lib.rs"]
+mod xr_backend;
 use scene::*;
 mod model;
 mod pdf;
@@ -44,6 +56,7 @@ use std::{
     time::{Duration, Instant},
 };
 
+#[cfg(windows)]
 fn main() -> Result<()> {
     trace!(
         "entry unix_us={}",
@@ -109,6 +122,10 @@ fn identify(path: &Path, data: Option<&[u8]>) -> Result<Option<String>> {
         File::open(path)?.take(8192).read_to_end(&mut buf)?;
         &buf[..]
     };
+    #[cfg(windows)]
+    let video_header = || data.is_none() && gallery::thumbnails::video_header(path);
+    #[cfg(target_os = "android")]
+    let video_header = || data.is_none() && video(path);
     let kind = if b.starts_with(b"%PDF-") {
         "pdf"
     } else if b.starts_with(b"PK\x03\x04") || b.starts_with(b"PK\x05\x06") {
@@ -134,7 +151,7 @@ fn identify(path: &Path, data: Option<&[u8]>) -> Result<Option<String>> {
         && picture::supported(suffix)
     {
         suffix
-    } else if data.is_none() && gallery::thumbnails::video_header(path) {
+    } else if video_header() {
         "video"
     } else if matches!(
         e.as_str(),
@@ -178,6 +195,10 @@ enum Kind {
     Document,
     Picture,
     Video,
+    #[cfg_attr(
+        target_os = "android",
+        allow(dead_code, reason = "No Android audio backend")
+    )]
     Audio,
     Slides,
     Table,
@@ -234,6 +255,10 @@ impl Scene {
 enum Event {
     DetectedVideo(u64),
     Grid(Box<grid::Message>),
+    #[cfg_attr(
+        target_os = "android",
+        allow(dead_code, reason = "Playback completion is supplied by M6")
+    )]
     Video(gallery::State),
     Ready,
     Neighbors(PathBuf, Vec<PathBuf>),
@@ -270,6 +295,7 @@ fn schedule(mut work: Work) {
 }
 struct Job {
     thumbnail: bool,
+    #[cfg(windows)]
     audio: audio::Control,
     id: u64,
     proxy: Notifier,
@@ -320,6 +346,7 @@ impl Job {
         let (wake, rx) = std::sync::mpsc::sync_channel(1);
         let job = Arc::new(Self {
             thumbnail: false,
+            #[cfg(windows)]
             audio: Default::default(),
             id,
             proxy,
@@ -336,7 +363,15 @@ impl Job {
             }
             trace!("load id={}", j.id);
             if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| j.load(&path, data, rx)))
-                .map_or(true, |r| r.is_err())
+                .map_or(true, |r| {
+                    #[cfg(target_os = "android")]
+                    if let Err(e) = &r
+                        && !j.stopped()
+                    {
+                        log::warn!("Cannot preview {}: {e:#}", path.display());
+                    }
+                    r.is_err()
+                })
             {
                 trace!("error id={}", j.id);
                 j.show(Kind::Document, Scene::error());
@@ -389,7 +424,10 @@ impl Job {
             } else {
                 match e.as_str() {
                     "mp3" | "flac" | "wav" | "aac" | "m4a" | "ogg" | "opus" | "wma" => {
+                        #[cfg(windows)]
                         return audio::play(path, self, rx);
+                        #[cfg(target_os = "android")]
+                        anyhow::bail!("Audio preview unavailable");
                     }
                     "obj" | "gltf" | "glb" => {
                         self.publish(Output::Model(model::load(path)?));

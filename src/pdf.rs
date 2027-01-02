@@ -4,7 +4,8 @@ use std::{
     ffi::{CString, c_char, c_void},
 };
 type Handle = *mut c_void;
-#[link(name = "pdfium", kind = "raw-dylib")]
+#[cfg_attr(windows, link(name = "pdfium", kind = "raw-dylib"))]
+#[cfg_attr(target_os = "android", link(name = "pdfium"))]
 unsafe extern "system" {
     fn FPDF_InitLibrary();
     fn FPDF_LoadDocument(path: *const c_char, password: *const c_char) -> Handle;
